@@ -43,7 +43,7 @@ if ($LASTEXITCODE -ne 0) {
 $pluginManifest = [ordered]@{
     name = 'agentlogic'
     version = $rawVersion
-    description = 'AgentLogic cross-host governance, Turn 1 11-role & Subagent squad routing, design-first UI mockups, and 17 habitual auto-triggered first-party skills.'
+    description = 'AgentLogic cross-host governance, Turn 1 12-role & Subagent squad routing, design-first UI mockups, and 18 habitual auto-triggered first-party skills.'
     author = [ordered]@{
         name = 'UIhoshi'
         url = 'https://github.com/UIhoshi/AgentLogic'
@@ -65,7 +65,7 @@ $pluginManifest = [ordered]@{
     interface = [ordered]@{
         displayName = 'AgentLogic'
         shortDescription = 'Habitual auto-triggered skills and blocking quality gates'
-        longDescription = 'Bundles AgentLogic first-party portable skills (requirements grilling, 11-role + Subagent squad routing, pure UI/UX design, modern web, Chrome MV3, data visualization, web games, Office/PDF, multimodal video/audio, novel continuity, manga/short-video/screenplay scripts, diagrams, AppSec review, GitHub PR/CI triage, code simplification, decompilation, and skill evaluation).'
+        longDescription = 'Bundles AgentLogic first-party portable skills (requirements grilling, 12-role + Subagent squad routing, career job search & resume tailoring, pure UI/UX design, modern web, Chrome MV3, data visualization, web games, Office/PDF, multimodal video/audio, novel continuity, manga/short-video/screenplay scripts, diagrams, AppSec review, GitHub PR/CI triage, code simplification, decompilation, and skill evaluation).'
         developerName = 'UIhoshi'
         category = 'Developer Tools'
         capabilities = @(

@@ -1,6 +1,6 @@
 {
     "schema_version":  1,
-    "purpose":  "Machine-readable registry of AgentLogic's 11 orthogonal Lead Roles, universal Subagent functional roles, bound default skills, and dual-axis Subagent squad dispatch contract.",
+    "purpose":  "Machine-readable registry of AgentLogic's 12 orthogonal Lead Roles, universal Subagent functional roles, bound default skills, and dual-axis Subagent squad dispatch contract.",
     "lead_roles":  [
                        {
                            "number":  1,
@@ -119,6 +119,17 @@
                                                   "screenplay-manga-director",
                                                   "novel-story-architect",
                                                   "multimodal-media-director"
+                                              ]
+                       },
+                       {
+                           "number":  12,
+                           "id":  "career-job-search-operator",
+                           "title":  "Career Strategist & Job-Search Operator",
+                           "domain":  "Multi-region job search (Japan, Global English, China), JD 1-5 fit scoring, truthfulness-locked resume and outreach tailoring, application packet tracking, and STAR/technical interview prep.",
+                           "default_skills":  [
+                                                  "career-job-search",
+                                                  "office-pro-suite",
+                                                  "product-requirements-grilling"
                                               ]
                        }
                    ],

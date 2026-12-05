@@ -19,12 +19,12 @@ or begin implementation before the logic-entry loop above has been completed.
 
 # 🌌 AgentLogic (`V6.9.3`)
 
-**One autonomous operating mind for Claude Code, OpenAI Codex & Antigravity — Turn-1 11-role routing, mockup-before-code UI gates, and habitual skill-first execution.**
+**One autonomous operating mind for Claude Code, OpenAI Codex & Antigravity — Turn-1 12-role routing, mockup-before-code UI gates, and habitual skill-first execution.**
 
 [![Version](https://img.shields.io/badge/Version-V6.9.3_Stable-emerald?style=flat-square)](./versions/AgentLogic_V6_9_3.md)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](./LICENSE)
-[![Auto-Skills](https://img.shields.io/badge/First--Party_Auto--Skills-17_(164_Registered)-indigo?style=flat-square)](#-17-built-in-auto-triggered-first-party-skills)
-[![Roles](https://img.shields.io/badge/Roles-11_Lead_%2B_Dual--Axis_Subagents-blueviolet?style=flat-square)](./contracts/role-personas.json)
+[![Auto-Skills](https://img.shields.io/badge/First--Party_Auto--Skills-18_(165_Registered)-indigo?style=flat-square)](#-18-built-in-auto-triggered-first-party-skills)
+[![Roles](https://img.shields.io/badge/Roles-12_Lead_%2B_Dual--Axis_Subagents-blueviolet?style=flat-square)](./contracts/role-personas.json)
 [![Hosts](https://img.shields.io/badge/Hosts-Claude_%7C_Codex_%7C_Antigravity-slate?style=flat-square)](#-30-second-zero-friction-install)
 [![CI](https://github.com/UIhoshi/AgentLogic/actions/workflows/validate-package.yml/badge.svg)](https://github.com/UIhoshi/AgentLogic/actions/workflows/validate-package.yml)
 
@@ -33,7 +33,7 @@ or begin implementation before the logic-entry loop above has been completed.
 ![AgentLogic V6.9.3 Architecture & Workflow Overview](./assets/agentlogic-hero.png)
 
 ### What Changes the Moment You Install It
-1. **Stops Skipped Skills & Random Prompting**: Every task runs a Turn-1 **11-Role + Dual-Axis Subagent Squad** gate and a **3-second Skill-First Reflex scan** across **26 deterministic auto-routes** and **17 auto-deployed first-party skills** (164 registered portable skills total).
+1. **Stops Skipped Skills & Random Prompting**: Every task runs a Turn-1 **12-Role + Dual-Axis Subagent Squad** gate and a **3-second Skill-First Reflex scan** across **27 deterministic auto-routes** and **18 auto-deployed first-party skills** (165 registered portable skills total).
 2. **Stops Blind Code-Dumping on Frontend UI**: Net-new UI and major refactors are **hard-blocked** until your agent finishes 1-question-at-a-time requirements grilling $\rightarrow$ derives an explicit palette/typography/grid spec (`ui-ux-pro-max`) $\rightarrow$ generates a **visual text-to-image mockup** for your approval $\rightarrow$ grounds real-world visuals/motion in downloaded references and verifies via **side-by-side Design QA (`P0`/`P1`/`P2`)**.
 3. **One Single Source of Truth Across All 3 Coding Hosts**: Compiles into **Antigravity** (respecting its 24 KB rule limit), **Claude Code**, **OpenAI Codex** (plus native `.codex-plugin`), and **Generic**, while syncing project facts in `PROJECT_MAP.md`, `CODE_MAP.md`, and `.learnings/ERRORS.md`.
 4. **Stops Blind Full-Repo Reads & Context Amnesia**: Tree-First [`PROJECT_MAP.md`](./templates/PROJECT_MAP.md) tracks a `Work Tree` with partition read states (`unexplored` | `mapped` | `deep-read`), `Cross-Branch Intersections`, a `Pre-Work Reminders & Role / Change Ledger`, and a `Quick-Recall Tool Index`—paired with [`role-persona-router`](./skills/productivity/role-persona-router/SKILL.md) role inheritance across sessions so inherited repositories are partitioned before deep-reading.
@@ -63,7 +63,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -TargetHost an
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -TargetHost claude
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -TargetHost codex
 
-# 3. Verify links, 164 skills, 26 routes, 11 roles & compiled bundles
+# 3. Verify links, 165 skills, 27 routes, 12 roles & compiled bundles
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\maintainer-check.ps1
 ```
 
@@ -87,7 +87,7 @@ node ./scripts/install.js --host claude
 
 | Dimension | Vanilla AI (Raw Prompting) | Ad-hoc Skill Users | AgentLogic (`V6.9.3`) |
 | :--- | :--- | :--- | :--- |
-| **Skill Dispatch** | Relies on ad-hoc prompting; resets every new session | Requires remembering & manually invoking skills | **Skill-First Reflex Habit**: Turn 1 **11-role + Subagent squad router** + **26 deterministic auto-routes** & **17 auto-deployed first-party skills** |
+| **Skill Dispatch** | Relies on ad-hoc prompting; resets every new session | Requires remembering & manually invoking skills | **Skill-First Reflex Habit**: Turn 1 **12-role + Subagent squad router** + **27 deterministic auto-routes** & **18 auto-deployed first-party skills** |
 | **Blocking Gates** | AI often skips planning and dumps boilerplate code | Soft suggestions only; skills can be bypassed | **Hard Blocking Gates**: 1-question requirements brief $\rightarrow$ `ui-ux-pro-max` spec $\rightarrow$ text-to-image mockup approval before UI code |
 | **Real-World Visuals & Motion** | Hallucinates anatomy/geometry for SVGs & animations | No visual/motion reference enforcement | **Real-World Reference Grounding**: Requires real downloaded photos/GIFs/videos (`read_file`) + Z-depth + `?t=` audit before coding SVGs, Canvas, or animations |
 | **Modern Web & Extensions** | Frequently defaults to legacy CSS/JS workarounds | Fragmented or outdated frontend guidance | **GoogleChrome/modern-web-guidance** (209 Baseline guides + `legacy-scan`) & **Chrome Extensions MV3** built into auto-routes |
@@ -96,16 +96,16 @@ node ./scripts/install.js --host claude
 
 ---
 
-## 🎯 17 Built-in Auto-Triggered First-Party Skills
+## 🎯 18 Built-in Auto-Triggered First-Party Skills
 
-Every installed host receives all **17 first-party skills** automatically—no manual `/skill` naming required:
+Every installed host receives all **18 first-party skills** automatically—no manual `/skill` naming required:
 
 | Domain | Auto-Triggered Skills | What They Enforce Automatically |
 | :--- | :--- | :--- |
-| **Orchestration & Quality** | [`role-persona-router`](./skills/productivity/role-persona-router/) · [`product-requirements-grilling`](./skills/productivity/product-requirements-grilling/) · [`code-simplifier`](./skills/engineering/code-simplifier/) · [`skill-evaluator`](./skills/engineering/skill-evaluator/) | Turn-1 11-role & dual-axis Subagent squads (`PROJECT_MAP.md` role/reminder persistence); 1-question requirements brief; post-impl AST/guard-clause polish; token-budget & link audits |
+| **Orchestration & Quality** | [`role-persona-router`](./skills/productivity/role-persona-router/) · [`product-requirements-grilling`](./skills/productivity/product-requirements-grilling/) · [`code-simplifier`](./skills/engineering/code-simplifier/) · [`skill-evaluator`](./skills/engineering/skill-evaluator/) | Turn-1 12-role & dual-axis Subagent squads (`PROJECT_MAP.md` role/reminder persistence); 1-question requirements brief; post-impl AST/guard-clause polish; token-budget & link audits |
 | **UI, Modern Web & Games** | [`ui-ux-pro-max`](./skills/design/ui-ux-pro-max/) · [`modern-web-guidance`](./skills/frontend/modern-web-guidance/) · [`chrome-extensions`](./skills/frontend/chrome-extensions/) · [`web-data-visualization`](./skills/frontend/web-data-visualization/) · [`web-game-studio`](./skills/frontend/web-game-studio/) | `DESIGN.md` + anti-slop palette/typography specs + mandatory text-to-image mockups + side-by-side Design QA; 209 modern web guides + `a11y-debugging`; MV3 extensions; charts/maps; brief-graded Phaser/Three.js games & playtest QA |
 | **Security, CI & Reversing** | [`appsec-review`](./skills/engineering/appsec-review/) · [`gh-pr-ci-triage`](./skills/engineering/gh-pr-ci-triage/) · [`decompile-reconstruction`](./skills/engineering/decompile-reconstruction/) · [`diagram-flowchart-architect`](./skills/engineering/diagram-flowchart-architect/) | Diff-scoped STRIDE & tri-state security verdicts; `gh` CLI CI/PR review triage; clean-room binary/bundle recovery; `.drawio` / `.excalidraw` / Mermaid |
-| **Office, Media & Storytelling** | [`office-pro-suite`](./skills/productivity/office-pro-suite/) · [`multimodal-media-director`](./skills/creative/multimodal-media-director/) · [`novel-story-architect`](./skills/creative/novel-story-architect/) · [`screenplay-manga-director`](./skills/creative/screenplay-manga-director/) | Executive `.docx`/`.xlsx`/`.pptx`/`.pdf` (tie-out & visual QA); Image/Veo/Remotion/HyperFrames/Music; `.story-bible/` novels; manga panels, 0–3s hook short-video & micro-drama production packs |
+| **Office, Career, Media & Storytelling** | [`office-pro-suite`](./skills/productivity/office-pro-suite/) · [`career-job-search`](./skills/productivity/career-job-search/) · [`multimodal-media-director`](./skills/creative/multimodal-media-director/) · [`novel-story-architect`](./skills/creative/novel-story-architect/) · [`screenplay-manga-director`](./skills/creative/screenplay-manga-director/) | Executive `.docx`/`.xlsx`/`.pptx`/`.pdf` (tie-out & visual QA); Japan/Global/China JD 1–5 scoring, truthfulness-locked resume tailoring & STAR prep; Image/Veo/Remotion/HyperFrames/Music; `.story-bible/` novels; manga panels, 0–3s hook short-video & micro-drama production packs |
 
 ---
 
@@ -117,11 +117,11 @@ Rules, blocking gates, and auto-triggered capabilities are organized into a **4-
 flowchart TD
     subgraph L1 ["L1: Strategy, Entry & Role Gate (Turn 1 Blocking)"]
         Entry["MAIN.md / AGENTS.md / Host Global Rules"] --> Gate1{"Gate 1: Startup & Context Gate"}
-        Gate1 -->|"Ask forget/compress context"| RoleRouter["role-persona-router (11-Role Orthogonal Matrix + Dual-Axis Subagent Squads)"]
+        Gate1 -->|"Ask forget/compress context"| RoleRouter["role-persona-router (12-Role Orthogonal Matrix + Dual-Axis Subagent Squads)"]
         RoleRouter --> Check["00_START_HERE.md & Knowledge Sync (PROJECT_MAP / CODE_MAP)"]
     end
 
-    subgraph L2 ["L2: Session, SDD & Automatic Task Router (26 Routes)"]
+    subgraph L2 ["L2: Session, SDD & Automatic Task Router (27 Routes)"]
         Check --> Router{"Gate 3: Skill-First Reflex -> Auto-Route"}
         Router -->|"UI / Frontend Task"| Grilling["product-requirements-grilling (1-Question-at-a-Time Brief)"]
         Router -->|"Small Fix / Modernization"| WebMod["web-platform-modernization (modern-web-guidance / legacy-scan)"]
@@ -140,12 +140,12 @@ flowchart TD
         CodeSimp --> Verify["29_MandatoryVerificationMatrix.md & SRA Audit"]
     end
 
-    subgraph L4 ["L4: 17 First-Party Auto-Triggered Skills & 164 Registered Portable Skills"]
+    subgraph L4 ["L4: 18 First-Party Auto-Triggered Skills & 165 Registered Portable Skills"]
         UIImpl --> BrowserSkill["modern-web-guidance, chrome-extensions, web-data-visualization & web-game-studio"]
         DomainDispatch --> AppSecCI["appsec-review (Diff-Scoped STRIDE), gh-pr-ci-triage & skill-evaluator"]
         DomainDispatch --> Decompile["decompile-reconstruction (IDA / Ghidra / jadx / webcrack -> Clean-Room Source)"]
         DomainDispatch --> MediaDir["multimodal-media-director (Image / Video / Remotion & HyperFrames / Music)"]
-        DomainDispatch --> OfficePro["office-pro-suite (Word .docx / Excel .xlsx + Tie-Out / PPT .pptx / PDF Visual QA)"]
+        DomainDispatch --> OfficePro["office-pro-suite & career-job-search (Office/PDF QA, JD Fit Scoring & Truthful Resumes)"]
         DomainDispatch --> NovelArch["novel-story-architect & screenplay-manga-director (Novels / Manga / Short-Video / Screenplays)"]
         DomainDispatch --> DiagramArch["diagram-flowchart-architect (.drawio XML / .excalidraw JSON / Themed Mermaid)"]
     end
@@ -162,14 +162,14 @@ flowchart TD
 ```
 
 <details>
-<summary><strong>🔍 Expand Full End-to-End Execution &amp; 26-Route Blocking Gate Flowchart</strong></summary>
+<summary><strong>🔍 Expand Full End-to-End Execution &amp; 27-Route Blocking Gate Flowchart</strong></summary>
 
 ```mermaid
 flowchart TD
     Start(["User Request"]) --> ContextCheck["Gate 1a: Context-Reset Check (Continue or Forget/Compress?)"]
-    ContextCheck --> RoleGate["Gate 1b: role-persona-router (Recommend #1 Lead Role + 11-Role Menu & Dual-Axis Subagent Squads)"]
+    ContextCheck --> RoleGate["Gate 1b: role-persona-router (Recommend #1 Lead Role + 12-Role Menu & Dual-Axis Subagent Squads)"]
     RoleGate --> SyncCheck["Knowledge Sync (git fetch + AGENTS.md / PROJECT_MAP.md / CODE_MAP.md / .learnings/)"]
-    SyncCheck --> Classify{"Skill-First Reflex & Deterministic Classification (26 Auto-Routes)"}
+    SyncCheck --> Classify{"Skill-First Reflex & Deterministic Classification (27 Auto-Routes)"}
 
     %% Frontend Net-New UI Path
     Classify -->|"Net-New UI / Substantial Refactor"| ReqGrill["product-requirements-grilling (1 Question at a Time -> requirements-brief.md)"]
@@ -198,6 +198,7 @@ flowchart TD
     %% Specialized Domain Auto-Dispatch
     Classify -->|"Binary / Bytecode / Obfuscated JS"| Decomp["decompile-reconstruction (IDA / Ghidra / jadx / ilspycmd / pycdc / webcrack)"]
     Classify -->|"Word / Excel / PPT / PDF"| Office["office-pro-suite (Tie-Out & Visual QA)"]
+    Classify -->|"Job Search / Resume / Interview"| Career["career-job-search (JP/Global/CN Playbooks, 1-5 Fit & Truthfulness Guard)"]
     Classify -->|"Image / Video / Code Video / Music"| Media["multimodal-media-director (Imagen / Veo / Remotion & HyperFrames / Lyria)"]
     Classify -->|"Long-Form Novel"| Novel["novel-story-architect (.story-bible/)"]
     Classify -->|"Manga / Short-Video / Screenplay"| Screenplay["screenplay-manga-director (5-Doc Spine, Anchors, Blocking & REV-xxx)"]
@@ -210,6 +211,7 @@ flowchart TD
 
     Decomp --> FinalVerify
     Office --> FinalVerify
+    Career --> FinalVerify
     Media --> FinalVerify
     Novel --> FinalVerify
     Screenplay --> FinalVerify
@@ -232,7 +234,7 @@ flowchart TD
     class ContextCheck,RoleGate,MockupApprove,RefCheck gate
     class ReqGrill,DesignSpec,MockupGen,FetchRef,DirectCreate,WebGuide,WebModRoute,ExtDev,VisualVerify ui
     class SDDGate,Simplifier,FinalVerify,MapSync eng
-    class Decomp,Office,Media,Novel,Screenplay,Diagram,AppSec,DataViz,WebGame,GHPR,SkillEval domain
+    class Decomp,Office,Career,Media,Novel,Screenplay,Diagram,AppSec,DataViz,WebGame,GHPR,SkillEval domain
 ```
 
 </details>
@@ -241,10 +243,10 @@ flowchart TD
 
 | Abstraction Layer | Primary Core Responsibility | Included Files / Directories |
 | :--- | :--- | :--- |
-| **L1: Strategy & Entry** | Defines entrypoints, Turn 1 context-reset confirmation, autonomous `#1` 11-role recommendation & dual-axis Subagent squads (`role-persona-router`), and project-native knowledge sync. | - [00_START_HERE.md](./00_START_HERE.md) (Quick-Start Entry)<br>- [MAIN.md](./MAIN.md) (Stable Host Binding)<br>- [AGENTS.md](./AGENTS.md) (Agent Entry)<br>- [01_MasterLogic.md](./modules/01_MasterLogic.md) (Master Layer Spine)<br>- [15_LogicEntryChecklist.md](./modules/15_LogicEntryChecklist.md) (Gate Checklist)<br>- [46_V6_8_ProjectKnowledgeSync.md](./modules/46_V6_8_ProjectKnowledgeSync.md) (Partition-First & Tree-First Knowledge Sync)<br>- [templates/PROJECT_MAP.md](./templates/PROJECT_MAP.md) (5-Part Project Map Template)<br>- [54_V6_9_RoleAndMultimodalCreativeGovernance.md](./modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md) (V6.9 Role & Creative Gates)<br>- [role-personas.json](./contracts/role-personas.json) (11-Role + Subagent Contract) |
-| **L2: Session & Loop** | Manages the single-turn execution cycle, single-question requirements grilling, SDD lifecycle, and 26-route Skill-First Reflex zero-manual-selection dispatch. | - [03_AgenticLoop.md](./modules/03_AgenticLoop.md) (Agentic Cycle)<br>- [38_SpecDrivenDevelopment.md](./modules/38_V6_6_SpecDrivenDevelopment.md) (SDD Lifecycle)<br>- [48_V6_8_SkillAndToolRouting.md](./modules/48_V6_8_SkillAndToolRouting.md) (Autonomous Skill & Tool Routing)<br>- [53_V6_8_ProgrammingLevelSkillEnforcement.md](./modules/53_V6_8_ProgrammingLevelSkillEnforcement.md) (Skill Enforcement State Machine) |
+| **L1: Strategy & Entry** | Defines entrypoints, Turn 1 context-reset confirmation, autonomous `#1` 12-role recommendation & dual-axis Subagent squads (`role-persona-router`), and project-native knowledge sync. | - [00_START_HERE.md](./00_START_HERE.md) (Quick-Start Entry)<br>- [MAIN.md](./MAIN.md) (Stable Host Binding)<br>- [AGENTS.md](./AGENTS.md) (Agent Entry)<br>- [01_MasterLogic.md](./modules/01_MasterLogic.md) (Master Layer Spine)<br>- [15_LogicEntryChecklist.md](./modules/15_LogicEntryChecklist.md) (Gate Checklist)<br>- [46_V6_8_ProjectKnowledgeSync.md](./modules/46_V6_8_ProjectKnowledgeSync.md) (Partition-First & Tree-First Knowledge Sync)<br>- [templates/PROJECT_MAP.md](./templates/PROJECT_MAP.md) (5-Part Project Map Template)<br>- [54_V6_9_RoleAndMultimodalCreativeGovernance.md](./modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md) (V6.9 Role & Creative Gates)<br>- [role-personas.json](./contracts/role-personas.json) (12-Role + Subagent Contract) |
+| **L2: Session & Loop** | Manages the single-turn execution cycle, single-question requirements grilling, SDD lifecycle, and 27-route Skill-First Reflex zero-manual-selection dispatch. | - [03_AgenticLoop.md](./modules/03_AgenticLoop.md) (Agentic Cycle)<br>- [38_SpecDrivenDevelopment.md](./modules/38_V6_6_SpecDrivenDevelopment.md) (SDD Lifecycle)<br>- [48_V6_8_SkillAndToolRouting.md](./modules/48_V6_8_SkillAndToolRouting.md) (Autonomous Skill & Tool Routing)<br>- [53_V6_8_ProgrammingLevelSkillEnforcement.md](./modules/53_V6_8_ProgrammingLevelSkillEnforcement.md) (Skill Enforcement State Machine) |
 | **L3: Control & Auditing** | Establishes pure UI/UX design-first + mandatory text-to-image mockup gating, side-by-side Design QA, post-implementation code simplification, `skill-evaluator` / `scripts/eval-skills.ps1` auditing, and verification matrices. | - [29_MandatoryVerificationMatrix.md](./modules/29_MandatoryVerificationMatrix.md) (Verification Matrix)<br>- [39_TasteFrontendDesign.md](./modules/39_V6_6_TasteFrontendDesign.md) (Aesthetic, Spacing & Side-by-Side Design QA Audit)<br>- [30_ToolQuestionBoundaryMatrix.md](./modules/30_ToolQuestionBoundaryMatrix.md) (Credential Boundary)<br>- [31_ToolMisuseAndAntiPatternMatrix.md](./modules/31_ToolMisuseAndAntiPatternMatrix.md) (Anti-Pattern Gating) |
-| **L4: Base & Drivers** | 17 first-party auto-deployed domain skills across all hosts (`~/.gemini/skills`, `~/.claude/skills`, `~/.codex/skills`), 164 portable skills, 11 role personas (`contracts/role-personas.json`), Codex plugin bundle, and original UI templates. | - `skills/` (17 First-Party Auto-Triggered Skills + 164 Registered Portable Skills)<br>  * [role-persona-router](./skills/productivity/role-persona-router/) (Turn 1 11-Role Recommendation & Dual-Axis Subagent Squads)<br>  * [product-requirements-grilling](./skills/productivity/product-requirements-grilling/) (Single-Question Requirements Brief)<br>  * [ui-ux-pro-max](./skills/design/ui-ux-pro-max/) (Pure UI/UX Design Spec + Mandatory Text-to-Image Coupling)<br>  * [modern-web-guidance](./skills/frontend/modern-web-guidance/) (Modern Web Platform APIs, Baseline Compatibility, CWV & `legacy-scan`)<br>  * [chrome-extensions](./skills/frontend/chrome-extensions/) (Manifest V3 Browser Extensions & Chrome Web Store Publishing)<br>  * [web-data-visualization](./skills/frontend/web-data-visualization/) (Truthful Charts, Dashboards, Maps, D3/Vega/Canvas2D & Dual-Viewport QA)<br>  * [web-game-studio](./skills/frontend/web-game-studio/) (2D Phaser/Canvas2D & 3D Three.js/R3F Browser Games & Playtest)<br>  * [multimodal-media-director](./skills/creative/multimodal-media-director/) (Text-to-Image / Video Storyboard / Remotion & HyperFrames / Music Production)<br>  * [office-pro-suite](./skills/productivity/office-pro-suite/) (Executive Word `.docx`, Excel `.xlsx` + Tie-Out, PowerPoint `.pptx` & PDF `.pdf` Visual QA)<br>  * [novel-story-architect](./skills/creative/novel-story-architect/) (`.story-bible/` Continuity & Anti-AI-Cliché Fiction Engine)<br>  * [screenplay-manga-director](./skills/creative/screenplay-manga-director/) (Manga/Webtoon Panels, 0–3s Hook Short-Video Tables & Film/Animation Screenplays)<br>  * [diagram-flowchart-architect](./skills/engineering/diagram-flowchart-architect/) (`.drawio` XML, `.excalidraw` JSON & Themed Mermaid)<br>  * [appsec-review](./skills/engineering/appsec-review/) (Diff-Scoped AppSec Review, Tri-State Verdicts, STRIDE & Ownership Map)<br>  * [gh-pr-ci-triage](./skills/engineering/gh-pr-ci-triage/) (GitHub Actions CI Failure Logs & PR Review Resolution via `gh` CLI)<br>  * [skill-evaluator](./skills/engineering/skill-evaluator/) (Skill Quality, Trigger Precision, Link & Token-Budget Evaluation)<br>  * [code-simplifier](./skills/engineering/code-simplifier/) (Auto Post-Implementation Code Refinement & AST Rewrite)<br>  * [decompile-reconstruction](./skills/engineering/decompile-reconstruction/) (Auto Decompilation & Clean-Room Source Reconstruction)<br>- [`templates/frontend/`](./templates/frontend/) (Original, unbranded UI starting points) |
+| **L4: Base & Drivers** | 18 first-party auto-deployed domain skills across all hosts (`~/.gemini/skills`, `~/.claude/skills`, `~/.codex/skills`), 165 portable skills, 12 role personas (`contracts/role-personas.json`), Codex plugin bundle, and original UI templates. | - `skills/` (18 First-Party Auto-Triggered Skills + 165 Registered Portable Skills)<br>  * [role-persona-router](./skills/productivity/role-persona-router/) (Turn 1 12-Role Recommendation & Dual-Axis Subagent Squads)<br>  * [product-requirements-grilling](./skills/productivity/product-requirements-grilling/) (Single-Question Requirements Brief)<br>  * [ui-ux-pro-max](./skills/design/ui-ux-pro-max/) (Pure UI/UX Design Spec + Mandatory Text-to-Image Coupling)<br>  * [modern-web-guidance](./skills/frontend/modern-web-guidance/) (Modern Web Platform APIs, Baseline Compatibility, CWV & `legacy-scan`)<br>  * [chrome-extensions](./skills/frontend/chrome-extensions/) (Manifest V3 Browser Extensions & Chrome Web Store Publishing)<br>  * [web-data-visualization](./skills/frontend/web-data-visualization/) (Truthful Charts, Dashboards, Maps, D3/Vega/Canvas2D & Dual-Viewport QA)<br>  * [web-game-studio](./skills/frontend/web-game-studio/) (2D Phaser/Canvas2D & 3D Three.js/R3F Browser Games & Playtest)<br>  * [multimodal-media-director](./skills/creative/multimodal-media-director/) (Text-to-Image / Video Storyboard / Remotion & HyperFrames / Music Production)<br>  * [office-pro-suite](./skills/productivity/office-pro-suite/) (Executive Word `.docx`, Excel `.xlsx` + Tie-Out, PowerPoint `.pptx` & PDF `.pdf` Visual QA)<br>  * [career-job-search](./skills/productivity/career-job-search/) (Multi-Region Japan/Global/China JD Screening, Truthfulness-Locked Resume Tailoring & Interview Prep)<br>  * [novel-story-architect](./skills/creative/novel-story-architect/) (`.story-bible/` Continuity & Anti-AI-Cliché Fiction Engine)<br>  * [screenplay-manga-director](./skills/creative/screenplay-manga-director/) (Manga/Webtoon Panels, 0–3s Hook Short-Video Tables & Film/Animation Screenplays)<br>  * [diagram-flowchart-architect](./skills/engineering/diagram-flowchart-architect/) (`.drawio` XML, `.excalidraw` JSON & Themed Mermaid)<br>  * [appsec-review](./skills/engineering/appsec-review/) (Diff-Scoped AppSec Review, Tri-State Verdicts, STRIDE & Ownership Map)<br>  * [gh-pr-ci-triage](./skills/engineering/gh-pr-ci-triage/) (GitHub Actions CI Failure Logs & PR Review Resolution via `gh` CLI)<br>  * [skill-evaluator](./skills/engineering/skill-evaluator/) (Skill Quality, Trigger Precision, Link & Token-Budget Evaluation)<br>  * [code-simplifier](./skills/engineering/code-simplifier/) (Auto Post-Implementation Code Refinement & AST Rewrite)<br>  * [decompile-reconstruction](./skills/engineering/decompile-reconstruction/) (Auto Decompilation & Clean-Room Source Reconstruction)<br>- [`templates/frontend/`](./templates/frontend/) (Original, unbranded UI starting points) |
 
 ---
 
@@ -269,7 +271,7 @@ flowchart LR
 
 ## 📚 External References & Integrated Sources
 
-During its evolutionary cycles, AgentLogic has integrated concepts and structures from **52** open-source references (**50** registered & CI-verified in [versions/AgentLogic_V6_9_3.md](./versions/AgentLogic_V6_9_3.md) Section 4 plus 2 foundational architectural inspirations):
+During its evolutionary cycles, AgentLogic has integrated concepts and structures from **56** open-source references (**54** registered & CI-verified in [versions/AgentLogic_V6_9_3.md](./versions/AgentLogic_V6_9_3.md) Section 4 plus 2 foundational architectural inspirations):
 
 | Project Source | GitHub Repository | Primary Concept Integrated |
 | :--- | :--- | :--- |
@@ -325,6 +327,10 @@ During its evolutionary cycles, AgentLogic has integrated concepts and structure
 | **Three.js Game Skills** | [majidmanzarpour/threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills) | Informs change-scaled game QA, deterministic Three.js VFX/audio, and bot playtest patterns (`MIT`) |
 | **Awesome GameDev Agent Skills** | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | Informs the 12-engine game-dev & external MCP routing table (`Apache-2.0`) |
 | **Godogen** | [htdt/godogen](https://github.com/htdt/godogen) | Informs cross-engine selection pitfalls and headless capture/asset workflows (`MIT`) |
+| **Career-Ops** | [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) | Informs local AI job-search pipelines, 1–5 JD fit scoring, STAR banks & human-in-the-loop submit gates (`MIT`) |
+| **Resume Tailor** | [qazmataz/resume-tailor](https://github.com/qazmataz/resume-tailor) | Informs the strict zero-fabrication truthfulness contract anchored to verified experience fact banks |
+| **Resume-Matcher** | [srbhr/Resume-Matcher](https://github.com/srbhr/Resume-Matcher) | Informs local-first ATS keyword alignment and gap scoring (`Apache-2.0`) |
+| **JobSpy** | [speedyapply/JobSpy](https://github.com/speedyapply/JobSpy) | Informs multi-board public job listing aggregation schemas (`MIT`) |
 
 ---
 
@@ -353,9 +359,9 @@ Whenever promoting a version or updating core rules/skills, verify all items bel
 
 The default `core-enhanced` profile includes [`modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md`](./modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md) alongside [`modules/44_V6_8_GrokBuildOperationalIntegration.md`](./modules/44_V6_8_GrokBuildOperationalIntegration.md), [`modules/46_V6_8_ProjectKnowledgeSync.md`](./modules/46_V6_8_ProjectKnowledgeSync.md), [`modules/47_V6_8_ReferenceToInterfaceWorkflow.md`](./modules/47_V6_8_ReferenceToInterfaceWorkflow.md), [`modules/48_V6_8_SkillAndToolRouting.md`](./modules/48_V6_8_SkillAndToolRouting.md), [`modules/49_V6_8_AutonomousSkillEnforcement.md`](./modules/49_V6_8_AutonomousSkillEnforcement.md), [`modules/50_V6_8_ExternalResearchAndArtifactIntegration.md`](./modules/50_V6_8_ExternalResearchAndArtifactIntegration.md), [`modules/51_V6_8_AffordanceFirstToolUse.md`](./modules/51_V6_8_AffordanceFirstToolUse.md), [`modules/52_V6_8_Img2ThreeJs3DWebIntegration.md`](./modules/52_V6_8_Img2ThreeJs3DWebIntegration.md), and [`modules/53_V6_8_ProgrammingLevelSkillEnforcement.md`](./modules/53_V6_8_ProgrammingLevelSkillEnforcement.md) (with [`modules/45_V6_8_GraphifyCodeMapIntegration.md`](./modules/45_V6_8_GraphifyCodeMapIntegration.md) available in `governance-reference` / `optional_modules`).
 
-- **Gate 1 (Turn 1 Context & 11-Role + Subagent Squad Gate)**: Every new project or non-continuation task triggers context-reset confirmation and [`role-persona-router`](./skills/productivity/role-persona-router/SKILL.md) (`contracts/role-personas.json`) to recommend the `#1` best-fit Lead Role (+ optional Subagent Squad for complex tasks) & present the 11-role selection menu.
+- **Gate 1 (Turn 1 Context & 12-Role + Subagent Squad Gate)**: Every new project or non-continuation task triggers context-reset confirmation and [`role-persona-router`](./skills/productivity/role-persona-router/SKILL.md) (`contracts/role-personas.json`) to recommend the `#1` best-fit Lead Role (+ optional Subagent Squad for complex tasks) & present the 12-role selection menu.
 - **Gate 2 (Pure UI Design + Mandatory Text-to-Image Coupling)**: Every net-new or substantially refactored UI runs [`product-requirements-grilling`](./skills/productivity/product-requirements-grilling/SKILL.md) $\rightarrow$ [`ui-ux-pro-max`](./skills/design/ui-ux-pro-max/SKILL.md) $\rightarrow$ [`multimodal-media-director`](./skills/creative/multimodal-media-director/SKILL.md) (`image-generator` / `nano-banana-pro`) and pauses for user approval before writing frontend code.
-- **Gate 3 (Skill-First Reflex $\rightarrow$ Auto-Use Domain Capabilities)**: Compiled binaries/bundles trigger [`decompile-reconstruction`](./skills/engineering/decompile-reconstruction/SKILL.md); post-implementation code triggers [`code-simplifier`](./skills/engineering/code-simplifier/SKILL.md); HTML/CSS/DOM/CWV/a11y tasks trigger [`modern-web-guidance`](./skills/frontend/modern-web-guidance/SKILL.md); Manifest V3 browser extensions trigger [`chrome-extensions`](./skills/frontend/chrome-extensions/SKILL.md); `.docx`/`.xlsx`/`.pptx`/`.pdf` tasks trigger [`office-pro-suite`](./skills/productivity/office-pro-suite/SKILL.md); image/video/Remotion/music tasks trigger [`multimodal-media-director`](./skills/creative/multimodal-media-director/SKILL.md); fiction prose triggers [`novel-story-architect`](./skills/creative/novel-story-architect/SKILL.md); manga/short-video/screenplay scripts trigger [`screenplay-manga-director`](./skills/creative/screenplay-manga-director/SKILL.md); flowchart/architecture diagrams trigger [`diagram-flowchart-architect`](./skills/engineering/diagram-flowchart-architect/SKILL.md); security reviews/threat models trigger [`appsec-review`](./skills/engineering/appsec-review/SKILL.md); charts/dashboards/maps trigger [`web-data-visualization`](./skills/frontend/web-data-visualization/SKILL.md); browser games trigger [`web-game-studio`](./skills/frontend/web-game-studio/SKILL.md); GitHub PR/CI triage triggers [`gh-pr-ci-triage`](./skills/engineering/gh-pr-ci-triage/SKILL.md); and skill audits trigger [`skill-evaluator`](./skills/engineering/skill-evaluator/SKILL.md).
+- **Gate 3 (Skill-First Reflex $\rightarrow$ Auto-Use Domain Capabilities)**: Compiled binaries/bundles trigger [`decompile-reconstruction`](./skills/engineering/decompile-reconstruction/SKILL.md); post-implementation code triggers [`code-simplifier`](./skills/engineering/code-simplifier/SKILL.md); HTML/CSS/DOM/CWV/a11y tasks trigger [`modern-web-guidance`](./skills/frontend/modern-web-guidance/SKILL.md); Manifest V3 browser extensions trigger [`chrome-extensions`](./skills/frontend/chrome-extensions/SKILL.md); `.docx`/`.xlsx`/`.pptx`/`.pdf` tasks trigger [`office-pro-suite`](./skills/productivity/office-pro-suite/SKILL.md); job screening, resume tailoring & interview prep trigger [`career-job-search`](./skills/productivity/career-job-search/SKILL.md); image/video/Remotion/music tasks trigger [`multimodal-media-director`](./skills/creative/multimodal-media-director/SKILL.md); fiction prose triggers [`novel-story-architect`](./skills/creative/novel-story-architect/SKILL.md); manga/short-video/screenplay scripts trigger [`screenplay-manga-director`](./skills/creative/screenplay-manga-director/SKILL.md); flowchart/architecture diagrams trigger [`diagram-flowchart-architect`](./skills/engineering/diagram-flowchart-architect/SKILL.md); security reviews/threat models trigger [`appsec-review`](./skills/engineering/appsec-review/SKILL.md); charts/dashboards/maps trigger [`web-data-visualization`](./skills/frontend/web-data-visualization/SKILL.md); browser games trigger [`web-game-studio`](./skills/frontend/web-game-studio/SKILL.md); GitHub PR/CI triage triggers [`gh-pr-ci-triage`](./skills/engineering/gh-pr-ci-triage/SKILL.md); and skill audits trigger [`skill-evaluator`](./skills/engineering/skill-evaluator/SKILL.md).
 - **Gate 4 (Tree-First Project Knowledge Sync & Partition-First Onboarding)**: Enforce partition-first onboarding on unfamiliar/inherited repos (`unexplored` $\rightarrow$ `mapped` $\rightarrow$ `deep-read` on the active branch only; consolidate partition notes before optimizing), maintain Tree-First `Work Tree` & role branches, `Cross-Branch Intersections`, a rolling `Pre-Work Reminders & Role / Change Ledger`, and a `Quick-Recall Tool Index`, and synchronize `AGENTS.md`, `PROJECT_MAP.md`, `CODE_MAP.md`, and `.learnings/ERRORS.md` in the same commit. See [Project-Native Knowledge Sync](./modules/46_V6_8_ProjectKnowledgeSync.md), [PROJECT_MAP Template](./templates/PROJECT_MAP.md), [CHANGELOG.md](./CHANGELOG.md), and [Module 53](./modules/53_V6_8_ProgrammingLevelSkillEnforcement.md).
 
 ---

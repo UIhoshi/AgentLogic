@@ -50,8 +50,8 @@ if ($contract.schema_version -ne 1) {
 }
 
 $leadRoles = @($contract.lead_roles)
-if ($leadRoles.Count -ne 11) {
-    throw "Expected exactly 11 orthogonal lead_roles in contracts/role-personas.json, found $($leadRoles.Count)."
+if ($leadRoles.Count -ne 12) {
+    throw "Expected exactly 12 orthogonal lead_roles in contracts/role-personas.json, found $($leadRoles.Count)."
 }
 
 $seenIds = @{}
@@ -63,7 +63,7 @@ foreach ($role in $leadRoles) {
         }
     }
     $num = [int]$role.number
-    if ($num -lt 1 -or $num -gt 11 -or $seenNums.ContainsKey($num)) {
+    if ($num -lt 1 -or $num -gt 12 -or $seenNums.ContainsKey($num)) {
         throw "Lead role '$($role.id)' has invalid or duplicate number '$($role.number)'."
     }
     $seenNums[$num] = $true

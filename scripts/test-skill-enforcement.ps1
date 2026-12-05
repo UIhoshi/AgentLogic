@@ -107,8 +107,8 @@ try {
 
     $v692Path = Join-Path $root 'v692-domains.json'
     $v692Review = New-Artifact 'v692-review-report'
-    & $gate -Mode initialize -RepoRoot $RepoRoot -TaskStatePath $v692Path -TaskId v692 -TaskClass security_review -ChangeScope isolated -UiScope none -ExternalEffect none -ClaimType data_visualization,web_game,gh_ci_or_pr_triage,skill_evaluation,screenplay_manga_video
-    & $gate -Mode preflight -RepoRoot $RepoRoot -TaskStatePath $v692Path -AvailableSkill appsec-review,web-data-visualization,web-game-studio,gh-pr-ci-triage,skill-evaluator,screenplay-manga-director
+    & $gate -Mode initialize -RepoRoot $RepoRoot -TaskStatePath $v692Path -TaskId v692 -TaskClass security_review -ChangeScope isolated -UiScope none -ExternalEffect none -ClaimType data_visualization,web_game,gh_ci_or_pr_triage,skill_evaluation,screenplay_manga_video,career_job_search
+    & $gate -Mode preflight -RepoRoot $RepoRoot -TaskStatePath $v692Path -AvailableSkill appsec-review,web-data-visualization,web-game-studio,gh-pr-ci-triage,skill-evaluator,screenplay-manga-director,career-job-search
     $v692State = Get-Content -Raw -Encoding UTF8 -LiteralPath $v692Path | ConvertFrom-Json
     if (@($v692State.routes | Where-Object route_id -eq 'security-review')[0].selected_skill -ne 'appsec-review') { throw 'Security review did not select appsec-review as primary skill.' }
     Expect-Failure { & $gate -Mode validate -RepoRoot $RepoRoot -TaskStatePath $v692Path } 'validate rejects pending/unclosed routes by default'
@@ -117,6 +117,8 @@ try {
     & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $v692Path -RouteId security-review -Evidence self_refuted_findings,trust_decision -Artifact "review_report=$v692Review"
     & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $v692Path -RouteId screenplay-manga-video -Evidence screenplay_manga_director_run
     & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $v692Path -RouteId screenplay-manga-video -Evidence visual_script_format_and_hook_check,continuity_and_handoff_audit
+    & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $v692Path -RouteId career-job-search -Evidence career_job_search_run
+    & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $v692Path -RouteId career-job-search -Evidence fact_bank_truthfulness_verified,jd_fit_score_and_tailored_packet_verified
     & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $v692Path -RouteId data-visualization -Evidence web_data_visualization_run
     & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $v692Path -RouteId data-visualization -Evidence analytical_encoding_and_dual_viewport_check,verified_visualization_artifact
     & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $v692Path -RouteId web-game-development -Evidence web_game_studio_run
@@ -127,10 +129,10 @@ try {
     & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $v692Path -RouteId skill-evaluation -Evidence skill_structure_and_token_budget_audit,prioritized_fix_first_report
     & $gate -Mode validate -RepoRoot $RepoRoot -TaskStatePath $v692Path
 
-    foreach ($tc in @('data_visualization','web_game','gh_ci_or_pr_triage','skill_evaluation','screenplay_manga_video')) {
+    foreach ($tc in @('data_visualization','web_game','gh_ci_or_pr_triage','skill_evaluation','screenplay_manga_video','career_job_search')) {
         $tcPath = Join-Path $root ("tc-" + $tc + ".json")
         & $gate -Mode initialize -RepoRoot $RepoRoot -TaskStatePath $tcPath -TaskId ("tc-" + $tc) -TaskClass $tc -ChangeScope isolated -UiScope none -ExternalEffect none
-        & $gate -Mode preflight -RepoRoot $RepoRoot -TaskStatePath $tcPath -AvailableSkill web-data-visualization,web-game-studio,gh-pr-ci-triage,skill-evaluator,screenplay-manga-director
+        & $gate -Mode preflight -RepoRoot $RepoRoot -TaskStatePath $tcPath -AvailableSkill web-data-visualization,web-game-studio,gh-pr-ci-triage,skill-evaluator,screenplay-manga-director,career-job-search
     }
 
     $blockedUiPath = Join-Path $root 'ui-no-imagegen.json'

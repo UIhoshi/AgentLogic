@@ -113,6 +113,16 @@
       "status": "active"
     },
     {
+      "skill_id": "career-job-search",
+      "capability": "career_job_search_and_resume_ops",
+      "flows": [
+        "Multi-region job screening, truthfulness-locked resume tailoring, and interview prep"
+      ],
+      "trigger": "career_job_search",
+      "source": "first-party portable skill",
+      "status": "active"
+    },
+    {
       "skill_id": "diagram-flowchart-architect",
       "capability": "diagram_and_flowchart_architecture",
       "flows": [

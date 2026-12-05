@@ -34,7 +34,8 @@
                                                    "web_game",
                                                    "gh_ci_or_pr_triage",
                                                    "skill_evaluation",
-                                                   "screenplay_manga_video"
+                                                   "screenplay_manga_video",
+                                                   "career_job_search"
                                                ],
                                 "change_scope":  [
                                                      "isolated",
@@ -78,7 +79,8 @@
                                                     "web_game",
                                                     "gh_ci_or_pr_triage",
                                                     "skill_evaluation",
-                                                    "screenplay_manga_video"
+                                                    "screenplay_manga_video",
+                                                    "career_job_search"
                                                 ],
                                 "signal_rules":  [
                                                      {
@@ -509,6 +511,24 @@
                                                                     ],
                                                          "signals":  [
                                                                          "screenplay_manga_video"
+                                                                     ]
+                                                     },
+                                                     {
+                                                         "field":  "task_class",
+                                                         "values":  [
+                                                                        "career_job_search"
+                                                                    ],
+                                                         "signals":  [
+                                                                         "career_job_search"
+                                                                     ]
+                                                     },
+                                                     {
+                                                         "field":  "claim_types",
+                                                         "values":  [
+                                                                        "career_job_search"
+                                                                    ],
+                                                         "signals":  [
+                                                                         "career_job_search"
                                                                      ]
                                                      },
                                                      {

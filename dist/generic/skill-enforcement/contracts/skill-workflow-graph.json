@@ -34,7 +34,8 @@
                             "web_game_request",
                             "gh_pr_ci_request",
                             "skill_evaluation_request",
-                            "screenplay_manga_video_request"
+                            "screenplay_manga_video_request",
+                            "career_job_search_request"
                         ],
     "default_pipelines":  [
                               {
@@ -193,6 +194,16 @@
                                   "user_skill_selection_required":  false,
                                   "nodes":  [
                                                 "screenplay-manga-video"
+                                            ]
+                              },
+                              {
+                                  "id":  "career-job-search-delivery",
+                                  "triggers":  [
+                                                   "career_job_search"
+                                               ],
+                                  "user_skill_selection_required":  false,
+                                  "nodes":  [
+                                                "career-job-search"
                                             ]
                               }
                           ],
@@ -747,6 +758,30 @@
                                        ],
                       "route_ids":  [
                                         "screenplay-manga-video"
+                                    ]
+                  },
+                  {
+                      "id":  "career-job-search",
+                      "posture":  "route",
+                      "user_skill_selection_required":  false,
+                      "requires":  [
+
+                                   ],
+                      "consumes":  [
+                                       "career_job_search_request"
+                                   ],
+                      "produces":  [
+                                       "verified_job_application_packet"
+                                   ],
+                      "blocks":  [
+                                     "verified_job_application_packet"
+                                 ],
+                      "verification":  [
+                                           "fact_bank_truthfulness_verified",
+                                           "jd_fit_score_and_tailored_packet_verified"
+                                       ],
+                      "route_ids":  [
+                                        "career-job-search"
                                     ]
                   }
               ]

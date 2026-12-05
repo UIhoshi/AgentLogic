@@ -1,6 +1,6 @@
 ---
 name: role-persona-router
-description: "Autonomous startup role recommendation, 11-role orthogonal persona matrix, and dual-axis Subagent squad assignment gate. Triggered automatically at Turn 1 of every new project or formal non-continuation task to recommend the best-fit Lead Role and Subagent squad."
+description: "Autonomous startup role recommendation, 12-role orthogonal persona matrix, and dual-axis Subagent squad assignment gate. Triggered automatically at Turn 1 of every new project or formal non-continuation task to recommend the best-fit Lead Role and Subagent squad."
 ---
 
 # Role Persona Router (`role-persona-router`)
@@ -11,9 +11,9 @@ This skill synthesizes the specialist persona discipline of **The Agency** (`msi
 
 Every new project or formal non-continuation coding/planning/creative/audit round MUST execute this role recommendation and selection gate on **Turn 1** alongside the Startup Context-Reset Gate. Never wait for the user to ask for a role or persona. For pure read-only Turn 1 queries (with zero file edits or mutating commands), answer concisely AND append both Gate 1 steps in the same Turn 1 reply rather than silently skipping Gate 1.
 
-## 2. The 11-Role Orthogonal Expert Matrix (`[1]`–`[11]`)
+## 2. The 12-Role Orthogonal Expert Matrix (`[1]`–`[12]`)
 
-Analyze the user's request and map it to one primary Lead Role from the **11 Core Expert Personas** below:
+Analyze the user's request and map it to one primary Lead Role from the **12 Core Expert Personas** below:
 
 | Role ID | Role Title | Primary Domain & Mindset | Default Linked Auto-Skills |
 | :--- | :--- | :--- | :--- |
@@ -28,6 +28,7 @@ Analyze the user's request and map it to one primary Lead Role from the **11 Cor
 | **`[9] data-viz-architect`** | **Data Analytics & Visualization Architect** | Truthful statistical/KPI charts, dashboards, geospatial maps, D3/Vega-Lite/Canvas2D engineering, URL state, and dual desktop/mobile analytics views. | `web-data-visualization` $\rightarrow$ `office-pro-suite` $\rightarrow$ `modern-web-guidance` |
 | **`[10] game-graphics-lead`** | **Interactive Game & Creative Graphics Lead** | 2D Phaser/Canvas2D and 3D Three.js/R3F browser games, fixed-timestep physics/state machines, asset pipelines, rigged/painterly animation, and playtest QA. | `web-game-studio` $\rightarrow$ `modern-web-guidance` $\rightarrow$ `multimodal-media-director` |
 | **`[11] screenplay-manga-video-director`** | **Screenwriter, Manga-Script & Short-Video Showrunner** | Manga/webtoon panel breakdowns, 0–3s hook short-video & micro-drama multi-track shooting scripts, and film/animation screenplays chained with visual/audio generation. | `screenplay-manga-director` $\rightarrow$ `novel-story-architect` $\rightarrow$ `multimodal-media-director` |
+| **`[12] career-job-search-operator`** | **Career Strategist & Job-Search Operator** | Multi-region job search (Japan, Global English, China), JD 1–5 fit scoring, truthfulness-locked resume/outreach tailoring, application packets, and STAR/technical interview prep. | `career-job-search` $\rightarrow$ `office-pro-suite` $\rightarrow$ `product-requirements-grilling` |
 
 ---
 
@@ -39,7 +40,7 @@ On Turn 1 of any new project/task (unless it is an active continuation of an ong
 2. **Complexity-Tiered Squad Hint (Zero Extra Turns)**:
    - For **single-domain / simple tasks**: recommend **Lead Role only** (do not bloat with unnecessary subagents).
    - For **cross-domain / multi-module complex tasks**: append a 1-line **Recommended Supporting Subagent Squad** (e.g., `Lead [1] + Subagents: [2] UI/Frontend, [8] AppSec Review, [independent-verifier] QA Referee`) so the user confirms both in one reply.
-3. **Display the Compact Selection Menu (`[1]`–`[11]`)** so the user can approve the recommendation (e.g., "按推荐来" / "1") or override with another role number or combination.
+3. **Display the Compact Selection Menu (`[1]`–`[12]`)** so the user can approve the recommendation (e.g., "按推荐来" / "1") or override with another role number or combination.
 4. **Persist & Inherit the Active Role Contract in `PROJECT_MAP.md`**:
    - Once confirmed, record the selected `Active Lead Role`, `Upcoming / Supporting Roles`, active Work Tree branch, linked skill pipeline, and any next-session reminders in `.specify/<task>/role-profile.json` **and** update `PROJECT_MAP.md` (`Work Tree` + `Pre-Work Reminders & Role / Change Ledger`).
    - On subsequent sessions in an existing repository, read `PROJECT_MAP.md` first (Work Tree, Cross-Branch Intersections, Pre-Work Reminders, Role/Change Ledger, and Quick-Recall Tool Index) to inherit prior role context and reminders before scanning other files, switching Lead Roles explicitly only when entering a branch with a different domain.
@@ -53,7 +54,7 @@ Whenever spawning a subagent (`invoke_subagent` / Task tool / parallel worker) i
 1. **Axis A — Execution Posture (Permission & Scope)**:
    - `explore` (read-only) | `plan` (read-only) | `implement` (write) | `review` (read-only red-team) | `verify` (test/screenshot referee).
 2. **Axis B — Specialist Sub-Role (Domain Identity)**:
-   - Either any domain persona from **`[1]`–`[11]`**, OR one of the **2 Subagent-Only Universal Functional Roles**:
+   - Either any domain persona from **`[1]`–`[12]`**, OR one of the **2 Subagent-Only Universal Functional Roles**:
      - **`codebase-explorer`**: Read-only wide search, call-chain tracing, and fact compression to protect the Lead Agent's context window.
      - **`independent-verifier`**: Independent test runner, `?t=` multi-frame browser capture, and side-by-side Design QA / continuity referee (**never edits production code**).
 3. **4 Mandatory Squad Guardrails**:

@@ -4637,6 +4637,33 @@
                                                                 ],
                                            "confirmation_policy":  "auto_within_route_gate"
                                        }
+                    },
+                    {
+                        "id":  "skills-productivity-career-job-search-skill-md",
+                        "entrypoint":  "skills/productivity/career-job-search/SKILL.md",
+                        "family":  "productivity",
+                        "lifecycle":  "conditional",
+                        "route_ids":  [
+                                          "career-job-search"
+                                      ],
+                        "reason":  "Automatic multi-region job screening, truthfulness-locked resume tailoring, human-in-the-loop application packet preparation, and interview prep skill.",
+                        "activation":  {
+                                           "mode":  "route_candidate",
+                                           "triggers":  [
+                                                            "career_job_search"
+                                                        ],
+                                           "purpose":  "Recommend regional job platforms (Japan/Global/China), score JDs 1-5, tailor resumes strictly from verified fact banks, prepare application packets, and run STAR/technical interview prep.",
+                                           "explicit_signals":  [
+                                                                    "career_job_search",
+                                                                    "resume_tailoring",
+                                                                    "job_application_prep"
+                                                                ],
+                                           "inferred_signals":  [
+                                                                    "jd_fit_scoring",
+                                                                    "interview_preparation"
+                                                                ],
+                                           "confirmation_policy":  "auto_within_route_gate"
+                                       }
                     }
                 ],
     "activation_modes":  [

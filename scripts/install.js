@@ -93,7 +93,7 @@ function buildBundleContent(manifest, profileName, targetHost) {
     '> 1. **Context-Reset Confirmation**: Ask whether the current task extends the previous coding round, and if not, whether to `forget/compress context` (in the user\'s active language):',
     `>    - Chinese: '${zhStartup}'`,
     ">    - English: 'Does the current task extend the previous coding round? If not, please confirm whether to forget/compress context.'",
-    '> 2. **Autonomous Role Recommendation & Dual-Axis Subagent Squads (`role-persona-router` / `contracts/role-personas.json`)**: Analyze the project domain, recommend the #1 best-fit Lead Role (with a 1-sentence rationale; plus a 1-line Supporting Subagent Squad for complex cross-domain tasks), and present the 11-role menu (`[1] Principal Systems Architect & Full-Stack Lead`, `[2] UI/UX Creative Design Director`, `[3] Reverse Engineering Specialist`, `[4] Management Consultant & Office Architect`, `[5] Multimodal Creative Director`, `[6] Chief Showrunner & Novel Architect`, `[7] Enterprise Flowchart Cartographer`, `[8] AppSec & DevSecOps Guardian`, `[9] Data Analytics & Visualization Architect`, `[10] Interactive Game & Graphics Lead`, `[11] Screenwriter, Manga-Script & Short-Video Showrunner`). When spawning subagents, assign BOTH execution posture (`explore|plan|implement|review|verify`) and specialist sub-role (`[1]-[11]`, `codebase-explorer`, or `independent-verifier`), propagate `Bound Skills`, enforce disjoint write ownership, and keep `max_depth = 1`.',
+    '> 2. **Autonomous Role Recommendation & Dual-Axis Subagent Squads (`role-persona-router` / `contracts/role-personas.json`)**: Analyze the project domain, recommend the #1 best-fit Lead Role (with a 1-sentence rationale; plus a 1-line Supporting Subagent Squad for complex cross-domain tasks), and present the 12-role menu (`[1] Principal Systems Architect & Full-Stack Lead`, `[2] UI/UX Creative Design Director`, `[3] Reverse Engineering Specialist`, `[4] Management Consultant & Office Architect`, `[5] Multimodal Creative Director`, `[6] Chief Showrunner & Novel Architect`, `[7] Enterprise Flowchart Cartographer`, `[8] AppSec & DevSecOps Guardian`, `[9] Data Analytics & Visualization Architect`, `[10] Interactive Game & Graphics Lead`, `[11] Screenwriter, Manga-Script & Short-Video Showrunner`, `[12] Career Strategist & Job-Search Operator`). When spawning subagents, assign BOTH execution posture (`explore|plan|implement|review|verify`) and specialist sub-role (`[1]-[12]`, `codebase-explorer`, or `independent-verifier`), propagate `Bound Skills`, enforce disjoint write ownership, and keep `max_depth = 1`.',
     '>',
     `> **Gate 2 ${emDash} Pure UI Design (\`ui-ux-pro-max\`) + Mandatory Text-to-Image Preview Gate (Blocking Before UI Code)**:`,
     '> Before writing or modifying production frontend/UI code for any new UI or substantial redesign (unless the user explicitly opts out): (a) run `product-requirements-grilling` one question at a time -> (b) run `ui-ux-pro-max` (`skills/design/ui-ux-pro-max/SKILL.md`) to derive a pure UI/UX design specification (industry color palette, font pairing, grid anatomy) -> (c) combine that specification with `imagegen` / `image-generator` / `multimodal-media-director` / `nano-banana-pro` to generate a visual UI mockup image -> (d) obtain user approval before writing UI code; (e) enforce real-world media download + `read_file` visual inspection for real-world SVGs/Canvas/animations and side-by-side Design QA (`P0`/`P1`/`P2` blocking loop) after implementation.',
@@ -114,6 +114,7 @@ function buildBundleContent(manifest, profileName, targetHost) {
     '> - **GitHub Actions CI Failures & PR Review Comments (`gh` CLI)** -> `gh-pr-ci-triage` (verify `gh auth status`, inspect logs/threads, plan before fixing)',
     '> - **Skill & Plugin Quality / Token-Budget Evaluation** -> `skill-evaluator` (`At a Glance` / `Fix First` report, frontmatter/links/token budget)',
     '> - **Manga/Webtoon Scripts, Short-Video/Micro-Drama Scripts, & Screenplays** -> `screenplay-manga-director` (panel breakdown, 0-3s hook multi-track table, `INT./EXT.` format, `.story-bible/` & media handoff)',
+    '> - **Job Search, JD Screening, Resume Tailoring & Interview Prep** -> `career-job-search` (Japan/Global/China playbooks, 1-5 fit score, truthfulness-locked resume, human-in-the-loop submit gate)',
     '',
     'This is a generated primary-logic bundle. Regenerate it from scripts/build-profile.ps1 instead of editing it by hand.',
     '',
@@ -154,7 +155,7 @@ function renderHook({ bundlePath, skillsRoot, enforcementRoot }) {
      - Chinese: "${zhStartup}"
      - English: "Does the current task extend the previous coding round? If not, please confirm whether to forget/compress context."
   2. **Autonomous Role Recommendation & Dual-Axis Subagent Squads ([role-persona-router](file:///${skillsUri}/role-persona-router/SKILL.md))**:
-     - Analyze the user's project/task, **recommend the #1 best-fit Lead Role (with a 1-sentence rationale)** (plus a 1-line **Supporting Subagent Squad** ONLY when cross-domain/multi-module complexity warrants it), and display the compact 11-role selection menu so the user can approve or switch roles:
+     - Analyze the user's project/task, **recommend the #1 best-fit Lead Role (with a 1-sentence rationale)** (plus a 1-line **Supporting Subagent Squad** ONLY when cross-domain/multi-module complexity warrants it), and display the compact 12-role selection menu so the user can approve or switch roles:
        - \`[1] Principal Systems Architect & Full-Stack Lead\`
        - \`[2] UI/UX Creative Design Director & Frontend Craftsman\`
        - \`[3] Reverse Engineering & Clean-Room Reconstruction Specialist\`
@@ -166,7 +167,8 @@ function renderHook({ bundlePath, skillsRoot, enforcementRoot }) {
        - \`[9] Data Analytics & Visualization Architect\`
        - \`[10] Interactive Game & Creative Graphics Lead\`
        - \`[11] Screenwriter, Manga-Script & Short-Video Showrunner\`
-     - **Subagent Role Assignment**: When spawning any subagent in complex tasks, assign BOTH Axis A (\`explore|plan|implement|review|verify\`) and Axis B (\`[1]\`-\`[11]\` or \`codebase-explorer\` / \`independent-verifier\`), propagate required \`SKILL.md\` paths (\`Bound Skills\`), enforce disjoint write ownership, and keep \`max_depth = 1\`.
+       - \`[12] Career Strategist & Job-Search Operator\`
+     - **Subagent Role Assignment**: When spawning any subagent in complex tasks, assign BOTH Axis A (\`explore|plan|implement|review|verify\`) and Axis B (\`[1]\`-\`[12]\` or \`codebase-explorer\` / \`independent-verifier\`), propagate required \`SKILL.md\` paths (\`Bound Skills\`), enforce disjoint write ownership, and keep \`max_depth = 1\`.
 - To prevent the "limited initial view" issue, proactively scan the \`AgentLogic\` directory or read [${bundleFile}](file:///${bundleUri}) on demand when deeper module rules are needed.
 
 ## Gate 2: Pure UI Design (\`ui-ux-pro-max\`) + Mandatory Text-to-Image Mockup Gate (BLOCKING Before Any UI Code)
@@ -200,6 +202,7 @@ function renderHook({ bundlePath, skillsRoot, enforcementRoot }) {
   12. **GitHub Actions CI Failures & PR Review Threads (\`gh\` CLI)** -> [gh-pr-ci-triage](file:///${skillsUri}/gh-pr-ci-triage/SKILL.md) (check \`gh auth status\`, inspect failed logs, plan before fixing).
   13. **Skill & Plugin Quality / Token-Budget Evaluation** -> [skill-evaluator](file:///${skillsUri}/skill-evaluator/SKILL.md) (\`At a Glance\` / \`Fix First\` audit, frontmatter/links/token budget).
   14. **Manga/Webtoon Scripts, Short-Video/Micro-Drama Scripts, & Screenplays** -> [screenplay-manga-director](file:///${skillsUri}/screenplay-manga-director/SKILL.md) (panel breakdown, 0-3s hook multi-track table, \`INT./EXT.\` format, \`.story-bible/\` & media handoff).
+  15. **Job Search, JD Screening, Resume Tailoring & Interview Prep** -> [career-job-search](file:///${skillsUri}/career-job-search/SKILL.md) (Japan/Global/China playbooks, 1-5 fit score, truthfulness-locked resume, human-in-the-loop submit gate).
 
 ## Gate 4: Project-Native Knowledge Sync & Verification Matrix
 - Before business-project implementation, run \`git fetch --prune\` (when available) and read the project's tracked \`AGENTS.md\`, \`PROJECT_MAP.md\` (Work Tree, active/upcoming roles, Cross-Branch Intersections, Pre-Work Reminders & Role/Change Ledger, Quick-Recall Tool Index), \`CODE_MAP.md\`, and \`.learnings/ERRORS.md\`.
@@ -306,7 +309,7 @@ function buildCodexPlugin(manifest, outputDir) {
   const pluginJson = {
     name: 'agentlogic',
     version: rawVersion,
-    description: 'AgentLogic cross-host governance, Turn 1 11-role & Subagent squad routing, design-first UI mockups, and 17 habitual auto-triggered first-party skills.',
+    description: 'AgentLogic cross-host governance, Turn 1 12-role & Subagent squad routing, design-first UI mockups, and 18 habitual auto-triggered first-party skills.',
     author: { name: 'UIhoshi', url: 'https://github.com/UIhoshi/AgentLogic' },
     homepage: 'https://github.com/UIhoshi/AgentLogic',
     repository: 'https://github.com/UIhoshi/AgentLogic',
@@ -316,7 +319,7 @@ function buildCodexPlugin(manifest, outputDir) {
     interface: {
       displayName: 'AgentLogic',
       shortDescription: 'Habitual auto-triggered skills and blocking quality gates',
-      longDescription: 'Bundles AgentLogic first-party portable skills (requirements grilling, 11-role + Subagent squad routing, pure UI/UX design, modern web, Chrome MV3, data visualization, web games, Office/PDF, multimodal video/audio, novel continuity, manga/short-video/screenplay scripts, diagrams, AppSec review, GitHub PR/CI triage, code simplification, decompilation, and skill evaluation).',
+      longDescription: 'Bundles AgentLogic first-party portable skills (requirements grilling, 12-role + Subagent squad routing, career job search & resume tailoring, pure UI/UX design, modern web, Chrome MV3, data visualization, web games, Office/PDF, multimodal video/audio, novel continuity, manga/short-video/screenplay scripts, diagrams, AppSec review, GitHub PR/CI triage, code simplification, decompilation, and skill evaluation).',
       developerName: 'UIhoshi',
       category: 'Developer Tools',
       capabilities: ['Interactive', 'Read', 'Write'],

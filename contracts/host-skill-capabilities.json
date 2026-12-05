@@ -67,6 +67,10 @@
                                           {
                                               "id":  "screenplay-manga-director",
                                               "source":  "skills/creative/screenplay-manga-director"
+                                          },
+                                          {
+                                              "id":  "career-job-search",
+                                              "source":  "skills/productivity/career-job-search"
                                           }
                                       ],
     "hosts":  {

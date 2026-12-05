@@ -4,11 +4,11 @@
 > Inherited projects use partition-first onboarding: map top-level branches first, only deep-read the active branch (`unexplored | mapped | deep-read`), and consolidate notes before planning refactors.
 
 - **Root Mission**: Bounded, cross-host (`antigravity`, `claude`, `codex`, `generic`) AgentLogic governance, autonomous role/skill routing, and verifiable engineering lifecycle infrastructure (`V6.9.3`).
-- **Active Lead Role**: `[1] Principal Systems Architect & Full-Stack Lead` | **Upcoming / Supporting Roles**: `[2]` (Frontend/UI-UX), `[7]` (Diagrams), `[8]` (AppSec), `[10]` (Web Games)
+- **Active Lead Role**: `[1] Principal Systems Architect & Full-Stack Lead` | **Upcoming / Supporting Roles**: `[2]` (Frontend/UI-UX), `[7]` (Diagrams), `[8]` (AppSec), `[10]` (Web Games), `[12]` (Career & Resume Ops)
 - **Branch Tree**:
   - `[core-logic] Core Governance & Modules` (`00_START_HERE.md`, `AGENTS.md`, `versions/AgentLogic_V6_9_3.md`, `modules/`) | Role: `[1]` | Read State: `deep-read` | Notes: Master rules, SDD/SRA, Project Knowledge Sync (Module 46), Role/Skill Routing (Module 54)
-  - `[contracts] Role Personas & Routing Contracts` (`contracts/`) | Role: `[1]` | Read State: `deep-read` | Notes: 11-role matrix (`role-personas.json`), skill registry/routing/graph contracts, host parity capabilities
-  - `[skills] Portable First-Party & Curated Skills` (`skills/`) | Role: `[2]`/`[4]`/`[5]`/`[6]`/`[8]`/`[9]`/`[10]`/`[11]` | Read State: `mapped` | Notes: 164 registered skills including 17 auto-deployed first-party skills
+  - `[contracts] Role Personas & Routing Contracts` (`contracts/`) | Role: `[1]` | Read State: `deep-read` | Notes: 12-role matrix (`role-personas.json`), skill registry/routing/graph contracts, host parity capabilities
+  - `[skills] Portable First-Party & Curated Skills` (`skills/`) | Role: `[2]`/`[4]`/`[5]`/`[6]`/`[8]`/`[9]`/`[10]`/`[11]`/`[12]` | Read State: `mapped` | Notes: 165 registered skills including 18 auto-deployed first-party skills
   - `[adapters-install] Host Adapters, Installers & Dist` (`adapters/`, `install.ps1`, `install.sh`, `scripts/install*.ps1`, `scripts/install.js`, `dist/`) | Role: `[1]` | Read State: `deep-read` | Notes: Bounded host hooks (`install-hook.ps1` / `install.js` byte parity), `dist/` bundles, Antigravity `SessionStart` hook
   - `[validation] Integrity, Skill Eval & Regression Tests` (`scripts/`, `.github/workflows/`) | Role: `[1]`/`[8]` | Read State: `deep-read` | Notes: `maintainer-check.ps1`, `check-logic-entry.js`, `eval-skills.ps1`, `validate-package.ps1`
 
@@ -29,6 +29,7 @@
 - **Recent Changes (Keep latest 5–10 entries)**:
   | Date / Commit | Role | Branch | Touched Files / Tools | Change & Reason |
   | --- | --- | --- | --- | --- |
+  | `2026-12-05` | `[1]`/`[12]` | `[contracts]`, `[skills]`, `[adapters-install]`, `[core-logic]` | `role-personas.json`, `career-job-search`, `skill-*.json`, `install*.ps1`, `install.js`, `README*.md` | Added Lead Role `[12] Career Strategist & Job-Search Operator` and 18th first-party skill `career-job-search` |
   | `2026-12-05` | `[1]` | `[core-logic]`, `[adapters-install]`, `[skills]` | `templates/PROJECT_MAP.md`, `modules/46_*`, `role-persona-router`, `install-hook.ps1`, `install.js`, `PROJECT_MAP.md`, `CODE_MAP.md` | Integrated Tree-First Work/Role Branches, Partition-First Onboarding, Change/Role Ledger, and Quick-Recall Tool Index |
   | `946097e` | `[1]`/`[2]`/`[10]` | `[contracts]`, `[skills]`, `[adapters-install]` | `role-personas.json`, `ui-ux-pro-max`, `modern-web-guidance`, `web-game-studio` | Added `DESIGN.md`/taste craft, `a11y-debugging`, and Role `[10]` game production references |
   | `2b1eea2` | `[1]`/`[8]` | `[adapters-install]`, `[validation]` | `adapters/antigravity/session-start-hook.js`, `install*.ps1`, `install.js`, `validate-package.ps1` | Added Antigravity `SessionStart` hook, fail-loud backup, PS/Node hook parity check, CI matrix |
@@ -59,7 +60,7 @@
   `scripts/maintainer-check.ps1` for release-level changes.
 
 ### L4 — Base & Dependencies
-- Base assets: `skills/` (164 registered portable skills including 17 first-party auto-deployed skills), `contracts/role-personas.json` (11 orthogonal Lead Roles + 2 universal Subagent functional roles), `spec-kit/`, `manifest.json`, scripts, generated `dist/` bundles, and standard Codex plugin output (`dist/codex-plugin/` via `scripts/build-codex-plugin.ps1`).
+- Base assets: `skills/` (165 registered portable skills including 18 first-party auto-deployed skills), `contracts/role-personas.json` (12 orthogonal Lead Roles + 2 universal Subagent functional roles), `spec-kit/`, `manifest.json`, scripts, generated `dist/` bundles, and standard Codex plugin output (`dist/codex-plugin/` via `scripts/build-codex-plugin.ps1`).
 - External comparison sources are policy-only unless explicitly installed and trusted. Requested
   `.docx`, `.xlsx`, `.pptx`, and `.pdf` processing routes through `office-pro-suite` (and `OfficeCLI` when installed).
 - `img2threejs` is a review-required optional source candidate for approved reference-image
@@ -69,8 +70,8 @@
 - [ ] No host-local availability of optional browser, screenshot, security, or profiling skills is
   implied by this repository map.
 
-- Autonomous routing: contracts/skill-routing.json and Modules 49 & 54 define 26 canonical capabilities, the Skill-First Reflex Habit, strict gaps, software-candidate reporting, and a single scoped consent bundle for disclosed installation prerequisites without waiving audits or host permissions.
+- Autonomous routing: contracts/skill-routing.json and Modules 49 & 54 define 27 canonical capabilities, the Skill-First Reflex Habit, strict gaps, software-candidate reporting, and a single scoped consent bundle for disclosed installation prerequisites without waiving audits or host permissions.
 
 - Product/UI discovery & pure design coupling: `skills/productivity/product-requirements-grilling/` produces a user-approved requirements brief; `skills/design/ui-ux-pro-max/` derives a pure UI/UX design specification (palettes, typography, spatial grid), couples directly with text-to-image mockup generation before UI implementation, and closes with side-by-side Design QA.
 
-- Cross-host parity & 17 first-party skills deployment: `contracts/host-skill-capabilities.json` and `scripts/deploy-first-party-skill.ps1` require every adapter (`codex`, `claude`, `antigravity`, `generic`) to deploy `product-requirements-grilling`, `role-persona-router`, `ui-ux-pro-max`, `multimodal-media-director`, `office-pro-suite`, `novel-story-architect`, `screenplay-manga-director`, `diagram-flowchart-architect`, `code-simplifier`, `decompile-reconstruction`, `modern-web-guidance`, `chrome-extensions`, `appsec-review`, `web-data-visualization`, `gh-pr-ci-triage`, `skill-evaluator`, and `web-game-studio`, and embed identical Gates 1–4 (11-role menu + dual-axis Subagent squads + Skill-First Reflex) in every host bundle and global entry hook.
+- Cross-host parity & 18 first-party skills deployment: `contracts/host-skill-capabilities.json` and `scripts/deploy-first-party-skill.ps1` require every adapter (`codex`, `claude`, `antigravity`, `generic`) to deploy `product-requirements-grilling`, `role-persona-router`, `ui-ux-pro-max`, `multimodal-media-director`, `office-pro-suite`, `novel-story-architect`, `screenplay-manga-director`, `career-job-search`, `diagram-flowchart-architect`, `code-simplifier`, `decompile-reconstruction`, `modern-web-guidance`, `chrome-extensions`, `appsec-review`, `web-data-visualization`, `gh-pr-ci-triage`, `skill-evaluator`, and `web-game-studio`, and embed identical Gates 1–4 (12-role menu + dual-axis Subagent squads + Skill-First Reflex) in every host bundle and global entry hook.

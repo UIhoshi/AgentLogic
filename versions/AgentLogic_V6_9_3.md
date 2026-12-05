@@ -195,12 +195,24 @@ The V6.9.3 stable line integrates the following external source repositories:
 - **Godogen (`htdt/godogen` — MIT cross-engine selection pitfalls & headless capture/asset workflow)**:
   - Source URL: `https://github.com/htdt/godogen`
   - Integration path: `skills/frontend/web-game-studio/SKILL.md`, `skills/frontend/web-game-studio/references/game-production-and-qa.md`
+- **Career-Ops (`career-ops-hq/career-ops` — MIT local AI job-search pipeline, 1-5 JD scoring, STAR bank & human-in-the-loop submit gate)**:
+  - Source URL: `https://github.com/career-ops-hq/career-ops`
+  - Integration path: `skills/productivity/career-job-search/SKILL.md`, `skills/productivity/career-job-search/references/platform-and-resume-playbooks.md`
+- **Resume Tailor (`qazmataz/resume-tailor` — strict truthfulness-contract resume tailoring from verified fact banks)**:
+  - Source URL: `https://github.com/qazmataz/resume-tailor`
+  - Integration path: `skills/productivity/career-job-search/SKILL.md`, `skills/productivity/career-job-search/references/platform-and-resume-playbooks.md`
+- **Resume-Matcher (`srbhr/Resume-Matcher` — local-first Apache-2.0 ATS keyword alignment & gap scoring)**:
+  - Source URL: `https://github.com/srbhr/Resume-Matcher`
+  - Integration path: `skills/productivity/career-job-search/SKILL.md`, `skills/productivity/career-job-search/references/platform-and-resume-playbooks.md`
+- **JobSpy (`speedyapply/JobSpy` — MIT structured public multi-board job listing aggregation reference)**:
+  - Source URL: `https://github.com/speedyapply/JobSpy`
+  - Integration path: `skills/productivity/career-job-search/references/platform-and-resume-playbooks.md`
 
 ---
 
 ## 5. Skill-System Integration & Cross-Host Execution Rule
 
 V6.9.3 enforces identical automatic routing across Antigravity (`~/.gemini/GEMINI.md` + `AGENTS_BUNDLE.md`), Claude Code (`~/.claude/CLAUDE.md` + `~/.claude/AgentLogic/CLAUDE.md`), OpenAI Codex (`~/.codex/agentlogic/model_instructions.md`), and Generic bundles (`dist/generic/AGENTLOGIC.md`):
-- Every new project starts with **Gate 1 (Context-Reset + 11-Role Recommendation & Optional Subagent Squad)** via `role-persona-router` and `contracts/role-personas.json`.
+- Every new project starts with **Gate 1 (Context-Reset + 12-Role Recommendation & Optional Subagent Squad)** via `role-persona-router` and `contracts/role-personas.json`.
 - Every new UI or substantial UI refactor passes **Gate 2 (`product-requirements-grilling` $\rightarrow$ `ui-ux-pro-max` pure design specification $\rightarrow$ text-to-image mockup preview $\rightarrow$ user approval $\rightarrow$ side-by-side Design QA)** before and after UI code is written.
-- Every encountered domain task activates its matching first-party skill automatically via the **Skill-First Reflex Habit** (`decompile-reconstruction`, `code-simplifier`, `office-pro-suite`, `multimodal-media-director`, `novel-story-architect`, `screenplay-manga-director`, `diagram-flowchart-architect`, `modern-web-guidance`, `chrome-extensions`, `appsec-review`, `web-data-visualization`, `web-game-studio`, `gh-pr-ci-triage`, `skill-evaluator`) without manual skill selection.
+- Every encountered domain task activates its matching first-party skill automatically via the **Skill-First Reflex Habit** (`decompile-reconstruction`, `code-simplifier`, `office-pro-suite`, `career-job-search`, `multimodal-media-director`, `novel-story-architect`, `screenplay-manga-director`, `diagram-flowchart-architect`, `modern-web-guidance`, `chrome-extensions`, `appsec-review`, `web-data-visualization`, `web-game-studio`, `gh-pr-ci-triage`, `skill-evaluator`) without manual skill selection.

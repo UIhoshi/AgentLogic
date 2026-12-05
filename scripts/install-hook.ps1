@@ -51,7 +51,7 @@ $hookTemplate = @'
      - Chinese: "__ZH_STARTUP_PROMPT__"
      - English: "Does the current task extend the previous coding round? If not, please confirm whether to forget/compress context."
   2. **Autonomous Role Recommendation & Dual-Axis Subagent Squads ([role-persona-router](file:///__SKILLS_ROOT_URI__/role-persona-router/SKILL.md))**:
-     - Analyze the user's project/task, **recommend the #1 best-fit Lead Role (with a 1-sentence rationale)** (plus a 1-line **Supporting Subagent Squad** ONLY when cross-domain/multi-module complexity warrants it), and display the compact 11-role selection menu so the user can approve or switch roles:
+     - Analyze the user's project/task, **recommend the #1 best-fit Lead Role (with a 1-sentence rationale)** (plus a 1-line **Supporting Subagent Squad** ONLY when cross-domain/multi-module complexity warrants it), and display the compact 12-role selection menu so the user can approve or switch roles:
        - `[1] Principal Systems Architect & Full-Stack Lead`
        - `[2] UI/UX Creative Design Director & Frontend Craftsman`
        - `[3] Reverse Engineering & Clean-Room Reconstruction Specialist`
@@ -63,7 +63,8 @@ $hookTemplate = @'
        - `[9] Data Analytics & Visualization Architect`
        - `[10] Interactive Game & Creative Graphics Lead`
        - `[11] Screenwriter, Manga-Script & Short-Video Showrunner`
-     - **Subagent Role Assignment**: When spawning any subagent in complex tasks, assign BOTH Axis A (`explore|plan|implement|review|verify`) and Axis B (`[1]`-`[11]` or `codebase-explorer` / `independent-verifier`), propagate required `SKILL.md` paths (`Bound Skills`), enforce disjoint write ownership, and keep `max_depth = 1`.
+       - `[12] Career Strategist & Job-Search Operator`
+     - **Subagent Role Assignment**: When spawning any subagent in complex tasks, assign BOTH Axis A (`explore|plan|implement|review|verify`) and Axis B (`[1]`-`[12]` or `codebase-explorer` / `independent-verifier`), propagate required `SKILL.md` paths (`Bound Skills`), enforce disjoint write ownership, and keep `max_depth = 1`.
 - To prevent the "limited initial view" issue, proactively scan the `AgentLogic` directory or read [__BUNDLE_FILENAME__](file:///__BUNDLE_PATH_URI__) on demand when deeper module rules are needed.
 
 ## Gate 2: Pure UI Design (`ui-ux-pro-max`) + Mandatory Text-to-Image Mockup Gate (BLOCKING Before Any UI Code)
@@ -97,6 +98,7 @@ $hookTemplate = @'
   12. **GitHub Actions CI Failures & PR Review Threads (`gh` CLI)** -> [gh-pr-ci-triage](file:///__SKILLS_ROOT_URI__/gh-pr-ci-triage/SKILL.md) (check `gh auth status`, inspect failed logs, plan before fixing).
   13. **Skill & Plugin Quality / Token-Budget Evaluation** -> [skill-evaluator](file:///__SKILLS_ROOT_URI__/skill-evaluator/SKILL.md) (`At a Glance` / `Fix First` audit, frontmatter/links/token budget).
   14. **Manga/Webtoon Scripts, Short-Video/Micro-Drama Scripts, & Screenplays** -> [screenplay-manga-director](file:///__SKILLS_ROOT_URI__/screenplay-manga-director/SKILL.md) (panel breakdown, 0-3s hook multi-track table, `INT./EXT.` format, `.story-bible/` & media handoff).
+  15. **Job Search, JD Screening, Resume Tailoring & Interview Prep** -> [career-job-search](file:///__SKILLS_ROOT_URI__/career-job-search/SKILL.md) (Japan/Global/China playbooks, 1-5 fit score, truthfulness-locked resume, human-in-the-loop submit gate).
 
 ## Gate 4: Project-Native Knowledge Sync & Verification Matrix
 - Before business-project implementation, run `git fetch --prune` (when available) and read the project's tracked `AGENTS.md`, `PROJECT_MAP.md` (Work Tree, active/upcoming roles, Cross-Branch Intersections, Pre-Work Reminders & Role/Change Ledger, Quick-Recall Tool Index), `CODE_MAP.md`, and `.learnings/ERRORS.md`.

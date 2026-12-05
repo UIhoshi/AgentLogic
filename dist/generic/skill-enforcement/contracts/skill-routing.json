@@ -20,7 +20,7 @@
                        "conditional_host_skill_aliases":  [
 
                                                           ],
-                       "selection_rule":  "At the start of every new project or non-continuation task, automatically use role-persona-router (backed by contracts/role-personas.json) to recommend the #1 best-fit Lead Role (plus an optional Supporting Subagent Squad for complex tasks) alongside the 11-role orthogonal menu, and assign dual-axis sub-roles + bound skills whenever spawning subagents.",
+                       "selection_rule":  "At the start of every new project or non-continuation task, automatically use role-persona-router (backed by contracts/role-personas.json) to recommend the #1 best-fit Lead Role (plus an optional Supporting Subagent Squad for complex tasks) alongside the 12-role orthogonal menu, and assign dual-axis sub-roles + bound skills whenever spawning subagents.",
                        "order":  5,
                        "requires_routes":  [
 
@@ -975,6 +975,42 @@
                                            ],
                        "blocked_transitions":  [
                                                    "verified_screenplay_manga_script"
+                                               ],
+                       "invocation_evidence":  [
+                                                   "selected_skill",
+                                                   "availability_check",
+                                                   "invocation_record"
+                                               ],
+                       "exemption_policy":  "none",
+                       "artifact_requirements":  [
+
+                                                 ]
+                   },
+                   {
+                       "id":  "career-job-search",
+                       "triggers":  [
+                                        "career_job_search"
+                                    ],
+                       "capability":  "career_job_search_and_resume_ops",
+                       "primary_host_skill_aliases":  [
+                                                          "career-job-search"
+                                                      ],
+                       "conditional_host_skill_aliases":  [
+                                                              "office-pro-suite",
+                                                              "product-requirements-grilling"
+                                                          ],
+                       "selection_rule":  "Automatically use career-job-search when selecting Role [12], recommending regional job platforms (Japan, Global English, China), screening/scoring JDs, tailoring resumes/cover letters/greetings strictly from verified experience-bank facts, organizing application trackers, or running STAR/interview prep. Chain office-pro-suite for binary .docx/.pdf/.xlsx exports and always pause for human confirmation before final submission.",
+                       "fallback":  "allow_native_career_job_search_with_truthfulness_guard",
+                       "closure_evidence":  [
+                                                "fact_bank_truthfulness_verified",
+                                                "jd_fit_score_and_tailored_packet_verified"
+                                            ],
+                       "order":  29,
+                       "requires_routes":  [
+
+                                           ],
+                       "blocked_transitions":  [
+                                                   "verified_job_application_packet"
                                                ],
                        "invocation_evidence":  [
                                                    "selected_skill",
