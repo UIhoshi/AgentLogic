@@ -26,7 +26,8 @@ param(
     [string[]]$Evidence = @(),
     [string]$RemoteTarget,
     [string]$ProjectRoot,
-    [switch]$AllowIncomplete
+    [switch]$AllowIncomplete,
+    [switch]$NewSession
 )
 
 $ErrorActionPreference = 'Stop'
@@ -134,7 +135,7 @@ function Add-ArtifactEvidence([object]$RouteRecord, [string[]]$Specs) {
         if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "Artifact '$kind' does not exist as a file: $path" }
         $resolved = (Resolve-Path -LiteralPath $path).Path
         $hash = (Get-FileHash -LiteralPath $resolved -Algorithm SHA256).Hash
-        $records = @($records | Where-Object { $_.kind -ne $kind }) + @([pscustomobject]@{kind=$kind;path=$path;sha256=$hash})
+        $records = @($records | Where-Object { $_.kind -ne $kind }) + @([pscustomobject]@{kind=$kind;path=$resolved;sha256=$hash})
     }
     $RouteRecord | Add-Member -Force -NotePropertyName artifacts -NotePropertyValue @($records)
 }
@@ -208,7 +209,14 @@ if ($Mode -eq 'validate-project-usage') {
 if (-not $TaskStatePath) { throw "$Mode requires -TaskStatePath." }
 if ($Mode -eq 'initialize') {
     foreach ($pair in @(@{name='TaskId';value=$TaskId},@{name='TaskClass';value=$TaskClass},@{name='ChangeScope';value=$ChangeScope},@{name='UiScope';value=$UiScope},@{name='ExternalEffect';value=$ExternalEffect})) { if ([string]::IsNullOrWhiteSpace([string]$pair.value)) { throw "initialize requires -$($pair.name)." } }
-    $classification = [ordered]@{ task_class=$TaskClass; change_scope=$ChangeScope; ui_scope=$UiScope; external_effect=$ExternalEffect; claim_types=@($ClaimType) }
+    $effectiveClaims = @($ClaimType | Where-Object { -not [string]::IsNullOrWhiteSpace([string]$_) })
+    if ($NewSession) {
+        $effectiveClaims = @($effectiveClaims | Where-Object { $_ -ne 'none' })
+        if ($effectiveClaims -notcontains 'role_selection') { $effectiveClaims += 'role_selection' }
+    } elseif ($effectiveClaims.Count -eq 0) {
+        $effectiveClaims = @('none')
+    }
+    $classification = [ordered]@{ task_class=$TaskClass; change_scope=$ChangeScope; ui_scope=$UiScope; external_effect=$ExternalEffect; claim_types=@($effectiveClaims) }
     $classificationObject = [pscustomobject]$classification
     $matched = @(Get-MatchedRouteIds -Classification $classificationObject -Routing $script:routing -Contract $contract -Graph $graph)
     $routeRecords = foreach ($id in $matched) {

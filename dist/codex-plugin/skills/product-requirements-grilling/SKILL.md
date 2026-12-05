@@ -15,11 +15,7 @@ decision as user-confirmed, recommended-and-accepted, or unresolved. Do not gene
 write formal UI code, or declare the specification complete until required sections are complete and
 the user has approved the brief.
 
-After approval, recommend a visual mockup and ask whether the user wants it generated. For an
-existing layout the user dislikes, first obtain a current screenshot using the required visual capture
-path; combine that screenshot and the user's stated dissatisfaction/change brief in the image
-creation or edit request. Present the resulting mockup and wait for approval or explicit opt-out
-before UI implementation.
+After approval, proceed directly to `ui-ux-pro-max` (pure visual design specification) followed by mandatory text-to-image mockup generation (unless the user explicitly opts out). For an existing layout the user dislikes, first obtain a current screenshot using the required visual capture path; combine that screenshot and the user's stated dissatisfaction/change brief in the image creation or edit request. Present the resulting mockup and wait for approval or explicit opt-out before UI implementation.
 
 Use `scripts/validate-requirements-brief.ps1` before mockup generation and UI implementation. If it
 fails, report the missing sections and continue the one-question flow.

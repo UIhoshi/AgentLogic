@@ -46,7 +46,7 @@
   - `office-pro-suite`: Added PDF (`.pdf`) visual-render QA (`pdftoppm` + `read_file`, Apache-2.0 `openai/skills` `pdf`) and clean-room Excel three-statement tie-out / PPT deck QC checklists.
   - `multimodal-media-director`: Added programmatic video composition guidance (`Remotion` MIT / `HyperFrames` Apache-2.0).
   - `modules/39_V6_6_TasteFrontendDesign.md` & `ui-ux-pro-max`: Added clean-room side-by-side Design QA & `P0`/`P1`/`P2` blocking remediation loop.
-- Upgraded `manifest.json`, `versions/AgentLogic_V6_9_3.md`, entry documents, contracts (`skill-registry.json`, `skill-routing.json`, `skill-enforcement.json`, `skill-workflow-graph.json`, `host-skill-capabilities.json`), and compiled `dist/` host bundles to **`V6.9.2`**.
+- Upgraded `manifest.json`, `versions/AgentLogic_V6_9_2.md`, entry documents, contracts (`skill-registry.json`, `skill-routing.json`, `skill-enforcement.json`, `skill-workflow-graph.json`, `host-skill-capabilities.json`), and compiled `dist/` host bundles to **`V6.9.2`**.
 
 ## V6.9.1 — 2026-11-11
 

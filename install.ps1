@@ -127,32 +127,34 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 # Legacy files are moved only after the new target is verified. The selected target is protected.
-$legacyFiles = @()
-if ($TargetHost -eq "antigravity") {
-    $legacyFiles += [IO.Path]::Combine($UserHome, '.gemini', 'AgentLogic', 'GEMINI.md')
-    $legacyFiles += [IO.Path]::Combine($UserHome, '.gemini', 'GEMINI.md')
-} elseif ($TargetHost -eq "claude") {
-    $legacyFiles += [IO.Path]::Combine($UserHome, '.claude', 'CLAUDE.md')
-} elseif ($TargetHost -eq "codex") {
-    $legacyFiles += [IO.Path]::Combine($UserHome, '.codex', 'model_instructions.md')
-}
-
 $backupRoot = $null
-foreach ($legacyFile in $legacyFiles) {
-    if (-not (Test-Path $legacyFile)) { continue }
-    $isProtected = $installedTargets | Where-Object { [IO.Path]::GetFullPath($_) -eq [IO.Path]::GetFullPath($legacyFile) }
-    if ($isProtected) {
-        Write-Host "Keeping selected installation target: $legacyFile"
-        continue
+if (-not $TargetPath) {
+    $legacyFiles = @()
+    if ($TargetHost -eq "antigravity") {
+        $legacyFiles += [IO.Path]::Combine($UserHome, '.gemini', 'AgentLogic', 'GEMINI.md')
+        $legacyFiles += [IO.Path]::Combine($UserHome, '.gemini', 'GEMINI.md')
+    } elseif ($TargetHost -eq "claude") {
+        $legacyFiles += [IO.Path]::Combine($UserHome, '.claude', 'CLAUDE.md')
+    } elseif ($TargetHost -eq "codex") {
+        $legacyFiles += [IO.Path]::Combine($UserHome, '.codex', 'model_instructions.md')
     }
 
-    if (-not $backupRoot) {
-        $backupRoot = [IO.Path]::Combine($UserHome, '.agentlogic-backup', (Get-Date -Format 'yyyyMMdd-HHmmss'))
-        New-Item -ItemType Directory -Force -Path $backupRoot | Out-Null
-    }
+    foreach ($legacyFile in $legacyFiles) {
+        if (-not (Test-Path $legacyFile)) { continue }
+        $isProtected = $installedTargets | Where-Object { [IO.Path]::GetFullPath($_) -eq [IO.Path]::GetFullPath($legacyFile) }
+        if ($isProtected) {
+            Write-Host "Keeping selected installation target: $legacyFile"
+            continue
+        }
 
-    Write-Host "Backing up legacy logic file '$legacyFile'..." -ForegroundColor Yellow
-    Move-Item -LiteralPath $legacyFile -Destination $backupRoot -Force
+        if (-not $backupRoot) {
+            $backupRoot = [IO.Path]::Combine($UserHome, '.agentlogic-backup', (Get-Date -Format 'yyyyMMdd-HHmmss'))
+            New-Item -ItemType Directory -Force -Path $backupRoot | Out-Null
+        }
+
+        Write-Host "Backing up legacy logic file '$legacyFile'..." -ForegroundColor Yellow
+        Move-Item -LiteralPath $legacyFile -Destination $backupRoot -Force
+    }
 }
 
 Write-Host "Installed AgentLogic into $TargetHost."

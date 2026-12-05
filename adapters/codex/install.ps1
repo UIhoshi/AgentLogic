@@ -47,26 +47,24 @@ $config = Get-Content -Raw -Encoding UTF8 -Path $configPath
 $tomlPathValue = $targetPath.Replace('\', '/').Replace('"', '\"')
 $line = "model_instructions_file = `"$tomlPathValue`""
 
-if ($config -match "(?m)^model_instructions_file\s*=") {
-    $existingLine = [System.Text.RegularExpressions.Regex]::Match($config, "(?m)^model_instructions_file\s*=.*$").Value.Trim()
+$firstTableMatch = [System.Text.RegularExpressions.Regex]::Match($config, "(?m)^\[")
+$preamble = if ($firstTableMatch.Success) { $config.Substring(0, $firstTableMatch.Index) } else { $config }
+$tables = if ($firstTableMatch.Success) { $config.Substring($firstTableMatch.Index).TrimStart("`r", "`n") } else { "" }
+
+if ($preamble -match "(?m)^model_instructions_file\s*=") {
+    $existingLine = [System.Text.RegularExpressions.Regex]::Match($preamble, "(?m)^model_instructions_file\s*=.*$").Value.Trim()
     if ($existingLine -ne $line -and $UserHome) {
         $backupDir = [IO.Path]::Combine($UserHome, '.agentlogic-backup', (Get-Date -Format 'yyyyMMdd-HHmmss'))
         New-Item -ItemType Directory -Force -Path $backupDir | Out-Null
         Copy-Item -LiteralPath $configPath -Destination (Join-Path $backupDir 'codex.config.toml.bak') -Force
     }
     $evaluator = [System.Text.RegularExpressions.MatchEvaluator]{ param($m) $line }
-    $updated = [System.Text.RegularExpressions.Regex]::Replace($config, "(?m)^model_instructions_file\s*=.*$", $evaluator)
+    $updatedPreamble = [System.Text.RegularExpressions.Regex]::Replace($preamble, "(?m)^model_instructions_file\s*=.*$", $evaluator).TrimEnd("`r", "`n")
+    $updated = if ($tables) { $updatedPreamble + "`n" + $tables } else { $updatedPreamble + "`n" }
 } else {
-    $firstTableMatch = [System.Text.RegularExpressions.Regex]::Match($config, "(?m)^\[")
-    if ($firstTableMatch.Success) {
-        $beforeTables = $config.Substring(0, $firstTableMatch.Index).TrimEnd()
-        $tables = $config.Substring($firstTableMatch.Index).TrimStart("`r", "`n")
-        $prefix = if ([string]::IsNullOrWhiteSpace($beforeTables)) { "" } else { $beforeTables + "`n" }
-        $updated = $prefix + $line + "`n" + $tables
-    } else {
-        $prefix = if ([string]::IsNullOrWhiteSpace($config)) { "" } else { $config.TrimEnd() + "`n" }
-        $updated = $prefix + $line + "`n"
-    }
+    $trimmedPreamble = $preamble.TrimEnd("`r", "`n")
+    $prefix = if ([string]::IsNullOrWhiteSpace($trimmedPreamble)) { "" } else { $trimmedPreamble + "`n" }
+    $updated = if ($tables) { $prefix + $line + "`n" + $tables } else { $prefix + $line + "`n" }
 }
 
 [System.IO.File]::WriteAllText($configPath, $updated, [System.Text.UTF8Encoding]::new($false))

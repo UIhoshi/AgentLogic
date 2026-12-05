@@ -296,16 +296,13 @@
                         "family":  "creative",
                         "lifecycle":  "conditional",
                         "route_ids":  [
-                                          "multimodal-media",
-                                          "ui-design"
+                                          "multimodal-media"
                                       ],
                         "reason":  "First-party multimodal director for text-to-image, text-to-video storyboards, and text-to-music arrangement.",
                         "activation":  {
                                            "mode":  "route_candidate",
                                            "triggers":  [
-                                                            "multimodal_media",
-                                                            "net_new_ui",
-                                                            "substantial_ui_refactor"
+                                                            "multimodal_media"
                                                         ],
                                            "purpose":  "Automatically direct and execute text-to-image, text-to-video, and text-to-music generation workflows.",
                                            "explicit_signals":  [

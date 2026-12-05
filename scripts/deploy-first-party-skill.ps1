@@ -10,7 +10,12 @@ param(
     [Parameter(Mandatory)][string]$TargetPath
 )
 $ErrorActionPreference = 'Stop'
-$source = [IO.Path]::Combine($RepoRoot, 'skills', 'productivity', 'product-requirements-grilling')
+$capPath = [IO.Path]::Combine($RepoRoot, 'contracts', 'host-skill-capabilities.json')
+if (-not (Test-Path -LiteralPath $capPath)) { throw "Missing host skill capabilities contract: $capPath" }
+$cap = Get-Content -Raw -Encoding UTF8 -LiteralPath $capPath | ConvertFrom-Json
+$primaryRel = ([string]$cap.source).TrimStart('/')
+$source = $RepoRoot
+foreach ($seg in $primaryRel.Split('/')) { $source = Join-Path $source $seg }
 if (-not (Test-Path (Join-Path $source 'SKILL.md'))) { throw "Missing first-party product requirements skill: $source" }
 $parent = Split-Path -Parent $TargetPath
 if (-not $parent) { throw "Skill target must have a parent directory: $TargetPath" }
@@ -20,29 +25,13 @@ Copy-Item -LiteralPath $source -Destination $TargetPath -Recurse -Force
 if (-not (Test-Path (Join-Path $TargetPath 'SKILL.md'))) { throw "Skill deployment did not create SKILL.md: $TargetPath" }
 Write-Host "Deployed first-party product requirements skill: $TargetPath"
 
-$companionSkills = @(
-    @{ Name = 'role-persona-router'; Relative = 'skills/productivity/role-persona-router' },
-    @{ Name = 'ui-ux-pro-max'; Relative = 'skills/design/ui-ux-pro-max' },
-    @{ Name = 'multimodal-media-director'; Relative = 'skills/creative/multimodal-media-director' },
-    @{ Name = 'office-pro-suite'; Relative = 'skills/productivity/office-pro-suite' },
-    @{ Name = 'novel-story-architect'; Relative = 'skills/creative/novel-story-architect' },
-    @{ Name = 'diagram-flowchart-architect'; Relative = 'skills/engineering/diagram-flowchart-architect' },
-    @{ Name = 'code-simplifier'; Relative = 'skills/engineering/code-simplifier' },
-    @{ Name = 'decompile-reconstruction'; Relative = 'skills/engineering/decompile-reconstruction' },
-    @{ Name = 'modern-web-guidance'; Relative = 'skills/frontend/modern-web-guidance' },
-    @{ Name = 'chrome-extensions'; Relative = 'skills/frontend/chrome-extensions' },
-    @{ Name = 'appsec-review'; Relative = 'skills/engineering/appsec-review' },
-    @{ Name = 'web-data-visualization'; Relative = 'skills/frontend/web-data-visualization' },
-    @{ Name = 'gh-pr-ci-triage'; Relative = 'skills/engineering/gh-pr-ci-triage' },
-    @{ Name = 'skill-evaluator'; Relative = 'skills/engineering/skill-evaluator' },
-    @{ Name = 'web-game-studio'; Relative = 'skills/frontend/web-game-studio' },
-    @{ Name = 'screenplay-manga-director'; Relative = 'skills/creative/screenplay-manga-director' }
-)
-foreach ($skill in $companionSkills) {
+foreach ($skill in @($cap.additional_first_party_skills)) {
+    $skillName = [string]$skill.id
+    $skillRel = ([string]$skill.source).TrimStart('/')
     $skillSource = $RepoRoot
-    foreach ($seg in $skill.Relative.Split('/')) { $skillSource = Join-Path $skillSource $seg }
-    if (-not (Test-Path (Join-Path $skillSource 'SKILL.md'))) { throw "Missing first-party skill '$($skill.Name)': $skillSource" }
-    $skillDest = Join-Path $parent $skill.Name
+    foreach ($seg in $skillRel.Split('/')) { $skillSource = Join-Path $skillSource $seg }
+    if (-not (Test-Path (Join-Path $skillSource 'SKILL.md'))) { throw "Missing first-party skill '$skillName': $skillSource" }
+    $skillDest = Join-Path $parent $skillName
     if (Test-Path $skillDest) { Remove-Item -LiteralPath $skillDest -Recurse -Force }
     Copy-Item -LiteralPath $skillSource -Destination $skillDest -Recurse -Force
     if (-not (Test-Path (Join-Path $skillDest 'SKILL.md'))) { throw "Skill deployment did not create SKILL.md: $skillDest" }

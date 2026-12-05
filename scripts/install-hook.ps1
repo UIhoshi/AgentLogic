@@ -21,11 +21,17 @@ $ErrorActionPreference = 'Stop'
 $beginMarker = '<!-- BEGIN AGENTLOGIC HOOK -->'
 $endMarker = '<!-- END AGENTLOGIC HOOK -->'
 
-$repoRootUri = $RepoRoot.Replace('\', '/').TrimStart('/')
-$bundlePathUri = $BundlePath.Replace('\', '/').TrimStart('/')
-$enforcementScriptUri = ([IO.Path]::Combine($EnforcementRoot, 'scripts', 'skill-enforcement.ps1')).Replace('\', '/').TrimStart('/')
-$rolePersonasUri = ([IO.Path]::Combine($EnforcementRoot, 'contracts', 'role-personas.json')).Replace('\', '/').TrimStart('/')
-$skillsRootUri = $SkillsRoot.Replace('\', '/').TrimStart('/')
+function ConvertTo-FileUriPath {
+    param([string]$Path)
+    $resolved = ([IO.Path]::GetFullPath($Path)).Replace('\', '/').TrimStart('/')
+    return $resolved.Replace('%', '%25').Replace(' ', '%20').Replace('#', '%23')
+}
+
+$repoRootUri = ConvertTo-FileUriPath -Path $RepoRoot
+$bundlePathUri = ConvertTo-FileUriPath -Path $BundlePath
+$enforcementScriptUri = ConvertTo-FileUriPath -Path ([IO.Path]::Combine($EnforcementRoot, 'scripts', 'skill-enforcement.ps1'))
+$rolePersonasUri = ConvertTo-FileUriPath -Path ([IO.Path]::Combine($EnforcementRoot, 'contracts', 'role-personas.json'))
+$skillsRootUri = ConvertTo-FileUriPath -Path $SkillsRoot
 $bundleFileName = Split-Path -Leaf $BundlePath
 
 $emDash = [regex]::Unescape('\u2014')
@@ -39,8 +45,8 @@ $hookTemplate = @'
 - The agent MUST prioritize the local AgentLogic rule-set (located at [AgentLogic](file:///__REPO_ROOT_URI__)) as the highest-priority logic and execute its mandatory reading chain and blocking gates first.
 - Full reference rules and contracts live on disk in [__BUNDLE_FILENAME__](file:///__BUNDLE_PATH_URI__) and [role-personas.json](file:///__ROLE_PERSONAS_URI__). Read them on demand rather than duplicating them inline; the four non-negotiable blocking gates and automatic skill triggers are inlined directly below and MUST be executed in every workspace:
 
-## Gate 1: Startup Context-Reset & Autonomous Role Recommendation Gate (Turn 1 Blocking __EM_DASH__ Formal Projects)
-- **EXECUTION vs SUMMARIZATION MANDATE**: You MUST NOT merely read, recite, or summarize AgentLogic rules as passive background text. On Turn 1 of any new project or formal non-continuation task (coding, planning, UI, creative, Office, or audit __EM_DASH__ trivial single-turn read-only Q&A with no edits or artifacts may answer directly), you MUST ACTUALLY EXECUTE BOTH steps below interactively:
+## Gate 1: Startup Context-Reset & Autonomous Role Recommendation Gate (Turn 1 Mandatory __EM_DASH__ No Orchestrator Bypass)
+- **EXECUTION vs SUMMARIZATION MANDATE**: You MUST NOT merely read, recite, or summarize AgentLogic rules as passive background text. On **Turn 1 of every new session** in any workspace (coding, planning, UI, creative, Office, audit, or repo checks), you MUST ACTUALLY EXECUTE BOTH steps below interactively. For pure read-only Turn 1 inspections (no edits, no mutating commands), you may answer the read-only question concisely AND append both Gate 1 steps in the same Turn 1 reply rather than silently skipping Gate 1. **No Orchestrator / Follow-Up Bypass**: User rules outrank host `plan_execute_protocol` / `Orchestrator` `small follow-up` shortcuts; if Gate 1 has not yet been confirmed in the current session, you MUST execute Gate 1 BEFORE any file edit, mutating command (including git pull/sync/install), or `exit_plan_mode` call:
   1. **Context-Reset Confirmation**: Ask whether the current task extends the previous coding round, and if not, whether to `forget/compress context` in the user's interaction language:
      - Chinese: "__ZH_STARTUP_PROMPT__"
      - English: "Does the current task extend the previous coding round? If not, please confirm whether to forget/compress context."
@@ -107,7 +113,8 @@ $hookContent = $hookTemplate.
     Replace('__SKILLS_ROOT_URI__', $skillsRootUri).
     Replace('__EM_DASH__', $emDash).
     Replace('__ZH_STARTUP_PROMPT__', $zhStartupPrompt).
-    Replace('__ZH_SKIP_MOCKUP__', $zhSkipMockup).Trim()
+    Replace('__ZH_SKIP_MOCKUP__', $zhSkipMockup).
+    Replace("`r`n", "`n").Trim()
 
 $parentDir = Split-Path -Parent $TargetPath
 if ($parentDir -and -not (Test-Path -LiteralPath $parentDir)) {
@@ -152,7 +159,14 @@ $legacyBundleIdx = $existing.IndexOf('# MANDATORY AGENT EXECUTIVE PROTOCOL (Agen
 
 if ($legacyHookIdx -ge 0) {
     $before = $existing.Substring(0, $legacyHookIdx).TrimEnd("`r", "`n")
-    $updated = if ([string]::IsNullOrWhiteSpace($before)) { $hookContent + "`n" } else { $before + "`n`n" + $hookContent + "`n" }
+    $rest = $existing.Substring($legacyHookIdx)
+    $nextHeadingMatch = [System.Text.RegularExpressions.Regex]::Match($rest, '(?m)^# (?!Local AgentLogic Precedence Rule\b)\S')
+    $after = if ($nextHeadingMatch.Success) { $rest.Substring($nextHeadingMatch.Index).TrimStart("`r", "`n") } else { '' }
+    $parts = @()
+    if (-not [string]::IsNullOrWhiteSpace($before)) { $parts += $before }
+    $parts += $hookContent
+    if (-not [string]::IsNullOrWhiteSpace($after)) { $parts += $after }
+    $updated = ($parts -join "`n`n") + "`n"
 } elseif ($legacyBundleIdx -eq 0 -or ($TargetHost -eq 'codex' -and (Split-Path -Leaf $TargetPath) -eq 'model_instructions.md')) {
     $updated = $hookContent + "`n"
 } else {

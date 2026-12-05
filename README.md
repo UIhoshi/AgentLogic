@@ -47,7 +47,7 @@ You don't need to manually wire rules or copy skill folders. Give your coding ag
 > `Read AGENT_INSTALL.md in this repository, install AgentLogic for my local host non-destructively, and verify with scripts/doctor.ps1.`
 
 > [!NOTE]
-> **Safe, Lean & Non-Destructive by Design**: The installer backs up existing user rules before updating, injects a compact **~11 KB bounded hook** (`<!-- BEGIN AGENTLOGIC HOOK --> ... <!-- END AGENTLOGIC HOOK -->`) pointing to on-disk reference bundles (never bloating Claude Code, Codex, or Antigravity prompts with 700+ KB dumps, and strictly respecting Antigravity's 24 KB limit), writes only plain-text Markdown/JSON/scripts, and never adds global hooks that hijack unrelated projects.
+> **Safe, Lean & Non-Destructive by Design**: The installer backs up existing user rules before updating, injects a compact **~11 KB bounded hook** (`<!-- BEGIN AGENTLOGIC HOOK --> ... <!-- END AGENTLOGIC HOOK -->`) pointing to on-disk reference bundles (never bloating Claude Code, Codex, or Antigravity prompts with 700+ KB dumps, and strictly respecting Antigravity's 24 KB limit), writes only plain-text Markdown/JSON/scripts, and for Antigravity registers only a lightweight, read-only `SessionStart` reminder hook (`agentlogic-startup` in `~/.gemini/config/hooks.json`) that reminds the agent of Gate 1 without intercepting tools or hijacking unrelated projects.
 
 <details>
 <summary><strong>Manual CLI Install (Windows PowerShell &amp; macOS / Linux Bash + Node.js) + Verification Commands</strong></summary>

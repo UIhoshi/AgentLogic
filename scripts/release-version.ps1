@@ -116,15 +116,19 @@ $distPrefix = (Join-Path $RepoRoot "dist") + [System.IO.Path]::DirectorySeparato
 $refPrefix = (Join-Path $RepoRoot "reference") + [System.IO.Path]::DirectorySeparatorChar
 $specifyPrefix = (Join-Path $RepoRoot ".specify") + [System.IO.Path]::DirectorySeparatorChar
 $learningsPrefix = (Join-Path $RepoRoot ".learnings") + [System.IO.Path]::DirectorySeparatorChar
+$versionsPrefix = (Join-Path $RepoRoot "versions") + [System.IO.Path]::DirectorySeparatorChar
+$changelogPath = Join-Path $RepoRoot "CHANGELOG.md"
 
 $markdownFiles = Get-ChildItem -Path $RepoRoot -Recurse -File -Filter *.md |
     Where-Object {
         $_.FullName -ne $oldMainLogicPath -and
+        $_.FullName -ne $changelogPath -and
         -not $_.FullName.StartsWith($gitPrefix, [System.StringComparison]::OrdinalIgnoreCase) -and
         -not $_.FullName.StartsWith($distPrefix, [System.StringComparison]::OrdinalIgnoreCase) -and
         -not $_.FullName.StartsWith($refPrefix, [System.StringComparison]::OrdinalIgnoreCase) -and
         -not $_.FullName.StartsWith($specifyPrefix, [System.StringComparison]::OrdinalIgnoreCase) -and
-        -not $_.FullName.StartsWith($learningsPrefix, [System.StringComparison]::OrdinalIgnoreCase)
+        -not $_.FullName.StartsWith($learningsPrefix, [System.StringComparison]::OrdinalIgnoreCase) -and
+        -not $_.FullName.StartsWith($versionsPrefix, [System.StringComparison]::OrdinalIgnoreCase)
     }
 
 foreach ($file in $markdownFiles) {

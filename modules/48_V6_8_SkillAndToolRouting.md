@@ -36,7 +36,7 @@ refine a specialist route or closure requirement.
 | Desktop/window/OS visual state | OS-level capture | `screenshot` | Capture the actual target state. |
 | UI appearance, layout, responsive fit, or interaction state | Build/run → screenshot or browser replay → boundary check | `screenshot` for desktop capture; `playwright` for browser flow | Prove visible state, containment, overflow/wrap behavior, and relevant interaction state. |
 | Net-new UI, new visual asset, or approved reference-to-interface work | Requirements brief → `imagegen` mockup/edit → user approval → frontend implementation | Module 49 ordered UI routes | Do not write formal UI code before approval or explicit opt-out. |
-| Requested Word, Excel, or PowerPoint file processing | Trusted OfficeCLI → structure/JSON read → bounded edit → flush/close → rendered visual and compatible-open check | OfficeCLI only after Module 50's availability and trust gate | If OfficeCLI is absent or untrusted, do not mutate the Office file or claim a verified result. |
+| Requested Word, Excel, PowerPoint, or PDF file processing | `office-pro-suite` (+ trusted OfficeCLI when installed) → structure/JSON read → bounded edit → formula tie-out / rendered PNG visual QA | `office-pro-suite`, OfficeCLI only after Module 50's availability and trust gate | Enforce Office/PDF visual & formula standards; if OfficeCLI is absent or untrusted for live OfficeCLI edits, do not claim OfficeCLI verification. |
 | Interactive 3D webpage with a reference-based concrete model | Clarify interaction + reference rights → external-skill audit/consent → staged model reconstruction → browser integration | `img2threejs` only when separately installed, trusted, and approved | Static 3D-feel visuals stay on the UI route; generic Three.js scenes do not require img2threejs; final page needs browser, visual, containment, performance, and accessibility evidence. |
 | Animation, Canvas, or WebGL performance | Runtime profiling plus visual inspection | Browser/profiling skill when available; Module 47 | Report measured runtime scope; static code review is insufficient. |
 | Security review, untrusted skill/plugin, or security-sensitive change | Targeted security audit + source/runtime evidence | `appsec-review`, `security-best-practices`, `engineering/skill-security-auditor`, `reverse-skill` when classified | Self-refute findings, output `confirmed`/`not_actionable`/`needs_review` verdicts, and resolve `SECURITY.md` boundaries. |
@@ -69,7 +69,7 @@ remote verification**.
 
 ## 5. Autonomous enforcement
 
-For mandatory route declarations, host aliases, invocation records, strict missing-capability handling, and software-gap reporting, follow modules/49_V6_8_AutonomousSkillEnforcement.md and contracts/skill-routing.json. Code and PR audits must select the code-review route; generic static reading alone cannot close an audit claim. Module 49 and the schema-v2 contract override any older concrete skill names in this module.
+For mandatory route declarations, host aliases, invocation records, strict missing-capability handling, and software-gap reporting, follow modules/49_V6_8_AutonomousSkillEnforcement.md and contracts/skill-routing.json. Code and PR audits must select the code-review route; generic static reading alone cannot close an audit claim. Module 49 and the schema-v3 contract override any older concrete skill names in this module.
 
 ## 6. Programming-Level Route Closure
 

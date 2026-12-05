@@ -94,11 +94,10 @@
                                                           "imagegen"
                                                       ],
                        "conditional_host_skill_aliases":  [
-                                                              "multimodal-media-director",
                                                               "image-generator",
                                                               "nano-banana-pro"
                                                           ],
-                       "selection_rule":  "Combine the pure design specification from ui-ux-pro-max with imagegen (or Antigravity\u0027s built-in image-generator subagent, multimodal-media-director, or nano-banana-pro) to generate the visual UI mockup before any UI code is written. Do not use a frontend implementation skill as mockup evidence.",
+                       "selection_rule":  "Combine the pure design specification from ui-ux-pro-max (with multimodal-media-director prompt direction when helpful) with imagegen (or Antigravity\u0027s built-in image-generator subagent or nano-banana-pro) to generate the visual UI mockup before any UI code is written. Do not use a frontend implementation or text-only skill as mockup evidence.",
                        "order":  20,
                        "requires_routes":  [
                                                "requirements-grilling",

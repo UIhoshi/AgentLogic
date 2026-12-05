@@ -1,5 +1,4 @@
 # MANDATORY LOGIC GATE
-# MANDATORY LOGIC GATE
 #
 # Read `AGENTS.md` and `README.md` before making changes here.
 # Then follow the repository-declared logic entry chain.
@@ -30,6 +29,6 @@ if($Mode -eq 'query') {
   exit 0
 }
 $out=[IO.Path]::Combine($RepoRoot, 'documentation', 'skill-catalog.md'); New-Item -ItemType Directory -Force -Path (Split-Path $out) | Out-Null
-$lines=@('# Portable Skill Catalog','',"Generated from `contracts/skill-registry.json`. It recommends only selection postures; availability, permissions, trust, and route closure remain separate.",'')
+$lines=@('# Portable Skill Catalog','','Generated from `contracts/skill-registry.json`. It recommends only selection postures; availability, permissions, trust, and route closure remain separate.','')
 foreach($record in @($registry.records|Sort-Object family,id)){ $a=$record.activation; $lines += "## $($record.id)"; $lines += ('- Entry: `' + $record.entrypoint + '`'); $lines += ('- Lifecycle / posture: `' + $record.lifecycle + '` / `' + $a.mode + '`'); $lines += "- Purpose: $($a.purpose)"; $lines += "- Explicit signals: $(@($a.explicit_signals)-join ', ')"; $lines += "- Inferred signals: $(@($a.inferred_signals)-join ', ')"; $lines += "- Confirmation: $($a.confirmation_policy)"; $lines += '' }
 [IO.File]::WriteAllText($out,($lines -join [Environment]::NewLine)+[Environment]::NewLine,[Text.UTF8Encoding]::new($false)); Write-Host "Generated skill catalog: $out"

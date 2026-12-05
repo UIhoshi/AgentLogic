@@ -93,6 +93,10 @@ If the user asks to "load", "install", "mount", "bind", or "use this logic local
 6.  **Adoption**: Immediately after installation, the agent must:
     -   Read `versions/AgentLogic_V6_9_3.md` to understand the new line.
     -   Adopt the **Mandatory Verification Matrix** (Module 29) for all subsequent claims.
+    -   Adopt the **4-Tier Memory Taxonomy** (User, Feedback, Project, Reference) for project notes.
+    -   Adopt the **Spec-Driven Development (SDD) Lifecycle** (Module 38) for technical tasks.
+    -   Adopt the **Taste Frontend Design Standards** (Module 39) for interface and visual changes.
+7.  **Report**: State the installed host, version (V6.9.3), profile, and confirmation that the new governance rules are active.
 
 ## Workflow Skill-Enforcement Payload
 
@@ -102,10 +106,6 @@ contracts. The installed level is `workflow_enforced`: it blocks incomplete reco
 transitions, but it must **not** be described as host-native interception of arbitrary tool calls
 unless a separately verified host hook exists. See
 `modules/53_V6_8_ProgrammingLevelSkillEnforcement.md`.
-    -   Adopt the **4-Tier Memory Taxonomy** (User, Feedback, Project, Reference) for project notes.
-    -   Adopt the **Spec-Driven Development (SDD) Lifecycle** (Module 38) for technical tasks.
-    -   Adopt the **Taste Frontend Design Standards** (Module 39) for interface and visual changes.
-7.  **Report**: State the installed host, version (V6.9.3), profile, and confirmation that the new governance rules are active.
 
 ## Install-Time And Update-Time Skill Rule (V6.9.3)
 

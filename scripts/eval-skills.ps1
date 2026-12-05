@@ -64,24 +64,13 @@ function Get-FrontmatterInfo {
     }
 }
 
-$firstPartyList = @(
-    'skills/productivity/product-requirements-grilling/SKILL.md',
-    'skills/productivity/role-persona-router/SKILL.md',
-    'skills/design/ui-ux-pro-max/SKILL.md',
-    'skills/creative/multimodal-media-director/SKILL.md',
-    'skills/productivity/office-pro-suite/SKILL.md',
-    'skills/creative/novel-story-architect/SKILL.md',
-    'skills/engineering/diagram-flowchart-architect/SKILL.md',
-    'skills/engineering/code-simplifier/SKILL.md',
-    'skills/engineering/decompile-reconstruction/SKILL.md',
-    'skills/frontend/modern-web-guidance/SKILL.md',
-    'skills/frontend/chrome-extensions/SKILL.md',
-    'skills/engineering/appsec-review/SKILL.md',
-    'skills/frontend/web-data-visualization/SKILL.md',
-    'skills/engineering/gh-pr-ci-triage/SKILL.md',
-    'skills/engineering/skill-evaluator/SKILL.md',
-    'skills/frontend/web-game-studio/SKILL.md',
-    'skills/creative/screenplay-manga-director/SKILL.md'
+$capPath = [IO.Path]::Combine($RepoRoot, 'contracts', 'host-skill-capabilities.json')
+if (-not (Test-Path -LiteralPath $capPath)) {
+    throw "Missing host skill capabilities contract: $capPath"
+}
+$cap = Get-Content -Raw -Encoding UTF8 -LiteralPath $capPath | ConvertFrom-Json
+$firstPartyList = @("$(([string]$cap.source).TrimEnd('/'))/SKILL.md") + @(
+    $cap.additional_first_party_skills | ForEach-Object { "$(([string]$_.source).TrimEnd('/'))/SKILL.md" }
 )
 
 $scanRoot = if ($TargetPath) {

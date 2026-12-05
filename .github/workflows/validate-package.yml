@@ -28,11 +28,28 @@ jobs:
         run: |
           ./scripts/maintainer-check.ps1
 
-      - name: Smoke-test Node.js cross-platform installer
+      - name: Smoke-test Node.js cross-platform installer (all 4 hosts)
         shell: pwsh
         run: |
           $tmpOut = [IO.Path]::Combine($env:RUNNER_TEMP, 'agentlogic-node-smoke', 'AGENTLOGIC.md')
+          $tmpHome = [IO.Path]::Combine($env:RUNNER_TEMP, 'agentlogic-node-smoke-home')
           node ./scripts/install.js --host generic --target-path $tmpOut
+          foreach ($h in @('antigravity', 'claude', 'codex')) {
+            node ./scripts/install.js --host $h --user-home $tmpHome
+          }
+          $skillsJson = Get-Content -Raw -Encoding UTF8 -Path ([IO.Path]::Combine($tmpHome, '.gemini', 'config', 'skills.json'))
+          if ($skillsJson -match '~') { throw "Antigravity skills.json contains unresolved tilde path." }
+          $hooksJson = Get-Content -Raw -Encoding UTF8 -Path ([IO.Path]::Combine($tmpHome, '.gemini', 'config', 'hooks.json')) | ConvertFrom-Json
+          if (-not $hooksJson.'agentlogic-startup'.enabled) { throw "Antigravity hooks.json missing enabled agentlogic-startup hook." }
+          if (-not (Test-Path -LiteralPath ([IO.Path]::Combine($tmpHome, '.gemini', 'antigravity-cli', 'AgentLogic', 'hooks', 'session-start.js')))) { throw "Missing deployed Antigravity session-start.js." }
+
+      - name: Smoke-test PowerShell installer (antigravity, claude, codex)
+        shell: pwsh
+        run: |
+          $psHome = [IO.Path]::Combine($env:RUNNER_TEMP, 'agentlogic-ps-smoke-home')
+          foreach ($h in @('antigravity', 'claude', 'codex')) {
+            ./install.ps1 -TargetHost $h -UserHome $psHome
+          }
 
       - name: Smoke-test install.sh on Ubuntu
         if: matrix.os == 'ubuntu-latest'

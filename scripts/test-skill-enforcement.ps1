@@ -135,11 +135,46 @@ try {
 
     $blockedUiPath = Join-Path $root 'ui-no-imagegen.json'
     & $gate -Mode initialize -RepoRoot $RepoRoot -TaskStatePath $blockedUiPath -TaskId ui-no-img -TaskClass feature -ChangeScope isolated -UiScope net_new -ExternalEffect none
-    Expect-Failure { & $gate -Mode preflight -RepoRoot $RepoRoot -TaskStatePath $blockedUiPath -AvailableSkill product-requirements-grilling,ui-ux-pro-max,taste-skill,senior-frontend,tdd-guide,playwright,screenshot,code-reviewer } 'ui-design preflight must fail without image/mockup capability'
+    Expect-Failure { & $gate -Mode preflight -RepoRoot $RepoRoot -TaskStatePath $blockedUiPath -AvailableSkill product-requirements-grilling,ui-ux-pro-max,taste-skill,multimodal-media-director,senior-frontend,tdd-guide,playwright,screenshot,code-reviewer } 'ui-design preflight must fail without image/mockup capability even when multimodal-media-director is present'
     & $gate -Mode preflight -RepoRoot $RepoRoot -TaskStatePath $blockedUiPath -AvailableSkill product-requirements-grilling,ui-ux-pro-max,imagegen,senior-frontend,tdd-guide,playwright,screenshot,code-reviewer
     $recoveredUi = Get-Content -Raw -Encoding UTF8 -LiteralPath $blockedUiPath | ConvertFrom-Json
     $uiDesignRec = @($recoveredUi.routes | Where-Object route_id -eq 'ui-design')[0]
     if ($uiDesignRec.state -ne 'preflight_passed' -or $null -ne $uiDesignRec.blocked_reason) { throw 'Blocked route failed to recover cleanly on re-preflight.' }
+
+    $trivialBehaviorPath = Join-Path $root 'trivial-behavior.json'
+    & $gate -Mode initialize -RepoRoot $RepoRoot -TaskStatePath $trivialBehaviorPath -TaskId trivial-behavior -TaskClass trivial_fix -ChangeScope isolated -UiScope none -ExternalEffect none -ClaimType behavior_change
+    $trivialBehaviorState = Get-Content -Raw -Encoding UTF8 -LiteralPath $trivialBehaviorPath | ConvertFrom-Json
+    if (@($trivialBehaviorState.matched_route_ids) -notcontains 'test-design') { throw 'trivial_fix with ClaimType behavior_change must match test-design.' }
+
+    $pkgReviewPath = Join-Path $root 'pkg-review.json'
+    & $gate -Mode initialize -RepoRoot $RepoRoot -TaskStatePath $pkgReviewPath -TaskId pkg-review -TaskClass package -ChangeScope isolated -UiScope none -ExternalEffect local_package -ClaimType release_review
+    $pkgReviewState = Get-Content -Raw -Encoding UTF8 -LiteralPath $pkgReviewPath | ConvertFrom-Json
+    if (@($pkgReviewState.matched_route_ids) -notcontains 'code-review' -or @($pkgReviewState.matched_route_ids) -notcontains 'package-release') { throw 'package with ClaimType release_review must match code-review and package-release.' }
+
+    $newSessionPath = Join-Path $root 'new-session.json'
+    & $gate -Mode initialize -RepoRoot $RepoRoot -TaskStatePath $newSessionPath -TaskId new-session -TaskClass feature -ChangeScope isolated -UiScope none -ExternalEffect none -NewSession
+    $newSessionState = Get-Content -Raw -Encoding UTF8 -LiteralPath $newSessionPath | ConvertFrom-Json
+    if (@($newSessionState.matched_route_ids) -notcontains 'role-selection' -or @($newSessionState.matched_route_ids) -notcontains 'test-design') { throw '-NewSession must automatically include role-selection alongside task routes.' }
+
+    $relArtifactDir = Join-Path $root 'rel-cwd'
+    New-Item -ItemType Directory -Force -Path $relArtifactDir | Out-Null
+    $relStatePath = Join-Path $relArtifactDir 'rel-state.json'
+    $null = New-Artifact 'rel-behavior'
+    Push-Location $root
+    try {
+        & $gate -Mode initialize -RepoRoot $RepoRoot -TaskStatePath $relStatePath -TaskId rel-cwd -TaskClass feature -ChangeScope isolated -UiScope none -ExternalEffect none
+        & $gate -Mode preflight -RepoRoot $RepoRoot -TaskStatePath $relStatePath -AvailableSkill tdd-guide
+        & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $relStatePath -RouteId test-design -Evidence test_plan
+        & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $relStatePath -RouteId test-design -Evidence relevant_test_or_explicit_gap,command_result -Artifact 'behavior_result=artifacts/rel-behavior.txt'
+    } finally {
+        Pop-Location
+    }
+    Push-Location ([IO.Path]::GetTempPath())
+    try {
+        & $gate -Mode validate -RepoRoot $RepoRoot -TaskStatePath $relStatePath
+    } finally {
+        Pop-Location
+    }
 
     $forgedPath = Join-Path $root 'forged-closed.json'
     & $gate -Mode initialize -RepoRoot $RepoRoot -TaskStatePath $forgedPath -TaskId forged -TaskClass data_visualization -ChangeScope isolated -UiScope none -ExternalEffect none

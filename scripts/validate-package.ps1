@@ -42,6 +42,8 @@ Assert-Exists -Root $RepoRoot -RelativePath "install.sh" -Label "Shell installer
 Assert-Exists -Root $RepoRoot -RelativePath "INSTALL.md" -Label "Human install guide"
 Assert-Exists -Root $RepoRoot -RelativePath "AGENT_INSTALL.md" -Label "Agent install guide"
 Assert-Exists -Root $RepoRoot -RelativePath "scripts/doctor.ps1" -Label "Install doctor"
+Assert-Exists -Root $RepoRoot -RelativePath "scripts/release-version.ps1" -Label "Release version script"
+Assert-Exists -Root $RepoRoot -RelativePath "adapters/antigravity/session-start-hook.js" -Label "Antigravity SessionStart hook"
 Assert-Exists -Root $RepoRoot -RelativePath "scripts/deploy-first-party-skill.ps1" -Label "First-party skill deployer"
 Assert-Exists -Root $RepoRoot -RelativePath "scripts/deploy-skill-enforcement.ps1" -Label "Skill enforcement deployer"
 Assert-Exists -Root $RepoRoot -RelativePath "scripts/skill-enforcement.ps1" -Label "Skill enforcement workflow gate"
@@ -328,6 +330,56 @@ if ($startHere -notmatch [regex]::Escape($manifest.main_logic_file)) {
 $readme = Get-Content -Raw -Encoding UTF8 -Path (Join-Path $RepoRoot "README.md")
 if ($readme -notmatch [regex]::Escape($manifest.entry)) {
     Fail "README.md does not reference the stable entry defined by manifest.entry."
+}
+
+$nodeCmd = Get-Command node -ErrorAction SilentlyContinue
+if (-not $nodeCmd) {
+    Fail "node is required to validate Antigravity SessionStart hook and PS/Node hook parity."
+}
+$hookJsPath = [IO.Path]::Combine($RepoRoot, 'adapters', 'antigravity', 'session-start-hook.js')
+& node --check $hookJsPath
+if ($LASTEXITCODE -ne 0) {
+    Fail "Antigravity SessionStart hook failed 'node --check': $hookJsPath"
+}
+$hookOutput = '{}' | & node $hookJsPath
+if ($LASTEXITCODE -ne 0) {
+    Fail "Antigravity SessionStart hook exited with code $LASTEXITCODE."
+}
+try {
+    $hookJson = ($hookOutput -join "`n") | ConvertFrom-Json
+} catch {
+    Fail "Antigravity SessionStart hook did not emit valid JSON: $($_.Exception.Message)"
+}
+$sysMsg = [string]$hookJson.injectSteps[0].systemMessage.systemMessage
+if ($sysMsg -notmatch 'AgentLogic Startup Gate Active' -or $sysMsg -notmatch 'Gate 1') {
+    Fail "Antigravity SessionStart hook JSON payload is missing Gate 1 startup prompt."
+}
+
+$parityTemp = Join-Path ([IO.Path]::GetTempPath()) ("agentlogic-hook-parity-" + [guid]::NewGuid().ToString('N'))
+try {
+    $psTarget = Join-Path $parityTemp 'ps-GEMINI.md'
+    $nodeHome = Join-Path $parityTemp 'node-home'
+    $nodeTarget = [IO.Path]::Combine($nodeHome, '.gemini', 'GEMINI.md')
+    $bundleDummy = [IO.Path]::Combine($nodeHome, '.gemini', 'antigravity-cli', 'AgentLogic', 'AGENTS_BUNDLE.md')
+    $skillsDummy = [IO.Path]::Combine($nodeHome, '.gemini', 'skills')
+    $enfDummy = [IO.Path]::Combine($nodeHome, '.gemini', 'antigravity-cli', 'AgentLogic', 'skill-enforcement')
+
+    & $psExe -NoProfile -ExecutionPolicy Bypass -File ([IO.Path]::Combine($RepoRoot, 'scripts', 'install-hook.ps1')) -TargetHost antigravity -TargetPath $psTarget -RepoRoot $RepoRoot -BundlePath $bundleDummy -SkillsRoot $skillsDummy -EnforcementRoot $enfDummy -UserHome $parityTemp | Out-Null
+    if ($LASTEXITCODE -ne 0) { Fail "install-hook.ps1 parity check invocation failed." }
+
+    & node ([IO.Path]::Combine($RepoRoot, 'scripts', 'install.js')) --host antigravity --user-home $nodeHome | Out-Null
+    if ($LASTEXITCODE -ne 0) { Fail "install.js parity check invocation failed." }
+
+    $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
+    $psHookText = ([System.IO.File]::ReadAllText($psTarget, $utf8NoBom)).Replace("`r`n", "`n")
+    $nodeHookText = ([System.IO.File]::ReadAllText($nodeTarget, $utf8NoBom)).Replace("`r`n", "`n")
+    if (-not [string]::Equals($psHookText, $nodeHookText, [System.StringComparison]::Ordinal)) {
+        Fail "PowerShell install-hook.ps1 and Node.js install.js produced divergent hook content."
+    }
+} finally {
+    if (Test-Path -LiteralPath $parityTemp) {
+        Remove-Item -LiteralPath $parityTemp -Recurse -Force -ErrorAction SilentlyContinue
+    }
 }
 
 Write-Host "AgentLogic package validation passed."

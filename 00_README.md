@@ -40,7 +40,7 @@ AgentLogic 是一套专为本地 AI 编码宿主（**Antigravity / Gemini**、**
 对于本地环境的诊断与跨宿主部署（支持 `antigravity`、`claude`、`codex`、`generic`），请执行以下指令：
 
 > [!NOTE]
-> **轻量非破坏式宿主钩子（~11 KB）**：安装器会先对既有用户规则做 `.agentlogic-backup/` 快照备份，再写入带边界标记的 `~11 KB` 钩子（`<!-- BEGIN AGENTLOGIC HOOK --> ... <!-- END AGENTLOGIC HOOK -->`）指向本地参考 Bundle（不向全局 Prompt 灌入 700+ KB 内容，严格遵守 Antigravity 24 KB 单文件上限）。
+> **轻量非破坏式宿主钩子（~11 KB）**：安装器会先对既有用户规则做 `.agentlogic-backup/` 快照备份，再写入带边界标记的 `~11 KB` 钩子（`<!-- BEGIN AGENTLOGIC HOOK --> ... <!-- END AGENTLOGIC HOOK -->`）指向本地参考 Bundle（不向全局 Prompt 灌入 700+ KB 内容，严格遵守 Antigravity 24 KB 单文件上限），并在 Antigravity 全局配置（`~/.gemini/config/hooks.json`）仅注册只读提醒型的 `SessionStart` 钩子（`agentlogic-startup`），仅用于开局提醒 Gate 1，不拦截工具也不劫持无关项目。
 
 | 操作步骤 | 运行指令 (Windows PowerShell / `pwsh`) | 核心作用 |
 | :--- | :--- | :--- |

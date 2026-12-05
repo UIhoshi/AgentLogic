@@ -510,6 +510,24 @@
                                                          "signals":  [
                                                                          "screenplay_manga_video"
                                                                      ]
+                                                     },
+                                                     {
+                                                         "field":  "claim_types",
+                                                         "values":  [
+                                                                        "behavior_change"
+                                                                    ],
+                                                         "signals":  [
+                                                                         "behavior_change"
+                                                                     ]
+                                                     },
+                                                     {
+                                                         "field":  "claim_types",
+                                                         "values":  [
+                                                                        "release_review"
+                                                                    ],
+                                                         "signals":  [
+                                                                         "release_review"
+                                                                     ]
                                                      }
                                                  ]
                             },

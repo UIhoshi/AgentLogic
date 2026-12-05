@@ -9,7 +9,7 @@ This skill synthesizes the specialist persona discipline of **The Agency** (`msi
 
 ## 1. Mandatory Activation Rule (All Formal Project Starts)
 
-Every new project or formal non-continuation coding/planning/creative/audit round MUST execute this role recommendation and selection gate on **Turn 1** alongside the Startup Context-Reset Gate. Never wait for the user to ask for a role or persona. Trivial single-turn read-only factual questions (with zero file edits, planning, or artifact creation) may be answered directly without blocking.
+Every new project or formal non-continuation coding/planning/creative/audit round MUST execute this role recommendation and selection gate on **Turn 1** alongside the Startup Context-Reset Gate. Never wait for the user to ask for a role or persona. For pure read-only Turn 1 queries (with zero file edits or mutating commands), answer concisely AND append both Gate 1 steps in the same Turn 1 reply rather than silently skipping Gate 1.
 
 ## 2. The 11-Role Orthogonal Expert Matrix (`[1]`–`[11]`)
 
