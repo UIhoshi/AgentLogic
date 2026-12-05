@@ -125,3 +125,14 @@ When verifying a rendered UI, prototype, or mockup-to-code implementation agains
 1. **True Side-by-Side Visual Comparison**: Never treat inspecting the source design and the rendered implementation screenshot in two separate, isolated views as side-by-side QA. Compare both artifacts side-by-side (or inside a single combined composite input) at matching viewport dimensions and interaction states.
 2. **Prioritized Severity Classification (`P0` / `P1` / `P2`)**: Record concrete visual discrepancies (layout drift, clipping/overflow, contrast/token mismatch, missing hierarchy, broken responsive state) by severity (`P0` blocker, `P1` major, `P2` polish).
 3. **Blocking Remediation Loop**: If any actionable `P0`/`P1`/`P2` issue is found, keep Design QA in a **blocked** state, apply the fix, recapture at the same viewport/state, and re-compare side-by-side until clean. Build, dependency, lint, or preview server troubleshooting passes do NOT count as Design QA iterations.
+
+---
+
+## 11. `DESIGN.md` Persistence, Anti-AI-Slop Craft & Browser A11y Closure
+
+1. **Canonical `DESIGN.md` Specification**: Persist design systems in project-root `DESIGN.md` (human-readable Markdown rationale + machine-readable YAML design tokens per `skills/design/ui-ux-pro-max/references/design-md-and-anti-slop.md`), and auto-inject its `DESIGN SYSTEM (REQUIRED)` tokens into mockup or UI generation prompts.
+2. **Anti-AI-Slop Pre-Delivery Craft**:
+   - **Opening Format Fit**: News, blogs, dashboards, analytics consoles, docs, utility tools, and resumes open directly into live content/workspace (never behind a `100vh` marketing hero banner). Hero-led brand/product pages avoid the `50/50` split + bottom KPI strip template, keeping supporting copy `<= 25` words with one primary action.
+   - **Typography & Clutter Lock**: At most 2 font families (`tabular-nums` instead of a 3rd monospace font unless code/docs/terminal), at most 3 distinct body font-size steps below the hero (`4` only for dense dashboards/tables), zero `< 13px` text above the fold, zero `.eyebrow` kickers, zero decorative non-interactive chips/badges, zero fake `01`/`02`/`LIVE`/`SCROLL` cues, zero nested card-in-card cages, and explicit CSS transition properties (never `transition: all`).
+   - **Full-Page Visual Critique**: Inspect desktop opening viewport, scrolled below-the-fold sections through the footer, AND `390x844` mobile views before claiming completion.
+3. **Browser A11y Debugging Loop**: For interactive web pages, modals, and forms, run the 8-step accessibility audit in `skills/frontend/modern-web-guidance/references/a11y-debugging-workflow.md` (Lighthouse filtered failures, Accessibility Tree vs. DOM reading order, `Tab`/focus-trap checks, `>= 48x48px` tap targets, and contrast checks).

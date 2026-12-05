@@ -103,7 +103,7 @@
                            "number":  10,
                            "id":  "game-graphics-lead",
                            "title":  "Interactive Game & Creative Graphics Lead",
-                           "domain":  "2D Phaser/Canvas2D and 3D Three.js/R3F browser games, fixed-timestep loops, asset pipelines, painterly/rigged animations, and playtest QA.",
+                           "domain":  "2D Phaser/Canvas2D and 3D Three.js/R3F browser games + Godot/Unity/Unreal routing, one-page game-brief.md, no-emoji visuals & Web Audio/juice, dual-axis subagent squads, and honest playtest handover.",
                            "default_skills":  [
                                                   "web-game-studio",
                                                   "modern-web-guidance",

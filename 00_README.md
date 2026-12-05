@@ -46,7 +46,7 @@ AgentLogic 是一套专为本地 AI 编码宿主（**Antigravity / Gemini**、**
 | :--- | :--- | :--- |
 | **1. 环境诊断** | `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\doctor.ps1` | 检测仓库健康度，读取元数据，生成推荐安装指令 |
 | **2. 一键安装** | `powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -TargetHost antigravity` | 构建并部署宿主规则包及 17 个第一方自动触发 Skill（可将 `antigravity` 替换为 `claude` 或 `codex`） |
-| **3. 本地验证** | `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\maintainer-check.ps1` | 运行 164 个注册技能、26 条自动路由、11 大角色契约、42 项注册外部引用、Token 预算、回归测试、四端 + Codex 插件包完整性校验，并在 CI 覆盖 Windows 与 Ubuntu 双平台 |
+| **3. 本地验证** | `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\maintainer-check.ps1` | 运行 164 个注册技能、26 条自动路由、11 大角色契约、50 项注册外部引用、Token 预算、回归测试、四端 + Codex 插件包完整性校验，并在 CI 覆盖 Windows 与 Ubuntu 双平台 |
 
 macOS / Linux 环境可直接运行（自动检测 `pwsh`，未安装 PowerShell 时无缝回退到零依赖 `node` [`scripts/install.js`](./scripts/install.js)）：
 
@@ -189,6 +189,14 @@ AgentLogic 的演进离不开开源社区的启发。我们在设计中深度参
 | **Muse Video Skill** | [LuoJiangYong/muse-video-skill](https://github.com/LuoJiangYong/muse-video-skill) | 吸收 MIT 六角色虚拟剧组 Subagent 编排、资产 ID 全链引用、`visual_cause` 美术转译与六段式视频提示词编译 |
 | **ManjuForge** | [mengxiujie/ManjuForge](https://github.com/mengxiujie/ManjuForge) | 吸收 MIT-0 漫剧连载记忆分层（身份不变量 vs 状态变量）与全剧伏笔回收追踪（Foreshadow Engine） |
 | **Hand-Drawn Video Prompts** | [kaomei/hand-drawn-video-prompts](https://github.com/kaomei/hand-drawn-video-prompts) | 吸收 MIT 9:16 竖屏漫绘/Q 版分镜构图与移动端字幕安全区规范 |
+| **Google Gemini Frontend Design** | [google-gemini/demolab](https://github.com/google-gemini/demolab) | 吸收 Apache-2.0 `gemini-frontend-design` 首屏格式匹配、3 档字号纪律、零装饰杂物与全页多视口自检 |
+| **Google Labs `DESIGN.md`** | [google-labs-code/design.md](https://github.com/google-labs-code/design.md) | 整合 Apache-2.0 `DESIGN.md` 开放规范（Markdown 说明 + YAML 设计 Token 持久化结构） |
+| **Google Labs Stitch Skills** | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | 吸收 Apache-2.0 `extract-design-md`（源码/线上 URL 提取与反注入护栏）及 `enhance-prompt` Token 注入策略 |
+| **Chrome DevTools MCP (`a11y-debugging`)** | [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | 吸收 Apache-2.0 8 步浏览器无障碍审计闭环（Lighthouse 过滤、无障碍树、焦点陷阱与 `48x48px` 热区） |
+| **Claude Code Game Studios** | [Donchitos/Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) | 吸收 MIT 单页立项简报 (`game-brief.md`)、禁 Emoji 糊弄美术底线与诚实分级交接卡 (`Not yet played by a person`) |
+| **Three.js Game Skills** | [majidmanzarpour/threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills) | 吸收 MIT 按改动分级的游戏 QA、确定性 Three.js 特效/音效与自动试玩基线 |
+| **Awesome GameDev Agent Skills** | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | 吸收 Apache-2.0 跨 12 引擎游戏技能与外部 MCP 按需选型路由表 |
+| **Godogen** | [htdt/godogen](https://github.com/htdt/godogen) | 吸收 MIT 跨引擎选型避坑与本地资产/无头截屏验收思路 |
 
 ---
 
@@ -212,5 +220,5 @@ AgentLogic 的演进离不开开源社区的启发。我们在设计中深度参
 ## 🛡️ 安全合规、净室重构与第三方开源致谢声明
 
 1. **合法授权与净室重构声明 (Authorized Security & Clean-Room Use Only)**：本仓库包含的二进制反编译与净室源码重构规则（`decompile-reconstruction`）以及安全审计技能路由包（`skills/reverse-skill/`）**仅限用于合法的互操作性净室研究（Clean-Room Reconstruction）、恶意样本防御分析、CTF 竞赛、安全教学及经明确书面授权的安全测试**。严禁用于任何未经授权的逆向破解或非法入侵行为。
-2. **开源致谢与许可证声明 (Third-Party Open-Source Attribution)**：AgentLogic 作为跨宿主元治理框架，致谢并吸收了上表列出的 44 个优秀开源项目的理念与可移植技能结构（其中 42 项纳入 `versions/AgentLogic_V6_9_3.md` 正式注册表校验，另含 2 项架构设计灵感来源）。各内嵌子模块（如 `spec-kit`、`taste-skill`、`agent-browser`、`reverse-skill`、`modern-web-guidance` 等）均保留其原有的 `MIT` / `Apache-2.0` 开源许可证文件与版权归属。
+2. **开源致谢与许可证声明 (Third-Party Open-Source Attribution)**：AgentLogic 作为跨宿主元治理框架，致谢并吸收了上表列出的 52 个优秀开源项目的理念与可移植技能结构（其中 50 项纳入 `versions/AgentLogic_V6_9_3.md` 正式注册表校验，另含 2 项架构设计灵感来源）。各内嵌子模块（如 `spec-kit`、`taste-skill`、`agent-browser`、`reverse-skill`、`modern-web-guidance` 等）均保留其原有的 `MIT` / `Apache-2.0` 开源许可证文件与版权归属。
 3. **纯规则与契约边界**：本仓库仅提供纯文本 Markdown 规则、JSON 路由契约与自动化校验脚本，不包含任何商业闭源软件的源码或专有二进制文件。

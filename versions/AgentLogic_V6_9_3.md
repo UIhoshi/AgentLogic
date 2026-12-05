@@ -171,6 +171,30 @@ The V6.9.3 stable line integrates the following external source repositories:
 - **Hand-Drawn Video Prompts (`kaomei/hand-drawn-video-prompts` — MIT 9:16 vertical hand-drawn/chibi storyboard & animation prompt discipline)**:
   - Source URL: `https://github.com/kaomei/hand-drawn-video-prompts`
   - Integration path: `skills/creative/screenplay-manga-director/SKILL.md`
+- **Google Gemini Frontend Design (`google-gemini/demolab` — Apache-2.0 `gemini-frontend-design` opening format fit, 3-size body discipline, zero decorative clutter & full-page critique)**:
+  - Source URL: `https://github.com/google-gemini/demolab`
+  - Integration path: `skills/design/ui-ux-pro-max/SKILL.md`, `skills/design/ui-ux-pro-max/references/design-md-and-anti-slop.md`, `modules/39_V6_6_TasteFrontendDesign.md`
+- **Google Labs `DESIGN.md` (`google-labs-code/design.md` — Apache-2.0 open Markdown + YAML design token specification)**:
+  - Source URL: `https://github.com/google-labs-code/design.md`
+  - Integration path: `skills/design/ui-ux-pro-max/SKILL.md`, `skills/design/ui-ux-pro-max/references/design-md-and-anti-slop.md`, `modules/47_V6_8_ReferenceToInterfaceWorkflow.md`
+- **Google Labs Stitch Skills (`google-labs-code/stitch-skills` — Apache-2.0 `extract-design-md` & `enhance-prompt` workflows)**:
+  - Source URL: `https://github.com/google-labs-code/stitch-skills`
+  - Integration path: `skills/design/ui-ux-pro-max/SKILL.md`, `skills/design/ui-ux-pro-max/references/design-md-and-anti-slop.md`, `modules/47_V6_8_ReferenceToInterfaceWorkflow.md`
+- **Chrome DevTools MCP Accessibility Debugging (`ChromeDevTools/chrome-devtools-mcp` — Apache-2.0 `a11y-debugging` 8-step browser accessibility audit)**:
+  - Source URL: `https://github.com/ChromeDevTools/chrome-devtools-mcp`
+  - Integration path: `skills/frontend/modern-web-guidance/SKILL.md`, `skills/frontend/modern-web-guidance/references/a11y-debugging-workflow.md`, `modules/39_V6_6_TasteFrontendDesign.md`
+- **Claude Code Game Studios (`Donchitos/Claude-Code-Game-Studios` — MIT one-page `game-brief.md`, no-emoji visual floor & honest handover card)**:
+  - Source URL: `https://github.com/Donchitos/Claude-Code-Game-Studios`
+  - Integration path: `skills/frontend/web-game-studio/SKILL.md`, `skills/frontend/web-game-studio/references/game-production-and-qa.md`
+- **Three.js Game Skills (`majidmanzarpour/threejs-game-skills` — MIT change-scaled verification, deterministic Three.js VFX/audio & bot playtest patterns)**:
+  - Source URL: `https://github.com/majidmanzarpour/threejs-game-skills`
+  - Integration path: `skills/frontend/web-game-studio/SKILL.md`, `skills/frontend/web-game-studio/references/game-production-and-qa.md`
+- **Awesome GameDev Agent Skills (`gamedev-skills/awesome-gamedev-agent-skills` — Apache-2.0 12-engine game-dev skill routing matrix)**:
+  - Source URL: `https://github.com/gamedev-skills/awesome-gamedev-agent-skills`
+  - Integration path: `skills/frontend/web-game-studio/SKILL.md`, `skills/frontend/web-game-studio/references/game-production-and-qa.md`
+- **Godogen (`htdt/godogen` — MIT cross-engine selection pitfalls & headless capture/asset workflow)**:
+  - Source URL: `https://github.com/htdt/godogen`
+  - Integration path: `skills/frontend/web-game-studio/SKILL.md`, `skills/frontend/web-game-studio/references/game-production-and-qa.md`
 
 ---
 

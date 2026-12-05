@@ -267,7 +267,7 @@ flowchart LR
 
 ## 📚 External References & Integrated Sources
 
-During its evolutionary cycles, AgentLogic has integrated concepts and structures from **44** open-source references (**42** registered & CI-verified in [versions/AgentLogic_V6_9_3.md](./versions/AgentLogic_V6_9_3.md) Section 4 plus 2 foundational architectural inspirations):
+During its evolutionary cycles, AgentLogic has integrated concepts and structures from **52** open-source references (**50** registered & CI-verified in [versions/AgentLogic_V6_9_3.md](./versions/AgentLogic_V6_9_3.md) Section 4 plus 2 foundational architectural inspirations):
 
 | Project Source | GitHub Repository | Primary Concept Integrated |
 | :--- | :--- | :--- |
@@ -315,6 +315,14 @@ During its evolutionary cycles, AgentLogic has integrated concepts and structure
 | **Muse Video Skill** | [LuoJiangYong/muse-video-skill](https://github.com/LuoJiangYong/muse-video-skill) | Informs six-role virtual film-crew Subagent squad, asset-ID reference chain, `visual_cause` art direction, and 6-part video prompt compilation (`MIT`) |
 | **ManjuForge** | [mengxiujie/ManjuForge](https://github.com/mengxiujie/ManjuForge) | Informs serialized comic-drama memory split (identity invariants vs state variables) and Foreshadow Engine tracking (`MIT-0`) |
 | **Hand-Drawn Video Prompts** | [kaomei/hand-drawn-video-prompts](https://github.com/kaomei/hand-drawn-video-prompts) | Informs 9:16 vertical hand-drawn/chibi storyboard framing and mobile safe-zone scripting (`MIT`) |
+| **Google Gemini Frontend Design** | [google-gemini/demolab](https://github.com/google-gemini/demolab) | Informs `gemini-frontend-design` opening format fit, 3-size body discipline, zero decorative UI clutter, and full-page visual critique (`Apache-2.0`) |
+| **Google Labs `DESIGN.md`** | [google-labs-code/design.md](https://github.com/google-labs-code/design.md) | Defines the open Markdown + YAML design token specification for persistent UI systems (`Apache-2.0`) |
+| **Google Labs Stitch Skills** | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Informs `extract-design-md` (source & live-URL computed-style extraction with prompt-injection guard) and `enhance-prompt` `DESIGN.md` token injection (`Apache-2.0`) |
+| **Chrome DevTools MCP (`a11y-debugging`)** | [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Informs the 8-step browser accessibility audit (filtered Lighthouse, Accessibility Tree, `Tab`/focus traps, and `48x48px` tap targets) (`Apache-2.0`) |
+| **Claude Code Game Studios** | [Donchitos/Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) | Informs one-page `game-brief.md` convergence, no-emoji visual floor, and honest brief-graded handover cards (`MIT`) |
+| **Three.js Game Skills** | [majidmanzarpour/threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills) | Informs change-scaled game QA, deterministic Three.js VFX/audio, and bot playtest patterns (`MIT`) |
+| **Awesome GameDev Agent Skills** | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | Informs the 12-engine game-dev & external MCP routing table (`Apache-2.0`) |
+| **Godogen** | [htdt/godogen](https://github.com/htdt/godogen) | Informs cross-engine selection pitfalls and headless capture/asset workflows (`MIT`) |
 
 ---
 

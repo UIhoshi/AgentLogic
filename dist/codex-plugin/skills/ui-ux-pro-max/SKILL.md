@@ -5,19 +5,22 @@ description: Pure UI/UX design-system intelligence, industry palette & typograph
 
 # UI/UX Pro Max Design System Architect (`ui-ux-pro-max`)
 
-This skill synthesizes the pure design intelligence of `nextlevelbuilder/ui-ux-pro-max-skill` (v2.5+: 192 industry reasoning rules, 80 searchable UI styles [51 active, 29 supplemental], 192 color palettes, 74 font pairings, 119 UX guidelines, RTL compatibility, and Resilient Text & Compact UI rules) with AgentLogic's `taste-skill` 2.5.1 (Module 39). **It focuses strictly on UI/UX design reasoning and visual specification—NOT writing frontend code—and MUST be combined with text-to-image mockup generation before any UI code is written.**
+This skill synthesizes the pure design intelligence of `nextlevelbuilder/ui-ux-pro-max-skill` (v2.5+: 192 industry reasoning rules, 80 searchable UI styles [51 active, 29 supplemental], 192 color palettes, 74 font pairings, 119 UX guidelines, RTL compatibility, and Resilient Text & Compact UI rules), Google's open `DESIGN.md` specification + `extract-design-md` / `enhance-prompt` (`google-labs-code/design.md`, `google-labs-code/stitch-skills`), and `gemini-frontend-design` anti-AI-slop craft (`google-gemini/demolab`) alongside AgentLogic's `taste-skill` 2.5.1 (Module 39). **It focuses strictly on UI/UX design reasoning and visual specification—NOT writing frontend code—and MUST be combined with text-to-image mockup generation before any UI code is written.**
+
+> For the full `DESIGN.md` YAML/Markdown schema, source/URL reverse extraction (with prompt-injection defense), and anti-AI-slop pre-delivery checklist, read [references/design-md-and-anti-slop.md](references/design-md-and-anti-slop.md).
 
 ## 1. Mandatory Activation & Hard Block Rule
 
 Whenever the user requests a new website/app/page/component or a substantial UI redesign:
 1. **Never jump to HTML/CSS/React/Vue code.**
 2. **Never send a vague, generic 1-sentence prompt to the image generator.**
-3. You MUST run this `ui-ux-pro-max` design reasoning pass immediately after requirements clarification (`product-requirements-grilling`) to produce a **Structured Visual Design Specification**, persist it using the **Master + Overrides Pattern** (`design-system/<project>/MASTER.md` + optional `design-system/<project>/pages/<page>.md`), and feed that exact specification into the text-to-image mockup generator (`image-generator` / `nano-banana-pro` / `multimodal-media-director`).
+3. **Check for an existing `DESIGN.md` first** (or extract one from existing source code / a permitted live URL per [references/design-md-and-anti-slop.md](references/design-md-and-anti-slop.md) when redesigning or matching an established brand).
+4. You MUST run this `ui-ux-pro-max` design reasoning pass immediately after requirements clarification (`product-requirements-grilling`) to produce a **Structured Visual Design Specification**, persist it in project-root `DESIGN.md` (with `design-system/<project>/MASTER.md` + optional `pages/<page>.md` supported for multi-page overrides), and feed that exact specification into the text-to-image mockup generator (`image-generator` / `nano-banana-pro` / `multimodal-media-director`).
 
 ## 2. Step-by-Step Pure Design Reasoning Protocol
 
-### Step 1: Domain Business-Kind & Aesthetic Archetype Selection
-First classify the **Business Kind** (`software` / `gaming` / `tech` vs. `product` / `service` / `place` / `institutional`) and select the primary archetype across the 192 industry reasoning rules and 80 UI styles (never default to generic SaaS purple/blue gradient cards):
+### Step 1: Domain Business-Kind, Opening Format Fit & Aesthetic Archetype Selection
+First classify the **Business Kind** (`software` / `gaming` / `tech` vs. `product` / `service` / `place` / `institutional`) and **Opening Format Fit** (news, blogs, dashboards, analytics consoles, docs, directories, utility tools, and resumes MUST open directly into live content/workspace with zero `100vh` marketing hero; hero-led brand/product/portfolio/event pages MUST abandon the `50/50` split + bottom KPI strip template in favor of full-width centered, full-bleed `y = 0` behind a borderless header, layered occlusion, or poster choreography with `<= 25` words supporting copy). Then select the primary archetype across the 192 industry reasoning rules and 80 UI styles (never default to generic SaaS purple/blue gradient cards, default warm beige/terracotta, or dark slate neon-purple):
 - **Precision Swiss Editorial**: High-contrast serif/sans pairing, exposed 1px hairline grids (`#E5E5E0`), generous warm paper whitespace (`#FAF8F5`).
 - **Tactile Industrial / Linear Craft**: Deep obsidian surfaces (`#0B0C0E`), subtle 1px inner specular borders (`rgba(255,255,255,0.08)`), monospace telemetry accents, crisp micro-charts.
 - **Warm Organic / Hospitality Luxury**: Earthy muted clay/sage/sand HSL palettes, real editorial photography framing, asymmetric Bento rhythm, fluid kinetic typography.
@@ -32,24 +35,25 @@ Define exact HSL/Hex values before generating the mockup:
 - **Accent & Semantic Tokens (Primary Brand Action / Secondary Highlight / Border Hairline / Success-Warn-Danger)**
 - *Rule*: Avoid pure `#000000` on `#FFFFFF` harshness or muddy mid-gray text; enforce WCAG AA/AAA contrast ratios.
 
-### Step 3: Typography Pairing, Scale & Resilient Text Rules (74 Font Pairings)
+### Step 3: Typography Pairing, 3-Size Body Discipline & Resilient Text Rules (74 Font Pairings)
 Specify exact font roles, scale ratios, and resilient text behavior:
-- **Display / Headline Font**: Characterful serif, editorial display, or geometric sans with tight tracking (`-0.02em` to `-0.04em`) and progressive-enhancement `text-wrap: balance` (headings `<= 6` lines).
+- **Max 2 Font Families**: Pair at most 2 intentional families (or 1 versatile sans across weights). Use `font-variant-numeric: tabular-nums` on the body font for prices, counters, and tables instead of adding a 3rd monospace font unless building a code, documentation, or terminal tool.
+- **3-Size Body Lock & Consistent Scale**: Lock at most **3** distinct body font-size steps below the hero (`4` only for dense dashboards/tables; above-the-fold `<h1>` and navbar brand wordmark exempt), differentiating subheadings/labels via weight, family, and color; keep paragraphs and lists at the same body scale, prose `<= 65ch`, sentence-case UI labels, and **zero `< 13px` (`0.8125rem`) text above the fold**.
+- **Display / Headline Font**: Characterful serif, editorial display, or geometric/neo-grotesk sans with tight tracking (`-0.02em` to `-0.04em`), benefit-led phrasing (no `<br><em>` italic splits), and progressive-enhancement `text-wrap: balance` (headings `<= 6` lines).
 - **UI Body Font**: High-legibility neutral sans (`15px–16px`, line-height `1.55–1.65`) with `text-wrap: pretty` and `overflow-wrap: break-word` for user-generated or dynamic strings.
-- **Data / Metric / Code Font**: Monospace or `tabular-nums` for prices, timestamps, counters, and tables.
 - **RTL & BiDi Readiness**: When targeting multilingual or Arabic/Hebrew/Persian audiences, evaluate style RTL compatibility (`full`, `partial`, or `caveats`) and enforce logical CSS properties (`margin-inline`, `padding-inline`, `inset-inline`).
 
-### Step 4: Spatial Grid, One-Section-Per-Screen Rhythm & Compact UI Rules
-Define the spatial layout architecture:
-- **Viewport & Grid**: e.g., 12-column asymmetric editorial grid, 3-zone workspace (collapsible rail + primary stage + inspector), or asymmetric Bento grid (`2fr 1fr` / `1fr 1fr 1.5fr`), enforcing equal container edges and **one coherent section per viewport height** on narrative/landing pages.
-- **Whitespace & Breathing Room**: Minimum 25%–35% open canvas ratio; explicit padding hierarchy (`24px` / `32px` / `48px` / `64px`).
-- **Compact UI & Overflow Discipline**: Cap visible tags/chips/badges in cards (`+n` disclosure for overflow), ensure `>= 44x44px` interactive tap targets on mobile (`320px` and `390px` viewports), and prevent rapid-interaction state corruption during async transitions.
-- **Master + Overrides Persistence**: Record global tokens in `design-system/<project>/MASTER.md` (or `.specify/<task>/design-spec.md`) and page-specific deviations in `design-system/<project>/pages/<page>.md`.
+### Step 4: Spatial Grid, Zero-Clutter Craft & `DESIGN.md` Persistence
+Define the spatial layout architecture and anti-slop guardrails:
+- **Viewport & Grid**: e.g., 12-column asymmetric editorial grid, 3-zone workspace (collapsible rail + primary stage + inspector), or asymmetric Bento grid (`2fr 1fr` / `1fr 1fr 1.5fr`), enforcing equal container edges, single-line compact desktop navigation with clean scrolled header separation, and sustained visual pacing all the way to the footer.
+- **Zero Decorative UI Clutter**: Start sections directly with `<h1>`/`<h2>` (zero `.eyebrow`/`.kicker` labels); omit decorative non-interactive chips/badges/category tags of any shape, `01`/`02`/Roman heading prefixes, fake `"LIVE"`/`"SCROLL"` cues, nested card-in-card cages, and button walls (max 1 primary CTA per content section; use segmented toggles/tabs/radios/switches/`<select>` for options). Use explicit CSS transition properties (`140ms–240ms` ease-out, never `transition: all`) and honor `prefers-reduced-motion`.
+- **Whitespace & Compact UI**: Minimum 25%–35% open canvas ratio; explicit padding hierarchy (`24px` / `32px` / `48px` / `64px`); `>= 44x44px` (`48x48px` preferred) mobile tap targets at `320px` and `390px` viewports.
+- **`DESIGN.md` & Master + Overrides Persistence**: Record canonical Markdown rationale + YAML design tokens in project-root `DESIGN.md` (see [references/design-md-and-anti-slop.md](references/design-md-and-anti-slop.md)) and optional multi-page overrides in `design-system/<project>/pages/<page>.md`.
 
 ### Step 5: Mandatory Synthesis into Text-to-Image Mockup Prompt
-Compile Steps 1–4 into a **Master Visual Mockup Prompt** and immediately invoke the image generation capability (`image-generator` subagent, `imagegen`, or `nano-banana-pro`):
-- Include: **Device frame & aspect ratio (16:9 desktop or 9:16 mobile) + Business kind & aesthetic archetype + Exact Hex/HSL color palette + Typography hierarchy + Section-by-section spatial layout + Lighting/texture details + Explicit negative constraints (no generic AI robot icons, no gibberish text, no neon purple/cyan slop, no 3-equal-card SaaS clichés)**.
+Compile Steps 1–4 (and the active `DESIGN.md`, injected as a structured `DESIGN SYSTEM (REQUIRED)` block with `Descriptive Name (#hex) for role` entries) into a **Master Visual Mockup Prompt** and immediately invoke the image generation capability (`image-generator` subagent, `imagegen`, or `nano-banana-pro`):
+- Include: **Device frame & aspect ratio (16:9 desktop or 9:16 mobile) + Business kind & aesthetic archetype + Exact Hex/HSL color palette + Typography hierarchy + Section-by-section spatial layout + Lighting/texture details + Explicit negative constraints (no generic AI robot icons, no gibberish text, no neon purple/cyan slop, no 3-equal-card SaaS clichés, no eyebrow/badge clutter)**.
 - Save the generated mockup image to `.specify/mockups/` (or artifact directory), present both the **Design Specification** and the **Visual Mockup Image** to the user, and wait for approval before writing any UI code.
 
-### Step 6: Post-Implementation Side-by-Side Design QA Closure
-After the approved design is implemented in code, perform a **side-by-side Design QA comparison** (inspecting the approved mockup/design target alongside the rendered implementation screenshot at matching desktop & mobile viewports). Classify any visible deviations as `P0`/`P1`/`P2`; keep the handoff blocked until actionable discrepancies are fixed and re-verified on fresh captures.
+### Step 6: Post-Implementation Full-Page & Side-by-Side Design QA Closure
+After the approved design is implemented in code, perform a **side-by-side Design QA comparison** across **desktop opening viewport, scrolled below-the-fold sections through the footer, AND `390x844` mobile views** (inspecting the approved mockup/design target alongside the rendered implementation screenshots). Audit against the anti-slop checklist in [references/design-md-and-anti-slop.md](references/design-md-and-anti-slop.md), classify any visible deviations as `P0`/`P1`/`P2`, and keep handoff blocked until actionable discrepancies are fixed and re-verified on fresh captures.
