@@ -44,6 +44,7 @@ if (-not (Test-Path $configPath)) {
 }
 
 $config = Get-Content -Raw -Encoding UTF8 -Path $configPath
+if ($null -eq $config) { $config = "" }
 $tomlPathValue = $targetPath.Replace('\', '/').Replace('"', '\"')
 $line = "model_instructions_file = `"$tomlPathValue`""
 

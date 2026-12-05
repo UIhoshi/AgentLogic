@@ -46,9 +46,9 @@ jobs:
       - name: Smoke-test PowerShell installer (antigravity, claude, codex)
         shell: pwsh
         run: |
-          $psHome = [IO.Path]::Combine($env:RUNNER_TEMP, 'agentlogic-ps-smoke-home')
+          $psSmokeHome = [IO.Path]::Combine($env:RUNNER_TEMP, 'agentlogic-ps-smoke-home')
           foreach ($h in @('antigravity', 'claude', 'codex')) {
-            ./install.ps1 -TargetHost $h -UserHome $psHome
+            ./install.ps1 -TargetHost $h -UserHome $psSmokeHome
           }
 
       - name: Smoke-test install.sh on Ubuntu
