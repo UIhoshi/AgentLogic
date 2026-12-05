@@ -17,7 +17,7 @@ Do not continue deeper reading, modify files, delete files, perform write action
 or begin implementation before the logic-entry loop above has been completed.
 -->
 
-> `README.md` is the canonical English repository README and entry documentation. This file is retained as a legacy/reference document and is not part of the formal logic-entry chain.
+> 本文件为中文参考文档（非正式逻辑入口链）；规范英文主文档与入口请见 [README.md](./README.md) · [更新日志](./CHANGELOG.md) · [快速入门](./00_START_HERE.md) · [安全策略](./SECURITY.md)。
 
 
 # 🌌 AgentLogic: 智能体级本地自进化规则引擎 (V6.9.3)

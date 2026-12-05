@@ -121,7 +121,7 @@ freshness check and read the tracked project `AGENTS.md`, `PROJECT_MAP.md`, `COD
 - `modification_history` is an optional cross-project archive, not a blocking prerequisite for
   ordinary project coding or publishing.
 
-## Mandatory Logic Version Update & Pitfall Checklist (逻辑版本升级必查红线)
+## Mandatory Logic Version Update & Pitfall Checklist
 
 Whenever promoting a new AgentLogic version or modifying core rules, modules, or skills, you **MUST** verify all of the following before claiming completion (see `.learnings/ERRORS.md` for full root-cause history):
 
