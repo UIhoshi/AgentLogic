@@ -40,7 +40,9 @@ On Turn 1 of any new project/task (unless it is an active continuation of an ong
    - For **single-domain / simple tasks**: recommend **Lead Role only** (do not bloat with unnecessary subagents).
    - For **cross-domain / multi-module complex tasks**: append a 1-line **Recommended Supporting Subagent Squad** (e.g., `Lead [1] + Subagents: [2] UI/Frontend, [8] AppSec Review, [independent-verifier] QA Referee`) so the user confirms both in one reply.
 3. **Display the Compact Selection Menu (`[1]`–`[11]`)** so the user can approve the recommendation (e.g., "按推荐来" / "1") or override with another role number or combination.
-4. **Persist the Active Role Contract**: Once confirmed, record the selected Lead Role ID, optional Supporting Squad, and linked skill pipeline in `.specify/<task>/role-profile.json` (or active session state) through completion.
+4. **Persist & Inherit the Active Role Contract in `PROJECT_MAP.md`**:
+   - Once confirmed, record the selected `Active Lead Role`, `Upcoming / Supporting Roles`, active Work Tree branch, linked skill pipeline, and any next-session reminders in `.specify/<task>/role-profile.json` **and** update `PROJECT_MAP.md` (`Work Tree` + `Pre-Work Reminders & Role / Change Ledger`).
+   - On subsequent sessions in an existing repository, read `PROJECT_MAP.md` first (Work Tree, Cross-Branch Intersections, Pre-Work Reminders, Role/Change Ledger, and Quick-Recall Tool Index) to inherit prior role context and reminders before scanning other files, switching Lead Roles explicitly only when entering a branch with a different domain.
 
 ---
 

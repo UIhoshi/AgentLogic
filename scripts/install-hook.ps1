@@ -99,7 +99,8 @@ $hookTemplate = @'
   14. **Manga/Webtoon Scripts, Short-Video/Micro-Drama Scripts, & Screenplays** -> [screenplay-manga-director](file:///__SKILLS_ROOT_URI__/screenplay-manga-director/SKILL.md) (panel breakdown, 0-3s hook multi-track table, `INT./EXT.` format, `.story-bible/` & media handoff).
 
 ## Gate 4: Project-Native Knowledge Sync & Verification Matrix
-- Before business-project implementation, run `git fetch --prune` (when available) and read the project's tracked `AGENTS.md`, `PROJECT_MAP.md`, `CODE_MAP.md`, and `.learnings/ERRORS.md`. Update `PROJECT_MAP.md`, `CODE_MAP.md`, and `.learnings/ERRORS.md` in the same commit as structural, key-flow, or error-lesson changes.
+- Before business-project implementation, run `git fetch --prune` (when available) and read the project's tracked `AGENTS.md`, `PROJECT_MAP.md` (Work Tree, active/upcoming roles, Cross-Branch Intersections, Pre-Work Reminders & Role/Change Ledger, Quick-Recall Tool Index), `CODE_MAP.md`, and `.learnings/ERRORS.md`.
+- **Partition-First Inherited Onboarding**: Never blindly read an entire unfamiliar codebase upfront; map top-level branches (`unexplored | mapped | deep-read`), deep-read only the active branch, consolidate partition notes before optimizing, and update `PROJECT_MAP.md` (rolling ledger + tool index), `CODE_MAP.md`, and `.learnings/ERRORS.md` in the same commit as structural, key-flow, role/tool, or error-lesson changes.
 - After UI implementation, always verify visual rendering, container/layout boundaries, and overflow using browser/screenshot evidence before claiming completion.
 <!-- END AGENTLOGIC HOOK -->
 '@

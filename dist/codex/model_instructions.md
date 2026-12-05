@@ -3247,11 +3247,26 @@ fast-forward update is intended.
 When offline, state that remote freshness is unverified and continue only from the current
 working tree and tracked records.
 
+## 2.1 Partition-First Inherited Project Protocol (No Blind Full-Repo Reads)
+
+When onboarding or inheriting an unfamiliar or multi-module project, do not read the entire codebase upfront:
+
+1. **Partition Before Deep-Read (`unexplored | mapped | deep-read`)**:
+   - Inspect only the top-level directory tree, entrypoints, manifests, and existing `PROJECT_MAP.md` / `CODE_MAP.md`.
+   - Record each module/domain as a branch in `## 1. Work Tree, Role Branches & Partition Status`, marking its assigned Role, `Read State` (`unexplored` by default), and concise entry notes.
+2. **Scoped Deep-Read & Partition Notes**:
+   - Switch into the single branch needed for the current task, advance its `Read State` from `unexplored` -> `mapped` -> `deep-read`, and capture cross-branch contracts in `## 2. Cross-Branch Intersections` so callers/consumers remain clear without re-reading sibling partitions.
+3. **Consolidate Map Before Deciding Optimizations**:
+   - Organize partition notes, intersection contracts, and role assignments before choosing refactoring or implementation steps.
+4. **Maintain Rolling Ledger & Quick-Recall Tool Index**:
+   - Before acting, check `## 3. Pre-Work Reminders & Role / Change Ledger` (past roles, touched files/tools, and upcoming reminders) and `## 4. Quick-Recall Tool Index` (previously discovered tools/skills/commands) to avoid redundant re-discovery; keep the change ledger concise (latest 5–10 entries).
+
 ## 3. Update contract
 
 - A structural change (new/moved entrypoint, module boundary, flow, permission boundary,
-  dependency boundary, or validation command) must update `PROJECT_MAP.md` in the same
-  project commit.
+  dependency boundary, validation command, `Work Tree` read-state/branch update,
+  `Cross-Branch Intersections`, `Pre-Work Reminders & Role / Change Ledger`, or
+  `Quick-Recall Tool Index` entry) must update `PROJECT_MAP.md` in the same project commit.
 - An affected key-flow, symbol-ownership, state/storage, interface/event, validation change, or durable skill adoption/replacement/upgrade/retirement
   must update `CODE_MAP.md` in the same project commit.
 - A material unexpected failure, user correction, or root-cause repair must update
@@ -3299,22 +3314,51 @@ when it is demonstrably reusable beyond one project.
 ```md
 # Project Map
 
-## L1 — Entry & Surface
+## 1. Work Tree, Role Branches & Partition Status
+> Inherited projects use partition-first onboarding: map top-level branches first, only deep-read the active branch (`unexplored | mapped | deep-read`), and consolidate notes before planning refactors.
+
+- **Root Mission**:
+- **Active Lead Role**: `[ ]` | **Upcoming / Supporting Roles**:
+- **Branch Tree**:
+  - `[branch-a] <Partition Name>` | Role: `[ ]` | Read State: `unexplored` | Notes: `<purpose / entry file>`
+  - `[branch-b] <Partition Name>` | Role: `[ ]` | Read State: `unexplored` | Notes: `<purpose / entry file>`
+
+## 2. Cross-Branch Intersections
+| From Branch | To Branch | Shared Surface (API / State / Schema / Asset) | Usage / Contract |
+| --- | --- | --- | --- |
+| `<branch-a>` | `<branch-b>` | `<file / contract>` | `<what it does & how to call>` |
+
+## 3. Pre-Work Reminders & Role / Change Ledger
+- **Next-Session Reminders**:
+  - [ ]
+- **Recent Changes (Keep latest 5–10 entries)**:
+  | Date / Commit | Role | Branch | Touched Files / Tools | Change & Reason |
+  | --- | --- | --- | --- | --- |
+  | `<YYYY-MM-DD>` | `[ ]` | `<branch>` | `<files / tools>` | `<summary>` |
+
+## 4. Quick-Recall Tool Index
+| Need / Scenario | Tool / Skill / Command | Access / Invocation | Gotcha / Verified Outcome |
+| --- | --- | --- | --- |
+| `<scenario>` | `<tool or skill>` | `<command / URL / doc>` | `<note>` |
+
+## 5. L1–L4 System Anchors
+
+### L1 — Entry & Surface
 - Entrypoints:
 - User/API/CLI surfaces:
 
-## L2 — Flow & Lifecycle
+### L2 — Flow & Lifecycle
 - Core flows:
 - State and task lifecycle:
 
-## L3 — Control & Verification
+### L3 — Control & Verification
 - Services, permissions, trust boundaries:
 - Validation commands:
 
-## L4 — Base & Dependencies
+### L4 — Base & Dependencies
 - Data stores, providers, foundational tools:
 
-## Unconfirmed Points
+### Unconfirmed Points
 - [ ]
 ```
 
