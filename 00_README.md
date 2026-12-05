@@ -27,7 +27,7 @@ or begin implementation before the logic-entry loop above has been completed.
 [![Version](https://img.shields.io/badge/Version-V6.9.3_Stable-emerald?style=flat-square)](./versions/AgentLogic_V6_9_3.md)
 [![CI](https://github.com/UIhoshi/AgentLogic/actions/workflows/validate-package.yml/badge.svg)](https://github.com/UIhoshi/AgentLogic/actions/workflows/validate-package.yml)
 
-AgentLogic 是一套专为本地 AI 编码宿主（**Antigravity / Gemini**、**Claude Code**、**OpenAI Codex / GPT**）设计的**分层自进化规则引擎**。它将多轮会话规范、**11 大正交主控角色与双轴 Subagent 协同小队门（Turn 1 Role Gate）**、**纯前端 UI/UX 设计与文生图强制联动门**、**Skill-First 条件反射自动触发协议与 17 大第一方专业领域技能**、安全沙箱审计及项目知识同步集成打包，作为 AI 智能体的“主运行心智”。
+AgentLogic 是一套专为本地 AI 编码宿主（**Antigravity / Gemini**、**Claude Code**、**OpenAI Codex / GPT**）设计的**分层自进化规则引擎**。它将多轮会话规范、**11 大正交主控角色与双轴 Subagent 协同小队门（Gate 1 · Turn 1 Role Gate）**、**纯前端 UI/UX 设计与文生图强制联动门（Gate 2）**、**Skill-First 条件反射自动触发协议与 17 大第一方专业领域技能（Gate 3）**、**树状分区接手与项目记忆门（Gate 4 · Tree-First `PROJECT_MAP.md`）**、安全沙箱审计及项目知识同步集成打包，作为 AI 智能体的“主运行心智”。
 
 > [!IMPORTANT]
 > **开发前置卡点**：本仓库是逻辑基础设施，而非普通的业务项目。
@@ -40,7 +40,7 @@ AgentLogic 是一套专为本地 AI 编码宿主（**Antigravity / Gemini**、**
 对于本地环境的诊断与跨宿主部署（支持 `antigravity`、`claude`、`codex`、`generic`），请执行以下指令：
 
 > [!NOTE]
-> **轻量非破坏式宿主钩子（~11 KB）**：安装器会先对既有用户规则做 `.agentlogic-backup/` 快照备份，再写入带边界标记的 `~11 KB` 钩子（`<!-- BEGIN AGENTLOGIC HOOK --> ... <!-- END AGENTLOGIC HOOK -->`）指向本地参考 Bundle（不向全局 Prompt 灌入 700+ KB 内容，严格遵守 Antigravity 24 KB 单文件上限），并在 Antigravity 全局配置（`~/.gemini/config/hooks.json`）仅注册只读提醒型的 `SessionStart` 钩子（`agentlogic-startup`），仅用于开局提醒 Gate 1，不拦截工具也不劫持无关项目。
+> **轻量非破坏式宿主钩子（~12 KB）**：安装器会先对既有用户规则做 `.agentlogic-backup/` 快照备份，再写入带边界标记的 `~12 KB` 钩子（`<!-- BEGIN AGENTLOGIC HOOK --> ... <!-- END AGENTLOGIC HOOK -->`）指向本地参考 Bundle（不向全局 Prompt 灌入 700+ KB 内容，严格遵守 Antigravity 24 KB 单文件上限），并在 Antigravity 全局配置（`~/.gemini/config/hooks.json`）仅注册只读提醒型的 `SessionStart` 钩子（`agentlogic-startup`），仅用于开局提醒 Gate 1，不拦截工具也不劫持无关项目。
 
 | 操作步骤 | 运行指令 (Windows PowerShell / `pwsh`) | 核心作用 |
 | :--- | :--- | :--- |
@@ -63,7 +63,7 @@ node ./scripts/install.js --host claude
 
 ## 🏛️ 架构矩阵与 V6.9.3 全自动触发流程图 (4-Layer Grid & Auto-Routing Flow)
 
-本仓库拒绝线性的规则堆砌，将所有模块按**四层抽象 + 三大强制阻断门**进行分级治理，实现“遇到对应任务即自动触发对应技能，零手动指定”：
+本仓库拒绝线性的规则堆砌，将所有模块按**四层抽象 + 四大强制阻断门**进行分级治理，实现“遇到对应任务即自动触发对应技能，零手动指定”：
 
 ```mermaid
 flowchart TD
@@ -113,14 +113,18 @@ flowchart TD
     class BrowserSkill,AppSecCI,Decompile,MediaDir,OfficePro,NovelArch,DiagramArch l4
 ```
 
+> [!TIP]
+> **Gate 4：树状工作分支、分区接手与高频工具快查（Tree-First `PROJECT_MAP.md`）**
+> 接手陌生或大型项目时严禁盲读全库：先梳理树状工作分支（`unexplored` -> `mapped` -> `deep-read`）、仅精读当前目标分支并整理笔记后再决策优化；同时维护**跨分支交叉契约表**、**下轮工作前提醒与滚动角色/变更台账**及**高频工具快查索引**，跨会话继承角色与项目记忆。详见 [46_V6_8_ProjectKnowledgeSync.md](./modules/46_V6_8_ProjectKnowledgeSync.md) 与 [templates/PROJECT_MAP.md](./templates/PROJECT_MAP.md)。
+
 ### 模块详细清单
 
 | 抽象层级 | 核心职责 | 包含的规则文件 / 目录 |
 | :--- | :--- | :--- |
-| **L1: Strategy & Entry**<br>(战略与入口层) | 确立 AI 起手式、开局上下文确认、开局角色自主推荐（`role-persona-router`）及项目知识同步。 | - [00_START_HERE.md](./00_START_HERE.md) (起手式)<br>- [MAIN.md](./MAIN.md) (宿主绑定入口)<br>- [AGENTS.md](./AGENTS.md) (智能体规范)<br>- [15_LogicEntryChecklist.md](./modules/15_LogicEntryChecklist.md) (自检清单)<br>- [54_V6_9_RoleAndMultimodalCreativeGovernance.md](./modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md) (V6.9 角色与多模态治理) |
+| **L1: Strategy & Entry**<br>(战略与入口层) | 确立 AI 起手式、开局上下文确认、开局角色自主推荐（`role-persona-router`）及项目知识同步。 | - [00_START_HERE.md](./00_START_HERE.md) (起手式)<br>- [MAIN.md](./MAIN.md) (宿主绑定入口)<br>- [AGENTS.md](./AGENTS.md) (智能体规范)<br>- [15_LogicEntryChecklist.md](./modules/15_LogicEntryChecklist.md) (自检清单)<br>- [46_V6_8_ProjectKnowledgeSync.md](./modules/46_V6_8_ProjectKnowledgeSync.md) (树状分支与分区接手同步)<br>- [templates/PROJECT_MAP.md](./templates/PROJECT_MAP.md) (5 段式项目地图模板)<br>- [54_V6_9_RoleAndMultimodalCreativeGovernance.md](./modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md) (V6.9 角色与多模态治理) |
 | **L2: Session & Loop**<br>(会话与循环层) | 规范多轮对话中的单问题需求澄清、SDD 六阶段规格驱动及 26 条自动任务路由。 | - [03_AgenticLoop.md](./modules/03_AgenticLoop.md) (执行循环)<br>- [38_SpecDrivenDevelopment.md](./modules/38_V6_6_SpecDrivenDevelopment.md) (SDD 规格驱动六阶段)<br>- [48_V6_8_SkillAndToolRouting.md](./modules/48_V6_8_SkillAndToolRouting.md) (技能与工具自动路由)<br>- [53_V6_8_ProgrammingLevelSkillEnforcement.md](./modules/53_V6_8_ProgrammingLevelSkillEnforcement.md) (编程级技能强制状态机) |
 | **L3: Control & Auditing**<br>(执行与控制层) | 执行纯 UI 设计规范 + 文生图前置确认、并排 Design QA、代码精简（`code-simplifier`）、Token 评估及验证矩阵。 | - [29_MandatoryVerificationMatrix.md](./modules/29_MandatoryVerificationMatrix.md) (强验证矩阵)<br>- [39_TasteFrontendDesign.md](./modules/39_V6_6_TasteFrontendDesign.md) (视觉品味与并排 Design QA)<br>- [30_ToolQuestionBoundaryMatrix.md](./modules/30_ToolQuestionBoundaryMatrix.md) (提问凭证边界)<br>- [31_ToolMisuseAndAntiPatternMatrix.md](./modules/31_ToolMisuseAndAntiPatternMatrix.md) (反模式纠偏) |
-| **L4: Drivers & Skills**<br>(基底与驱动层) | 自动同步部署到三大宿主的 **17 大第一方自动触发技能** 与 **164 个注册可移植技能**（含 11 角色契约与 Codex 原生插件包）。 | - `skills/` (17 大第一方自动触发技能 + 164 个可移植技能)<br>  * [role-persona-router](./skills/productivity/role-persona-router/) (开局 11 角色推荐与双轴 Subagent 小队)<br>  * [product-requirements-grilling](./skills/productivity/product-requirements-grilling/) (单问题交互式需求追问)<br>  * [ui-ux-pro-max](./skills/design/ui-ux-pro-max/) (纯前端 UI/UX 设计规范 + 文生图联动)<br>  * [modern-web-guidance](./skills/frontend/modern-web-guidance/) (现代 Web 平台 API、Baseline 兼容与 `legacy-scan`)<br>  * [chrome-extensions](./skills/frontend/chrome-extensions/) (Manifest V3 浏览器扩展与商店合规)<br>  * [web-data-visualization](./skills/frontend/web-data-visualization/) (Web 数据可视化、看板、地图与双端视图)<br>  * [web-game-studio](./skills/frontend/web-game-studio/) (2D Phaser / 3D Three.js 浏览器游戏工程与试玩)<br>  * [multimodal-media-director](./skills/creative/multimodal-media-director/) (文生图 / 视频分镜 / Remotion & HyperFrames / 音乐编曲)<br>  * [office-pro-suite](./skills/productivity/office-pro-suite/) (Word / Excel+三表勾稽 / PPT / PDF 渲染校验)<br>  * [novel-story-architect](./skills/creative/novel-story-architect/) (`.story-bible/` 设定集防吃书与去 AI 味长篇小说引擎)<br>  * [screenplay-manga-director](./skills/creative/screenplay-manga-director/) (漫剧本分格 / 短视频 0-3s 钩子台本 / 影视剧本导演)<br>  * [diagram-flowchart-architect](./skills/engineering/diagram-flowchart-architect/) (`.drawio` / `.excalidraw` / 主题 `Mermaid` 架构流程图)<br>  * [appsec-review](./skills/engineering/appsec-review/) (Diff 可达性安全审查、三态裁决与 STRIDE 威胁建模)<br>  * [gh-pr-ci-triage](./skills/engineering/gh-pr-ci-triage/) (GitHub Actions CI 日志排查与 PR 评论闭环)<br>  * [skill-evaluator](./skills/engineering/skill-evaluator/) (`SKILL.md` 质量、触发精度与 Token 预算评估)<br>  * [code-simplifier](./skills/engineering/code-simplifier/) (实现后自动代码精炼与 AST 改写)<br>  * [decompile-reconstruction](./skills/engineering/decompile-reconstruction/) (二进制/字节码/混淆包自动反编译与洁净室源码还原) |
+| **L4: Drivers & Skills**<br>(基底与驱动层) | 自动同步部署到三大宿主的 **17 大第一方自动触发技能** 与 **164 个注册可移植技能**（含 11 角色契约与 Codex 原生插件包）。 | - `skills/` (17 大第一方自动触发技能 + 164 个可移植技能)<br>  * [role-persona-router](./skills/productivity/role-persona-router/) (开局 11 角色推荐、双轴 Subagent 小队与 `PROJECT_MAP.md` 角色继承)<br>  * [product-requirements-grilling](./skills/productivity/product-requirements-grilling/) (单问题交互式需求追问)<br>  * [ui-ux-pro-max](./skills/design/ui-ux-pro-max/) (纯前端 `DESIGN.md` / 反 slop UI/UX 设计规范 + 文生图联动)<br>  * [modern-web-guidance](./skills/frontend/modern-web-guidance/) (现代 Web 平台 API、Baseline 兼容、`a11y-debugging` 与 `legacy-scan`)<br>  * [chrome-extensions](./skills/frontend/chrome-extensions/) (Manifest V3 浏览器扩展与商店合规)<br>  * [web-data-visualization](./skills/frontend/web-data-visualization/) (Web 数据可视化、看板、地图与双端视图)<br>  * [web-game-studio](./skills/frontend/web-game-studio/) (2D Phaser / 3D Three.js 浏览器游戏工程与诚实分级试玩交接)<br>  * [multimodal-media-director](./skills/creative/multimodal-media-director/) (文生图 / 视频分镜 / Remotion & HyperFrames / 音乐编曲)<br>  * [office-pro-suite](./skills/productivity/office-pro-suite/) (Word / Excel+三表勾稽 / PPT / PDF 渲染校验)<br>  * [novel-story-architect](./skills/creative/novel-story-architect/) (`.story-bible/` 设定集防吃书与去 AI 味长篇小说引擎)<br>  * [screenplay-manga-director](./skills/creative/screenplay-manga-director/) (漫剧本分格 / 短视频 0-3s 钩子台本 / 影视剧本导演)<br>  * [diagram-flowchart-architect](./skills/engineering/diagram-flowchart-architect/) (`.drawio` / `.excalidraw` / 主题 `Mermaid` 架构流程图)<br>  * [appsec-review](./skills/engineering/appsec-review/) (Diff 可达性安全审查、三态裁决与 STRIDE 威胁建模)<br>  * [gh-pr-ci-triage](./skills/engineering/gh-pr-ci-triage/) (GitHub Actions CI 日志排查与 PR 评论闭环)<br>  * [skill-evaluator](./skills/engineering/skill-evaluator/) (`SKILL.md` 质量、触发精度与 Token 预算评估)<br>  * [code-simplifier](./skills/engineering/code-simplifier/) (实现后自动代码精炼与 AST 改写)<br>  * [decompile-reconstruction](./skills/engineering/decompile-reconstruction/) (二进制/字节码/混淆包自动反编译与洁净室源码还原) |
 
 ---
 
