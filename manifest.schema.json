@@ -34,7 +34,7 @@
     },
     "entry": {
       "type": "string",
-      "pattern": "^[^\\\\]+\\.md$"
+      "pattern": "^([^\\\\]+\\.md|kernel/[^\\\\]+\\.cmap)$"
     },
     "current_version": {
       "type": "string",
@@ -42,7 +42,7 @@
     },
     "main_logic_file": {
       "type": "string",
-      "pattern": "^versions/AgentLogic_[^\\\\]+\\.md$"
+      "pattern": "^(versions/AgentLogic_[^\\\\]+\\.md|kernel/00_version_[^\\\\]+\\.cmap)$"
     },
     "default_profile": {
       "type": "string",
@@ -159,15 +159,15 @@
         },
         "stable_entry": {
           "type": "string",
-          "pattern": "^[^\\\\]+\\.md$"
+          "pattern": "^([^\\\\]+\\.md|kernel/[^\\\\]+\\.cmap)$"
         },
         "agent_guide": {
           "type": "string",
-          "pattern": "^[^\\\\]+\\.md$"
+          "pattern": "^([^\\\\]+\\.md|kernel/[^\\\\]+\\.cmap)$"
         },
         "human_guide": {
           "type": "string",
-          "pattern": "^[^\\\\]+\\.md$"
+          "pattern": "^([^\\\\]+\\.md|kernel/[^\\\\]+\\.cmap)$"
         },
         "doctor": {
           "type": "object",

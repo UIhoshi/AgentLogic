@@ -12,7 +12,7 @@ $routingPath = [IO.Path]::Combine($RepoRoot, 'contracts', 'skill-routing.json')
 $registryPath = [IO.Path]::Combine($RepoRoot, 'contracts', 'skill-registry.json')
 $enforcementPath = [IO.Path]::Combine($RepoRoot, 'contracts', 'skill-enforcement.json')
 $workflowGraphPath = [IO.Path]::Combine($RepoRoot, 'contracts', 'skill-workflow-graph.json')
-$modulePath = [IO.Path]::Combine($RepoRoot, 'modules', '49_V6_8_AutonomousSkillEnforcement.md')
+$modulePath = [IO.Path]::Combine($RepoRoot, 'kernel', '04_skills_and_roles.cmap')
 $hostCapabilitiesPath = [IO.Path]::Combine($RepoRoot, 'contracts', 'host-skill-capabilities.json')
 foreach ($path in @($routingPath,$registryPath,$enforcementPath,$workflowGraphPath,$modulePath,$hostCapabilitiesPath)) { if (-not (Test-Path $path)) { throw "Missing autonomous enforcement asset: $path" } }
 try { $routing = Get-Content -Raw -Encoding UTF8 $routingPath | ConvertFrom-Json } catch { throw "Invalid skill routing JSON: $($_.Exception.Message)" }

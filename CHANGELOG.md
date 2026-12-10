@@ -1,5 +1,14 @@
 # Changelog
 
+## V7.1.0 — 2026-12-11
+
+### Changed
+- **Full Machine-Native De-Markdownization (`kernel/*.cmap` + `.cmap/`, Zero Logic Loss)**:
+  - Replaced all 56 redundant `modules/*.md` prose files (379 KB) and 11 redundant process/template `.md` files (`PROJECT_MAP.md`, `CODE_MAP.md`, `00_START_HERE.md`, `MAIN.md`, `AGENT_INSTALL.md`, `INSTALL.md`, `00_README.md`, `docs/software-candidates.md`, `templates/{PROJECT_MAP,CODE_MAP,ERRORS}.md`) with 8 lossless `@cmap/1` rule kernel files under `kernel/` covering 100% of `M01`–`M55` and all 55 external reference registrations.
+  - Slimmed `AGENTS.md` to a ~1.5 KB `@agentlogic/7.1` discovery shell and shrunk compiled `dist/{antigravity,claude,codex,generic}` bundles from ~358 KB to `< 130 KB` while preserving all 4 blocking gates, 12 Lead Roles, Dual-Axis Subagent Squads, 27 auto-routes, and 18 first-party / 165 registered skills.
+  - Replaced `dist/kernel/modules.cmap` with `dist/kernel/rules.cmap` (section-paged index over `kernel/*.cmap`), upgraded `scripts/cmap.js render-md --kernel` to compile a complete human Markdown documentation library (`PROJECT_MAP.md`, `CODE_MAP.md`, `ERRORS.md`, `ARCHITECTURE.md`, `RULES_REFERENCE.md`, `INSTALL_GUIDE.md`) unidirectionally on demand, and indexed AgentLogic itself under `.cmap/`.
+  - Updated `scripts/skill-enforcement.ps1` (`validate-project-usage` supporting `.cmap/root.cmap` alongside legacy `CODE_MAP.md`), `scripts/validate-skill-routing.ps1`, `scripts/validate-package.ps1`, `scripts/check-logic-entry.js`, `scripts/doctor.ps1`, `scripts/release-version.ps1` (skipping `skills/` to prevent Defender quarantine), `scripts/install-hook.ps1`, `scripts/install.js`, `scripts/deploy-skill-enforcement.ps1`, and `contracts/host-skill-capabilities.json`.
+
 ## V7.0.0 — 2026-12-11
 
 ### Added

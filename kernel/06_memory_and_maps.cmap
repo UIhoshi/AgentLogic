@@ -1,0 +1,34 @@
+@cmap/1 kind=rule-kernel shard=06_memory_and_maps op=>next,!inv
+@mod M07,M08,M11,M14,M26,M34,M40,M45,M46,M55
+
+## 1. Cross-Directory & 4-Layer System Architecture (M07,M08,M11,M26,M40)
+@layers
+  L1(Strategy/Entry): `AGENTS.md`, `README.md`, `kernel/01_entry_and_gates.cmap`, `kernel/00_version_v7_1_0.cmap`, `manifest.json`
+  L2(Loop/Lifecycle/Contracts): `kernel/02_loop_sdd_sra.cmap`, `kernel/04_skills_and_roles.cmap`, `kernel/05_frontend_visual_3d.cmap`, `kernel/06_memory_and_maps.cmap`, `dist/kernel/agentlogic.cmap`, `contracts/*.json`, `spec-kit/`, `.specify/`
+  L3(Control/Safety/Verify): `kernel/03_tools_safety_verify.cmap`, `kernel/07_publishing_and_release.cmap`, `scripts/{check-logic-entry.js,validate-package.ps1,maintainer-check.ps1,eval-skills.ps1,skill-enforcement.ps1,test-cmap.js,doctor.ps1}`
+  L4(Drivers/Engines/Outputs): `skills/`(18 first-party auto + 165 registered), `scripts/cmap.js`, `dist/`, `dist/kernel/{agentlogic,skills,rules}.cmap`, `dist/codex-plugin/`, `templates/frontend/`, `adapters/`
+
+## 2. Universal Machine-Native `@cmap/1` Kernel & 4-Tier Paging (M55 — Source: https://github.com/MiniMax-AI/MFlashKV)
+@cmap_protocol self-describing open text index readable directly by LLMs & parsed deterministically by zero-dep `scripts/cmap.js`:
+  - IDs: Base-36 (`ShardID:LocalID`, Skill `@S`, Cluster `@C`); single shard `00` when `<300` blocks, auto-sharded by domain dir when `>=300` blocks.
+  - Spans: decimal `line+len` (normalized `\n` LF; zero cross-OS CRLF `byteOffset` drift; direct `read_file` anchor).
+  - Chunking: target `500-1200 tok` (`bytes/3.8`), coalesce `<200 tok` up to `800 tok`, sub-page `>1600 tok` with `#hdr=` parent signature/breadcrumb stub.
+  - Flags: `E:exp,W:write,N:net,A:auth,T:test,H:hot,X:big,U:untested`; Skill lifecycle `M/C/U/A/D`.
+  - Edges & Anchors: `>` static call/import, `~>` contract/schema/doc link, `!>` overlay edge, `!` invariant, `@cap` implementation-agnostic capability anchor, `@fn` symmetry rule, `@pin` symbol-anchored constraint, `@O` orphan queue.
+@vm_tiers
+  L1(Working-Set Root <=600 tok): `.cmap/root.cmap` / slimmed host hook
+  L2(Cluster/Route Topology <=1500 tok): `dist/kernel/agentlogic.cmap` / `.cmap/shards/*.cmap`
+  L3(Sharded Page Table + Overlay + @cap): `.cmap/{shards/*.cmap,overlay.jsonl,caps.jsonl}` + git-ignored `.cmap/index.json`
+  L4(Paged I/O <=3000 tok/turn): `cmap.js route/locate/page/impact` (1-3 pages + `prefetch=1`) + unidirectional `cmap.js render-md`
+@lifecycle
+  tiny_skip: repos `<20` files AND (`<200` lines OR `<25` blocks) -> `tinySkip=true` (direct read allowed without index ceremony)
+  brownfield_cold: `cmap.js build` parses repo in 0 LLM tokens, marks `H` (`git log -n 100`), `X`, `U`; warm touched blocks lazily via `cmap.js pin`
+  incremental_reattach: cache `(mtime,size)` per file; Overlay re-attaches via 1:`relPath::sym`, 2:`structHash`, 3:explicit `@O` orphan queue (never silent drop)
+  rewrite_cap: `.cmap/caps.jsonl` (`legacy` -> `next` pointers) carries business invariants & verify specs cleanly across full rewrites
+
+## 3. Project-Native Knowledge Sync & Graphify Preview Gate (M14,M34,M45,M46)
+@sync_entry before business coding: 1=identify repo root+branch/worktree > 2=run `git fetch --prune` (when remote+net available) > 3=inspect `git status --short --branch` > 4=read `.cmap/root.cmap` (or tracked `AGENTS.md`, `PROJECT_MAP.md`, `CODE_MAP.md`, `.learnings/ERRORS.md` when present) > 5=compare against live source & `git diff`; offline => state remote freshness unverified
+@partition_first never blind-read unfamiliar multi-module repos upfront: map top-level branches/shards (`unexplored|mapped|deep-read`), deep-read active branch only, record cross-branch intersections, consolidate before optimizing
+@render_md_rule process Markdown (`PROJECT_MAP.md`, `CODE_MAP.md`, `ERRORS.md`, `ARCHITECTURE.md`, `RULES_REFERENCE.md`, `INSTALL_GUIDE.md`) is a read-only unidirectional projection generated on demand via `node scripts/cmap.js render-md` (`--kernel` for AgentLogic); projects that explicitly track legacy `PROJECT_MAP.md`/`CODE_MAP.md`/`.learnings/ERRORS.md` update or re-compile them in the same commit as structural/symbol/error changes
+@privacy_boundary NEVER write secrets, tokens, `.env`, machine absolute paths, private prompts, raw logs, or default `graphify-out/` into tracked files/bundles; `modification_history` is optional, never blocking
+@graphify Source: `https://github.com/Graphify-Labs/graphify`; opt-in discovery aid ONLY (`EXTRACTED`/`INFERRED`/`AMBIGUOUS` != proof); at Converge/Ship for multi-module/arch/release work ask once if user wants `graphify-out/` preview (never run on AgentLogic itself or trivial fixes; security-audit + explicit consent before install)

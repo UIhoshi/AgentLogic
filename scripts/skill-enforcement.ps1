@@ -188,7 +188,20 @@ if ($Mode -eq 'validate-project-usage') {
     foreach ($field in @($contract.project_skill_usage.required_fields)) { if ($null -eq $usage.$field) { throw "Project skill usage is missing '$field'." } }
     if ($usage.schema_version -ne 1) { throw "Unsupported project skill usage schema version: $($usage.schema_version)" }
     foreach ($skill in @($usage.skills)) { foreach ($field in @($contract.project_skill_usage.required_skill_fields)) { if ($null -eq $skill.$field -or [string]::IsNullOrWhiteSpace([string]$skill.$field)) { throw "Project skill usage record is missing '$field'." } } }
-    if (-not (Test-Path -LiteralPath $codeMapPath)) { throw "Missing project CODE_MAP.md: $codeMapPath" }
+    if (-not (Test-Path -LiteralPath $codeMapPath)) {
+        $rootCmapPath = [IO.Path]::Combine($ProjectRoot, '.cmap', 'root.cmap')
+        if (-not (Test-Path -LiteralPath $rootCmapPath)) { throw "Missing project CODE_MAP.md or .cmap/root.cmap: $codeMapPath" }
+        $rootCmap = Get-Content -Raw -Encoding UTF8 -LiteralPath $rootCmapPath
+        foreach ($skill in @($usage.skills)) {
+            $skillEsc = [regex]::Escape([string]$skill.skill_id)
+            $revEsc = [regex]::Escape([string]$usage.reviewed_commit)
+            if ($rootCmap -notmatch $skillEsc -or $rootCmap -notmatch $revEsc) {
+                throw ".cmap/root.cmap is missing a matching @skill-usage summary for '$($skill.skill_id)' at reviewed_commit '$($usage.reviewed_commit)'."
+            }
+        }
+        Write-Host "Project skill usage validation passed via .cmap/root.cmap: $ProjectRoot"
+        exit 0
+    }
     $codeMap = Get-Content -Raw -Encoding UTF8 -LiteralPath $codeMapPath
     if ($codeMap -notmatch '(?m)^## Skill Usage\s*$') { throw 'CODE_MAP.md is missing the required ## Skill Usage summary.' }
     $rows = @($codeMap -split '\r?\n' | Where-Object { $_ -match '^\|\s*[^|-].*\|\s*$' -and $_ -notmatch '^\|\s*Durable flow\s*\|' })

@@ -23,7 +23,7 @@ $payload = @(
     'contracts/role-personas.json',
     'dist/kernel/agentlogic.cmap',
     'dist/kernel/skills.cmap',
-    'dist/kernel/modules.cmap'
+    'dist/kernel/rules.cmap'
 )
 foreach ($relative in $payload) {
     $segments = $relative.Split('/')

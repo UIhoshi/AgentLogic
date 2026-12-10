@@ -25,11 +25,12 @@ const CODE_EXTS = new Set([
   '.py', '.go', '.rs', '.ps1', '.sh',
   '.java', '.cs', '.c', '.cpp', '.h', '.hpp',
 ]);
-const DOC_EXTS = new Set(['.md', '.mdx']);
+const DOC_EXTS = new Set(['.md', '.mdx', '.cmap']);
 const DATA_EXTS = new Set(['.json', '.yaml', '.yml', '.sql', '.toml']);
 const SKIP_DIRS = new Set([
   '.git', 'node_modules', 'dist', '.cmap', '.specify',
   '.agentlogic-backup', 'graphify-out', 'coverage', 'build', 'out', 'target',
+  'reference', 'scratch',
 ]);
 
 function normalizeLf(text) {
@@ -120,9 +121,15 @@ function walkRepoFiles(rootDir, scope = 'all') {
         if (scope === 'code' && kind !== 'code' && kind !== 'data') continue;
         if (scope === 'docs' && kind !== 'md') continue;
         const absPath = path.join(absDir, entry.name);
-        const stat = fs.statSync(absPath);
-        if (stat.size > 1024 * 1024) continue;
-        const buf = fs.readFileSync(absPath);
+        let stat;
+        let buf;
+        try {
+          stat = fs.statSync(absPath);
+          if (stat.size > 1024 * 1024) continue;
+          buf = fs.readFileSync(absPath);
+        } catch {
+          continue;
+        }
         if (isBinaryBuffer(buf)) continue;
         results.push({ relPath, absPath, kind, mtimeMs: Math.floor(stat.mtimeMs), size: stat.size, text: normalizeLf(buf.toString('utf8')) });
       }
@@ -662,6 +669,16 @@ function buildRepoIndex({ rootDir, outDir, scope = 'all', noGit = false }) {
   for (const o of orphans) {
     rootLines.push(`@O ${o.oldAnchor}|${sanitizeField(o.rule)}|cand=${o.cand || '-'}`);
   }
+  const skillUsagePath = path.join(absRoot, '.agentlogic', 'skill-usage.json');
+  if (fs.existsSync(skillUsagePath)) {
+    try {
+      const su = JSON.parse(readUtf8(skillUsagePath));
+      const skillIds = Array.isArray(su.skills) ? su.skills.map((s) => s.skill_id).filter(Boolean) : [];
+      rootLines.push(`@skill-usage source=.agentlogic/skill-usage.json|reviewed=${su.reviewed_commit || '-'}|active=${skillIds.length}|skills=${skillIds.join(',') || '-'}`);
+    } catch {
+      // Ignore malformed optional skill-usage.json
+    }
+  }
   writeUtf8(path.join(absOut, 'root.cmap'), `${rootLines.join('\n')}\n`);
 
   for (const [sid, list] of shardGroups.entries()) {
@@ -916,36 +933,36 @@ function compileAgentLogicKernel({ repoDir, outDir }) {
   const skillsText = `${skillPageLines.join('\n')}\n`;
   writeUtf8(path.join(absOut, 'skills.cmap'), skillsText);
 
-  // Compile modules.cmap (governance modules + active version file)
-  const modFiles = [];
-  const modsDir = path.join(absRepo, 'modules');
-  if (fs.existsSync(modsDir)) {
-    for (const f of fs.readdirSync(modsDir).sort()) {
-      if (f.endsWith('.md')) modFiles.push(`modules/${f}`);
+  // Compile rules.cmap (machine-native rule kernels under kernel/*.cmap)
+  const ruleFiles = [];
+  const kernelSrcDir = path.join(absRepo, 'kernel');
+  if (fs.existsSync(kernelSrcDir)) {
+    for (const f of fs.readdirSync(kernelSrcDir).sort()) {
+      if (f.endsWith('.cmap')) ruleFiles.push(`kernel/${f}`);
     }
   }
-  if (fs.existsSync(path.join(absRepo, manifest.main_logic_file))) {
-    modFiles.unshift(manifest.main_logic_file);
+  if (manifest.main_logic_file && !ruleFiles.includes(manifest.main_logic_file) && fs.existsSync(path.join(absRepo, manifest.main_logic_file))) {
+    ruleFiles.unshift(manifest.main_logic_file);
   }
-  const modLines = [
-    '@cmap/1 kind=modules-pages id=b36 span=dec(line+len) op=#hdr=section-breadcrumb',
+  const ruleLines = [
+    '@cmap/1 kind=rules-pages id=b36 span=dec(line+len) op=#hdr=section-breadcrumb',
   ];
-  let modBlockCount = 0;
-  modFiles.forEach((rel, idx) => {
+  let ruleBlockCount = 0;
+  ruleFiles.forEach((rel, idx) => {
     const fid = toB36(idx, 2);
-    modLines.push(`@F ${fid}=${rel}`);
+    ruleLines.push(`@F ${fid}=${rel}`);
     const secs = parseSectionHeadingsForKernel(rel, readUtf8(path.join(absRepo, ...rel.split('/'))));
     for (const sec of secs) {
-      const bid = `md:${toB36(modBlockCount++, 3)}`;
-      modLines.push(`@B ${bid}=${fid}:${sec.startLine}+${sec.len}|${sec.sym}|M|tok=${sec.tok}${sec.hdr ? `#hdr=${sec.hdr}` : ''}`);
+      const bid = `rk:${toB36(ruleBlockCount++, 3)}`;
+      ruleLines.push(`@B ${bid}=${fid}:${sec.startLine}+${sec.len}|${sec.sym}|R|tok=${sec.tok}${sec.hdr ? `#hdr=${sec.hdr}` : ''}`);
     }
   });
-  const modulesText = `${modLines.join('\n')}\n`;
-  writeUtf8(path.join(absOut, 'modules.cmap'), modulesText);
+  const rulesText = `${ruleLines.join('\n')}\n`;
+  writeUtf8(path.join(absOut, 'rules.cmap'), rulesText);
 
   const kernelBytes = Buffer.byteLength(agentlogicText, 'utf8');
   const skillsKernelBytes = Buffer.byteLength(skillsText, 'utf8');
-  const modulesKernelBytes = Buffer.byteLength(modulesText, 'utf8');
+  const rulesKernelBytes = Buffer.byteLength(rulesText, 'utf8');
   const ratio = ((1 - kernelBytes / rawContractBytes) * 100).toFixed(1);
 
   return {
@@ -953,7 +970,7 @@ function compileAgentLogicKernel({ repoDir, outDir }) {
     rawContractBytes,
     kernelBytes,
     skillsKernelBytes,
-    modulesKernelBytes,
+    rulesKernelBytes,
     compressionPct: Number(ratio),
     counts: {
       roles: (rolePersonas.lead_roles || []).length,
@@ -961,7 +978,7 @@ function compileAgentLogicKernel({ repoDir, outDir }) {
       pipelines: (skillGraph.default_pipelines || []).length,
       skills: (skillRegistry.records || []).length,
       skillPages: skillBlockCount,
-      modulePages: modBlockCount,
+      rulePages: ruleBlockCount,
     },
   };
 }
@@ -1126,7 +1143,7 @@ function locateBlocks({ query, cmapDir, kernelDir, limit = 8 }) {
   }
 
   if (kernelDir) {
-    for (const kf of ['skills.cmap', 'modules.cmap']) {
+    for (const kf of ['skills.cmap', 'rules.cmap']) {
       const p = path.join(kernelDir, kf);
       if (!fs.existsSync(p)) continue;
       for (const b of parseKernelPages(p)) {
@@ -1169,7 +1186,7 @@ function pageBlocks({ bids, cmapDir, kernelDir, rootDir, prefetch = 1, maxTok = 
     for (const [bid, b] of Object.entries(idx.blocks || {})) blockMap.set(bid, b);
   }
   if (kernelDir) {
-    for (const kf of ['skills.cmap', 'modules.cmap']) {
+    for (const kf of ['skills.cmap', 'rules.cmap']) {
       const p = path.join(kernelDir, kf);
       if (fs.existsSync(p)) {
         for (const b of parseKernelPages(p)) blockMap.set(b.bid, b);
@@ -1277,15 +1294,24 @@ function upsertCapability({ cmapDir, id, name, impl = '', legacy = '', next = ''
   return updated;
 }
 
-function renderMarkdownDocs({ cmapDir, outDir }) {
+function renderMarkdownDocs({ cmapDir, outDir, includeKernel = false, repoRoot = '' }) {
   const absCmap = path.resolve(cmapDir);
   const absOut = path.resolve(outDir || path.join(absCmap, 'rendered-md'));
-  const idx = JSON.parse(readUtf8(path.join(absCmap, 'index.json')));
+  const absRepo = path.resolve(repoRoot || path.dirname(absCmap));
+  let idx = { stats: { files: 0, blocks: 0, shards: 0 }, blocks: {} };
+  if (fs.existsSync(path.join(absCmap, 'index.json'))) {
+    idx = JSON.parse(readUtf8(path.join(absCmap, 'index.json')));
+  } else if (fs.existsSync(absRepo)) {
+    buildRepoIndex({ rootDir: absRepo, outDir: absCmap, noGit: true });
+    if (fs.existsSync(path.join(absCmap, 'index.json'))) {
+      idx = JSON.parse(readUtf8(path.join(absCmap, 'index.json')));
+    }
+  }
   const blocks = Object.values(idx.blocks || {});
   const overlays = readJsonl(path.join(absCmap, 'overlay.jsonl'));
   const caps = readJsonl(path.join(absCmap, 'caps.jsonl'));
 
-  const banner = '<!-- GENERATED FROM .cmap — DO NOT HAND-EDIT -->\n\n';
+  const banner = '<!-- GENERATED FROM .cmap / @cmap/1 — DO NOT HAND-EDIT -->\n\n';
   const shardGroups = new Map();
   for (const b of blocks) {
     if (!shardGroups.has(b.shardId)) shardGroups.set(b.shardId, []);
@@ -1341,7 +1367,46 @@ function renderMarkdownDocs({ cmapDir, outDir }) {
   arch.push(...edgeLines.slice(0, 60), '```');
   writeUtf8(path.join(absOut, 'ARCHITECTURE.md'), `${arch.join('\n')}\n`);
 
-  return { outDir: absOut, files: ['PROJECT_MAP.md', 'CODE_MAP.md', 'ERRORS.md', 'ARCHITECTURE.md'] };
+  const generatedFiles = ['PROJECT_MAP.md', 'CODE_MAP.md', 'ERRORS.md', 'ARCHITECTURE.md'];
+
+  if (includeKernel) {
+    // 5. RULES_REFERENCE.md (compiled from kernel/*.cmap + dist/kernel/agentlogic.cmap)
+    const rr = [`${banner}# AgentLogic Machine-Native Rules Reference (Human View)`, ''];
+    const kernelSrc = path.join(absRepo, 'kernel');
+    if (fs.existsSync(kernelSrc)) {
+      for (const f of fs.readdirSync(kernelSrc).sort()) {
+        if (!f.endsWith('.cmap')) continue;
+        rr.push(`## ${f}`, '', '```text', readUtf8(path.join(kernelSrc, f)).trimEnd(), '```', '');
+      }
+    }
+    const alKernel = path.join(absRepo, 'dist', 'kernel', 'agentlogic.cmap');
+    if (fs.existsSync(alKernel)) {
+      const alLines = readUtf8(alKernel).split('\n').filter((l) => l.startsWith('@V ') || l.startsWith('@G ') || l.startsWith('@L ') || l.startsWith('@R ') || l.startsWith('@P '));
+      rr.push('## Compiled Routing Kernel (`agentlogic.cmap`)', '', '```text', ...alLines, '```', '');
+    }
+    writeUtf8(path.join(absOut, 'RULES_REFERENCE.md'), `${rr.join('\n')}\n`);
+
+    // 6. INSTALL_GUIDE.md
+    const ig = [
+      `${banner}# AgentLogic Installation & CLI Guide`,
+      '',
+      '## Quick Install',
+      '- Windows PowerShell: `powershell -NoProfile -ExecutionPolicy Bypass -File .\\install.ps1 -TargetHost <antigravity|claude|codex|generic>`',
+      '- macOS / Linux: `./install.sh --host <antigravity|claude|codex|generic>` or `node ./scripts/install.js --host <host>`',
+      '- Doctor: `powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\doctor.ps1`',
+      '- Validate: `powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\maintainer-check.ps1`',
+      '',
+      '## `@cmap/1` Kernel Commands',
+      '- `node scripts/cmap.js route "<intent>"`',
+      '- `node scripts/cmap.js locate "<query>"`',
+      '- `node scripts/cmap.js page <bid...> --prefetch 1`',
+      '- `node scripts/cmap.js render-md --kernel --out <dir>`',
+    ];
+    writeUtf8(path.join(absOut, 'INSTALL_GUIDE.md'), `${ig.join('\n')}\n`);
+    generatedFiles.push('RULES_REFERENCE.md', 'INSTALL_GUIDE.md');
+  }
+
+  return { outDir: absOut, files: generatedFiles };
 }
 
 function parseCliArgs(argv) {
@@ -1429,7 +1494,7 @@ function main() {
   } else if (cmd === 'render-md') {
     const rootDir = path.resolve(flags.root || process.cwd());
     const cmapDir = flags.dir ? path.resolve(flags.dir) : path.join(rootDir, '.cmap');
-    const res = renderMarkdownDocs({ cmapDir, outDir: flags.out });
+    const res = renderMarkdownDocs({ cmapDir, outDir: flags.out, includeKernel: Boolean(flags.kernel), repoRoot: flags.repo || rootDir });
     console.log(JSON.stringify(res, null, 2));
   } else {
     console.log('Usage: node scripts/cmap.js <build|compile-agentlogic|route|locate|page|impact|pin|cap|render-md> ...');

@@ -1,0 +1,53 @@
+@cmap/1 kind=rule-kernel shard=04_skills_and_roles op=>next,!inv
+@mod M06,M09,M35,M36,M37,M48,M49,M50,M53,M54
+
+## 1. Skill Governance, Zone Separation & Deduplication (M35,M36)
+@zones host-local(~/.codex/skills,~/.claude/skills,~/.gemini/skills — machine/host specific) != logic-carried(AgentLogic `skills/` — repo-governed portable truth)
+@dedup_test full-duplicate ONLY if ALL 4 hold: (1)no unique workflow beyond core logic (2)no unique scripts/templates/wrappers (3)no unique domain ref layer (4)behavior 100% replaced by core modules; partial-overlap skills are KEPT (`scripts/audit-skill-duplicates.ps1`)
+
+## 2. Skill and Tool Routing & Autonomous Enforcement (M48,M49,M53)
+@routing_rule `Skill available` != `tool permitted`; `tool succeeded` != `claim verified`; select closest native tool first (M51), narrowest matching skill second
+@proc Mandatory routing procedure: 1=classify problem+claim > 2=select evidence tool family > 3=select narrowest skill > 4=confirm availability+perms+trust > 5=post-result verify > 6=downgrade if evidence unavailable
+@matrix Problem-to-path matrix:
+  nav-project => freshness > .cmap/ or PROJECT_MAP/CODE_MAP > targeted-search-gaps-only > paged-read (`wayfinder`/`research`)
+  bug-fix => reproduce/log > call-chain > narrow-fix > command-validate (record root-cause in .cmap/overlay or ERRORS.md)
+  impl/refactor => read-boundary > reuse-search > SDD > bounded-edit > test/runtime > `code-simplifier` (`ast-grep`/`sg`) + `ponytail`
+  decompile => read-only triage > `decompile-reconstruction` (`idapro_*`/`ghidra-mcp`/`jadx`/`ilspycmd`/`pycdc`/`webcrack`) > clean-room source + compile/I-O proof
+  live-fact/docs => authoritative lookup (`openai-docs`/official docs)
+  public-web-corpus => scope/egress consent > read-oriented collect (`firecrawl` only if trusted+approved) > URL provenance
+  dynamic-web/ui => `playwright`/`agent-browser` + screenshot + containment/overflow check
+  net-new-ui => `product-requirements-grilling` > `ui-ux-pro-max` > text2img-mockup > approval > `modern-web-guidance` > real-world-ref > Design-QA
+  office/pdf => `office-pro-suite` (+ trusted `OfficeCLI` when installed) > tie-out / rendered PNG QA
+  security => `appsec-review` + `security-best-practices` + `skill-security-auditor` + Self-Refute (`confirmed`/`not_actionable`/`needs_review`)
+  gh-pr-ci => `gh-pr-ci-triage` (`gh auth status` > inspect Actions logs/threads > plan)
+  data-viz => `web-data-visualization` + dual desktop/mobile + URL-state + a11y
+  web-game => `web-game-studio` + `modern-web-guidance` + deterministic browser playtest
+  skill-audit => `skill-evaluator` (`eval-skills.ps1`)
+  media/novel/screenplay/career/diagram => `multimodal-media-director` | `novel-story-architect` | `screenplay-manga-director` | `career-job-search` | `diagram-flowchart-architect`
+
+@enforcement_boundary `workflow_enforced` validates `.specify/<task>/skill-execution.json` (`initialize>preflight>record-invocation>closure` via `scripts/skill-enforcement.ps1`), invocation evidence, and SHA-256 durable artifacts (`requirements_brief`, `design_direction_record`, `mockup_or_opt_out_record`, `implementation_validation_record`, `behavior_result`, `browser_observation`, `visual_capture`, `review_report`, `handover_record`); NEVER claim `native_tool_interception` unless host contract proves it
+@missing_cap Strict missing-capability policy: missing required evidence, denied perm, or failed proof blocks implementation (`block_before_*`) and blocks `verified` claims; missing specialist permits explicit native fallback ONLY when route declares fallback (disclose missing specialist, never claim specialist invocation); explicit mockup opt-out never waives requirements, security, test, or visual proof
+@consent_bundle Prerequisite bundle & single-consent installation: preflight host first -> distinguish available vs exact gaps -> give purpose, pinned version/commit, target, security audit, egress, verification -> ask ONCE -> execute bounded approved scope without re-asking at ordinary boundaries
+@candidates Software candidate reporting: when user asks what tooling is missing, inspect host and report relevant entries with trigger, source class, and `review-required` status (never auto-trusted):
+  OpenTofu (`opentofu/opentofu`), kubectl (Kubernetes), PostgreSQL `psql`, FFmpeg, Go (`golang/go`), Playwright, agent-browser (`vercel-labs/agent-browser`), OfficeCLI (`iOfficeAI/OfficeCLI`), PixelRAG (`StarTrail-org/PixelRAG`), Firecrawl (`firecrawl/firecrawl`), img2threejs (`img2threejs/img2threejs`), Ghidra+GhidraMCP (`NationalSecurityAgency/ghidra`+`LaurieWired/GhidraMCP`), REA/jadx/ILSpy/pycdc/webcrack, ast-grep (`ast-grep/ast-grep`), Docker Desktop
+
+## 3. Cybersecurity Router & External Source Policy (M37,M50)
+@cybersec authorized/CTF/clean-room ONLY; classify APK/ELF/PE/Mach-O/Go-Rust/JS-Ext/Web/Cloud/AD/CTF/Firmware -> `skills/reverse-skill/skills/` or `skills/engineering/decompile-reconstruction/SKILL.md`; pre-check tool versions; Field Journal (`skills/reverse-skill/skills/field-journal/`); verify with `jadx`/`readelf`/sandbox stdout/Burp/Frida logs
+@ext_sources OfficeCLI (`https://github.com/iOfficeAI/OfficeCLI`, Apache-2.0): mandatory for `.docx/.xlsx/.pptx` when installed+trusted (never `curl|bash`/`irm|iex`, backup source, batch edit, flush, render HTML/PNG QA) | PixelRAG (`https://github.com/StarTrail-org/PixelRAG`, Apache-2.0): visual-doc tile discovery only (never replaces Playwright/screenshots) | Firecrawl (`https://github.com/firecrawl/firecrawl`, AGPL-3.0): consent-bound web collection only (no AGPL code import, confirm side-effect clicks/submits)
+
+## 4. Turn-1 12-Role Gate, Dual-Axis Subagents & Skill-First Reflex (M54)
+@roles source=`contracts/role-personas.json` & `dist/kernel/agentlogic.cmap`:
+  [1] Principal Systems Architect & Full-Stack Lead (`systems-architect-lead`)
+  [2] UI/UX Creative Design Director & Frontend Craftsman (`ui-ux-creative-director`)
+  [3] Reverse Engineering & Clean-Room Reconstruction Specialist (`reverse-reconstruction-specialist`)
+  [4] Management Consultant & Financial/Office Architect (`executive-office-consultant`)
+  [5] Multimodal Creative Director (`multimodal-creative-director`)
+  [6] Chief Showrunner & Long-Form Novel Architect (`master-novelist-showrunner`)
+  [7] Enterprise Architecture & Flowchart Cartographer (`visual-systems-diagrammer`)
+  [8] AppSec & DevSecOps Security Guardian (`appsec-security-guardian`)
+  [9] Data Analytics & Visualization Architect (`data-viz-architect`)
+  [10] Interactive Game & Creative Graphics Lead (`game-graphics-lead`)
+  [11] Screenwriter, Manga-Script & Short-Video Showrunner (`screenplay-manga-video-director`)
+  [12] Career Strategist & Job-Search Operator (`career-job-search-operator`)
+@subagent_contract AxisA(`explore|plan|implement|review|verify`) x AxisB(`[1]-[12]`|`codebase-explorer`|`independent-verifier`); propagate `Bound Skills`; enforce disjoint write ownership (`worktree`/`branch`); `max_depth=1`; Lead arbitrates interfaces & syncs `.cmap/`
+@skill_reflex 3s scan (`node scripts/cmap.js route "<intent>"`) -> read `SKILL.md` or `cmap.js page <sk:id>` -> announce `[Skill Activated: <name>]` -> execute closure across all 18 first-party auto-skills (`role-persona-router`, `product-requirements-grilling`, `ui-ux-pro-max`, `multimodal-media-director`, `office-pro-suite`, `career-job-search`, `novel-story-architect`, `screenplay-manga-director`, `diagram-flowchart-architect`, `code-simplifier`, `decompile-reconstruction`, `modern-web-guidance`, `chrome-extensions`, `appsec-review`, `web-data-visualization`, `web-game-studio`, `gh-pr-ci-triage`, `skill-evaluator`)

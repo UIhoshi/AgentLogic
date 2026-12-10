@@ -1,0 +1,8 @@
+@cmap/1 id=b36 span=dec(line+len) f=E:exp,W:write,N:net,A:auth,T:test,H:hot,X:big,U:untested op=>calls,~>contract,!>overlay,!inv
+@shard 05=docs
+@F 0h=docs/adr/0001-portable-bundles-and-conditional-gates.md
+@F 0i=docs/adr/0002-project-native-knowledge-sync.md
+@F 0j=docs/adr/0003-mandatory-textual-code-map.md
+@B 05:00=0h:1+32|ADR-0001: Portable Bundles and Conditional Governance Gates+3|A
+@B 05:01=0i:1+35|ADR-0002: Project-Native Knowledge Sync+3|A
+@B 05:02=0j:1+32|ADR-0003: Mandatory Textual Project Code Map+3|N

@@ -32,12 +32,28 @@ function runTests() {
   const compiled = cmap.compileAgentLogicKernel({ repoDir: REPO_ROOT, outDir: kernelDir });
   assert(fs.existsSync(path.join(kernelDir, 'agentlogic.cmap')), 'agentlogic.cmap missing');
   assert(fs.existsSync(path.join(kernelDir, 'skills.cmap')), 'skills.cmap missing');
-  assert(fs.existsSync(path.join(kernelDir, 'modules.cmap')), 'modules.cmap missing');
+  assert(fs.existsSync(path.join(kernelDir, 'rules.cmap')), 'rules.cmap missing');
   assert.strictEqual(compiled.counts.roles, 12, 'Expected 12 lead roles');
   assert.strictEqual(compiled.counts.routes, 27, 'Expected 27 routes');
   assert.strictEqual(compiled.counts.skills, 165, 'Expected 165 registered skills');
   assert(compiled.compressionPct > 80, `Expected >80% compression, got ${compiled.compressionPct}%`);
   assert(compiled.kernelBytes < 60000, `Expected agentlogic.cmap < 60KB, got ${compiled.kernelBytes}`);
+
+  // 1b. Zero logic loss: M01..M55 present in kernel/*.cmap + rules.cmap rk: paging
+  const kernelSrcDir = path.join(REPO_ROOT, 'kernel');
+  const kernelCorpus = fs.readdirSync(kernelSrcDir)
+    .filter((f) => f.endsWith('.cmap'))
+    .map((f) => fs.readFileSync(path.join(kernelSrcDir, f), 'utf8'))
+    .join('\n');
+  for (let m = 1; m <= 55; m++) {
+    const tag = `M${String(m).padStart(2, '0')}`;
+    assert(new RegExp(`\\b${tag}\\b`).test(kernelCorpus), `kernel/*.cmap missing module tag ${tag}`);
+  }
+  const rulesText = fs.readFileSync(path.join(kernelDir, 'rules.cmap'), 'utf8');
+  const firstRkMatch = rulesText.match(/@B\s+(rk:[^\s=]+)=/);
+  assert(firstRkMatch, 'rules.cmap missing rk: rule block');
+  const pagedRule = cmap.pageBlocks({ bids: [firstRkMatch[1]], kernelDir, rootDir: REPO_ROOT, prefetch: 0 });
+  assert(pagedRule.pagesReturned >= 1 && pagedRule.text.length > 0, 'rules.cmap rk: paging failed');
 
   // 2. Deterministic route assertions
   const rXlsx = cmap.routeFromKernel('xlsx', kernelDir);
@@ -187,7 +203,7 @@ function runTests() {
     const afterDelete = cmap.buildRepoIndex({ rootDir: repoLf, outDir: path.join(repoLf, '.cmap'), noGit: true });
     assert.strictEqual(afterDelete.orphans.length, 1, 'Deleted symbol must surface explicitly in @orphan queue');
 
-    // 5. Unidirectional render-md
+    // 5. Unidirectional render-md (repo docs + --kernel 6-doc output)
     const rendered = cmap.renderMarkdownDocs({ cmapDir: path.join(repoLf, '.cmap') });
     for (const f of rendered.files) {
       const p = path.join(rendered.outDir, f);
@@ -195,6 +211,21 @@ function runTests() {
       const content = fs.readFileSync(p, 'utf8');
       assert(content.includes('GENERATED FROM .cmap'), `Missing generated banner in ${f}`);
     }
+    const renderedKernel = cmap.renderMarkdownDocs({
+      cmapDir: path.join(repoLf, '.cmap'),
+      outDir: path.join(tmpBase, 'docs-md'),
+      includeKernel: true,
+      repoRoot: REPO_ROOT,
+    });
+    assert.strictEqual(renderedKernel.files.length, 6, 'Expected 6 Markdown docs with includeKernel=true');
+    for (const f of ['PROJECT_MAP.md', 'CODE_MAP.md', 'ERRORS.md', 'ARCHITECTURE.md', 'RULES_REFERENCE.md', 'INSTALL_GUIDE.md']) {
+      const p = path.join(renderedKernel.outDir, f);
+      assert(fs.existsSync(p), `Missing kernel rendered markdown: ${f}`);
+      const content = fs.readFileSync(p, 'utf8');
+      assert(content.includes('GENERATED FROM .cmap'), `Missing generated banner in ${f}`);
+    }
+    const rulesRef = fs.readFileSync(path.join(renderedKernel.outDir, 'RULES_REFERENCE.md'), 'utf8');
+    assert(rulesRef.includes('@cmap/1'), 'RULES_REFERENCE.md must include @cmap/1 kernel source');
 
     // 6. Report measured A/B benchmarks
     console.log('cmap.js regression & A/B benchmark passed:');

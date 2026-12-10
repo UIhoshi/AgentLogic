@@ -1,0 +1,64 @@
+@cmap/1 kind=version-kernel ver=V7.1.0 entry=kernel/01_entry_and_gates.cmap profile=core-enhanced op=>next,!inv
+@V V7.1.0|prev=V7.0.0|status=active|hosts=antigravity,claude,codex,generic|main=kernel/00_version_v7_1_0.cmap
+@mandate V7.1.0 eliminates redundant human-prose Markdown from active rule/map/bundle layers while preserving 100% of AgentLogic governance logic (Gates 1-4, M01-M55, 12 Lead Roles, Dual-Axis Subagent Squads, 27 auto-routes, 18 first-party / 165 registered portable skills, SDD, Red-Team Gate, SRA, Self-Refute First, Taste/Mockup/Real-World-Ref/Design-QA, Verification & Tool-Risk Matrices, and 55 external reference attributions).
+@arch src=kernel/*.cmap+contracts/*.json+skills/**/SKILL.md -> compile=dist/kernel/{agentlogic,skills,rules}.cmap -> repo-mem=.cmap/{root.cmap,shards/*.cmap,overlay.jsonl,caps.jsonl} -> human-view=on-demand `node scripts/cmap.js render-md --kernel`
+
+@parity hosts=antigravity(.gemini/GEMINI.md+AGENTS_BUNDLE.md),claude(.claude/CLAUDE.md+AgentLogic/CLAUDE.md),codex(.codex/agentlogic/model_instructions.md+AGENTLOGIC_BUNDLE.md),generic(dist/generic/AGENTLOGIC.md)
+@parity_rules Turn1=Gate1(context-reset+12-role-menu+dual-axis-subagents) Gate2=grilling>ui-ux-pro-max>text2img-mockup>approval>real-world-ref>design-qa Gate3=3s-scan>read-skill>announce>closure(18-first-party) Gate4=.cmap-paged-memory+render-md-on-demand
+
+@refs count=55
+@ref zhaoxuya520/reverse-skill|https://github.com/zhaoxuya520/reverse-skill|skills/reverse-skill/,kernel/04_skills_and_roles.cmap
+@ref github/spec-kit|https://github.com/github/spec-kit|spec-kit/,kernel/02_loop_sdd_sra.cmap
+@ref Leonxlnx/taste-skill|https://github.com/Leonxlnx/taste-skill|skills/taste-skill/,kernel/05_frontend_visual_3d.cmap
+@ref vercel-labs/agent-browser|https://github.com/vercel-labs/agent-browser|skills/agent-browser/,kernel/04_skills_and_roles.cmap
+@ref google-gemini/imagen|https://ai.google.dev/|skills/nano-banana-pro/,kernel/05_frontend_visual_3d.cmap
+@ref peterskoett/self-improving-agent|https://github.com/peterskoett/self-improving-agent|skills/self-improvement/,kernel/06_memory_and_maps.cmap
+@ref DietrichGebert/ponytail|https://github.com/DietrichGebert/ponytail|skills/ponytail/,kernel/02_loop_sdd_sra.cmap
+@ref mattpocock/skills|https://github.com/mattpocock/skills|skills/productivity/grilling/,skills/productivity/grill-me/,skills/engineering/grill-with-docs/,kernel/02_loop_sdd_sra.cmap
+@ref xai-org/grok-build|https://github.com/xai-org/grok-build|kernel/03_tools_safety_verify.cmap
+@ref Graphify-Labs/graphify|https://github.com/Graphify-Labs/graphify|kernel/06_memory_and_maps.cmap
+@ref MengTo/Skills|https://github.com/MengTo/Skills|kernel/05_frontend_visual_3d.cmap
+@ref iOfficeAI/OfficeCLI|https://github.com/iOfficeAI/OfficeCLI|kernel/04_skills_and_roles.cmap,skills/productivity/office-pro-suite/SKILL.md
+@ref StarTrail-org/PixelRAG|https://github.com/StarTrail-org/PixelRAG|kernel/04_skills_and_roles.cmap
+@ref firecrawl/firecrawl|https://github.com/firecrawl/firecrawl|kernel/04_skills_and_roles.cmap
+@ref img2threejs/img2threejs|https://github.com/img2threejs/img2threejs|kernel/05_frontend_visual_3d.cmap
+@ref morluto/rea|https://github.com/morluto/rea|skills/engineering/decompile-reconstruction/SKILL.md
+@ref LaurieWired/GhidraMCP|https://github.com/LaurieWired/GhidraMCP|skills/engineering/decompile-reconstruction/SKILL.md
+@ref anthropics/claude-plugins-official|https://github.com/anthropics/claude-plugins-official|skills/engineering/code-simplifier/SKILL.md
+@ref ast-grep/ast-grep|https://github.com/ast-grep/ast-grep|skills/engineering/code-simplifier/SKILL.md
+@ref obra/superpowers|https://github.com/obra/superpowers|skills/engineering/code-simplifier/SKILL.md
+@ref nextlevelbuilder/ui-ux-pro-max-skill|https://github.com/nextlevelbuilder/ui-ux-pro-max-skill|skills/design/ui-ux-pro-max/SKILL.md
+@ref GoogleChrome/modern-web-guidance|https://github.com/GoogleChrome/modern-web-guidance|skills/frontend/modern-web-guidance/SKILL.md,skills/frontend/chrome-extensions/SKILL.md
+@ref GoogleCloudPlatform/vertex-ai-creative-studio|https://github.com/GoogleCloudPlatform/vertex-ai-creative-studio|skills/creative/multimodal-media-director/SKILL.md
+@ref eachlabs/skills|https://github.com/eachlabs/skills|skills/creative/multimodal-media-director/SKILL.md
+@ref MiniMax-AI/MiniMax-MCP|https://github.com/MiniMax-AI/MiniMax-MCP|skills/creative/multimodal-media-director/SKILL.md
+@ref guinacio/claude-image-gen|https://github.com/guinacio/claude-image-gen|skills/creative/multimodal-media-director/SKILL.md
+@ref anthropics/skills|https://github.com/anthropics/skills|skills/productivity/office-pro-suite/SKILL.md
+@ref msitarzewski/agency-agents|https://github.com/msitarzewski/agency-agents|skills/productivity/role-persona-router/SKILL.md
+@ref bmad-code-org/BMAD-METHOD|https://github.com/bmad-code-org/BMAD-METHOD|skills/productivity/role-persona-router/SKILL.md
+@ref zenstory-ai/oh-story-claudecode|https://github.com/zenstory-ai/oh-story-claudecode|skills/creative/novel-story-architect/SKILL.md
+@ref danjdewhurst/story-skills|https://github.com/danjdewhurst/story-skills|skills/creative/novel-story-architect/SKILL.md
+@ref MJbae/awesome-novel-studio|https://github.com/MJbae/awesome-novel-studio|skills/creative/novel-story-architect/SKILL.md
+@ref jgraph/drawio-mcp|https://github.com/jgraph/drawio-mcp|skills/engineering/diagram-flowchart-architect/SKILL.md
+@ref Agents365-ai/drawio-skill|https://github.com/Agents365-ai/drawio-skill|skills/engineering/diagram-flowchart-architect/SKILL.md
+@ref coleam00/excalidraw-diagram-skill|https://github.com/coleam00/excalidraw-diagram-skill|skills/engineering/diagram-flowchart-architect/SKILL.md
+@ref openai/plugins|https://github.com/openai/plugins|skills/frontend/web-data-visualization/SKILL.md,skills/engineering/skill-evaluator/SKILL.md,skills/frontend/web-game-studio/SKILL.md,scripts/build-codex-plugin.ps1,kernel/05_frontend_visual_3d.cmap
+@ref openai/skills|https://github.com/openai/skills|skills/engineering/appsec-review/SKILL.md,skills/engineering/gh-pr-ci-triage/SKILL.md,skills/productivity/office-pro-suite/SKILL.md
+@ref zenstory-ai/drama-skills|https://github.com/zenstory-ai/drama-skills|skills/creative/screenplay-manga-director/SKILL.md
+@ref eternityspring/shuohao-skills|https://github.com/eternityspring/shuohao-skills|skills/creative/screenplay-manga-director/SKILL.md
+@ref LuoJiangYong/muse-video-skill|https://github.com/LuoJiangYong/muse-video-skill|skills/creative/screenplay-manga-director/SKILL.md
+@ref mengxiujie/ManjuForge|https://github.com/mengxiujie/ManjuForge|skills/creative/screenplay-manga-director/SKILL.md
+@ref kaomei/hand-drawn-video-prompts|https://github.com/kaomei/hand-drawn-video-prompts|skills/creative/screenplay-manga-director/SKILL.md
+@ref google-gemini/demolab|https://github.com/google-gemini/demolab|skills/design/ui-ux-pro-max/SKILL.md,kernel/05_frontend_visual_3d.cmap
+@ref google-labs-code/design.md|https://github.com/google-labs-code/design.md|skills/design/ui-ux-pro-max/SKILL.md,kernel/05_frontend_visual_3d.cmap
+@ref google-labs-code/stitch-skills|https://github.com/google-labs-code/stitch-skills|skills/design/ui-ux-pro-max/SKILL.md,kernel/05_frontend_visual_3d.cmap
+@ref ChromeDevTools/chrome-devtools-mcp|https://github.com/ChromeDevTools/chrome-devtools-mcp|skills/frontend/modern-web-guidance/SKILL.md,kernel/05_frontend_visual_3d.cmap
+@ref Donchitos/Claude-Code-Game-Studios|https://github.com/Donchitos/Claude-Code-Game-Studios|skills/frontend/web-game-studio/SKILL.md
+@ref majidmanzarpour/threejs-game-skills|https://github.com/majidmanzarpour/threejs-game-skills|skills/frontend/web-game-studio/SKILL.md
+@ref gamedev-skills/awesome-gamedev-agent-skills|https://github.com/gamedev-skills/awesome-gamedev-agent-skills|skills/frontend/web-game-studio/SKILL.md
+@ref htdt/godogen|https://github.com/htdt/godogen|skills/frontend/web-game-studio/SKILL.md
+@ref career-ops-hq/career-ops|https://github.com/career-ops-hq/career-ops|skills/productivity/career-job-search/SKILL.md
+@ref qazmataz/resume-tailor|https://github.com/qazmataz/resume-tailor|skills/productivity/career-job-search/SKILL.md
+@ref srbhr/Resume-Matcher|https://github.com/srbhr/Resume-Matcher|skills/productivity/career-job-search/SKILL.md
+@ref speedyapply/JobSpy|https://github.com/speedyapply/JobSpy|skills/productivity/career-job-search/references/platform-and-resume-playbooks.md
+@ref MiniMax-AI/MFlashKV|https://github.com/MiniMax-AI/MFlashKV|kernel/06_memory_and_maps.cmap,scripts/cmap.js

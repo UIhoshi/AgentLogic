@@ -1,0 +1,21 @@
+@cmap/1 kind=rule-kernel shard=07_publishing_and_release op=>next,!inv
+@mod M16,M17,M18,M19
+
+## 1. GitHub Storefront & Human Doc Compilation (M16,M17,M18,M19)
+@readme_contract keep `README.md` concise & evergreen for GitHub visitors: value prop, quick-install (`install.ps1` / `install.sh` / `scripts/install.js`), 4-layer `@cmap/1` architecture, 18 first-party auto-skills summary, `cmap.js render-md --kernel` human-doc compilation command, all 55 external source attribution links, and clean-room security disclaimer
+@no_prose_bloat do NOT duplicate module prose or generated `dist/` contents into `README.md`; all deep operational/module docs generate on demand via `node scripts/cmap.js render-md --kernel --out <dir>`
+
+## 2. V7.1+ Lockstep Release & Pitfall Checklist (Self-Update Gate)
+@sync_surfaces whenever promoting AgentLogic version or modifying kernel/skills/contracts, synchronize in lockstep:
+  `manifest.json` (`current_version`, `main_logic_file`, `profiles`), `kernel/00_version_<VER>.cmap` (incl. `@refs`), `AGENTS.md`, `README.md`, `CHANGELOG.md`, `.agentlogic/skill-usage.json`, `.cmap/`, `dist/kernel/{agentlogic,skills,rules}.cmap`, `dist/{codex,claude,antigravity,generic}`, `dist/codex-plugin/`
+@ps1_redlines
+  1=100%-pure-ASCII-no-BOM on ALL operational `.ps1` (`[regex]::Unescape('\uXXXX')` for non-ASCII; CP1252 `0x94` breaks PS 5.1)
+  2=mandatory `Get-Content -Encoding UTF8` (prevents CP936 `\u9225` mojibake)
+  3=mandatory BOM-free UTF-8 writes `[System.Text.UTF8Encoding]::new($false)`
+  4=ban `$host`/`$PSHOME`/`$PID` local/loop variable names (use `$targetHost`/`$hostName`/`$psSmokeHome`)
+  5=single-quoted `@'...'@` + `.Replace(...)` for templates containing Markdown backticks (prevents `` `f `` -> `\x0C`)
+@host_redlines
+  - Antigravity `~/.gemini/GEMINI.md` 24 KB cap: inline compact `@agentlogic/7.1` Gates 1-4 hook, verify exact byte parity between `scripts/install-hook.ps1` and `scripts/install.js`, register resolved `~/.gemini/skills` in `config/skills.json` and `session-start.js` in `config/hooks.json`
+  - Every `skills/**/SKILL.md` MUST declare YAML front-matter `name:` + register in `contracts/skill-registry.json`; security playbooks MUST defang raw `<script>`/`onerror=` to prevent Windows Defender quarantine
+  - `scripts/release-version.ps1` MUST NOT scan `skills/` blindly; update only `manifest.json`, `kernel/*.cmap`, and active root files
+@release_verify run `node scripts/cmap.js compile-agentlogic` > `node scripts/cmap.js build --root . --out .cmap` > `scripts/maintainer-check.ps1` > `install.ps1` across `antigravity`/`claude`/`codex` > align git tag on final verified commit

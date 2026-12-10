@@ -1,0 +1,48 @@
+@cmap/1 kind=rule-kernel shard=03_tools_safety_verify op=>next,!inv
+@mod M04,M05,M21,M23,M24,M25,M27,M29,M30,M31,M44,M51
+
+## 1. Permissions, Sandbox & Denial Tracking (M04,M05,M23,M27)
+@perm_precedence `deny > ask > allow` compiled per tool-family AND executable action; shell commands: parse chained segments, pipes, redirections, substitutions, decoded blocks; undecidable intent => `ask` or `deny` (never default-allow)
+@plan_mode explore-read-only-first > exit_plan_mode > bounded-exec; verify rollback/recovery on high-risk writes
+@denial_tracking never retry deterministic validation errors, permission denials, or unsafe ops in a blind loop; adapt strategy or report blocker
+@risk_matrix
+  search/listing: ro|allow|low|confirm-root
+  local-read: ro|allow|low|target-known
+  local-edit/write: local-mut|ask/guarded|med-high|pre-read+boundary+rollback
+  shell-ro: ro|allow|low-med|effect-understood
+  shell-mut: local-mut|ask/guarded|high|cwd+target-confirmed+post-inspect
+  build/test: local-mut-ctrl|allow/ask|med|target-path-known
+  ext-ro: ext-ro|allow-when-freshness-matters|low-med|local-insufficient
+  ext-write/release: ext-mut|ask/explicit-intent-only|high-irreversible|local-valid+remote-target-confirmed+post-verify
+  delegation: coord|per-policy|med-high|dual-axis-role+disjoint-writes+max_depth=1
+
+## 2. Mandatory Verification Matrix & Fast Labels (M29,M30,M31)
+@verify_rule claim-type MUST close with matching tool-family; search-hit != implementation proof; static-read != runtime proof; build-success != UI-visual proof; cached-map/memory != current fact
+@verify_matrix
+  local-repo-fact => search/list + direct targeted reads (never memory/filenames/grep-only)
+  latest/remote-fact => live authoritative ext read-only check
+  ui/visible-behavior => screenshot or real browser capture
+  frontend-layout/spacing/added-field => screenshot under real container width checking overflow,clipping,wrapping,misalignment,1-vs-2-row-fit
+  runtime/build/pkg => actual executed command + inspected stdout/artifact
+  path-sensitive-local-mut => pre-confirm cwd+target + post-inspect result
+  ext-state-change => 1:local-valid > 2:remote-target-confirm > 3:remote-exec > 4:post-remote-verify
+  ambiguous-behavior => >=2 independent evidence paths(e.g. read+runtime or log+screenshot)
+@question_boundaries search(where?)->read(what?); read->runtime/build(does it run?); read->screenshot(how does it look?); local->ext(current remote?); planning->actual-evidence(never close facts)
+@anti_patterns ban=(search-hit-closure,static-read-runtime-closure,build-success-ui-closure,layout-without-boundary-check,visual-only-hidden-logic,memory-current-fact,stale-note-closure,write-first-diagnosis,unconfirmed-shell-mut,remote-first-mut,permission-blind-exec,planner-only-closure,single-weak-evidence)
+@safe_labels use-when-missing-evidence: unverified | partially verified | inferred from static read | likely location only | needs runtime confirmation | needs visual confirmation | needs authoritative remote verification | blocked on required verification tool
+
+## 3. Grok Build Complementary Operational Integration (M44 — Source: https://github.com/xai-org/grok-build)
+@non_import comparative pattern integration only; imports zero Rust/runtime/prompts/yolo-default from `https://github.com/xai-org/grok-build`
+@contract Instruction and project-rule discovery contract: deterministic instruction map at session start & CWD/branch/worktree change (origin, scope, load order, digest/mtime, est tokens; broader->narrower precedence); text policy != exec/install permission
+@contract Session lineage and resumability: track `session_id`, parent/fork, workspace, branch/worktree, CWD, phase, pending side-effects, child/bg handles; fork must not share mutable side-effects
+@contract Active-state-preserving compaction: ~85% budget trigger; bounded ladder (verbatim > trim tool outputs > structured summary > safe scope shrink); preserve active logic entry, rule map, latest request, phase/TODOs/blockers, bg/subagent handles, denials, verification gaps; post-compaction revalidation
+@contract Policy compilation and command safety: per-tool-family + executable action (`deny > ask > allow`), compound shell segment analysis, pre-tool hooks never weaken host sandbox
+@contract Extensions, skills, plugins, hooks, and MCP trust: 4-state record (`discovered` -> `enabled` -> `trusted` -> `verified`); untrusted hooks/MCP/scripts stay inactive until security-audited & user-consented
+@contract Subagent contract: dual-axis (`explore|plan|implement|review|verify` x `[1]-[12]|codebase-explorer|independent-verifier`), propagate `Bound Skills`, `visible == callable` check, disjoint write ownership / isolated worktree, `max_depth=1`
+@contract Headless and automation result contract: stable JSON envelope (`session_id`, `request_id`, `stop_reason`, `turns`, `usage`, `errors`), conservative defaults (`yolo` explicit opt-in only)
+@contract Memory and revalidation: global/workspace/session scopes with provenance/timestamp/freshness; memory is retrieval aid only—current source/remote evidence always overrides stale memory
+@accelerators indexes/LSP/maps/browser/parallelism speed discovery ONLY; never substitute for Verification Matrix proof
+
+## 4. Affordance-First Tool Use (M21,M24,M25,M51)
+@affordance_loop intent -> evidence/artifact-needed -> closest-native-tool-family -> optional-specialist(only when adding real capability, never ceremony) -> verify-result
+@friction_rule map-before-search; confirm-before-high-risk(destructive,creds,egress,remote-state,install,release,trust); prefer-smallest-sufficient-tool

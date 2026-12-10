@@ -61,9 +61,15 @@ $oldVersion = [string]$manifest.current_version
 $oldMainLogicFile = [string]$manifest.main_logic_file
 $oldVersionFileToken = ($oldVersion -replace '\.', '_')
 $newVersionFileToken = ($NewVersion -replace '\.', '_')
-$newMainLogicFile = "versions/AgentLogic_{0}.md" -f $newVersionFileToken
-$oldVersionToken = "AgentLogic_{0}" -f $oldVersionFileToken
-$newVersionToken = "AgentLogic_{0}" -f $newVersionFileToken
+if ($oldMainLogicFile.StartsWith('kernel/')) {
+    $oldVersionToken = "00_version_{0}" -f ($oldVersion.ToLowerInvariant() -replace '\.', '_')
+    $newVersionToken = "00_version_{0}" -f ($NewVersion.ToLowerInvariant() -replace '\.', '_')
+    $newMainLogicFile = "kernel/{0}.cmap" -f $newVersionToken
+} else {
+    $newMainLogicFile = "versions/AgentLogic_{0}.md" -f $newVersionFileToken
+    $oldVersionToken = "AgentLogic_{0}" -f $oldVersionFileToken
+    $newVersionToken = "AgentLogic_{0}" -f $newVersionFileToken
+}
 
 if ($oldVersion -eq $NewVersion) {
     throw "NewVersion matches the current version '$oldVersion'."
@@ -117,9 +123,11 @@ $refPrefix = (Join-Path $RepoRoot "reference") + [System.IO.Path]::DirectorySepa
 $specifyPrefix = (Join-Path $RepoRoot ".specify") + [System.IO.Path]::DirectorySeparatorChar
 $learningsPrefix = (Join-Path $RepoRoot ".learnings") + [System.IO.Path]::DirectorySeparatorChar
 $versionsPrefix = (Join-Path $RepoRoot "versions") + [System.IO.Path]::DirectorySeparatorChar
+$skillsPrefix = (Join-Path $RepoRoot "skills") + [System.IO.Path]::DirectorySeparatorChar
 $changelogPath = Join-Path $RepoRoot "CHANGELOG.md"
 
-$markdownFiles = Get-ChildItem -Path $RepoRoot -Recurse -File -Filter *.md |
+$targetFiles = @()
+$targetFiles += Get-ChildItem -Path $RepoRoot -Recurse -File -Filter *.md |
     Where-Object {
         $_.FullName -ne $oldMainLogicPath -and
         $_.FullName -ne $changelogPath -and
@@ -128,17 +136,23 @@ $markdownFiles = Get-ChildItem -Path $RepoRoot -Recurse -File -Filter *.md |
         -not $_.FullName.StartsWith($refPrefix, [System.StringComparison]::OrdinalIgnoreCase) -and
         -not $_.FullName.StartsWith($specifyPrefix, [System.StringComparison]::OrdinalIgnoreCase) -and
         -not $_.FullName.StartsWith($learningsPrefix, [System.StringComparison]::OrdinalIgnoreCase) -and
-        -not $_.FullName.StartsWith($versionsPrefix, [System.StringComparison]::OrdinalIgnoreCase)
+        -not $_.FullName.StartsWith($versionsPrefix, [System.StringComparison]::OrdinalIgnoreCase) -and
+        -not $_.FullName.StartsWith($skillsPrefix, [System.StringComparison]::OrdinalIgnoreCase)
     }
+$kernelDir = Join-Path $RepoRoot "kernel"
+if (Test-Path -LiteralPath $kernelDir) {
+    $targetFiles += Get-ChildItem -Path $kernelDir -File -Filter *.cmap |
+        Where-Object { $_.FullName -ne $oldMainLogicPath }
+}
 
-foreach ($file in $markdownFiles) {
+foreach ($file in $targetFiles) {
     Replace-InFile -Path $file.FullName -OldValue $oldMainLogicFile -NewValue $newMainLogicFile
     Replace-InFile -Path $file.FullName -OldValue $oldVersionToken -NewValue $newVersionToken
 }
 
 # Version labels belong only to active entry/install surfaces. Historical specifications and
 # historical version files must keep their original version references.
-foreach ($relativePath in @("00_README.md", "README.md", "AGENT_INSTALL.md", "MAIN.md", "00_START_HERE.md", "AGENTS.md", "modules/01_MasterLogic.md", "modules/11_CrossDirectoryMap.md", "modules/40_AgentLogicSystemMap.md", "PROJECT_MAP.md", "CODE_MAP.md")) {
+foreach ($relativePath in @("README.md", "AGENTS.md", "kernel/01_entry_and_gates.cmap", "kernel/06_memory_and_maps.cmap", "kernel/07_publishing_and_release.cmap")) {
     $path = Join-Path $RepoRoot $relativePath
     if (Test-Path $path) {
         Replace-InFile -Path $path -OldValue $oldVersion -NewValue $NewVersion

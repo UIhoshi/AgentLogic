@@ -1,0 +1,16 @@
+@cmap/1 id=b36 span=dec(line+len) f=E:exp,W:write,N:net,A:auth,T:test,H:hot,X:big,U:untested op=>calls,~>contract,!>overlay,!inv
+@shard 03=adapters
+@F 07=adapters/README.md
+@F 02=adapters/antigravity/install.ps1
+@F 03=adapters/antigravity/session-start-hook.js
+@F 04=adapters/claude/install.ps1
+@F 05=adapters/codex/install.ps1
+@F 06=adapters/generic/install.ps1
+@B 03:00=02:1+67|install.ps1#0|EHX>0a:1p#hdr=# MANDATORY LOGIC GATE
+@B 03:01=02:68+64|install.ps1#1|WHX>0a:1p#hdr=# MANDATORY LOGIC GATE
+@B 03:02=02:132+73|install.ps1#2|WHX>0a:1p#hdr=# MANDATORY LOGIC GATE
+@B 03:03=03:1+40|emit+1|H
+@B 03:04=04:1+60|install.ps1|EH
+@B 03:05=05:1+91|install.ps1|EWH>0a:1p
+@B 03:06=06:1+49|install.ps1|EH
+@B 03:07=07:1+35|Host Adapters|W

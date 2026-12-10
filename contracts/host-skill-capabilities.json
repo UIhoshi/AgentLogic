@@ -91,7 +91,7 @@
                                                                            "contracts/role-personas.json",
                                                                            "dist/kernel/agentlogic.cmap",
                                                                            "dist/kernel/skills.cmap",
-                                                                           "dist/kernel/modules.cmap"
+                                                                           "dist/kernel/rules.cmap"
                                                                        ]
                                                 }
                             },
@@ -112,7 +112,7 @@
                                                                             "contracts/role-personas.json",
                                                                             "dist/kernel/agentlogic.cmap",
                                                                             "dist/kernel/skills.cmap",
-                                                                            "dist/kernel/modules.cmap"
+                                                                            "dist/kernel/rules.cmap"
                                                                         ]
                                                  }
                              },
@@ -133,7 +133,7 @@
                                                                                  "contracts/role-personas.json",
                                                                                  "dist/kernel/agentlogic.cmap",
                                                                                  "dist/kernel/skills.cmap",
-                                                                                 "dist/kernel/modules.cmap"
+                                                                                 "dist/kernel/rules.cmap"
                                                                              ]
                                                       }
                                   },
@@ -154,7 +154,7 @@
                                                                              "contracts/role-personas.json",
                                                                              "dist/kernel/agentlogic.cmap",
                                                                              "dist/kernel/skills.cmap",
-                                                                             "dist/kernel/modules.cmap"
+                                                                             "dist/kernel/rules.cmap"
                                                                          ]
                                                   }
                               }
@@ -173,7 +173,7 @@
                                               "contracts/role-personas.json",
                                               "dist/kernel/agentlogic.cmap",
                                               "dist/kernel/skills.cmap",
-                                              "dist/kernel/modules.cmap"
+                                              "dist/kernel/rules.cmap"
                                           ]
                             }
 }

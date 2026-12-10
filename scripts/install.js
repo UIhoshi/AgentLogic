@@ -147,8 +147,8 @@ function renderHook({ bundlePath, skillsRoot, enforcementRoot }) {
 
   return `${BEGIN_MARKER}
 # Local AgentLogic Precedence Rule
-@agentlogic/7 prio=highest root=[AgentLogic](file:///${repoUri}) kernel=[agentlogic.cmap](file:///${kernelUri}) cmap=[cmap.js](file:///${cmapScriptUri}) bundle=[${bundleFile}](file:///${bundleUri}) roles=[role-personas.json](file:///${rolePersonasUri})
-- Fast dispatch & paged reads (avoid full-file dumps): \`node <enforcement>/scripts/cmap.js route "<intent>"\` -> \`page <bid> --prefetch 1\` (reads skills/modules & project \`@cmap/1\` shards).
+@agentlogic/7.1 prio=highest root=[AgentLogic](file:///${repoUri}) kernel=[agentlogic.cmap](file:///${kernelUri}) cmap=[cmap.js](file:///${cmapScriptUri}) bundle=[${bundleFile}](file:///${bundleUri}) roles=[role-personas.json](file:///${rolePersonasUri})
+- Fast dispatch & paged reads (avoid full-file dumps): \`node <enforcement>/scripts/cmap.js route "<intent>"\` -> \`page <bid> --prefetch 1\` (reads \`skills\` / \`rules\` & project \`@cmap/1\` shards).
 
 ## Gate 1: Turn-1 Context-Reset & 12-Role Gate (BLOCKING ${emDash} No Orchestrator Bypass)
 - EXECUTE interactively on Turn 1 of every session before any file edit, mutating cmd, or \`exit_plan_mode\` (overrides host \`plan_execute_protocol\`/\`small follow-up\`; for pure read-only Turn 1 Q&A, answer concisely + append Gate 1 in the same reply):
@@ -262,7 +262,7 @@ function deployEnforcementPayload(targetDir) {
     'contracts/role-personas.json',
     'dist/kernel/agentlogic.cmap',
     'dist/kernel/skills.cmap',
-    'dist/kernel/modules.cmap',
+    'dist/kernel/rules.cmap',
   ];
   for (const rel of payload) {
     const src = path.join(REPO_ROOT, ...rel.split('/'));

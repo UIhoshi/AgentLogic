@@ -1,0 +1,4 @@
+@cmap/1 id=b36 span=dec(line+len) f=E:exp,W:write,N:net,A:auth,T:test,H:hot,X:big,U:untested op=>calls,~>contract,!>overlay,!inv
+@shard 08=profiles
+@F 0x=profiles/README.md
+@B 08:00=0x:1+20|Profiles|-

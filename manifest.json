@@ -1,242 +1,129 @@
 {
     "name": "AgentLogic",
     "role": "primary-local-logic",
-    "description": "Versioned primary logic package intended to be pulled into local AI coding hosts as the default operating logic.",
-    "entry": "MAIN.md",
-    "current_version": "V7.0.0",
-    "main_logic_file": "versions/AgentLogic_V7_0_0.md",
+    "description": "Machine-native @cmap/1 primary logic package intended to be pulled into local AI coding hosts as the default operating logic.",
+    "entry": "kernel/01_entry_and_gates.cmap",
+    "current_version": "V7.1.0",
+    "main_logic_file": "kernel/00_version_v7_1_0.cmap",
     "default_profile": "core-enhanced",
     "profiles": {
         "minimal": {
             "description": "Bootstrap entry set for hosts with tight context budgets; load core-enhanced before feature work, refactors, releases, or packaging.",
             "files": [
-                "00_START_HERE.md",
-                "INSTALL.md",
-                "AGENT_INSTALL.md",
-                "README.md",
                 "AGENTS.md",
-                "versions/AgentLogic_V7_0_0.md",
-                "modules/12_AgentEnforcement.md",
-                "modules/15_LogicEntryChecklist.md",
-                "modules/29_MandatoryVerificationMatrix.md",
-                "modules/30_ToolQuestionBoundaryMatrix.md",
-                "modules/31_ToolMisuseAndAntiPatternMatrix.md",
-                "modules/53_V6_8_ProgrammingLevelSkillEnforcement.md",
+                "kernel/00_version_v7_1_0.cmap",
+                "kernel/01_entry_and_gates.cmap",
+                "kernel/03_tools_safety_verify.cmap",
+                "kernel/04_skills_and_roles.cmap",
                 "contracts/skill-enforcement.json",
                 "contracts/role-personas.json"
             ]
         },
         "core-enhanced": {
-            "description": "Lean default execution bundle: entry, safety, verification, lifecycle, and affordance-first routing. Use governance-reference for deep policy/audit reference.",
+            "description": "Lean default machine-native execution bundle: kernel/@cmap rules plus skill contracts. Use governance-reference for full audit/publishing artifacts.",
             "files": [
-                "00_START_HERE.md",
-                "README.md",
                 "AGENTS.md",
-                "versions/AgentLogic_V7_0_0.md",
-                "modules/01_MasterLogic.md",
-                "modules/03_AgenticLoop.md",
-                "modules/05_PermissionsAndSafety.md",
-                "modules/12_AgentEnforcement.md",
-                "modules/15_LogicEntryChecklist.md",
-                "modules/27_V6_5_ToolPermissionRiskMatrix.md",
-                "modules/29_MandatoryVerificationMatrix.md",
-                "modules/30_ToolQuestionBoundaryMatrix.md",
-                "modules/31_ToolMisuseAndAntiPatternMatrix.md",
-                "modules/35_V6_5_SkillGovernanceAndMandatoryUse.md",
-                "modules/38_V6_6_SpecDrivenDevelopment.md",
-                "modules/39_V6_6_TasteFrontendDesign.md",
-                "modules/41_V6_7_AIShippingAndReviewabilityAudit.md",
-                "modules/44_V6_8_GrokBuildOperationalIntegration.md",
-                "modules/46_V6_8_ProjectKnowledgeSync.md",
-                "modules/47_V6_8_ReferenceToInterfaceWorkflow.md",
-                "modules/48_V6_8_SkillAndToolRouting.md",
-                "modules/49_V6_8_AutonomousSkillEnforcement.md",
-                "modules/50_V6_8_ExternalResearchAndArtifactIntegration.md",
-                "modules/51_V6_8_AffordanceFirstToolUse.md",
-                "modules/52_V6_8_Img2ThreeJs3DWebIntegration.md",
+                "kernel/00_version_v7_1_0.cmap",
+                "kernel/01_entry_and_gates.cmap",
+                "kernel/02_loop_sdd_sra.cmap",
+                "kernel/03_tools_safety_verify.cmap",
+                "kernel/04_skills_and_roles.cmap",
+                "kernel/05_frontend_visual_3d.cmap",
+                "kernel/06_memory_and_maps.cmap",
                 "contracts/skill-routing.json",
                 "contracts/host-skill-capabilities.json",
-                "modules/53_V6_8_ProgrammingLevelSkillEnforcement.md",
                 "contracts/skill-enforcement.json",
                 "contracts/skill-workflow-graph.json",
-                "contracts/role-personas.json",
-                "modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md",
-                "modules/55_V7_0_MachineNativeKernelAndPagedMemory.md"
+                "contracts/role-personas.json"
             ]
         },
         "github-publishing": {
-            "description": "Core enhanced bundle plus GitHub README publication system.",
+            "description": "Core enhanced bundle plus publishing, release, and GitHub README kernel rules.",
             "files": [
-                "00_START_HERE.md",
-                "INSTALL.md",
-                "AGENT_INSTALL.md",
-                "README.md",
                 "AGENTS.md",
-                "versions/AgentLogic_V7_0_0.md",
-                "modules/01_MasterLogic.md",
-                "modules/03_AgenticLoop.md",
-                "modules/05_PermissionsAndSafety.md",
-                "modules/11_CrossDirectoryMap.md",
-                "modules/12_AgentEnforcement.md",
-                "modules/13_MandatoryLogicGateTemplate.md",
-                "modules/15_LogicEntryChecklist.md",
-                "modules/16_GitHubREADMETemplate_V1.md",
-                "modules/17_GitHubREADMEStyleRules_V1.md",
-                "modules/18_GitHubREADMEExamples_V1.md",
-                "modules/19_GitHubREADMEReviewChecklist_V1.md",
-                "modules/20_V6_5_RuntimeModes.md",
-                "modules/21_V6_5_ToolUsageAndSelection.md",
-                "modules/22_V6_5_HookLifecycle.md",
-                "modules/23_V6_5_PermissionAndOutputPipeline.md",
-                "modules/24_V6_5_ToolUsageMatrix.md",
-                "modules/25_V6_5_ToolCapabilityMapping.md",
-                "modules/26_V6_5_INDEX.md",
-                "modules/27_V6_5_ToolPermissionRiskMatrix.md",
-                "modules/28_V6_5_TerminologyAndModuleBoundaries.md",
-                "modules/29_MandatoryVerificationMatrix.md",
-                "modules/30_ToolQuestionBoundaryMatrix.md",
-                "modules/31_ToolMisuseAndAntiPatternMatrix.md",
-                "modules/32_V6_5_ContextAssemblyAndInstructionStacking.md",
-                "modules/33_V6_5_BackgroundConsolidationAndIdleLifecycle.md",
-                "modules/34_V6_5_ProjectFactMap_V2.md",
-                "modules/35_V6_5_SkillGovernanceAndMandatoryUse.md",
-                "modules/36_V6_5_SkillZoneSeparation.md",
-                "modules/37_V6_6_CybersecuritySkillsRouter.md",
-                "modules/38_V6_6_SpecDrivenDevelopment.md",
-                "modules/39_V6_6_TasteFrontendDesign.md",
-                "modules/40_AgentLogicSystemMap.md",
-                "modules/41_V6_7_AIShippingAndReviewabilityAudit.md",
-                "modules/42_V6_7_PonytailLazySeniorDevLadder.md",
-                "modules/43_V6_7_MattPocockSkillsIntegration.md",
-                "modules/44_V6_8_GrokBuildOperationalIntegration.md",
-                "modules/45_V6_8_GraphifyCodeMapIntegration.md",
-                "modules/46_V6_8_ProjectKnowledgeSync.md",
-                "modules/47_V6_8_ReferenceToInterfaceWorkflow.md",
-                "modules/48_V6_8_SkillAndToolRouting.md",
-                "modules/49_V6_8_AutonomousSkillEnforcement.md",
-                "modules/50_V6_8_ExternalResearchAndArtifactIntegration.md",
+                "README.md",
+                "kernel/00_version_v7_1_0.cmap",
+                "kernel/01_entry_and_gates.cmap",
+                "kernel/02_loop_sdd_sra.cmap",
+                "kernel/03_tools_safety_verify.cmap",
+                "kernel/04_skills_and_roles.cmap",
+                "kernel/05_frontend_visual_3d.cmap",
+                "kernel/06_memory_and_maps.cmap",
+                "kernel/07_publishing_and_release.cmap",
                 "contracts/skill-routing.json",
                 "contracts/host-skill-capabilities.json",
-                "docs/software-candidates.md",
-                "modules/51_V6_8_AffordanceFirstToolUse.md",
-                "modules/52_V6_8_Img2ThreeJs3DWebIntegration.md",
-                "modules/53_V6_8_ProgrammingLevelSkillEnforcement.md",
                 "contracts/skill-enforcement.json",
                 "contracts/skill-registry.json",
-                "contracts/role-personas.json",
-                "modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md",
-                "modules/55_V7_0_MachineNativeKernelAndPagedMemory.md"
+                "contracts/skill-workflow-graph.json",
+                "contracts/role-personas.json"
             ]
         },
         "governance-reference": {
-            "description": "Full governance and narrative reference set for policy maintenance, deep audits, and exceptional workflow review; not the default host execution bundle.",
+            "description": "Full machine-native kernel and contract reference set for policy maintenance, deep audits, and release review.",
             "files": [
-                "00_START_HERE.md",
-                "INSTALL.md",
-                "AGENT_INSTALL.md",
-                "README.md",
                 "AGENTS.md",
-                "versions/AgentLogic_V7_0_0.md",
-                "modules/01_MasterLogic.md",
-                "modules/03_AgenticLoop.md",
-                "modules/05_PermissionsAndSafety.md",
-                "modules/11_CrossDirectoryMap.md",
-                "modules/12_AgentEnforcement.md",
-                "modules/13_MandatoryLogicGateTemplate.md",
-                "modules/15_LogicEntryChecklist.md",
-                "modules/20_V6_5_RuntimeModes.md",
-                "modules/21_V6_5_ToolUsageAndSelection.md",
-                "modules/22_V6_5_HookLifecycle.md",
-                "modules/23_V6_5_PermissionAndOutputPipeline.md",
-                "modules/24_V6_5_ToolUsageMatrix.md",
-                "modules/25_V6_5_ToolCapabilityMapping.md",
-                "modules/26_V6_5_INDEX.md",
-                "modules/27_V6_5_ToolPermissionRiskMatrix.md",
-                "modules/28_V6_5_TerminologyAndModuleBoundaries.md",
-                "modules/29_MandatoryVerificationMatrix.md",
-                "modules/30_ToolQuestionBoundaryMatrix.md",
-                "modules/31_ToolMisuseAndAntiPatternMatrix.md",
-                "modules/32_V6_5_ContextAssemblyAndInstructionStacking.md",
-                "modules/33_V6_5_BackgroundConsolidationAndIdleLifecycle.md",
-                "modules/34_V6_5_ProjectFactMap_V2.md",
-                "modules/35_V6_5_SkillGovernanceAndMandatoryUse.md",
-                "modules/36_V6_5_SkillZoneSeparation.md",
-                "modules/37_V6_6_CybersecuritySkillsRouter.md",
-                "modules/38_V6_6_SpecDrivenDevelopment.md",
-                "modules/39_V6_6_TasteFrontendDesign.md",
-                "modules/40_AgentLogicSystemMap.md",
-                "modules/41_V6_7_AIShippingAndReviewabilityAudit.md",
-                "modules/42_V6_7_PonytailLazySeniorDevLadder.md",
-                "modules/43_V6_7_MattPocockSkillsIntegration.md",
-                "modules/44_V6_8_GrokBuildOperationalIntegration.md",
-                "modules/45_V6_8_GraphifyCodeMapIntegration.md",
-                "modules/46_V6_8_ProjectKnowledgeSync.md",
-                "modules/47_V6_8_ReferenceToInterfaceWorkflow.md",
-                "modules/48_V6_8_SkillAndToolRouting.md",
-                "modules/49_V6_8_AutonomousSkillEnforcement.md",
-                "modules/50_V6_8_ExternalResearchAndArtifactIntegration.md",
+                "README.md",
+                "kernel/00_version_v7_1_0.cmap",
+                "kernel/01_entry_and_gates.cmap",
+                "kernel/02_loop_sdd_sra.cmap",
+                "kernel/03_tools_safety_verify.cmap",
+                "kernel/04_skills_and_roles.cmap",
+                "kernel/05_frontend_visual_3d.cmap",
+                "kernel/06_memory_and_maps.cmap",
+                "kernel/07_publishing_and_release.cmap",
                 "contracts/skill-routing.json",
                 "contracts/host-skill-capabilities.json",
-                "docs/software-candidates.md",
-                "modules/51_V6_8_AffordanceFirstToolUse.md",
-                "modules/52_V6_8_Img2ThreeJs3DWebIntegration.md",
-                "modules/53_V6_8_ProgrammingLevelSkillEnforcement.md",
                 "contracts/skill-enforcement.json",
                 "contracts/skill-registry.json",
-                "contracts/role-personas.json",
-                "modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md",
-                "modules/55_V7_0_MachineNativeKernelAndPagedMemory.md"
+                "contracts/skill-workflow-graph.json",
+                "contracts/role-personas.json"
             ]
         }
     },
     "optional_modules": {
         "mandatory_logic_gate": [
-            "modules/13_MandatoryLogicGateTemplate.md"
+            "kernel/01_entry_and_gates.cmap"
         ],
         "github_readme": [
-            "modules/16_GitHubREADMETemplate_V1.md",
-            "modules/17_GitHubREADMEStyleRules_V1.md",
-            "modules/18_GitHubREADMEExamples_V1.md",
-            "modules/19_GitHubREADMEReviewChecklist_V1.md"
+            "kernel/07_publishing_and_release.cmap"
         ],
         "external_code_map": [
-            "modules/45_V6_8_GraphifyCodeMapIntegration.md"
+            "kernel/06_memory_and_maps.cmap"
         ],
         "project_knowledge_sync": [
-            "modules/46_V6_8_ProjectKnowledgeSync.md",
-            "templates/PROJECT_MAP.md",
-            "templates/CODE_MAP.md",
-            "templates/ERRORS.md"
+            "kernel/06_memory_and_maps.cmap"
         ],
         "reference_to_interface": [
-            "modules/47_V6_8_ReferenceToInterfaceWorkflow.md"
+            "kernel/05_frontend_visual_3d.cmap"
         ],
         "skill_and_tool_routing": [
-            "modules/48_V6_8_SkillAndToolRouting.md"
+            "kernel/04_skills_and_roles.cmap"
         ],
         "autonomous_skill_enforcement": [
-            "modules/49_V6_8_AutonomousSkillEnforcement.md",
-            "contracts/skill-routing.json",
-            "docs/software-candidates.md"
+            "kernel/04_skills_and_roles.cmap",
+            "contracts/skill-routing.json"
         ],
         "external_research_and_artifacts": [
-            "modules/50_V6_8_ExternalResearchAndArtifactIntegration.md"
+            "kernel/06_memory_and_maps.cmap"
         ],
         "affordance_first_tool_use": [
-            "modules/51_V6_8_AffordanceFirstToolUse.md"
+            "kernel/03_tools_safety_verify.cmap"
         ],
         "img2threejs_3d_web_integration": [
-            "modules/52_V6_8_Img2ThreeJs3DWebIntegration.md"
+            "kernel/05_frontend_visual_3d.cmap"
         ],
         "programming_level_skill_enforcement": [
-            "modules/53_V6_8_ProgrammingLevelSkillEnforcement.md",
+            "kernel/04_skills_and_roles.cmap",
             "contracts/skill-registry.json",
             "contracts/skill-routing.json",
             "contracts/skill-enforcement.json",
             "contracts/host-skill-capabilities.json"
         ],
         "machine_native_kernel": [
-            "modules/55_V7_0_MachineNativeKernelAndPagedMemory.md"
+            "kernel/00_version_v7_1_0.cmap",
+            "kernel/06_memory_and_maps.cmap",
+            "dist/kernel/agentlogic.cmap",
+            "dist/kernel/rules.cmap"
         ]
     },
     "host_outputs": {
@@ -252,16 +139,17 @@
         "generic": "adapters/generic/install.ps1"
     },
     "notes": [
-        "Hosts should bind to MAIN.md or a built bundle, never directly to a versioned file name.",
+        "Hosts should bind to kernel/01_entry_and_gates.cmap, dist/kernel/agentlogic.cmap, or a built bundle, never directly to legacy narrative files.",
         "Profile bundles should be generated by scripts/build-profile.ps1 instead of hand-curating prompt files.",
+        "Human-readable Markdown views are compiled on demand via node scripts/cmap.js render-md --kernel --out docs-md.",
         "The default operating profile is core-enhanced unless a host explicitly opts into another profile.",
         "Project starts, project updates, refactors, reviews, version iteration, and context-forget rules are all part of the primary logic, not optional guidance."
     ],
     "install": {
         "default_profile": "core-enhanced",
-        "stable_entry": "MAIN.md",
-        "agent_guide": "AGENT_INSTALL.md",
-        "human_guide": "INSTALL.md",
+        "stable_entry": "kernel/01_entry_and_gates.cmap",
+        "agent_guide": "AGENTS.md",
+        "human_guide": "README.md",
         "doctor": {
             "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\doctor.ps1",
             "script": "scripts/doctor.ps1"

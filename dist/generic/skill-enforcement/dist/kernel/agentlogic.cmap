@@ -1,5 +1,5 @@
 @cmap/1 kind=agentlogic-kernel id=b36 life=M:mandatory,C:conditional,U:manual,A:archived,D:deprecated op=>dag
-@V V7.0.0|entry=MAIN.md|main=versions/AgentLogic_V7_0_0.md|profile=core-enhanced
+@V V7.1.0|entry=kernel/01_entry_and_gates.cmap|main=kernel/00_version_v7_1_0.cmap|profile=core-enhanced
 @G 1=context-reset+12-role-gate 2=grill>ui-spec>mockup-approve>ref-media>qa 3=3s-scan>read-skill>announce>closure 4=cmap-kernel+render-md-on-demand
 @FP product-requirements-grilling,role-persona-router,ui-ux-pro-max,multimodal-media-director,office-pro-suite,novel-story-architect,diagram-flowchart-architect,code-simplifier,decompile-reconstruction,modern-web-guidance,chrome-extensions,appsec-review,web-data-visualization,gh-pr-ci-triage,skill-evaluator,web-game-studio,screenplay-manga-director,career-job-search
 @L 1=systems-architect-lead|product-requirements-grilling,ponytail,tdd-guide,code-simplifier

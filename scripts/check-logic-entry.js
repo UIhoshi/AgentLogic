@@ -16,12 +16,12 @@ const ROOT = path.resolve(__dirname, '..');
 
 const REQUIRED_REPO_DOCS = ['AGENTS.md', 'README.md'];
 const REQUIRED_LOGIC_CHAIN_ANCHORS = [
-  '00_START_HERE.md',
-  'modules/01_MasterLogic.md',
-  'modules/15_LogicEntryChecklist.md',
+  'kernel/01_entry_and_gates.cmap',
+  'kernel/00_version_v7_1_0.cmap',
+  'dist/kernel/agentlogic.cmap',
 ];
 
-const ENTRY_FILES = ['00_START_HERE.md', 'AGENTS.md', 'README.md', 'MAIN.md'];
+const ENTRY_FILES = ['AGENTS.md', 'README.md'];
 
 // These files are executable entrypoints, not leaf implementation files. They must carry
 // the same short gate so direct script invocation cannot bypass repository entry rules.
@@ -63,32 +63,15 @@ const OPERATIONAL_ENTRY_FILES = [
 const ACTIVE_VERSION_FILES = [
   'AGENTS.md',
   'README.md',
-  '00_README.md',
-  '00_START_HERE.md',
-  'AGENT_INSTALL.md',
-  'MAIN.md',
-  'modules/41_V6_7_AIShippingAndReviewabilityAudit.md',
-  'modules/42_V6_7_PonytailLazySeniorDevLadder.md',
-  'modules/43_V6_7_MattPocockSkillsIntegration.md',
-  'modules/01_MasterLogic.md',
-  'modules/11_CrossDirectoryMap.md',
-  'modules/12_AgentEnforcement.md',
-  'modules/15_LogicEntryChecklist.md',
-  'modules/26_V6_5_INDEX.md',
-  'modules/34_V6_5_ProjectFactMap_V2.md',
-  'modules/38_V6_6_SpecDrivenDevelopment.md',
-  'modules/39_V6_6_TasteFrontendDesign.md',
-  'modules/40_AgentLogicSystemMap.md',
-  'modules/44_V6_8_GrokBuildOperationalIntegration.md',
-  'modules/45_V6_8_GraphifyCodeMapIntegration.md',
-  'modules/46_V6_8_ProjectKnowledgeSync.md',
-  'modules/49_V6_8_AutonomousSkillEnforcement.md',
-  'modules/53_V6_8_ProgrammingLevelSkillEnforcement.md',
-  'modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md',
-  'modules/55_V7_0_MachineNativeKernelAndPagedMemory.md',
-  'PROJECT_MAP.md',
-  'CODE_MAP.md',
   'CONTRIBUTING.md',
+  'kernel/00_version_v7_1_0.cmap',
+  'kernel/01_entry_and_gates.cmap',
+  'kernel/02_loop_sdd_sra.cmap',
+  'kernel/03_tools_safety_verify.cmap',
+  'kernel/04_skills_and_roles.cmap',
+  'kernel/05_frontend_visual_3d.cmap',
+  'kernel/06_memory_and_maps.cmap',
+  'kernel/07_publishing_and_release.cmap',
 ];
 
 const GATE_ANCHORS = [
@@ -164,7 +147,7 @@ function checkActiveVersionAndPathHygiene() {
 
   const expectedVersion = parsed.current_version;
   const staleVersionPattern = /AgentLogic_V6_7_0|V6\.7\.0|AgentLogic_V6_7_1|V6\.7\.1|AgentLogic_V6_8_[0-9]/;
-  const entryCurrentVersionFiles = ['AGENTS.md', 'README.md', '00_README.md', '00_START_HERE.md', 'AGENT_INSTALL.md', 'MAIN.md', 'modules/01_MasterLogic.md', 'modules/11_CrossDirectoryMap.md', 'modules/40_AgentLogicSystemMap.md', 'PROJECT_MAP.md', 'CODE_MAP.md'];
+  const entryCurrentVersionFiles = ['AGENTS.md', 'README.md', 'kernel/00_version_v7_1_0.cmap', 'kernel/01_entry_and_gates.cmap'];
   const mojibakePattern = /[\uFFFD\u9225]|\u00E2\u20AC/;
   const absoluteFileUriPattern = /file:\/\/(?:[A-Za-z]:|Users\/|home\/)/;
 
@@ -188,14 +171,14 @@ function checkActiveVersionAndPathHygiene() {
     }
   }
 
-  const startHere = readFileSafe('00_START_HERE.md');
-  if (startHere) {
-    const startupIndex = startHere.indexOf('## Startup Gate');
-    const fullReadIndex = startHere.indexOf('## Mandatory Full-Read Chain');
+  const entryKernel = readFileSafe('kernel/01_entry_and_gates.cmap');
+  if (entryKernel) {
+    const startupIndex = entryKernel.indexOf('## 2. Startup Gate & Logic Entry Checklist');
+    const fullReadIndex = entryKernel.indexOf('@full_read_rule');
     if (startupIndex === -1 || fullReadIndex === -1 || startupIndex > fullReadIndex) {
-      fail('00_START_HERE.md must define Startup Gate before Mandatory Full-Read Chain.');
+      fail('kernel/01_entry_and_gates.cmap must define Startup Gate before @full_read_rule.');
     } else {
-      ok('Startup Gate precedes the Mandatory Full-Read Chain.');
+      ok('Startup Gate precedes @full_read_rule in kernel/01_entry_and_gates.cmap.');
     }
   }
 
@@ -237,7 +220,7 @@ function checkEntryFileGate(relPath) {
 }
 
 function checkMapLinks() {
-  const mapFiles = ['modules/11_CrossDirectoryMap.md', 'modules/40_AgentLogicSystemMap.md'];
+  const mapFiles = ['kernel/06_memory_and_maps.cmap'];
   for (const relPath of mapFiles) {
     const content = readFileSafe(relPath);
     if (!content) continue;
@@ -276,7 +259,7 @@ function checkActiveRelativeLinks() {
   }
 
   const profileFiles = parsed.profiles?.[parsed.default_profile]?.files || [];
-  const markdownFiles = Array.from(new Set([...profileFiles, 'README.md', '00_README.md']));
+  const markdownFiles = Array.from(new Set([...profileFiles, 'README.md', 'AGENTS.md']));
   const markdownLink = /\[[^\]]*\]\(([^)]+)\)/g;
   let checked = 0;
 
@@ -321,28 +304,35 @@ function checkExternalReferences() {
     return;
   }
 
-  const refSectionIndex = versionContent.indexOf('## 4. Reference Source Registration');
-  if (refSectionIndex === -1) {
-    fail(`Active version file missing Section 4 Reference Source Registration: ${activeVersionFile}`);
-    return;
-  }
-
-  const nextSectionIndex = versionContent.indexOf('## 5.', refSectionIndex);
-  const refSectionText = nextSectionIndex === -1
-    ? versionContent.slice(refSectionIndex)
-    : versionContent.slice(refSectionIndex, nextSectionIndex);
-
-  const urlRegex = /Source URL:\s*`([^`]+)`/g;
-  let match;
   const urls = [];
-  while ((match = urlRegex.exec(refSectionText)) !== null) {
-    urls.push(match[1].trim());
-  }
+  let match;
+  if (activeVersionFile.endsWith('.cmap') || versionContent.includes('@refs')) {
+    const cmapRefRegex = /^@ref\s+[^|\r\n]+\|(https?:\/\/[^|\s\r\n]+)/gm;
+    while ((match = cmapRefRegex.exec(versionContent)) !== null) {
+      urls.push(match[1].trim());
+    }
+  } else {
+    const refSectionIndex = versionContent.indexOf('## 4. Reference Source Registration');
+    if (refSectionIndex === -1) {
+      fail(`Active version file missing Section 4 Reference Source Registration: ${activeVersionFile}`);
+      return;
+    }
 
-  if (urls.length === 0) {
-    const simpleUrlRegex = /Source URL:\s*([^\s]+)/g;
-    while ((match = simpleUrlRegex.exec(refSectionText)) !== null) {
-      urls.push(match[1].trim().replace(/[.)]$/, ''));
+    const nextSectionIndex = versionContent.indexOf('## 5.', refSectionIndex);
+    const refSectionText = nextSectionIndex === -1
+      ? versionContent.slice(refSectionIndex)
+      : versionContent.slice(refSectionIndex, nextSectionIndex);
+
+    const urlRegex = /Source URL:\s*`([^`]+)`/g;
+    while ((match = urlRegex.exec(refSectionText)) !== null) {
+      urls.push(match[1].trim());
+    }
+
+    if (urls.length === 0) {
+      const simpleUrlRegex = /Source URL:\s*([^\s]+)/g;
+      while ((match = simpleUrlRegex.exec(refSectionText)) !== null) {
+        urls.push(match[1].trim().replace(/[.)]$/, ''));
+      }
     }
   }
 
@@ -351,7 +341,7 @@ function checkExternalReferences() {
     return;
   }
 
-  const readmeFiles = ['README.md', '00_README.md'];
+  const readmeFiles = ['README.md'];
   for (const readme of readmeFiles) {
     const readmeContent = readFileSafe(readme);
     if (!readmeContent) {
@@ -386,16 +376,16 @@ function checkProjectKnowledgeSyncContract() {
 
   if (!/^(V6\.(8\.[2-9]|9\.)|V7\.)/.test(parsed.current_version || '')) return;
 
-  const modulePath = 'modules/46_V6_8_ProjectKnowledgeSync.md';
+  const modulePath = 'kernel/06_memory_and_maps.cmap';
   const content = readFileSafe(modulePath);
   if (!content) {
-    fail(`Missing project-knowledge module: ${modulePath}`);
+    fail(`Missing project-knowledge kernel: ${modulePath}`);
     return;
   }
 
-  for (const anchor of ['AGENTS.md', 'PROJECT_MAP.md', 'CODE_MAP.md', '.learnings/ERRORS.md', 'git fetch --prune']) {
+  for (const anchor of ['AGENTS.md', 'PROJECT_MAP.md', 'CODE_MAP.md', '.learnings/ERRORS.md', 'git fetch --prune', '.cmap/root.cmap']) {
     if (!content.includes(anchor)) {
-      fail(`Project-knowledge module is missing required anchor: ${anchor}`);
+      fail(`Project-knowledge kernel is missing required anchor: ${anchor}`);
     }
   }
 
@@ -408,32 +398,37 @@ function checkProjectKnowledgeSyncContract() {
 }
 
 function checkCodeMapReadability() {
-  const relPath = 'CODE_MAP.md';
-  const fullPath = path.join(ROOT, relPath);
-  if (!fs.existsSync(fullPath)) {
-    fail(`Missing mandatory text-first code map: ${relPath}`);
-    return;
-  }
+  const candidates = fs.existsSync(path.join(ROOT, 'CODE_MAP.md'))
+    ? ['CODE_MAP.md']
+    : ['.cmap/root.cmap', 'kernel/00_version_v7_1_0.cmap'];
 
-  let content;
-  try {
-    content = new TextDecoder('utf-8', { fatal: true }).decode(fs.readFileSync(fullPath));
-  } catch {
-    fail(`${relPath} must be valid UTF-8.`);
-    return;
-  }
+  for (const relPath of candidates) {
+    const fullPath = path.join(ROOT, relPath);
+    if (!fs.existsSync(fullPath)) {
+      fail(`Missing mandatory machine-native map: ${relPath}`);
+      continue;
+    }
 
-  if (content.includes('\uFFFD')) {
-    fail(`${relPath} contains replacement characters and must be repaired from a readable source.`);
-    return;
-  }
+    let content;
+    try {
+      content = new TextDecoder('utf-8', { fatal: true }).decode(fs.readFileSync(fullPath));
+    } catch {
+      fail(`${relPath} must be valid UTF-8.`);
+      continue;
+    }
 
-  if (/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(content)) {
-    fail(`${relPath} contains disallowed control characters.`);
-    return;
-  }
+    if (content.includes('\uFFFD')) {
+      fail(`${relPath} contains replacement characters and must be repaired from a readable source.`);
+      continue;
+    }
 
-  ok(`${relPath} is valid UTF-8 and contains no disallowed control characters.`);
+    if (/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(content)) {
+      fail(`${relPath} contains disallowed control characters.`);
+      continue;
+    }
+
+    ok(`${relPath} is valid UTF-8 and contains no disallowed control characters.`);
+  }
 }
 
 function collectOperationalPs1Files() {

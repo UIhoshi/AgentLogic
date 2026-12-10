@@ -1,0 +1,17 @@
+@cmap/1 id=b36 span=dec(line+len) f=E:exp,W:write,N:net,A:auth,T:test,H:hot,X:big,U:untested op=>calls,~>contract,!>overlay,!inv
+@meta files=2999 blocks=16315 shards=14 cacheHits=2998 tinySkip=false
+@C 01=.agentlogic|blocks=3|hot=3|shard=shards/01.cmap
+@C 02=.learnings|blocks=13|hot=13|shard=shards/02.cmap
+@C 03=adapters|blocks=8|hot=7|shard=shards/03.cmap
+@C 09=root|blocks=45|hot=41|shard=shards/09.cmap
+@C 04=contracts|blocks=140|hot=140|shard=shards/04.cmap
+@C 05=docs|blocks=3|hot=0|shard=shards/05.cmap
+@C 06=documentation|blocks=32|hot=32|shard=shards/06.cmap
+@C 07=kernel|blocks=24|hot=0|shard=shards/07.cmap
+@C 08=profiles|blocks=1|hot=0|shard=shards/08.cmap
+@C 0a=scripts|blocks=110|hot=80|shard=shards/0a.cmap
+@C 0b=skills|blocks=9481|hot=2646|shard=shards/0b.cmap
+@C 0c=spec-kit|blocks=6274|hot=1109|shard=shards/0c.cmap
+@C 0d=templates|blocks=1|hot=0|shard=shards/0d.cmap
+@C 0e=versions|blocks=180|hot=65|shard=shards/0e.cmap
+@skill-usage source=.agentlogic/skill-usage.json|reviewed=V7.1.0|active=20|skills=role-persona-router,product-requirements-grilling,ui-ux-pro-max,modern-web-guidance,chrome-extensions,web-data-visualization,web-game-studio,multimodal-media-director,office-pro-suite,novel-story-architect,screenplay-manga-director,career-job-search,diagram-flowchart-architect,appsec-review,gh-pr-ci-triage,skill-evaluator,tdd-guide,code-simplifier,decompile-reconstruction,code-review

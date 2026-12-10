@@ -35,12 +35,18 @@ $schemaPath = Join-Path $RepoRoot "manifest.schema.json"
 
 Assert-Exists -Root $RepoRoot -RelativePath "manifest.json" -Label "Manifest"
 Assert-Exists -Root $RepoRoot -RelativePath "manifest.schema.json" -Label "Manifest schema"
-Assert-Exists -Root $RepoRoot -RelativePath "MAIN.md" -Label "Stable entry"
-Assert-Exists -Root $RepoRoot -RelativePath "00_START_HERE.md" -Label "Human entry"
+Assert-Exists -Root $RepoRoot -RelativePath "AGENTS.md" -Label "Agent discovery shell"
+Assert-Exists -Root $RepoRoot -RelativePath "README.md" -Label "Repository human guide"
+Assert-Exists -Root $RepoRoot -RelativePath "kernel/00_version_v7_1_0.cmap" -Label "Version kernel"
+Assert-Exists -Root $RepoRoot -RelativePath "kernel/01_entry_and_gates.cmap" -Label "Entry gates kernel"
+Assert-Exists -Root $RepoRoot -RelativePath "kernel/02_loop_sdd_sra.cmap" -Label "Loop SDD/SRA kernel"
+Assert-Exists -Root $RepoRoot -RelativePath "kernel/03_tools_safety_verify.cmap" -Label "Tools/safety/verify kernel"
+Assert-Exists -Root $RepoRoot -RelativePath "kernel/04_skills_and_roles.cmap" -Label "Skills/roles kernel"
+Assert-Exists -Root $RepoRoot -RelativePath "kernel/05_frontend_visual_3d.cmap" -Label "Frontend/visual/3D kernel"
+Assert-Exists -Root $RepoRoot -RelativePath "kernel/06_memory_and_maps.cmap" -Label "Memory/maps kernel"
+Assert-Exists -Root $RepoRoot -RelativePath "kernel/07_publishing_and_release.cmap" -Label "Publishing/release kernel"
 Assert-Exists -Root $RepoRoot -RelativePath "install.ps1" -Label "PowerShell installer"
 Assert-Exists -Root $RepoRoot -RelativePath "install.sh" -Label "Shell installer"
-Assert-Exists -Root $RepoRoot -RelativePath "INSTALL.md" -Label "Human install guide"
-Assert-Exists -Root $RepoRoot -RelativePath "AGENT_INSTALL.md" -Label "Agent install guide"
 Assert-Exists -Root $RepoRoot -RelativePath "scripts/doctor.ps1" -Label "Install doctor"
 Assert-Exists -Root $RepoRoot -RelativePath "scripts/release-version.ps1" -Label "Release version script"
 Assert-Exists -Root $RepoRoot -RelativePath "adapters/antigravity/session-start-hook.js" -Label "Antigravity SessionStart hook"
@@ -106,8 +112,8 @@ if (-not ($manifest.profiles.PSObject.Properties.Name -contains $manifest.defaul
 }
 
 if ($manifest.current_version -match '^(V6\.(8|9)\.|V7\.)') {
-    $operationalModule = "modules/44_V6_8_GrokBuildOperationalIntegration.md"
-    Assert-Exists -Root $RepoRoot -RelativePath $operationalModule -Label "V6.8 operational integration module"
+    $operationalModule = "kernel/03_tools_safety_verify.cmap"
+    Assert-Exists -Root $RepoRoot -RelativePath $operationalModule -Label "Operational safety/verify kernel"
 
     $defaultFiles = @($manifest.profiles.$($manifest.default_profile).files)
     if ($defaultFiles -notcontains $operationalModule) {
@@ -192,6 +198,10 @@ foreach ($outputProperty in $manifest.host_outputs.PSObject.Properties) {
 
     $outputPath = Join-Path $RepoRoot $outputProperty.Value
     Assert-Exists -Root $RepoRoot -RelativePath $outputProperty.Value -Label "Host output '$($outputProperty.Name)'"
+    $bundleBytes = (Get-Item -LiteralPath $outputPath).Length
+    if ($bundleBytes -ge 153600) {
+        Fail "Host output '$($outputProperty.Name)' exceeds 150 KB bundle cap ($bundleBytes bytes): $($outputProperty.Value)"
+    }
     $outputContent = Get-Content -Raw -Encoding UTF8 -Path $outputPath
     if ($outputContent -notmatch [regex]::Escape("- Version: $($manifest.current_version)")) {
         Fail "Host output '$($outputProperty.Name)' does not declare current version '$($manifest.current_version)'."
@@ -205,8 +215,8 @@ foreach ($outputProperty in $manifest.host_outputs.PSObject.Properties) {
 }
 
 if ($manifest.current_version -match '^(V6\.(8\.[2-9]|9\.)|V7\.)') {
-    $knowledgeModule = "modules/46_V6_8_ProjectKnowledgeSync.md"
-    Assert-Exists -Root $RepoRoot -RelativePath $knowledgeModule -Label "V6.8 project-native knowledge-sync module"
+    $knowledgeModule = "kernel/06_memory_and_maps.cmap"
+    Assert-Exists -Root $RepoRoot -RelativePath $knowledgeModule -Label "Project-native knowledge-sync kernel"
 
     $defaultFiles = @($manifest.profiles.$($manifest.default_profile).files)
     if ($defaultFiles -notcontains $knowledgeModule) {
@@ -214,10 +224,10 @@ if ($manifest.current_version -match '^(V6\.(8\.[2-9]|9\.)|V7\.)') {
     }
 
     $knowledgeContent = Get-Content -Raw -Encoding UTF8 -Path (Join-Path $RepoRoot $knowledgeModule)
-    Assert-Exists -Root $RepoRoot -RelativePath "templates/CODE_MAP.md" -Label "project code-map template"
+    Assert-Exists -Root $RepoRoot -RelativePath ".cmap/root.cmap" -Label "Repository @cmap/1 root map"
     foreach ($requiredAnchor in @("AGENTS.md", "PROJECT_MAP.md", "CODE_MAP.md", ".learnings/ERRORS.md", "git fetch --prune")) {
         if ($knowledgeContent -notmatch [regex]::Escape($requiredAnchor)) {
-            Fail "V6.8 project-knowledge module is missing required contract: $requiredAnchor"
+            Fail "Project-knowledge kernel is missing required contract: $requiredAnchor"
         }
     }
 }
@@ -229,19 +239,19 @@ if ($LASTEXITCODE -ne 0) { Fail 'Autonomous skill routing validation failed.' }
 if ($LASTEXITCODE -ne 0) { Fail 'Role personas contract validation failed.' }
 
 if ($manifest.current_version -match '^(V6\.(8\.[3-9]|9\.)|V7\.)') {
-    $referenceWorkflowModule = "modules/47_V6_8_ReferenceToInterfaceWorkflow.md"
-    $routingModule = "modules/48_V6_8_SkillAndToolRouting.md"
-    Assert-Exists -Root $RepoRoot -RelativePath $referenceWorkflowModule -Label "V6.8 reference-to-interface workflow module"
-    Assert-Exists -Root $RepoRoot -RelativePath $routingModule -Label "V6.8 skill-and-tool routing module"
+    $referenceWorkflowModule = "kernel/05_frontend_visual_3d.cmap"
+    $routingModule = "kernel/04_skills_and_roles.cmap"
+    Assert-Exists -Root $RepoRoot -RelativePath $referenceWorkflowModule -Label "Frontend/visual/3D kernel"
+    Assert-Exists -Root $RepoRoot -RelativePath $routingModule -Label "Skills/roles kernel"
 
     $defaultFiles = @($manifest.profiles.$($manifest.default_profile).files)
-    foreach ($module in @($referenceWorkflowModule, $routingModule, "modules/49_V6_8_AutonomousSkillEnforcement.md", "contracts/skill-routing.json", "contracts/host-skill-capabilities.json")) {
+    foreach ($module in @($referenceWorkflowModule, $routingModule, "contracts/skill-routing.json", "contracts/host-skill-capabilities.json")) {
         if ($defaultFiles -notcontains $module) {
             Fail "Default profile '$($manifest.default_profile)' does not include '$module'."
         }
     }
 
-    foreach ($enforcementAsset in @("modules/53_V6_8_ProgrammingLevelSkillEnforcement.md", "contracts/skill-enforcement.json")) {
+    foreach ($enforcementAsset in @("contracts/skill-enforcement.json")) {
         if ($defaultFiles -notcontains $enforcementAsset) {
             Fail "Default profile '$($manifest.default_profile)' does not include '$enforcementAsset'."
         }
@@ -314,17 +324,22 @@ $genericEnfTarget = [IO.Path]::Combine($RepoRoot, 'dist', 'generic', 'skill-enfo
 if ($LASTEXITCODE -ne 0) { Fail "Generic skill-enforcement payload verification failed." }
 
 & $psExe -NoProfile -ExecutionPolicy Bypass -File ([IO.Path]::Combine($RepoRoot, 'scripts', 'skill-enforcement.ps1')) -Mode validate-project-usage -RepoRoot $RepoRoot -ProjectRoot $RepoRoot
-if ($LASTEXITCODE -ne 0) { Fail "Repository .agentlogic/skill-usage.json and CODE_MAP.md validation failed." }
+if ($LASTEXITCODE -ne 0) { Fail "Repository .agentlogic/skill-usage.json and .cmap/root.cmap (or CODE_MAP.md) validation failed." }
 
-$versionFileToken = ($manifest.current_version -replace '\.', '_')
-$expectedMainLogic = "versions/AgentLogic_{0}.md" -f $versionFileToken
+if ($manifest.current_version -match '^V7\.1') {
+    $versionFileTokenLower = ($manifest.current_version.ToLowerInvariant() -replace '\.', '_')
+    $expectedMainLogic = "kernel/00_version_{0}.cmap" -f $versionFileTokenLower
+} else {
+    $versionFileToken = ($manifest.current_version -replace '\.', '_')
+    $expectedMainLogic = "versions/AgentLogic_{0}.md" -f $versionFileToken
+}
 if ($manifest.main_logic_file -ne $expectedMainLogic) {
     Fail "main_logic_file '$($manifest.main_logic_file)' does not match current_version '$($manifest.current_version)'. Expected '$expectedMainLogic'."
 }
 
-$startHere = Get-Content -Raw -Encoding UTF8 -Path (Join-Path $RepoRoot "00_START_HERE.md")
-if ($startHere -notmatch [regex]::Escape($manifest.main_logic_file)) {
-    Fail "00_START_HERE.md does not reference the current main_logic_file."
+$agentsMd = Get-Content -Raw -Encoding UTF8 -Path (Join-Path $RepoRoot "AGENTS.md")
+if ($agentsMd -notmatch [regex]::Escape($manifest.main_logic_file) -or $agentsMd -notmatch [regex]::Escape($manifest.entry)) {
+    Fail "AGENTS.md does not reference the current main_logic_file and entry."
 }
 
 $readme = Get-Content -Raw -Encoding UTF8 -Path (Join-Path $RepoRoot "README.md")
@@ -337,12 +352,27 @@ if (-not $nodeCmd) {
     Fail "node is required to validate Antigravity SessionStart hook and PS/Node hook parity."
 }
 if ($manifest.current_version -match '^V7\.') {
-    $kernelModule = "modules/55_V7_0_MachineNativeKernelAndPagedMemory.md"
-    Assert-Exists -Root $RepoRoot -RelativePath $kernelModule -Label "V7.0 machine-native kernel module"
-    Assert-Exists -Root $RepoRoot -RelativePath "scripts/cmap.js" -Label "V7.0 cmap engine"
-    Assert-Exists -Root $RepoRoot -RelativePath "scripts/test-cmap.js" -Label "V7.0 cmap test suite"
-    foreach ($kernelFile in @("dist/kernel/agentlogic.cmap", "dist/kernel/skills.cmap", "dist/kernel/modules.cmap")) {
-        Assert-Exists -Root $RepoRoot -RelativePath $kernelFile -Label "Compiled V7.0 kernel artifact"
+    $kernelModule = "kernel/06_memory_and_maps.cmap"
+    Assert-Exists -Root $RepoRoot -RelativePath $kernelModule -Label "V7.1 machine-native kernel module"
+    Assert-Exists -Root $RepoRoot -RelativePath "scripts/cmap.js" -Label "V7.1 cmap engine"
+    Assert-Exists -Root $RepoRoot -RelativePath "scripts/test-cmap.js" -Label "V7.1 cmap test suite"
+    Assert-Exists -Root $RepoRoot -RelativePath ".cmap/root.cmap" -Label "Repository .cmap root map"
+    foreach ($kernelFile in @("dist/kernel/agentlogic.cmap", "dist/kernel/skills.cmap", "dist/kernel/rules.cmap")) {
+        Assert-Exists -Root $RepoRoot -RelativePath $kernelFile -Label "Compiled V7.1 kernel artifact"
+    }
+    $modulesDir = Join-Path $RepoRoot "modules"
+    if (Test-Path -LiteralPath $modulesDir) {
+        $leftoverMd = @(Get-ChildItem -LiteralPath $modulesDir -Filter *.md -File -ErrorAction SilentlyContinue)
+        if ($leftoverMd.Count -gt 0) {
+            Fail "Legacy modules/*.md files still exist ($($leftoverMd.Count)). V7.1 requires de-Markdownized kernel/*.cmap only."
+        }
+    }
+    $kernelCorpus = (@(Get-ChildItem -Path (Join-Path $RepoRoot "kernel") -Filter *.cmap -File | ForEach-Object { Get-Content -Raw -Encoding UTF8 -Path $_.FullName })) -join "`n"
+    for ($m = 1; $m -le 55; $m++) {
+        $tag = 'M{0:D2}' -f $m
+        if ($kernelCorpus -notmatch ("\b" + $tag + "\b")) {
+            Fail "Kernel corpus kernel/*.cmap is missing module coverage tag: $tag"
+        }
     }
     $defaultFiles = @($manifest.profiles.$($manifest.default_profile).files)
     if ($defaultFiles -notcontains $kernelModule) {
@@ -351,7 +381,7 @@ if ($manifest.current_version -match '^V7\.') {
     foreach ($jsRel in @("scripts/cmap.js", "scripts/test-cmap.js")) {
         & node --check ([IO.Path]::Combine($RepoRoot, ($jsRel -replace '/', [IO.Path]::DirectorySeparatorChar)))
         if ($LASTEXITCODE -ne 0) {
-            Fail "V7.0 JS script failed 'node --check': $jsRel"
+            Fail "V7.1 JS script failed 'node --check': $jsRel"
         }
     }
 }

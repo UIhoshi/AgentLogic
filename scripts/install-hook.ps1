@@ -43,8 +43,8 @@ $zhSkipMockup = [regex]::Unescape('\u4e0d\u9700\u8981\u5148\u753b\u56fe')
 $hookTemplate = @'
 <!-- BEGIN AGENTLOGIC HOOK -->
 # Local AgentLogic Precedence Rule
-@agentlogic/7 prio=highest root=[AgentLogic](file:///__REPO_ROOT_URI__) kernel=[agentlogic.cmap](file:///__KERNEL_URI__) cmap=[cmap.js](file:///__CMAP_SCRIPT_URI__) bundle=[__BUNDLE_FILENAME__](file:///__BUNDLE_PATH_URI__) roles=[role-personas.json](file:///__ROLE_PERSONAS_URI__)
-- Fast dispatch & paged reads (avoid full-file dumps): `node <enforcement>/scripts/cmap.js route "<intent>"` -> `page <bid> --prefetch 1` (reads skills/modules & project `@cmap/1` shards).
+@agentlogic/7.1 prio=highest root=[AgentLogic](file:///__REPO_ROOT_URI__) kernel=[agentlogic.cmap](file:///__KERNEL_URI__) cmap=[cmap.js](file:///__CMAP_SCRIPT_URI__) bundle=[__BUNDLE_FILENAME__](file:///__BUNDLE_PATH_URI__) roles=[role-personas.json](file:///__ROLE_PERSONAS_URI__)
+- Fast dispatch & paged reads (avoid full-file dumps): `node <enforcement>/scripts/cmap.js route "<intent>"` -> `page <bid> --prefetch 1` (reads `skills` / `rules` & project `@cmap/1` shards).
 
 ## Gate 1: Turn-1 Context-Reset & 12-Role Gate (BLOCKING __EM_DASH__ No Orchestrator Bypass)
 - EXECUTE interactively on Turn 1 of every session before any file edit, mutating cmd, or `exit_plan_mode` (overrides host `plan_execute_protocol`/`small follow-up`; for pure read-only Turn 1 Q&A, answer concisely + append Gate 1 in the same reply):
