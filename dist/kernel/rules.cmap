@@ -17,7 +17,7 @@
 @B rk:00a=04:1+7|preamble+1|R|tok=162
 @B rk:00b=04:8+26|2. Skill and Tool Routing & Autonomous Enforcement (M48,M49,M53)|R|tok=1075#hdr=2. Skill and Tool Routing & Autonomous Enforcement (M48,M49,M53)
 @B rk:00c=04:34+4|3. Cybersecurity Router & External Source Policy (M37,M50)|R|tok=245#hdr=3. Cybersecurity Router & External Source Policy (M37,M50)
-@B rk:00d=04:38+17|4. Turn-1 12-Role Gate, Dual-Axis Subagents & Skill-First Reflex (M54)|R|tok=534#hdr=4. Turn-1 12-Role Gate, Dual-Axis Subagents & Skill-First Reflex (M54)
+@B rk:00d=04:38+18|4. Turn-1 12-Role Gate, Dual-Axis Subagents & Skill-First Reflex (M54)|R|tok=574#hdr=4. Turn-1 12-Role Gate, Dual-Axis Subagents & Skill-First Reflex (M54)
 @F 05=kernel/05_frontend_visual_3d.cmap
 @B rk:00e=05:1+8|preamble+1|R|tok=339
 @B rk:00f=05:9+4|2. Gate 2: Requirements -> Pure UI Spec -> Mandatory Text-to-Image Mockup (M39)|R|tok=232#hdr=2. Gate 2: Requirements -> Pure UI Spec -> Mandatory Text-to-Image Mockup (M39)

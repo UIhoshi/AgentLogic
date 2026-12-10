@@ -23,7 +23,7 @@
 @B 07:0c=0r:1+7|1. Skill Governance, Zone Separation & Deduplication (M35,M36)+1|-
 @B 07:0d=0r:8+26|2. Skill and Tool Routing & Autonomous Enforcement (M48,M49,M53)|NA>0c:32,0b:10d,0c:3eo,0b:61s
 @B 07:0e=0r:34+4|3. Cybersecurity Router & External Source Policy (M37,M50)|NA>0c:130,0b:6kb
-@B 07:0f=0r:38+17|4. Turn-1 12-Role Gate, Dual-Axis Subagents & Skill-First Reflex (M54)|A>0b:6zi
+@B 07:0f=0r:38+18|4. Turn-1 12-Role Gate, Dual-Axis Subagents & Skill-First Reflex (M54)|A>0b:6zi
 @B 07:0g=0s:1+8|1. Taste Frontend Design & Anti-Slop Craft (M39)+1|A>0b:66s,0b:6ie
 @B 07:0h=0s:9+4|2. Gate 2: Requirements -> Pure UI Spec -> Mandatory Text-to-Image Mockup (M39)|-
 @B 07:0i=0s:13+6|3. Real-World Visual & Motion Reference Grounding + Design QA (M39)|->0b:62q
@@ -31,4 +31,4 @@
 @B 07:0k=0t:1+10|1. Cross-Directory & 4-Layer System Architecture (M07,M08,M11,M26,M40)+1|->0b:09
 @B 07:0l=0t:11+18|2. Universal Machine-Native @cmap/1 Kernel & 4-Tier Paging (M55 — Source: https://github.com/MiniMax-AI/MFlashKV)|NA
 @B 07:0m=0t:29+7|3. Project-Native Knowledge Sync & Graphify Preview Gate (M14,M34,M45,M46)|WNA>0c:nw
-@B 07:0n=0u:1+22|1. GitHub Storefront & Human Doc Compilation (M16,M17,M18,M19)+2|WA>0c:ul,0b:6ge,0a:1p
+@B 07:0n=0u:1+22|1. GitHub Storefront & Human Doc Compilation (M16,M17,M18,M19)+2|WA>0c:ul,0b:6ge,0a:1q

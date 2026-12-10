@@ -1,6 +1,6 @@
 # Portable Skill Catalog
 
-Generated from contracts/skill-registry.json. It recommends only selection postures; availability, permissions, trust, and route closure remain separate.
+Generated from `contracts/skill-registry.json`. It recommends only selection postures; availability, permissions, trust, and route closure remain separate.
 
 ## skills-agent-browser-skill-data-agentcore-skill-md
 - Entry: `skills/agent-browser/skill-data/agentcore/SKILL.md`
@@ -98,6 +98,14 @@ Generated from contracts/skill-registry.json. It recommends only selection postu
 - Inferred signals: long-form narrative, character arc, plot outline
 - Confirmation: automatic_for_matched_route
 
+## skills-creative-screenplay-manga-director-skill-md
+- Entry: `skills/creative/screenplay-manga-director/SKILL.md`
+- Lifecycle / posture: `conditional` / `route_candidate`
+- Purpose: Create manga/webtoon panel breakdowns, 0-3s hook short-video/micro-drama multi-track scripts, and film/animation screenplays chained with continuity and media generation.
+- Explicit signals: screenplay_manga_video, manga_webtoon_script, short_video_script
+- Inferred signals: micro_drama_script, film_animation_screenplay
+- Confirmation: auto_within_route_gate
+
 ## skills-design-ui-ux-pro-max-skill-md
 - Entry: `skills/design/ui-ux-pro-max/SKILL.md`
 - Lifecycle / posture: `mandatory` / `route_candidate`
@@ -105,6 +113,14 @@ Generated from contracts/skill-registry.json. It recommends only selection postu
 - Explicit signals: ui design, frontend design, color palette, typography pairing, ui mockup
 - Inferred signals: new page or screen, substantial interface redesign
 - Confirmation: automatic_for_matched_route
+
+## skills-engineering-appsec-review-skill-md
+- Entry: `skills/engineering/appsec-review/SKILL.md`
+- Lifecycle / posture: `conditional` / `route_candidate`
+- Purpose: Perform diff-scoped application security reviews, repository threat modeling, tri-state static verdicts, and security ownership analysis.
+- Explicit signals: security_review, security_sensitive_change, threat_model
+- Inferred signals: auth_crypto_boundary, pr_security_diff
+- Confirmation: auto_within_route_gate
 
 ## skills-engineering-ask-matt-skill-md
 - Entry: `skills/engineering/ask-matt/SKILL.md`
@@ -169,6 +185,14 @@ Generated from contracts/skill-registry.json. It recommends only selection postu
 - Explicit signals: define, domain, vocabulary,, bounded, contexts,, architectural, terminology.
 - Inferred signals: task_brief_matches_reviewed_purpose
 - Confirmation: single_confirmation_when_competing_candidates_match
+
+## skills-engineering-gh-pr-ci-triage-skill-md
+- Entry: `skills/engineering/gh-pr-ci-triage/SKILL.md`
+- Lifecycle / posture: `conditional` / `route_candidate`
+- Purpose: Inspect failing GitHub Actions PR checks and resolve PR review threads systematically using the gh CLI.
+- Explicit signals: gh_ci_or_pr_triage, failing_pr_checks, pr_review_comments
+- Inferred signals: github_actions_log, gh_cli_pr_workflow
+- Confirmation: auto_within_route_gate
 
 ## skills-engineering-grill-with-docs-skill-md
 - Entry: `skills/engineering/grill-with-docs/SKILL.md`
@@ -250,6 +274,14 @@ Generated from contracts/skill-registry.json. It recommends only selection postu
 - Inferred signals: 
 - Confirmation: explicit_user_intent_required
 
+## skills-engineering-skill-evaluator-skill-md
+- Entry: `skills/engineering/skill-evaluator/SKILL.md`
+- Lifecycle / posture: `conditional` / `route_candidate`
+- Purpose: Audit and benchmark SKILL.md files and plugin packages for frontmatter validity, trigger clarity, progressive disclosure, and token efficiency.
+- Explicit signals: skill_evaluation, audit_skill, benchmark_skill_tokens
+- Inferred signals: skill_md_quality, plugin_eval_report
+- Confirmation: auto_within_route_gate
+
 ## skills-engineering-tdd-skill-md
 - Entry: `skills/engineering/tdd/SKILL.md`
 - Lifecycle / posture: `manual_only` / `manual`
@@ -297,6 +329,38 @@ Generated from contracts/skill-registry.json. It recommends only selection postu
 - Explicit signals: explicit_user_request, task_specific_domain_match, permission_and_scope_confirmed
 - Inferred signals: 
 - Confirmation: explicit_user_intent_required
+
+## skills-frontend-chrome-extensions-skill-md
+- Entry: `skills/frontend/chrome-extensions/SKILL.md`
+- Lifecycle / posture: `conditional` / `route_candidate`
+- Purpose: Build and publish Chrome Extensions using Manifest V3 best practices, service workers, side panels, and CSP-safe sandboxes.
+- Explicit signals: chrome_extension, manifest_v3, chrome_web_store
+- Inferred signals: browser_extension_api, content_script_side_panel
+- Confirmation: auto_within_route_gate
+
+## skills-frontend-modern-web-guidance-skill-md
+- Entry: `skills/frontend/modern-web-guidance/SKILL.md`
+- Lifecycle / posture: `conditional` / `route_candidate`
+- Purpose: Enforce modern web platform APIs, Baseline browser compatibility, CWV performance, and accessibility for HTML/CSS/client-side JS tasks.
+- Explicit signals: modern_web_guidance, web_platform_api, legacy_scan
+- Inferred signals: html_css_dom_implementation, cwv_performance_a11y, baseline_browser_fallback
+- Confirmation: auto_within_route_gate
+
+## skills-frontend-web-data-visualization-skill-md
+- Entry: `skills/frontend/web-data-visualization/SKILL.md`
+- Lifecycle / posture: `conditional` / `route_candidate`
+- Purpose: Design, critique, implement, and test truthful web data visualizations with dual desktop/mobile parity and accessible encodings.
+- Explicit signals: data_visualization, chart_or_dashboard, geospatial_map
+- Inferred signals: d3_vega_canvas2d, kpi_telemetry_view
+- Confirmation: auto_within_route_gate
+
+## skills-frontend-web-game-studio-skill-md
+- Entry: `skills/frontend/web-game-studio/SKILL.md`
+- Lifecycle / posture: `conditional` / `route_candidate`
+- Purpose: Design, prototype, architect, and playtest 2D Phaser/Canvas2D and 3D Three.js/R3F browser games.
+- Explicit signals: web_game, browser_game, phaser_or_threejs_game
+- Inferred signals: game_loop_physics, sprite_or_gltf_pipeline
+- Confirmation: auto_within_route_gate
 
 ## skills-nano-banana-pro-skill-md
 - Entry: `skills/nano-banana-pro/SKILL.md`
@@ -354,6 +418,14 @@ Generated from contracts/skill-registry.json. It recommends only selection postu
 - Inferred signals: 
 - Confirmation: explicit_user_intent_required
 
+## skills-productivity-career-job-search-skill-md
+- Entry: `skills/productivity/career-job-search/SKILL.md`
+- Lifecycle / posture: `conditional` / `route_candidate`
+- Purpose: Recommend regional job platforms (Japan/Global/China), score JDs 1-5, tailor resumes strictly from verified fact banks, prepare application packets, and run STAR/technical interview prep.
+- Explicit signals: career_job_search, resume_tailoring, job_application_prep
+- Inferred signals: jd_fit_scoring, interview_preparation
+- Confirmation: auto_within_route_gate
+
 ## skills-productivity-grilling-skill-md
 - Entry: `skills/productivity/grilling/SKILL.md`
 - Lifecycle / posture: `manual_only` / `manual`
@@ -397,7 +469,7 @@ Generated from contracts/skill-registry.json. It recommends only selection postu
 ## skills-productivity-role-persona-router-skill-md
 - Entry: `skills/productivity/role-persona-router/SKILL.md`
 - Lifecycle / posture: `mandatory` / `route_candidate`
-- Purpose: Automatically recommend the best-fit expert role and present the 7-role selection menu at the start of every new project.
+- Purpose: Automatically recommend the best-fit expert role and present the 12-role selection menu at the start of every new project.
 - Explicit signals: role selection, persona recommendation, new project kickoff, expert role menu
 - Inferred signals: turn 1 project start, non-continuation task kickoff
 - Confirmation: automatic_for_matched_route
@@ -1249,12 +1321,4 @@ Generated from contracts/skill-registry.json. It recommends only selection postu
 - Explicit signals: net_new_ui, substantial_ui_refactor
 - Inferred signals: 
 - Confirmation: route_enforced
-
-## skills-taste-skill-skills-taste-skill-v1-skill-md
-- Entry: `skills/taste-skill/skills/taste-skill-v1/SKILL.md`
-- Lifecycle / posture: `manual_only` / `manual`
-- Purpose: The original v1 taste-skill, preserved for projects depending on its exact behavior. The current default is `design-taste-frontend` (v2 experimental), which is a substantial rewrite. Use this v1 install name only if you need exact backward compatibility.
-- Explicit signals: explicit_user_request, visual_design_workflow, permission_and_scope_confirmed
-- Inferred signals: 
-- Confirmation: explicit_user_intent_required
 

@@ -6617,7 +6617,7 @@
 @B 0b:3o3=qv:1+13|Role Persona Router (role-persona-router)+2|H
 @B 0b:3o4=qv:14+21|2. The 12-Role Orthogonal Expert Matrix ([1]–[12])|AH>0b:6ka
 @B 0b:3o5=qv:35+15|3. Turn 1 Interactive Recommendation Protocol|WH
-@B 0b:3o6=qv:50+16|4. Dual-Axis Subagent Role Assignment & Squad Guardrails|WAH>0b:1x4
+@B 0b:3o6=qv:50+20|4. Dual-Axis Subagent Role Assignment & Squad Guardrails|WAH>0b:1x4
 @B 0b:3o7=qw:1+6|interface+1|-
 @B 0b:3o8=qx:1+26|GLOSSARY.md Format+1|H
 @B 0b:3o9=qx:27+10|Rules|WH
@@ -7327,7 +7327,7 @@
 @B 0b:47t=z3:326+41|Web 代理 / BurpSuite — 已执行操作|ENAU
 @B 0b:47u=z3:367+53|框架 / CMS — 已执行操作|ENAU
 @B 0b:47v=z3:420+34|凭据提取 / 后渗透 — 已执行操作|A
-@B 0b:47w=z3:454+36|反弹 Shell / C2 — 已执行操作|EU>0a:1o,0a:13,0b:6z,0b:6z3
+@B 0b:47w=z3:454+36|反弹 Shell / C2 — 已执行操作|EU>0a:1p,0a:13,0b:6z,0b:6z3
 @B 0b:47x=z3:490+18|报告 / 输出 — 已执行操作|A
 @B 0b:47y=z4:1+44|逆向工程操作先例库+1|NA
 @B 0b:47z=z4:45+31|IDA Pro / Ghidra — 已执行操作|ENAU
@@ -7704,7 +7704,7 @@
 @B 0b:4ia=12e:794+46|RDP Relay攻击  rdp-relay|T
 @B 0b:4ib=12f:1+73|免杀与规避+1|NT
 @B 0b:4ic=12f:74+54|AMSI绕过  amsi-bypass|T
-@B 0b:4id=12f:128+54|ETW Patch绕过  etw-patch|T>0a:23
+@B 0b:4id=12f:128+54|ETW Patch绕过  etw-patch|T>0a:24
 @B 0b:4ie=12f:182+49|API Unhooking  api-unhooking|T
 @B 0b:4if=12f:231+55|进程注入  process-injection|T
 @B 0b:4ig=12f:286+52|AppLocker绕过  applocker-bypass|NT
@@ -7751,7 +7751,7 @@
 @B 0b:4jl=12h:553+44|Cron提权  cron-exploit|T
 @B 0b:4jm=12h:597+45|内核漏洞提权  kernel-exploit|T
 @B 0b:4jn=12h:642+98|Potato系列提权攻击  potato-attack#0|NATX#hdr=权限提升 > Potato系列提权攻击  potato-attack
-@B 0b:4jo=12h:740+81|Potato系列提权攻击  potato-attack#1|NATX>0a:23#hdr=权限提升 > Potato系列提权攻击  potato-attack
+@B 0b:4jo=12h:740+81|Potato系列提权攻击  potato-attack#1|NATX>0a:24#hdr=权限提升 > Potato系列提权攻击  potato-attack
 @B 0b:4jp=12i:1+69|权限维持+1|T
 @B 0b:4jq=12i:70+41|WMI持久化  persistence-wmi|T
 @B 0b:4jr=12i:111+34|启动文件夹持久化  persistence-startup|T
@@ -8103,7 +8103,7 @@
 @B 0b:4td=13c:1554+39|commands+5|T
 @B 0b:4te=13c:1593+39|commands+5|T
 @B 0b:4tf=13c:1632+27|commands+5|T>0b:6z,0b:6z3
-@B 0b:4tg=13c:1659+27|commands+5|NT>0a:1o,0a:13
+@B 0b:4tg=13c:1659+27|commands+5|NT>0a:1p,0a:13
 @B 0b:4th=13c:1686+33|commands+5|T
 @B 0b:4ti=13c:1719+51|commands+5|WNT
 @B 0b:4tj=13c:1770+57|commands+5|WT
@@ -8442,10 +8442,10 @@
 @B 0b:52s=13z:1461+152|Linux权限提升  linux-privesc+4|T
 @B 0b:52t=13z:1613+157|Juicy Potato提权  juicy-potato+5|T
 @B 0b:52u=13z:1770+31|内核漏洞提权  kernel-exploit|T
-@B 0b:52v=13z:1801+133|Potato系列提权攻击  potato-attack|NAT>0a:23
+@B 0b:52v=13z:1801+133|Potato系列提权攻击  potato-attack|NAT>0a:24
 @B 0b:52w=13z:1934+48|免杀与规避+1|NT
 @B 0b:52x=13z:1982+35|AMSI绕过  amsi-bypass|T
-@B 0b:52y=13z:2017+38|ETW Patch绕过  etw-patch|T>0a:23
+@B 0b:52y=13z:2017+38|ETW Patch绕过  etw-patch|T>0a:24
 @B 0b:52z=13z:2055+36|API Unhooking  api-unhooking|T
 @B 0b:530=13z:2091+38|进程注入  process-injection|T
 @B 0b:531=13z:2129+38|AppLocker绕过  applocker-bypass|NT
@@ -8587,7 +8587,7 @@
 @B 0b:56t=146:109+29|3.3 Log4Shell 通用探针（每个输入点都试）|AT
 @B 0b:56u=146:138+53|3.4 反序列化探针+2|NAT>0b:6ho
 @B 0b:56v=146:191+40|3.7 OGNL（Struts2）探针+3|T>0b:13q,0c:4j0,0b:1pt,0b:20m
-@B 0b:56w=146:231+85|5.1 反弹 shell+5|NT>0b:6z,0b:6z3,0b:y1,0a:1o
+@B 0b:56w=146:231+85|5.1 反弹 shell+5|NT>0b:6z,0b:6z3,0b:y1,0a:1p
 @B 0b:56x=146:316+23|6.3 Fastjson 反序列化|T
 @B 0b:56y=146:339+104|6.4 Struts2 系列+9|NT>0b:y1
 @B 0b:56z=146:443+40|7.3 命令输出样式+2|NT
@@ -9088,7 +9088,7 @@
 @B 0b:5kq=15q:414+38|Expand+1|EU
 @B 0b:5kr=15q:452+36|Ensure|ENU
 @B 0b:5ks=15q:488+79|Ensure+3|ENU
-@B 0b:5kt=15q:567+55|ConvertTo+1|EU>0a:1p
+@B 0b:5kt=15q:567+55|ConvertTo+1|EU>0a:1q
 @B 0b:5ku=15q:622+80|Set|EWAU
 @B 0b:5kv=15q:702+72|Ensure+2|EAU
 @B 0b:5kw=15q:774+80|Start+2|EAU
@@ -9120,7 +9120,7 @@
 @B 0b:5lm=15v:348+20|case-init.sh#3|WNAX>0b:6jn#hdr=#!/usr/bin/env bash
 @B 0b:5ln=15w:1+29|mark_superseded+2|->0b:6ka
 @B 0b:5lo=15w:30+53|main|->0a:0e,0c:sa,0b:2j,0b:6cj
-@B 0b:5lp=15x:1+74|consolidate-evidence.ps1|E>0a:1p
+@B 0b:5lp=15x:1+74|consolidate-evidence.ps1|E>0a:1q
 @B 0b:5lq=15y:1+125|extract-summaries.ps1|EWU
 @B 0b:5lr=15z:1+32|Ensure|-
 @B 0b:5ls=15z:33+45|Assert+1|EU
@@ -9136,7 +9136,7 @@
 @B 0b:5m2=162:261+79|Get#3|HX#hdr=function Get-ReverseToolCatalog {
 @B 0b:5m3=162:340+96|Get#4|AHX#hdr=function Get-ReverseToolCatalog {
 @B 0b:5m4=162:436+92|Get#5|AHX>0b:2pq#hdr=function Get-ReverseToolCatalog {
-@B 0b:5m5=162:528+34|Get+1|EHU>0a:1p
+@B 0b:5m5=162:528+34|Get+1|EHU>0a:1q
 @B 0b:5m6=162:562+60|ConvertTo+2|EHU
 @B 0b:5m7=162:622+79|Get+2|EHU
 @B 0b:5m8=162:701+87|Get+4|EHU
@@ -9155,7 +9155,7 @@
 @B 0b:5ml=165:1+84|master-route.sh:head|->0b:1hz,0b:6ho
 @B 0b:5mm=165:85+85|matches|->0b:6ka,0b:y3,0b:6ho,0c:1mu
 @B 0b:5mn=166:1+91|refresh-tool-index.ps1#0|EHXU#hdr=[CmdletBinding()]
-@B 0b:5mo=166:92+93|refresh-tool-index.ps1#1|NHX>0a:1p#hdr=[CmdletBinding()]
+@B 0b:5mo=166:92+93|refresh-tool-index.ps1#1|NHX>0a:1q#hdr=[CmdletBinding()]
 @B 0b:5mp=167:1+97|refresh-tool-index.sh:head#0|NHX>0b:7j#hdr=#!/usr/bin/env bash / # refresh-tool-index.sh — generic Linux/macOS tool index refresh / #
 @B 0b:5mq=167:98+46|refresh-tool-index.sh:head#1|NAHX#hdr=#!/usr/bin/env bash / # refresh-tool-index.sh — generic Linux/macOS tool index refresh / #
 @B 0b:5mr=167:144+118|refresh-tool-index.sh:head#2|WHX#hdr=#!/usr/bin/env bash / # refresh-tool-index.sh — generic Linux/macOS tool index refresh / #

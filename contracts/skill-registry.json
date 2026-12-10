@@ -1434,7 +1434,7 @@
                                            "triggers":  [
                                                             "role_selection"
                                                         ],
-                                           "purpose":  "Automatically recommend the best-fit expert role and present the 7-role selection menu at the start of every new project.",
+                                           "purpose":  "Automatically recommend the best-fit expert role and present the 12-role selection menu at the start of every new project.",
                                            "explicit_signals":  [
                                                                     "role selection",
                                                                     "persona recommendation",

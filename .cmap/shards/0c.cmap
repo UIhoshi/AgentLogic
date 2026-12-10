@@ -1731,12 +1731,12 @@
 @B 0c:in=1lw:213+104|add_context_file#1|THX>0b:1hz,0b:01,0b:3y,0b:6ho#hdr=def add_context_file(value):
 @B 0c:io=1lw:317+65|_resolved_rel|NTH>0b:66s,0b:1hz,0b:6ho,0b:1ja
 @B 0c:ip=1lw:382+81|ensure_mdc_frontmatter|WTH>0b:6ka,0b:2j,0b:1ja,0b:12y
-@B 0c:iq=1lx:1+91|Add+2|EWT>0b:66s,0a:1p
+@B 0c:iq=1lx:1+91|Add+2|EWT>0b:66s,0a:1q
 @B 0c:ir=1lx:92+57|Test+1|ET
 @B 0c:is=1lx:149+122|Test#0|EWNTX>0b:6ho#hdr=function Test-IsSubPath {
 @B 0c:it=1lx:271+81|Test#1|WNTX#hdr=function Test-IsSubPath {
-@B 0c:iu=1lx:352+81|Test#2|NTX>0b:01,0b:1hz,0a:1p#hdr=function Test-IsSubPath {
-@B 0c:iv=1lx:433+78|Test#3|WTX>0b:6kb,0a:1p#hdr=function Test-IsSubPath {
+@B 0c:iu=1lx:352+81|Test#2|NTX>0b:01,0b:1hz,0a:1q#hdr=function Test-IsSubPath {
+@B 0c:iv=1lx:433+78|Test#3|WTX>0b:6kb,0a:1q#hdr=function Test-IsSubPath {
 @B 0c:iw=1ly:1+45|_err+2|WTH>0b:66s,0b:6ho
 @B 0c:ix=1ly:46+67|_collect_context_files|NTH>0b:2j,0c:iw,0b:3y
 @B 0c:iy=1ly:113+29|_validate_context_file|TH>0b:6cj,0b:1hz
@@ -2063,11 +2063,11 @@
 @B 0c:rv=1mv:127+26|Get|ETH
 @B 0c:rw=1mv:153+40|Get+1|ETH>0c:498,0b:6rs
 @B 0c:rx=1mv:193+78|Find|EWTH>0b:0o
-@B 0c:ry=1mv:271+69|Read+5|EATH>0a:1p
+@B 0c:ry=1mv:271+69|Read+5|EATH>0a:1q
 @B 0c:rz=1mv:340+69|Assert+4|EATH
 @B 0c:s0=1mv:409+81|Get#0|ETHX>0b:1s5,0b:5ly#hdr=function Get-BranchName {
 @B 0c:s1=1mv:490+87|Get#1|THX#hdr=function Get-BranchName {
-@B 0c:s2=1mv:577+24|Get#2|THX>0a:1p#hdr=function Get-BranchName {
+@B 0c:s2=1mv:577+24|Get#2|THX>0a:1q#hdr=function Get-BranchName {
 @B 0c:s3=1mw:1+25|Test+2|ET
 @B 0c:s4=1mw:26+28|Test|ET>0b:1k6
 @B 0c:s5=1mx:1+77|Find+1|ENT
@@ -2399,7 +2399,7 @@
 @B 0c:117=1ou:565+95|priority#1|THX>0b:6b9,0c:12m,0b:60d#hdr=def priority(value):
 @B 0c:118=1ou:660+90|priority#2|THX>0b:3y,0b:438,0b:y3,0b:6ho#hdr=def priority(value):
 @B 0c:119=1ou:750+94|priority#3|THX>0b:6ho#hdr=def priority(value):
-@B 0c:11a=1ou:844+100|priority#4|WATHX>0b:438,0b:6jr,0a:1p#hdr=def priority(value):
+@B 0c:11a=1ou:844+100|priority#4|WATHX>0b:438,0b:6jr,0a:1q#hdr=def priority(value):
 @B 0c:11b=1ov:1+113|create-new-feature.sh#0|ATHX>09:0j,0b:1k6,0c:sb#hdr=#!/usr/bin/env bash
 @B 0c:11c=1ov:114+114|create-new-feature.sh#1|THX>0b:1ja,0b:1zp,0b:12y,0c:sd#hdr=#!/usr/bin/env bash
 @B 0c:11d=1ov:228+102|create-new-feature.sh#2|NTHX>0c:se,0b:70t#hdr=#!/usr/bin/env bash
@@ -2416,19 +2416,19 @@
 @B 0c:11o=1p0:161+86|Get|ETH>0c:nl
 @B 0c:11p=1p0:247+28|Test+1|ETH
 @B 0c:11q=1p0:275+54|Get+1|ETH
-@B 0c:11r=1p0:329+40|Get+1|EWTH>0b:61s,0a:1p
+@B 0c:11r=1p0:329+40|Get+1|EWTH>0b:61s,0a:1q
 @B 0c:11s=1p0:369+64|Get|ETH
 @B 0c:11t=1p0:433+99|Resolve|ETH>0b:60d
 @B 0c:11u=1p0:532+92|Resolve#0|ETHX>0b:60d#hdr=function Resolve-TemplateContent {
 @B 0c:11v=1p0:624+80|Resolve#1|THX>0b:6ho#hdr=function Resolve-TemplateContent {
-@B 0c:11w=1p0:704+104|Resolve#2|THX>0b:438,0a:1p#hdr=function Resolve-TemplateContent {
+@B 0c:11w=1p0:704+104|Resolve#2|THX>0b:438,0a:1q#hdr=function Resolve-TemplateContent {
 @B 0c:11x=1p0:808+7|Resolve#3|THX#hdr=function Resolve-TemplateContent {
 @B 0c:11y=1p1:1+70|Get+1|EATH>09:0j,0b:1k6
-@B 0c:11z=1p1:71+43|Test+3|ETH>0a:1p
+@B 0c:11z=1p1:71+43|Test+3|ETH>0a:1q
 @B 0c:120=1p1:114+36|Get|ETH
 @B 0c:121=1p1:150+85|Get#0|EATHX>0b:1s5,0b:5ly#hdr=function Get-BranchName {
 @B 0c:122=1p1:235+82|Get#1|WTHX#hdr=function Get-BranchName {
-@B 0c:123=1p1:317+42|Get#2|THX>0a:1p#hdr=function Get-BranchName {
+@B 0c:123=1p1:317+42|Get#2|THX>0a:1q#hdr=function Get-BranchName {
 @B 0c:124=1p2:1+39|resolve-template.ps1|ET>0a:13
 @B 0c:125=1p3:1+91|setup-plan.ps1|EWTH
 @B 0c:126=1p4:1+94|setup-tasks.ps1|ENT
@@ -4001,18 +4001,18 @@
 @B 0c:29p=1yz:60+14|Outline|TH>0c:7u,05:00,0c:m9
 @B 0c:29q=1yz:74+63|Mandatory Post-Execution Hooks+3|TH>0b:1ja,0b:01
 @B 0c:29r=1yz:137+35|Phase 1: Design & Contracts+2|TH
-@B 0c:29s=1z0:1+59|User Input+2|WTH>0b:1k6,0b:1ja,0b:01
-@B 0c:29t=1z0:60+53|Outline#0|NATHX>09:0j,0b:4sv#hdr=Outline
-@B 0c:29u=1z0:113+82|Outline#1|WATHX>09:0j#hdr=Outline
-@B 0c:29v=1z0:195+45|Outline#2|WATHX>0a:06#hdr=Outline
-@B 0c:29w=1z0:240+57|Mandatory Post-Execution Hooks+3|TH>0b:1ja,0b:01
-@B 0c:29x=1z0:297+25|For AI Generation|ATH
-@B 0c:29y=1z0:322+29|Success Criteria Guidelines+1|TH
-@B 0c:29z=1z1:1+60|User Input+2|TH>0b:1k6,0b:1ja,0b:01
-@B 0c:2a0=1z1:61+34|Outline|TH>0b:6dl
-@B 0c:2a1=1z1:95+54|Mandatory Post-Execution Hooks+2|NTH>0b:1ja,0b:01,0c:og,0b:6dl
-@B 0c:2a2=1z1:149+32|Checklist Format (REQUIRED)|ATH>0b:5v4
-@B 0c:2a3=1z1:181+41|Task Organization+2|TH>0b:0o,0b:0u,0b:6b9,0b:1m
+@B 0c:29s=1z0:1+59|User Input+2|WT>0b:1k6,0b:1ja,0b:01
+@B 0c:29t=1z0:60+53|Outline#0|NATX>09:0j,0b:4sv#hdr=Outline
+@B 0c:29u=1z0:113+82|Outline#1|WATX>09:0j#hdr=Outline
+@B 0c:29v=1z0:195+45|Outline#2|WATX>0a:06#hdr=Outline
+@B 0c:29w=1z0:240+57|Mandatory Post-Execution Hooks+3|T>0b:1ja,0b:01
+@B 0c:29x=1z0:297+25|For AI Generation|AT
+@B 0c:29y=1z0:322+29|Success Criteria Guidelines+1|T
+@B 0c:29z=1z1:1+60|User Input+2|T>0b:1k6,0b:1ja,0b:01
+@B 0c:2a0=1z1:61+34|Outline|T>0b:6dl
+@B 0c:2a1=1z1:95+54|Mandatory Post-Execution Hooks+2|NT>0b:1ja,0b:01,0c:og,0b:6dl
+@B 0c:2a2=1z1:149+32|Checklist Format (REQUIRED)|AT>0b:5v4
+@B 0c:2a3=1z1:181+41|Task Organization+2|T>0b:0o,0b:0u,0b:6b9,0b:1m
 @B 0c:2a4=1z2:1+52|User Input+2|T>0b:1k6,0b:01
 @B 0c:2a5=1z2:53+22|Outline|AT>09:0j
 @B 0c:2a6=1z2:75+33|Post-Execution Checks|T>0b:1k6,0b:01
@@ -4031,10 +4031,10 @@
 @B 0c:2aj=1z9:1+22|make_github_auth_entry+2|NAT>0c:18c
 @B 0c:2ak=1za:1+94|valid_manifest_dict+6|WAT>0c:1mu
 @B 0c:2al=1za:95+32|FakeInstaller|T>09:0m,0c:18t
-@B 0c:2am=1zb:1+69|_has_working_bash+1|TH>0b:63m,0b:2j
-@B 0c:2an=1zb:70+74|install_preset+1|ATH>0c:1mu,0c:1w4
-@B 0c:2ao=1zb:144+75|_isolate_auth_config+5|NATH>0b:1gk,0c:1mu
-@B 0c:2ap=1zb:219+21|uvx_ephemeral_argv0+1|TH>0c:2ao
+@B 0c:2am=1zb:1+69|_has_working_bash+1|T>0b:63m,0b:2j
+@B 0c:2an=1zb:70+74|install_preset+1|AT>0c:1mu,0c:1w4
+@B 0c:2ao=1zb:144+75|_isolate_auth_config+5|NAT>0b:1gk,0c:1mu
+@B 0c:2ap=1zb:219+21|uvx_ephemeral_argv0+1|T>0c:2ao
 @B 0c:2aq=1zc:1+66|project+5|WT>0b:6se,0c:o0
 @B 0c:2ar=1zc:67+60|test_remove_reports_clean_error_when_primitive_raises_raw_exception+2|NT>0c:2yn,0c:2ak,0c:1ae,0c:19y
 @B 0c:2as=1zc:127+77|test_info_unknown_bundle_without_project_reports_not_found+7|T>0c:2ak,0c:1mu,0c:ph
@@ -4104,50 +4104,50 @@
 @B 0c:2ck=1zr:96+19|test_bug_hook_event_names_are_accepted_and_registered|T>0c:1mu,0c:7y,0c:83
 @B 0c:2cl=1zr:115+15|test_assess_preserves_early_stop_for_unintelligible_reports|T>0b:6cj
 @B 0c:2cm=1zs:1+2|__init__.py|T
-@B 0c:2cn=1zt:1+92|_setup_py_project+3|ATH>0b:0o,0b:1hz,0c:2d0
-@B 0c:2co=1zt:93+31|_assert_parity+1|TH
-@B 0c:2cp=1zt:124+98|TestCreateFeatureBranchParity#0|ATHX>0c:2cn,0c:2d1,0c:2co,0b:2j#hdr=class TestCreateFeatureBranchParity:
-@B 0c:2cq=1zt:222+79|TestCreateFeatureBranchParity#1|NTHX>0c:2sb,0c:2cn,0c:2d1,0c:2co#hdr=class TestCreateFeatureBranchParity:
-@B 0c:2cr=1zt:301+108|TestCreateFeatureBranchParity#2|THX>0c:2cn,0c:2d1,0c:2co#hdr=class TestCreateFeatureBranchParity:
-@B 0c:2cs=1zt:409+77|TestCreateFeatureBranchParity#3|ATHX>0c:2cn,0c:2d1,0c:2d0,0c:2co#hdr=class TestCreateFeatureBranchParity:
-@B 0c:2ct=1zt:486+93|TestCreateFeatureBranchParity#4|ATHX>0c:2d1,0c:2cn,0c:2co,0b:12y#hdr=class TestCreateFeatureBranchParity:
-@B 0c:2cu=1zt:579+82|TestCreateFeatureBranchParity#5|EWTHX>0c:2co,0c:2cn,0c:2d1,0b:2j#hdr=class TestCreateFeatureBranchParity:
-@B 0c:2cv=1zt:661+42|TestInitializeRepoParity|TH>0c:2cn,0c:2d1,0c:2co,0b:2j
-@B 0c:2cw=1zt:703+90|TestAutoCommitParity#0|THX>0c:1mu,0b:2j,0c:2cn,0c:2d0#hdr=class TestAutoCommitParity:
-@B 0c:2cx=1zt:793+79|TestAutoCommitParity#1|ATHX>0c:2d0,0c:2d1,0c:2cn,0c:2co#hdr=class TestAutoCommitParity:
-@B 0c:2cy=1zt:872+39|TestGitCommonPython|WTH>0c:sj,0c:2cz,0c:sk
-@B 0c:2cz=1zu:1+49|_init_git+1|TH>0b:29d,0b:0o,0b:1hz
-@B 0c:2d0=1zu:50+54|_setup_project+2|TH>0b:0o,0c:2cz,0c:1mu
-@B 0c:2d1=1zu:104+56|_add_prompt_probe_remote+2|ATH>0c:1mu,0b:6cj
-@B 0c:2d2=1zu:160+22|_run_pwsh|TH>0b:6rs
-@B 0c:2d3=1zu:182+46|TestGitExtensionManifest|TH>0c:7y
-@B 0c:2d4=1zu:228+42|TestGitExtensionInstall|TH>0c:80,0c:13p
-@B 0c:2d5=1zu:270+44|TestInitializeRepoBash|TH>0c:2d0,0c:2d1,0b:6hn
-@B 0c:2d6=1zu:314+32|TestInitializeRepoPowerShell|ETH>0c:2d0,0c:2d2
-@B 0c:2d7=1zu:346+61|TestInitializeRepoPowerShellStderr|TH>0c:2d0,0c:1mu,0c:2d2,0b:2j
-@B 0c:2d8=1zu:407+85|TestCreateFeatureBash#0|ATHX>0c:2d0,0c:2d1,09:0j#hdr=class TestCreateFeatureBash:
-@B 0c:2d9=1zu:492+79|TestCreateFeatureBash#1|ATHX>0c:2d0,0c:2d1#hdr=class TestCreateFeatureBash:
-@B 0c:2da=1zu:571+89|TestCreateFeatureBash#2|ATHX>0c:2d0,0c:2d1#hdr=class TestCreateFeatureBash:
-@B 0c:2db=1zu:660+91|TestCreateFeatureBash#3|THX>0c:2d0,0c:2d1#hdr=class TestCreateFeatureBash:
-@B 0c:2dc=1zu:751+60|TestCreateFeatureBash#4|WTHX>0b:0o,0c:2d0,0c:1mu,0c:2d1#hdr=class TestCreateFeatureBash:
-@B 0c:2dd=1zu:811+81|TestCreateFeaturePowerShell#0|ATHX>0c:2d0,0c:2d2#hdr=class TestCreateFeaturePowerShell:
-@B 0c:2de=1zu:892+82|TestCreateFeaturePowerShell#1|ATHX>0c:2d0,0c:2d2#hdr=class TestCreateFeaturePowerShell:
-@B 0c:2df=1zu:974+86|TestCreateFeaturePowerShell#2|ATHX>0c:2d0,0c:2d2#hdr=class TestCreateFeaturePowerShell:
-@B 0c:2dg=1zu:1060+84|TestCreateFeaturePowerShell#3|THX>0c:2d0,0c:2d2,0c:2d1,0b:2j#hdr=class TestCreateFeaturePowerShell:
-@B 0c:2dh=1zu:1144+73|TestCreateFeaturePowerShell#4|WTHX>0b:0o,0c:2d0,0c:1mu,0c:2d2#hdr=class TestCreateFeaturePowerShell:
-@B 0c:2di=1zu:1217+145|TestAutoCommitBash|TH>0c:2d0,0c:2d1,0b:2j,0b:64r
-@B 0c:2dj=1zu:1362+92|TestAutoCommitBashCommitStyle#0|THX>0c:2d0,0c:1mu,0c:2d1,0c:pr#hdr=class TestAutoCommitBashCommitStyle:
-@B 0c:2dk=1zu:1454+92|TestAutoCommitBashCommitStyle#1|NATHX>0c:pr,0c:2d0,0c:1mu,0c:2d1#hdr=class TestAutoCommitBashCommitStyle:
-@B 0c:2dl=1zu:1546+92|TestAutoCommitBashCommitStyle#2|ATHX>0c:1mu,0c:2d1,0c:2d0,0b:64t#hdr=class TestAutoCommitBashCommitStyle:
-@B 0c:2dm=1zu:1638+13|TestAutoCommitBashCommitStyle#3|ATHX#hdr=class TestAutoCommitBashCommitStyle:
-@B 0c:2dn=1zu:1651+60|TestAutoCommitPowerShell|TH>0c:2d0,0c:2d2,0c:1mu
-@B 0c:2do=1zu:1711+94|TestAutoCommitPowerShellCommitStyle#0|THX>0c:2d0,0c:1mu,0c:2d2#hdr=class TestAutoCommitPowerShellCommitStyle:
-@B 0c:2dp=1zu:1805+91|TestAutoCommitPowerShellCommitStyle#1|NATHX>0c:pr,0c:2d0,0c:1mu,0c:2d2#hdr=class TestAutoCommitPowerShellCommitStyle:
-@B 0c:2dq=1zu:1896+83|TestAutoCommitPowerShellCommitStyle#2|ATHX>0c:2d2,0c:2d0,0c:1mu#hdr=class TestAutoCommitPowerShellCommitStyle:
-@B 0c:2dr=1zu:1979+94|TestAutoCommitPowerShellCRLF#0|THX>0c:2d0,0c:1mu,0c:2d2,0b:2j#hdr=class TestAutoCommitPowerShellCRLF:
-@B 0c:2ds=1zu:2073+56|TestAutoCommitPowerShellCRLF#1|NTHX>0c:2d2,0c:2d0,0c:1mu,0b:2j#hdr=class TestAutoCommitPowerShellCRLF:
-@B 0c:2dt=1zu:2129+100|TestGitCommonBash|TH>0c:2d0
-@B 0c:2du=1zu:2229+46|TestGitCommonPowerShell|TH>0c:2d0
+@B 0c:2cn=1zt:1+92|_setup_py_project+3|AT>0b:0o,0b:1hz,0c:2d0
+@B 0c:2co=1zt:93+31|_assert_parity+1|T
+@B 0c:2cp=1zt:124+98|TestCreateFeatureBranchParity#0|ATX>0c:2cn,0c:2d1,0c:2co,0b:2j#hdr=class TestCreateFeatureBranchParity:
+@B 0c:2cq=1zt:222+79|TestCreateFeatureBranchParity#1|NTX>0c:2sb,0c:2cn,0c:2d1,0c:2co#hdr=class TestCreateFeatureBranchParity:
+@B 0c:2cr=1zt:301+108|TestCreateFeatureBranchParity#2|TX>0c:2cn,0c:2d1,0c:2co#hdr=class TestCreateFeatureBranchParity:
+@B 0c:2cs=1zt:409+77|TestCreateFeatureBranchParity#3|ATX>0c:2cn,0c:2d1,0c:2d0,0c:2co#hdr=class TestCreateFeatureBranchParity:
+@B 0c:2ct=1zt:486+93|TestCreateFeatureBranchParity#4|ATX>0c:2d1,0c:2cn,0c:2co,0b:12y#hdr=class TestCreateFeatureBranchParity:
+@B 0c:2cu=1zt:579+82|TestCreateFeatureBranchParity#5|EWTX>0c:2co,0c:2cn,0c:2d1,0b:2j#hdr=class TestCreateFeatureBranchParity:
+@B 0c:2cv=1zt:661+42|TestInitializeRepoParity|T>0c:2cn,0c:2d1,0c:2co,0b:2j
+@B 0c:2cw=1zt:703+90|TestAutoCommitParity#0|TX>0c:1mu,0b:2j,0c:2cn,0c:2d0#hdr=class TestAutoCommitParity:
+@B 0c:2cx=1zt:793+79|TestAutoCommitParity#1|ATX>0c:2d0,0c:2d1,0c:2cn,0c:2co#hdr=class TestAutoCommitParity:
+@B 0c:2cy=1zt:872+39|TestGitCommonPython|WT>0c:sj,0c:2cz,0c:sk
+@B 0c:2cz=1zu:1+49|_init_git+1|T>0b:29d,0b:0o,0b:1hz
+@B 0c:2d0=1zu:50+54|_setup_project+2|T>0b:0o,0c:2cz,0c:1mu
+@B 0c:2d1=1zu:104+56|_add_prompt_probe_remote+2|AT>0c:1mu,0b:6cj
+@B 0c:2d2=1zu:160+22|_run_pwsh|T>0b:6rs
+@B 0c:2d3=1zu:182+46|TestGitExtensionManifest|T>0c:7y
+@B 0c:2d4=1zu:228+42|TestGitExtensionInstall|T>0c:80,0c:13p
+@B 0c:2d5=1zu:270+44|TestInitializeRepoBash|T>0c:2d0,0c:2d1,0b:6hn
+@B 0c:2d6=1zu:314+32|TestInitializeRepoPowerShell|ET>0c:2d0,0c:2d2
+@B 0c:2d7=1zu:346+61|TestInitializeRepoPowerShellStderr|T>0c:2d0,0c:1mu,0c:2d2,0b:2j
+@B 0c:2d8=1zu:407+85|TestCreateFeatureBash#0|ATX>0c:2d0,0c:2d1,09:0j#hdr=class TestCreateFeatureBash:
+@B 0c:2d9=1zu:492+79|TestCreateFeatureBash#1|ATX>0c:2d0,0c:2d1#hdr=class TestCreateFeatureBash:
+@B 0c:2da=1zu:571+89|TestCreateFeatureBash#2|ATX>0c:2d0,0c:2d1#hdr=class TestCreateFeatureBash:
+@B 0c:2db=1zu:660+91|TestCreateFeatureBash#3|TX>0c:2d0,0c:2d1#hdr=class TestCreateFeatureBash:
+@B 0c:2dc=1zu:751+60|TestCreateFeatureBash#4|WTX>0b:0o,0c:2d0,0c:1mu,0c:2d1#hdr=class TestCreateFeatureBash:
+@B 0c:2dd=1zu:811+81|TestCreateFeaturePowerShell#0|ATX>0c:2d0,0c:2d2#hdr=class TestCreateFeaturePowerShell:
+@B 0c:2de=1zu:892+82|TestCreateFeaturePowerShell#1|ATX>0c:2d0,0c:2d2#hdr=class TestCreateFeaturePowerShell:
+@B 0c:2df=1zu:974+86|TestCreateFeaturePowerShell#2|ATX>0c:2d0,0c:2d2#hdr=class TestCreateFeaturePowerShell:
+@B 0c:2dg=1zu:1060+84|TestCreateFeaturePowerShell#3|TX>0c:2d0,0c:2d2,0c:2d1,0b:2j#hdr=class TestCreateFeaturePowerShell:
+@B 0c:2dh=1zu:1144+73|TestCreateFeaturePowerShell#4|WTX>0b:0o,0c:2d0,0c:1mu,0c:2d2#hdr=class TestCreateFeaturePowerShell:
+@B 0c:2di=1zu:1217+145|TestAutoCommitBash|T>0c:2d0,0c:2d1,0b:2j,0b:64r
+@B 0c:2dj=1zu:1362+92|TestAutoCommitBashCommitStyle#0|TX>0c:2d0,0c:1mu,0c:2d1,0c:pr#hdr=class TestAutoCommitBashCommitStyle:
+@B 0c:2dk=1zu:1454+92|TestAutoCommitBashCommitStyle#1|NATX>0c:pr,0c:2d0,0c:1mu,0c:2d1#hdr=class TestAutoCommitBashCommitStyle:
+@B 0c:2dl=1zu:1546+92|TestAutoCommitBashCommitStyle#2|ATX>0c:1mu,0c:2d1,0c:2d0,0b:64t#hdr=class TestAutoCommitBashCommitStyle:
+@B 0c:2dm=1zu:1638+13|TestAutoCommitBashCommitStyle#3|ATX#hdr=class TestAutoCommitBashCommitStyle:
+@B 0c:2dn=1zu:1651+60|TestAutoCommitPowerShell|T>0c:2d0,0c:2d2,0c:1mu
+@B 0c:2do=1zu:1711+94|TestAutoCommitPowerShellCommitStyle#0|TX>0c:2d0,0c:1mu,0c:2d2#hdr=class TestAutoCommitPowerShellCommitStyle:
+@B 0c:2dp=1zu:1805+91|TestAutoCommitPowerShellCommitStyle#1|NATX>0c:pr,0c:2d0,0c:1mu,0c:2d2#hdr=class TestAutoCommitPowerShellCommitStyle:
+@B 0c:2dq=1zu:1896+83|TestAutoCommitPowerShellCommitStyle#2|ATX>0c:2d2,0c:2d0,0c:1mu#hdr=class TestAutoCommitPowerShellCommitStyle:
+@B 0c:2dr=1zu:1979+94|TestAutoCommitPowerShellCRLF#0|TX>0c:2d0,0c:1mu,0c:2d2,0b:2j#hdr=class TestAutoCommitPowerShellCRLF:
+@B 0c:2ds=1zu:2073+56|TestAutoCommitPowerShellCRLF#1|NTX>0c:2d2,0c:2d0,0c:1mu,0b:2j#hdr=class TestAutoCommitPowerShellCRLF:
+@B 0c:2dt=1zu:2129+100|TestGitCommonBash|T>0c:2d0
+@B 0c:2du=1zu:2229+46|TestGitCommonPowerShell|T>0c:2d0
 @B 0c:2dv=1zv:1+1|__init__.py|T
 @B 0c:2dw=1zw:1+83|_extension_registrar_agents+3|NAT>0b:29d,0b:62o,0b:1hz,0c:83
 @B 0c:2dx=1zw:84+39|TestExtensionLayout|AT>0c:2dw
@@ -4184,28 +4184,28 @@
 @B 0c:2es=1zy:751+56|TestPlanDiscovery|T>0c:1mu,0c:2ei,0c:2el
 @B 0c:2et=1zy:807+122|TestMdcFrontmatter|T>0c:2ei,0c:2el,0b:64r,0c:1mu
 @B 0c:2eu=1zy:929+62|TestBackwardCompatibility|WT>0c:1mu,0c:2eg,0c:14n,0c:1sw
-@B 0c:2ev=1zz:1+72|_setup_project+4|WTH>0c:2d0,0c:1mu,0c:2el
-@B 0c:2ew=1zz:73+47|test_bash_ignores_newer_stale_plan_when_feature_json_present+2|TH>0c:2d0,0c:2ev,0b:2j,0c:2el
-@B 0c:2ex=1zz:120+20|test_bash_absolute_feature_dir_under_project_root|TH>0c:2d0,0c:2ev,0b:2j,0c:2ej
-@B 0c:2ey=1zz:140+18|test_bash_absolute_feature_dir_outside_project_root|TH>0c:1mu,0c:2d0,0c:2ev,0c:2ej
-@B 0c:2ez=1zz:158+20|test_ps_uses_feature_json_when_plan_exists|TH>0c:2d0,0c:2ev,0b:2j,0c:2el
-@B 0c:2f0=1zz:178+34|test_ps_ignores_newer_stale_plan_when_feature_json_present+1|TH>0c:2d0,0c:2ev,0b:2j,0c:2el
-@B 0c:2f1=200:1+92|run_bash+4|WTH>0c:2ej,0c:2ek,0b:1s7,0b:1hz
-@B 0c:2f2=200:93+71|write_config+5|TH>0c:1mu,0c:2ak,0b:1s7,0c:2f1
-@B 0c:2f3=200:164+48|test_python_replaces_existing_section_matching_bash+1|TH>0c:2f2,0c:1mu,0c:2f1
-@B 0c:2f4=200:212+54|test_python_custom_markers_matching_bash+2|WTH>0c:2f2,0c:1mu,0c:2f1,0b:64r
-@B 0c:2f5=200:266+42|test_python_mdc_frontmatter_repair_matching_bash+1|TH>0b:y3,0c:2ak,0c:2f2,0c:1mu
-@B 0c:2f6=200:308+20|test_python_mtime_fallback_matching_bash|TH>0c:2f2,0b:2j,0c:1mu,0c:2f1
-@B 0c:2f7=200:328+45|test_python_mtime_fallback_finds_nested_plan_matching_bash|ETH>0c:2f2,0c:1mu,0c:2f1
-@B 0c:2f8=200:373+63|test_mtime_fallback_selects_only_in_project_files|WTH>0c:2ak,0c:1mu,0c:4ht,0b:12y
-@B 0c:2f9=200:436+39|mtime_resolver+1|TH>0b:1ht,0b:63m,0b:1hz,0c:4rp
-@B 0c:2fa=200:475+74|_patch_candidate_io+2|TH>0b:1hz,0c:2f9,09:0n
-@B 0c:2fb=200:549+30|test_mtime_fallback_skips_missing_candidate_at_precheck+1|ETH>0c:2fa,0c:2f9,09:0n
-@B 0c:2fc=200:579+48|test_mtime_fallback_skips_inaccessible_external_symlink|WATH>0c:2ak,0c:1mu,0c:4ht,0b:12y
-@B 0c:2fd=200:627+32|test_python_mtime_fallback_skips_plan_reached_through_escaping_symlink|NTH>0c:2f2,0c:1mu,0c:2f1
-@B 0c:2fe=200:659+72|test_python_prefers_feature_json_over_mtime_matching_bash+3|WTH>0c:2f2,0b:2j,0c:1mu,0c:2f1
-@B 0c:2ff=200:731+79|test_python_empty_config_matching_bash+2|ETH>0c:2f2,0c:2f1,0c:1mu
-@B 0c:2fg=200:810+57|test_python_fresh_context_file_matches_powershell+2|TH>0c:2ak,0c:2f2,0c:2f1,0c:1mu
+@B 0c:2ev=1zz:1+72|_setup_project+4|WT>0c:2d0,0c:1mu,0c:2el
+@B 0c:2ew=1zz:73+47|test_bash_ignores_newer_stale_plan_when_feature_json_present+2|T>0c:2d0,0c:2ev,0b:2j,0c:2el
+@B 0c:2ex=1zz:120+20|test_bash_absolute_feature_dir_under_project_root|T>0c:2d0,0c:2ev,0b:2j,0c:2ej
+@B 0c:2ey=1zz:140+18|test_bash_absolute_feature_dir_outside_project_root|T>0c:1mu,0c:2d0,0c:2ev,0c:2ej
+@B 0c:2ez=1zz:158+20|test_ps_uses_feature_json_when_plan_exists|T>0c:2d0,0c:2ev,0b:2j,0c:2el
+@B 0c:2f0=1zz:178+34|test_ps_ignores_newer_stale_plan_when_feature_json_present+1|T>0c:2d0,0c:2ev,0b:2j,0c:2el
+@B 0c:2f1=200:1+92|run_bash+4|WT>0c:2ej,0c:2ek,0b:1s7,0b:1hz
+@B 0c:2f2=200:93+71|write_config+5|T>0c:1mu,0c:2ak,0b:1s7,0c:2f1
+@B 0c:2f3=200:164+48|test_python_replaces_existing_section_matching_bash+1|T>0c:2f2,0c:1mu,0c:2f1
+@B 0c:2f4=200:212+54|test_python_custom_markers_matching_bash+2|WT>0c:2f2,0c:1mu,0c:2f1,0b:64r
+@B 0c:2f5=200:266+42|test_python_mdc_frontmatter_repair_matching_bash+1|T>0b:y3,0c:2ak,0c:2f2,0c:1mu
+@B 0c:2f6=200:308+20|test_python_mtime_fallback_matching_bash|T>0c:2f2,0b:2j,0c:1mu,0c:2f1
+@B 0c:2f7=200:328+45|test_python_mtime_fallback_finds_nested_plan_matching_bash|ET>0c:2f2,0c:1mu,0c:2f1
+@B 0c:2f8=200:373+63|test_mtime_fallback_selects_only_in_project_files|WT>0c:2ak,0c:1mu,0c:4ht,0b:12y
+@B 0c:2f9=200:436+39|mtime_resolver+1|T>0b:1ht,0b:63m,0b:1hz,0c:4rp
+@B 0c:2fa=200:475+74|_patch_candidate_io+2|T>0b:1hz,0c:2f9,09:0n
+@B 0c:2fb=200:549+30|test_mtime_fallback_skips_missing_candidate_at_precheck+1|ET>0c:2fa,0c:2f9,09:0n
+@B 0c:2fc=200:579+48|test_mtime_fallback_skips_inaccessible_external_symlink|WAT>0c:2ak,0c:1mu,0c:4ht,0b:12y
+@B 0c:2fd=200:627+32|test_python_mtime_fallback_skips_plan_reached_through_escaping_symlink|NT>0c:2f2,0c:1mu,0c:2f1
+@B 0c:2fe=200:659+72|test_python_prefers_feature_json_over_mtime_matching_bash+3|WT>0c:2f2,0b:2j,0c:1mu,0c:2f1
+@B 0c:2ff=200:731+79|test_python_empty_config_matching_bash+2|ET>0c:2f2,0c:2f1,0c:1mu
+@B 0c:2fg=200:810+57|test_python_fresh_context_file_matches_powershell+2|T>0c:2ak,0c:2f2,0c:2f1,0c:1mu
 @B 0c:2fh=201:1+4|Test Setup for Hooks|T
 @B 0c:2fi=202:1+2|spec.md|T
 @B 0c:2fj=203:1+2|tasks.md|T
@@ -4247,16 +4247,16 @@
 @B 0c:2gj=20c:274+62|test_preset_update_retry_handles_option_like_id|WT>0c:2gf,0c:1vn,0b:4g
 @B 0c:2gk=20d:1+1|__init__.py|T
 @B 0c:2gl=20e:1+59|_redirect_home+4|T
-@B 0c:2gm=20f:1+44|TestIntegrationOption+1|TH>0c:1oe
-@B 0c:2gn=20f:45+148|TestIntegrationBase|TH>0c:2gl,0b:y3,0b:zs,09:0n
-@B 0c:2go=20f:193+8|TestMarkdownIntegration|TH>0c:2gl
-@B 0c:2gp=20f:201+73|TestBasePrimitives|TH>0c:2gl,0c:1mu,0c:1sw
-@B 0c:2gq=20f:274+87|TestBuildCommandInvocation|TH>0c:2gl,0c:1lt,0b:64r,0b:6st
-@B 0c:2gr=20f:361+107|TestResolveCommandRefs|WTH>0c:2gl
-@B 0c:2gs=20f:468+82|TestResolvePythonInterpreter#0|THX>0b:6zp,0c:1mu#hdr=class TestResolvePythonInterpreter:
-@B 0c:2gt=20f:550+62|TestResolvePythonInterpreter#1|THX#hdr=class TestResolvePythonInterpreter:
-@B 0c:2gu=20f:612+120|TestProcessTemplatePyScriptType|TH>0b:6cj,0c:1mu,0c:2gl,0c:1sw
-@B 0c:2gv=20f:732+45|TestInstallScriptsPython|TH>0c:1mu,0b:6ho,0c:2gl,0c:1sw
+@B 0c:2gm=20f:1+44|TestIntegrationOption+1|T>0c:1oe
+@B 0c:2gn=20f:45+148|TestIntegrationBase|T>0c:2gl,0b:y3,0b:zs,09:0n
+@B 0c:2go=20f:193+8|TestMarkdownIntegration|T>0c:2gl
+@B 0c:2gp=20f:201+73|TestBasePrimitives|T>0c:2gl,0c:1mu,0c:1sw
+@B 0c:2gq=20f:274+87|TestBuildCommandInvocation|T>0c:2gl,0c:1lt,0b:64r,0b:6st
+@B 0c:2gr=20f:361+107|TestResolveCommandRefs|WT>0c:2gl
+@B 0c:2gs=20f:468+82|TestResolvePythonInterpreter#0|TX>0b:6zp,0c:1mu#hdr=class TestResolvePythonInterpreter:
+@B 0c:2gt=20f:550+62|TestResolvePythonInterpreter#1|TX#hdr=class TestResolvePythonInterpreter:
+@B 0c:2gu=20f:612+120|TestProcessTemplatePyScriptType|T>0b:6cj,0c:1mu,0c:2gl,0c:1sw
+@B 0c:2gv=20f:732+45|TestInstallScriptsPython|T>0c:1mu,0b:6ho,0c:2gl,0c:1sw
 @B 0c:2gw=20g:1+64|_python+3|T>0b:5wl,0b:6ho
 @B 0c:2gx=20g:65+100|TestRunCaptured#0|TX>0c:1mg,0c:2gw,0b:6ho,0c:1m8#hdr=class TestRunCaptured:
 @B 0c:2gy=20g:165+95|TestRunCaptured#1|TX>0b:jl,0b:6or,0c:1mg,0c:2gw#hdr=class TestRunCaptured:
@@ -4264,53 +4264,53 @@
 @B 0c:2h0=20g:351+81|TestDispatchCommandCapture|T>0c:ie,0c:1lt,09:0n,0c:2gw
 @B 0c:2h1=20g:432+59|TestCopilotDispatchCapture|T>0b:1gk,0c:1m8,0c:1lt
 @B 0c:2h2=20g:491+86|TestCancelCaptures|T>0c:1mg,0b:1pt,0c:2gw,0b:5wl
-@B 0c:2h3=20h:1+46|_NoopConsole+3|TH>0b:5x5,0b:6ho,0c:2an,0b:6cj
-@B 0c:2h4=20h:47+89|TestInitIntegrationFlag#0|THX#hdr=class TestInitIntegrationFlag:
-@B 0c:2h5=20h:136+108|TestInitIntegrationFlag#1|THX>0c:1mu#hdr=class TestInitIntegrationFlag:
-@B 0c:2h6=20h:244+96|TestInitIntegrationFlag#2|THX>0c:1mu#hdr=class TestInitIntegrationFlag:
-@B 0c:2h7=20h:340+101|TestInitIntegrationFlag#3|THX>0c:1mu,0c:2h3#hdr=class TestInitIntegrationFlag:
-@B 0c:2h8=20h:441+99|TestInitIntegrationFlag#4|THX>0c:1mu,01:01,0c:13f#hdr=class TestInitIntegrationFlag:
-@B 0c:2h9=20h:540+84|TestInitIntegrationFlag#5|WTHX>0c:1mu,0c:13f,0b:66s,0c:1sw#hdr=class TestInitIntegrationFlag:
-@B 0c:2ha=20h:624+83|TestInitIntegrationFlag#6|WTHX>0c:1mu,0c:1sw,0b:1bo,0c:13f#hdr=class TestInitIntegrationFlag:
-@B 0c:2hb=20h:707+85|TestInitIntegrationFlag#7|WTHX>0c:1mu,0a:1c,0c:13f,0c:1sw#hdr=class TestInitIntegrationFlag:
-@B 0c:2hc=20h:792+88|TestInitIntegrationFlag#8|WTHX>0c:1mu,0c:13f,0c:2an,0b:6cj#hdr=class TestInitIntegrationFlag:
-@B 0c:2hd=20h:880+90|TestInitIntegrationFlag#9|THX>0c:3va,0c:13f,0c:1mu,0c:13e#hdr=class TestInitIntegrationFlag:
-@B 0c:2he=20h:970+94|TestInitIntegrationFlag#10|THX>0c:1mu,0c:3va,0c:1xn,0c:2h3#hdr=class TestInitIntegrationFlag:
-@B 0c:2hf=20h:1064+102|TestInitIntegrationFlag#11|WTHX>0c:1mu,0c:1xo,0c:2h3,0c:13f#hdr=class TestInitIntegrationFlag:
-@B 0c:2hg=20h:1166+105|TestInitIntegrationFlag#12|WTHX>0b:27j,0c:1mu,0b:5c2#hdr=class TestInitIntegrationFlag:
-@B 0c:2hh=20h:1271+21|TestInitIntegrationFlag#13|THX>0b:5c2#hdr=class TestInitIntegrationFlag:
-@B 0c:2hi=20h:1292+47|TestForceExistingDirectory|TH>0c:1mu,0c:2h3
-@B 0c:2hj=20h:1339+75|TestGitExtensionOptIn|TH
-@B 0c:2hk=20h:1414+97|TestSharedInfraCommandRefs#0|THX>0c:13f#hdr=class TestSharedInfraCommandRefs:
-@B 0c:2hl=20h:1511+97|TestSharedInfraCommandRefs#1|THX>0c:13f,0c:1mu,0b:1ht#hdr=class TestSharedInfraCommandRefs:
-@B 0c:2hm=20h:1608+61|TestSharedInfraCommandRefs#2|THX#hdr=class TestSharedInfraCommandRefs:
-@B 0c:2hn=20h:1669+81|TestProjectScopedCliContracts|WNTH>0c:1mu,0c:3x2,0c:2b8
-@B 0c:2ho=20h:1750+41|test_refresh_shared_templates_preserves_recovered_user_file|TH>0c:1mu,0c:1xg,0c:2h3,0b:1bo
-@B 0c:2hp=20h:1791+100|TestExtensionFlag#0|THX>0c:1al,0b:rl,0b:5c2,0c:2h3#hdr=class TestExtensionFlag:
-@B 0c:2hq=20h:1891+95|TestExtensionFlag#1|NTHX>0c:1mu,0c:1al,0c:13p,0c:2h3#hdr=class TestExtensionFlag:
-@B 0c:2hr=20h:1986+97|TestExtensionFlag#2|NATHX>0c:1al,0c:2h3,0b:5c2,0c:13p#hdr=class TestExtensionFlag:
-@B 0c:2hs=20h:2083+104|TestExtensionFlag#3|NATHX>0c:1mu,0b:3ql,0b:5c2,0c:1al#hdr=class TestExtensionFlag:
-@B 0c:2ht=20h:2187+79|TestExtensionFlag#4|NATHX>0b:5c2,0c:1al,0c:13p,0c:1mu#hdr=class TestExtensionFlag:
-@B 0c:2hu=20i:1+103|_ClaudeStub+4|TH
-@B 0c:2hv=20i:104+95|_TomlAgentStub+5|WATH>0b:1gk,0c:2hu
-@B 0c:2hw=20i:199+32|test_env_var_empty_or_whitespace_is_noop+2|TH>0c:2hu
-@B 0c:2hx=20i:231+38|test_requires_cli_false_returns_none+1|ATH>0c:2hu
-@B 0c:2hy=20i:269+72|test_toml_integration_base_honours_extra_args+3|TH>0c:2hv,0b:03,0c:1pu,0c:1r1
-@B 0c:2hz=20i:341+33|test_opencode_extra_args_cannot_clobber_prompt_derived_command|TH>0c:1t5
-@B 0c:2i0=20i:374+55|test_copilot_integration_honours_extra_args+1|TH>0b:0d,0c:1qr,0c:1qp,0b:1gk
-@B 0c:2i1=20i:429+28|test_copilot_commands_dispatch_includes_extra_args|WTH>0c:2i0,0b:0d,0c:1qr
-@B 0c:2i2=20i:457+72|test_codex_dispatch_command_includes_extra_args+5|NATH>0c:2i0,0c:1pu,0c:2hu
-@B 0c:2i3=20i:529+49|test_executable_env_var_markdown_integration+5|TH>0c:2hu,0c:2hv,0c:1pu,0c:1r1
-@B 0c:2i4=20i:578+64|test_goose_extra_args_precede_canonical_flags+4|TH>0c:1rl,0b:64r,0c:1t5,0c:1qp
-@B 0c:2i5=20i:642+70|test_copilot_executable_windows_prefers_exe_on_path+4|TH>0c:1qp,0c:2i0,0c:1qr
-@B 0c:2i6=20i:712+19|test_executable_and_extra_args_both_honoured|ATH>0c:2hu
+@B 0c:2h3=20h:1+46|_NoopConsole+3|T>0b:5x5,0b:6ho,0c:2an,0b:6cj
+@B 0c:2h4=20h:47+89|TestInitIntegrationFlag#0|TX#hdr=class TestInitIntegrationFlag:
+@B 0c:2h5=20h:136+108|TestInitIntegrationFlag#1|TX>0c:1mu#hdr=class TestInitIntegrationFlag:
+@B 0c:2h6=20h:244+96|TestInitIntegrationFlag#2|TX>0c:1mu#hdr=class TestInitIntegrationFlag:
+@B 0c:2h7=20h:340+101|TestInitIntegrationFlag#3|TX>0c:1mu,0c:2h3#hdr=class TestInitIntegrationFlag:
+@B 0c:2h8=20h:441+99|TestInitIntegrationFlag#4|TX>0c:1mu,01:01,0c:13f#hdr=class TestInitIntegrationFlag:
+@B 0c:2h9=20h:540+84|TestInitIntegrationFlag#5|WTX>0c:1mu,0c:13f,0b:66s,0c:1sw#hdr=class TestInitIntegrationFlag:
+@B 0c:2ha=20h:624+83|TestInitIntegrationFlag#6|WTX>0c:1mu,0c:1sw,0b:1bo,0c:13f#hdr=class TestInitIntegrationFlag:
+@B 0c:2hb=20h:707+85|TestInitIntegrationFlag#7|WTX>0c:1mu,0a:1c,0c:13f,0c:1sw#hdr=class TestInitIntegrationFlag:
+@B 0c:2hc=20h:792+88|TestInitIntegrationFlag#8|WTX>0c:1mu,0c:13f,0c:2an,0b:6cj#hdr=class TestInitIntegrationFlag:
+@B 0c:2hd=20h:880+90|TestInitIntegrationFlag#9|TX>0c:3va,0c:13f,0c:1mu,0c:13e#hdr=class TestInitIntegrationFlag:
+@B 0c:2he=20h:970+94|TestInitIntegrationFlag#10|TX>0c:1mu,0c:3va,0c:1xn,0c:2h3#hdr=class TestInitIntegrationFlag:
+@B 0c:2hf=20h:1064+102|TestInitIntegrationFlag#11|WTX>0c:1mu,0c:1xo,0c:2h3,0c:13f#hdr=class TestInitIntegrationFlag:
+@B 0c:2hg=20h:1166+105|TestInitIntegrationFlag#12|WTX>0b:27j,0c:1mu,0b:5c2#hdr=class TestInitIntegrationFlag:
+@B 0c:2hh=20h:1271+21|TestInitIntegrationFlag#13|TX>0b:5c2#hdr=class TestInitIntegrationFlag:
+@B 0c:2hi=20h:1292+47|TestForceExistingDirectory|T>0c:1mu,0c:2h3
+@B 0c:2hj=20h:1339+75|TestGitExtensionOptIn|T
+@B 0c:2hk=20h:1414+97|TestSharedInfraCommandRefs#0|TX>0c:13f#hdr=class TestSharedInfraCommandRefs:
+@B 0c:2hl=20h:1511+97|TestSharedInfraCommandRefs#1|TX>0c:13f,0c:1mu,0b:1ht#hdr=class TestSharedInfraCommandRefs:
+@B 0c:2hm=20h:1608+61|TestSharedInfraCommandRefs#2|TX#hdr=class TestSharedInfraCommandRefs:
+@B 0c:2hn=20h:1669+81|TestProjectScopedCliContracts|WNT>0c:1mu,0c:3x2,0c:2b8
+@B 0c:2ho=20h:1750+41|test_refresh_shared_templates_preserves_recovered_user_file|T>0c:1mu,0c:1xg,0c:2h3,0b:1bo
+@B 0c:2hp=20h:1791+100|TestExtensionFlag#0|TX>0c:1al,0b:rl,0b:5c2,0c:2h3#hdr=class TestExtensionFlag:
+@B 0c:2hq=20h:1891+95|TestExtensionFlag#1|NTX>0c:1mu,0c:1al,0c:13p,0c:2h3#hdr=class TestExtensionFlag:
+@B 0c:2hr=20h:1986+97|TestExtensionFlag#2|NATX>0c:1al,0c:2h3,0b:5c2,0c:13p#hdr=class TestExtensionFlag:
+@B 0c:2hs=20h:2083+104|TestExtensionFlag#3|NATX>0c:1mu,0b:3ql,0b:5c2,0c:1al#hdr=class TestExtensionFlag:
+@B 0c:2ht=20h:2187+79|TestExtensionFlag#4|NATX>0b:5c2,0c:1al,0c:13p,0c:1mu#hdr=class TestExtensionFlag:
+@B 0c:2hu=20i:1+103|_ClaudeStub+4|T
+@B 0c:2hv=20i:104+95|_TomlAgentStub+5|WAT>0b:1gk,0c:2hu
+@B 0c:2hw=20i:199+32|test_env_var_empty_or_whitespace_is_noop+2|T>0c:2hu
+@B 0c:2hx=20i:231+38|test_requires_cli_false_returns_none+1|AT>0c:2hu
+@B 0c:2hy=20i:269+72|test_toml_integration_base_honours_extra_args+3|T>0c:2hv,0b:03,0c:1pu,0c:1r1
+@B 0c:2hz=20i:341+33|test_opencode_extra_args_cannot_clobber_prompt_derived_command|T>0c:1t5
+@B 0c:2i0=20i:374+55|test_copilot_integration_honours_extra_args+1|T>0b:0d,0c:1qr,0c:1qp,0b:1gk
+@B 0c:2i1=20i:429+28|test_copilot_commands_dispatch_includes_extra_args|WT>0c:2i0,0b:0d,0c:1qr
+@B 0c:2i2=20i:457+72|test_codex_dispatch_command_includes_extra_args+5|NAT>0c:2i0,0c:1pu,0c:2hu
+@B 0c:2i3=20i:529+49|test_executable_env_var_markdown_integration+5|T>0c:2hu,0c:2hv,0c:1pu,0c:1r1
+@B 0c:2i4=20i:578+64|test_goose_extra_args_precede_canonical_flags+4|T>0c:1rl,0b:64r,0c:1t5,0c:1qp
+@B 0c:2i5=20i:642+70|test_copilot_executable_windows_prefers_exe_on_path+4|T>0c:1qp,0c:2i0,0c:1qr
+@B 0c:2i6=20i:712+19|test_executable_and_extra_args_both_honoured|AT>0c:2hu
 @B 0c:2i7=20j:1+26|test_integration_tests_use_tmp_home+1|T
-@B 0c:2i8=20k:1+35|TestAgyIntegration+1|NTH>0c:1o7,0c:1lt
-@B 0c:2i9=20k:36+56|TestAgyInitFlow|TH
-@B 0c:2ia=20k:92+107|TestAgyBuildExecArgs#0|ATHX>0c:1lt#hdr=class TestAgyBuildExecArgs:
-@B 0c:2ib=20k:199+88|TestAgyBuildExecArgs#1|NATHX>0c:1lt,0b:1hz#hdr=class TestAgyBuildExecArgs:
-@B 0c:2ic=20k:287+40|TestAgyBuildExecArgs#2|THX>0b:1hz,0c:1lt,0b:5c2#hdr=class TestAgyBuildExecArgs:
-@B 0c:2id=20k:327+62|TestAgyHookCommandNote|TH>0c:1lt,0c:1sw,0a:1c,0b:1pt
+@B 0c:2i8=20k:1+35|TestAgyIntegration+1|NT>0c:1o7,0c:1lt
+@B 0c:2i9=20k:36+56|TestAgyInitFlow|T
+@B 0c:2ia=20k:92+107|TestAgyBuildExecArgs#0|ATX>0c:1lt#hdr=class TestAgyBuildExecArgs:
+@B 0c:2ib=20k:199+88|TestAgyBuildExecArgs#1|NATX>0c:1lt,0b:1hz#hdr=class TestAgyBuildExecArgs:
+@B 0c:2ic=20k:287+40|TestAgyBuildExecArgs#2|TX>0b:1hz,0c:1lt,0b:5c2#hdr=class TestAgyBuildExecArgs:
+@B 0c:2id=20k:327+62|TestAgyHookCommandNote|T>0c:1lt,0c:1sw,0a:1c,0b:1pt
 @B 0c:2ie=20l:1+14|test_integration_alquimia.py:head|T
 @B 0c:2if=20l:15+76|TestAlquimiaAIIntegration#0|TX>0c:1lt,0c:14w,0c:14n#hdr=class TestAlquimiaAIIntegration:
 @B 0c:2ig=20l:91+92|TestAlquimiaAIIntegration#1|TX>0c:83,0c:1lt,0c:14w,0c:1sw#hdr=class TestAlquimiaAIIntegration:
@@ -4323,28 +4323,28 @@
 @B 0c:2in=20l:676+54|TestAlquimiaDisableModelInvocation|T>0c:1lt,0c:1sw,0b:6cj
 @B 0c:2io=20l:730+50|TestAlquimiaInjectFrontmatterFlagNoTrailingNewline|T
 @B 0c:2ip=20l:780+80|TestAlquimiaHookCommandNote|T>0c:1lt,0c:1sw,0b:64r
-@B 0c:2iq=20m:1+7|test_integration_amp.py:head|TH
-@B 0c:2ir=20m:8+90|TestAmpIntegration|NATH>0c:1lt
+@B 0c:2iq=20m:1+7|test_integration_amp.py:head|T
+@B 0c:2ir=20m:8+90|TestAmpIntegration|NAT>0c:1lt
 @B 0c:2is=20n:1+11|TestAuggieIntegration+1|T
-@B 0c:2it=20o:1+14|test_integration_base_markdown.py:head|TH
-@B 0c:2iu=20o:15+93|MarkdownIntegrationTests#0|THX>0c:1lt,0c:1sw,0b:1hz#hdr=class MarkdownIntegrationTests:
-@B 0c:2iv=20o:108+97|MarkdownIntegrationTests#1|ATHX>0c:1lt,0c:1sw,0b:1hz,09:0m#hdr=class MarkdownIntegrationTests:
-@B 0c:2iw=20o:205+95|MarkdownIntegrationTests#2|THX>0c:1lt#hdr=class MarkdownIntegrationTests:
-@B 0c:2ix=20o:300+17|MarkdownIntegrationTests#3|THX#hdr=class MarkdownIntegrationTests:
-@B 0c:2iy=20p:1+19|test_integration_base_skills.py:head|TH
-@B 0c:2iz=20p:20+99|SkillsIntegrationTests#0|THX>0c:1lt,0c:1sw,0b:1hz#hdr=class SkillsIntegrationTests:
-@B 0c:2j0=20p:119+89|SkillsIntegrationTests#1|ATHX>0b:6cj,0c:1lt,0c:1sw,0b:1gk#hdr=class SkillsIntegrationTests:
-@B 0c:2j1=20p:208+87|SkillsIntegrationTests#2|THX>0c:1mu,0c:1sw,0b:6cj,0c:1lt#hdr=class SkillsIntegrationTests:
-@B 0c:2j2=20p:295+90|SkillsIntegrationTests#3|ATHX>0b:6cj,0b:2j,0c:1lt,0c:1sw#hdr=class SkillsIntegrationTests:
-@B 0c:2j3=20p:385+101|SkillsIntegrationTests#4|THX>0c:1mu,0b:1bo,0c:1lt,0b:27j#hdr=class SkillsIntegrationTests:
-@B 0c:2j4=20p:486+93|SkillsIntegrationTests#5|THX#hdr=class SkillsIntegrationTests:
-@B 0c:2j5=20q:1+20|test_integration_base_toml.py:head|TH
-@B 0c:2j6=20q:21+96|TomlIntegrationTests#0|THX>0c:1lt,0c:1sw,0b:1hz#hdr=class TomlIntegrationTests:
-@B 0c:2j7=20q:117+98|TomlIntegrationTests#1|THX>0c:1lt,0c:1sw,0c:1mu#hdr=class TomlIntegrationTests:
-@B 0c:2j8=20q:215+94|TomlIntegrationTests#2|THX>0c:1sw,0c:1lt,0c:1mu#hdr=class TomlIntegrationTests:
-@B 0c:2j9=20q:309+91|TomlIntegrationTests#3|ATHX>0c:1sw,0b:1zp,0c:1lt,0b:1hz#hdr=class TomlIntegrationTests:
-@B 0c:2ja=20q:400+122|TomlIntegrationTests#4|THX>0c:1lt,0b:27j#hdr=class TomlIntegrationTests:
-@B 0c:2jb=20q:522+80|TomlIntegrationTests#5|THX#hdr=class TomlIntegrationTests:
+@B 0c:2it=20o:1+14|test_integration_base_markdown.py:head|T
+@B 0c:2iu=20o:15+93|MarkdownIntegrationTests#0|TX>0c:1lt,0c:1sw,0b:1hz#hdr=class MarkdownIntegrationTests:
+@B 0c:2iv=20o:108+97|MarkdownIntegrationTests#1|ATX>0c:1lt,0c:1sw,0b:1hz,09:0m#hdr=class MarkdownIntegrationTests:
+@B 0c:2iw=20o:205+95|MarkdownIntegrationTests#2|TX>0c:1lt#hdr=class MarkdownIntegrationTests:
+@B 0c:2ix=20o:300+17|MarkdownIntegrationTests#3|TX#hdr=class MarkdownIntegrationTests:
+@B 0c:2iy=20p:1+19|test_integration_base_skills.py:head|T
+@B 0c:2iz=20p:20+99|SkillsIntegrationTests#0|TX>0c:1lt,0c:1sw,0b:1hz#hdr=class SkillsIntegrationTests:
+@B 0c:2j0=20p:119+89|SkillsIntegrationTests#1|ATX>0b:6cj,0c:1lt,0c:1sw,0b:1gk#hdr=class SkillsIntegrationTests:
+@B 0c:2j1=20p:208+87|SkillsIntegrationTests#2|TX>0c:1mu,0c:1sw,0b:6cj,0c:1lt#hdr=class SkillsIntegrationTests:
+@B 0c:2j2=20p:295+90|SkillsIntegrationTests#3|ATX>0b:6cj,0b:2j,0c:1lt,0c:1sw#hdr=class SkillsIntegrationTests:
+@B 0c:2j3=20p:385+101|SkillsIntegrationTests#4|TX>0c:1mu,0b:1bo,0c:1lt,0b:27j#hdr=class SkillsIntegrationTests:
+@B 0c:2j4=20p:486+93|SkillsIntegrationTests#5|TX#hdr=class SkillsIntegrationTests:
+@B 0c:2j5=20q:1+20|test_integration_base_toml.py:head|T
+@B 0c:2j6=20q:21+96|TomlIntegrationTests#0|TX>0c:1lt,0c:1sw,0b:1hz#hdr=class TomlIntegrationTests:
+@B 0c:2j7=20q:117+98|TomlIntegrationTests#1|TX>0c:1lt,0c:1sw,0c:1mu#hdr=class TomlIntegrationTests:
+@B 0c:2j8=20q:215+94|TomlIntegrationTests#2|TX>0c:1sw,0c:1lt,0c:1mu#hdr=class TomlIntegrationTests:
+@B 0c:2j9=20q:309+91|TomlIntegrationTests#3|ATX>0c:1sw,0b:1zp,0c:1lt,0b:1hz#hdr=class TomlIntegrationTests:
+@B 0c:2ja=20q:400+122|TomlIntegrationTests#4|TX>0c:1lt,0b:27j#hdr=class TomlIntegrationTests:
+@B 0c:2jb=20q:522+80|TomlIntegrationTests#5|TX#hdr=class TomlIntegrationTests:
 @B 0c:2jc=20r:1+19|test_integration_base_yaml.py:head|T
 @B 0c:2jd=20r:20+97|YamlIntegrationTests#0|TX>0c:1lt,0c:1sw,0b:1hz#hdr=class YamlIntegrationTests:
 @B 0c:2je=20r:117+87|YamlIntegrationTests#1|TX>0c:1sw,0c:1lt,0b:6cj,0c:1mu#hdr=class YamlIntegrationTests:

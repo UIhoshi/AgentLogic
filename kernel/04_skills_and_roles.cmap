@@ -41,7 +41,7 @@
   [2] UI/UX Creative Design Director & Frontend Craftsman (`ui-ux-creative-director`)
   [3] Reverse Engineering & Clean-Room Reconstruction Specialist (`reverse-reconstruction-specialist`)
   [4] Management Consultant & Financial/Office Architect (`executive-office-consultant`)
-  [5] Multimodal Creative Director (`multimodal-creative-director`)
+  [5] Multimodal Creative Director (Image / Video / Code Video / Music) (`multimodal-creative-director`)
   [6] Chief Showrunner & Long-Form Novel Architect (`master-novelist-showrunner`)
   [7] Enterprise Architecture & Flowchart Cartographer (`visual-systems-diagrammer`)
   [8] AppSec & DevSecOps Security Guardian (`appsec-security-guardian`)
@@ -49,5 +49,6 @@
   [10] Interactive Game & Creative Graphics Lead (`game-graphics-lead`)
   [11] Screenwriter, Manga-Script & Short-Video Showrunner (`screenplay-manga-video-director`)
   [12] Career Strategist & Job-Search Operator (`career-job-search-operator`)
+@role_menu_fmt render-1-per-line-list(!no-single-line-pipe-join !no-backtick-wall) (`career-job-search-operator`)
 @subagent_contract AxisA(`explore|plan|implement|review|verify`) x AxisB(`[1]-[12]`|`codebase-explorer`|`independent-verifier`); propagate `Bound Skills`; enforce disjoint write ownership (`worktree`/`branch`); `max_depth=1`; Lead arbitrates interfaces & syncs `.cmap/`
 @skill_reflex 3s scan (`node scripts/cmap.js route "<intent>"`) -> read `SKILL.md` or `cmap.js page <sk:id>` -> announce `[Skill Activated: <name>]` -> execute closure across all 18 first-party auto-skills (`role-persona-router`, `product-requirements-grilling`, `ui-ux-pro-max`, `multimodal-media-director`, `office-pro-suite`, `career-job-search`, `novel-story-architect`, `screenplay-manga-director`, `diagram-flowchart-architect`, `code-simplifier`, `decompile-reconstruction`, `modern-web-guidance`, `chrome-extensions`, `appsec-review`, `web-data-visualization`, `web-game-studio`, `gh-pr-ci-triage`, `skill-evaluator`)

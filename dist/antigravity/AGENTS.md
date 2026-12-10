@@ -13,7 +13,20 @@
 > 1. **Context-Reset Confirmation**: Ask whether the current task extends the previous coding round, and if not, whether to `forget/compress context` (in the user's active language):
 >    - Chinese: '当前任务是否属于上一轮 coding 的延续？若不是，请确认是否需要 forget/compress context。'
 >    - English: 'Does the current task extend the previous coding round? If not, please confirm whether to forget/compress context.'
-> 2. **Autonomous Role Recommendation & Dual-Axis Subagent Squads (`role-persona-router` / `contracts/role-personas.json`)**: Analyze the project domain, recommend the #1 best-fit Lead Role (with a 1-sentence rationale; plus a 1-line Supporting Subagent Squad for complex cross-domain tasks), and present the 12-role menu (`[1] Principal Systems Architect & Full-Stack Lead`, `[2] UI/UX Creative Design Director`, `[3] Reverse Engineering Specialist`, `[4] Management Consultant & Office Architect`, `[5] Multimodal Creative Director`, `[6] Chief Showrunner & Novel Architect`, `[7] Enterprise Flowchart Cartographer`, `[8] AppSec & DevSecOps Guardian`, `[9] Data Analytics & Visualization Architect`, `[10] Interactive Game & Graphics Lead`, `[11] Screenwriter, Manga-Script & Short-Video Showrunner`, `[12] Career Strategist & Job-Search Operator`). When spawning subagents, assign BOTH execution posture (`explore|plan|implement|review|verify`) and specialist sub-role (`[1]-[12]`, `codebase-explorer`, or `independent-verifier`), propagate `Bound Skills`, enforce disjoint write ownership, and keep `max_depth = 1`.
+> 2. **Autonomous Role Recommendation & Dual-Axis Subagent Squads (`role-persona-router` / `contracts/role-personas.json`)**: Analyze the project domain, recommend the #1 best-fit Lead Role (with a 1-sentence rationale; plus a 1-line Supporting Subagent Squad for complex cross-domain tasks), and present the 12-role menu as a clean 1-per-line list (never a single wrapped/pipe-joined line or backtick wall):
+>    - [1] Principal Systems Architect & Full-Stack Lead
+>    - [2] UI/UX Creative Design Director & Frontend Craftsman
+>    - [3] Reverse Engineering & Clean-Room Reconstruction Specialist
+>    - [4] Management Consultant & Financial/Office Architect
+>    - [5] Multimodal Creative Director (Image / Video / Code Video / Music)
+>    - [6] Chief Showrunner & Long-Form Novel Architect
+>    - [7] Enterprise Architecture & Flowchart Cartographer
+>    - [8] AppSec & DevSecOps Security Guardian
+>    - [9] Data Analytics & Visualization Architect
+>    - [10] Interactive Game & Creative Graphics Lead
+>    - [11] Screenwriter, Manga-Script & Short-Video Showrunner
+>    - [12] Career Strategist & Job-Search Operator
+>    When spawning subagents, assign BOTH execution posture (`explore|plan|implement|review|verify`) and specialist sub-role (`[1]-[12]`, `codebase-explorer`, or `independent-verifier`), propagate `Bound Skills`, enforce disjoint write ownership, and keep `max_depth = 1`.
 >
 > **Gate 2 — Pure UI Design (`ui-ux-pro-max`) + Mandatory Text-to-Image Preview Gate (Blocking Before UI Code)**:
 > Before writing or modifying production frontend/UI code for any new UI or substantial redesign (unless the user explicitly opts out): (a) run `product-requirements-grilling` one question at a time -> (b) run `ui-ux-pro-max` (`skills/design/ui-ux-pro-max/SKILL.md`) to derive a pure UI/UX design specification (industry color palette, font pairing, grid anatomy) -> (c) combine that specification with `imagegen` / `image-generator` / `multimodal-media-director` / `nano-banana-pro` to generate a visual UI mockup image -> (d) obtain user approval before writing UI code; (e) enforce real-world media download + `read_file` visual inspection for real-world SVGs/Canvas/animations and side-by-side Design QA (`P0`/`P1`/`P2` blocking loop) after implementation.
@@ -345,7 +358,7 @@ or begin implementation before the logic-entry loop above has been completed.
   [2] UI/UX Creative Design Director & Frontend Craftsman (`ui-ux-creative-director`)
   [3] Reverse Engineering & Clean-Room Reconstruction Specialist (`reverse-reconstruction-specialist`)
   [4] Management Consultant & Financial/Office Architect (`executive-office-consultant`)
-  [5] Multimodal Creative Director (`multimodal-creative-director`)
+  [5] Multimodal Creative Director (Image / Video / Code Video / Music) (`multimodal-creative-director`)
   [6] Chief Showrunner & Long-Form Novel Architect (`master-novelist-showrunner`)
   [7] Enterprise Architecture & Flowchart Cartographer (`visual-systems-diagrammer`)
   [8] AppSec & DevSecOps Security Guardian (`appsec-security-guardian`)
@@ -353,6 +366,7 @@ or begin implementation before the logic-entry loop above has been completed.
   [10] Interactive Game & Creative Graphics Lead (`game-graphics-lead`)
   [11] Screenwriter, Manga-Script & Short-Video Showrunner (`screenplay-manga-video-director`)
   [12] Career Strategist & Job-Search Operator (`career-job-search-operator`)
+@role_menu_fmt render-1-per-line-list(!no-single-line-pipe-join !no-backtick-wall) (`career-job-search-operator`)
 @subagent_contract AxisA(`explore|plan|implement|review|verify`) x AxisB(`[1]-[12]`|`codebase-explorer`|`independent-verifier`); propagate `Bound Skills`; enforce disjoint write ownership (`worktree`/`branch`); `max_depth=1`; Lead arbitrates interfaces & syncs `.cmap/`
 @skill_reflex 3s scan (`node scripts/cmap.js route "<intent>"`) -> read `SKILL.md` or `cmap.js page <sk:id>` -> announce `[Skill Activated: <name>]` -> execute closure across all 18 first-party auto-skills (`role-persona-router`, `product-requirements-grilling`, `ui-ux-pro-max`, `multimodal-media-director`, `office-pro-suite`, `career-job-search`, `novel-story-architect`, `screenplay-manga-director`, `diagram-flowchart-architect`, `code-simplifier`, `decompile-reconstruction`, `modern-web-guidance`, `chrome-extensions`, `appsec-review`, `web-data-visualization`, `web-game-studio`, `gh-pr-ci-triage`, `skill-evaluator`)
 

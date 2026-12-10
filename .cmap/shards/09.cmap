@@ -32,9 +32,9 @@
 @B 09:0k=0v:9+74|profiles|H
 @B 09:0l=0v:83+65|optional_modules+3|WH
 @B 09:0m=0v:148+38|install|H
-@B 09:0n=0w:1+114|$schema+17|N
-@B 09:0o=0w:115+127|adapters+2|-
-@B 09:0p=0w:242+27|$defs+1|-
+@B 09:0n=0w:1+114|$schema+17|NH
+@B 09:0o=0w:115+127|adapters+2|H
+@B 09:0p=0w:242+27|$defs+1|H
 @B 09:0q=0y:1+19|README.md:head|WH
 @B 09:0r=0y:20+15|🌌 AgentLogic (V7.1.0)|NAH>07:00,04:05,09:00,07:03,09:02,09:18~>09:00,07:03,09:02,09:18
 @B 09:0s=0y:35+16|What Changes the Moment You Install It|H>07:03,0b:3o3,0a:0f,0b:3xq~>07:03,0b:3o3,0a:0f

@@ -40,7 +40,7 @@ On Turn 1 of any new project/task (unless it is an active continuation of an ong
 2. **Complexity-Tiered Squad Hint (Zero Extra Turns)**:
    - For **single-domain / simple tasks**: recommend **Lead Role only** (do not bloat with unnecessary subagents).
    - For **cross-domain / multi-module complex tasks**: append a 1-line **Recommended Supporting Subagent Squad** (e.g., `Lead [1] + Subagents: [2] UI/Frontend, [8] AppSec Review, [independent-verifier] QA Referee`) so the user confirms both in one reply.
-3. **Display the Compact Selection Menu (`[1]`–`[12]`)** so the user can approve the recommendation (e.g., "按推荐来" / "1") or override with another role number or combination.
+3. **Display the 12-Role Selection Menu (`[1]`–`[12]`) as a clean 1-per-line list** (one role per line, e.g. `- [1] Principal Systems Architect & Full-Stack Lead`; NEVER cram all 12 roles onto a single pipe-joined line or wrap entire role titles in backticks) so the user can approve the recommendation (e.g., "按推荐来" / "1") or override with another role number or combination.
 4. **Persist & Inherit the Active Role Contract in `PROJECT_MAP.md`**:
    - Once confirmed, record the selected `Active Lead Role`, `Upcoming / Supporting Roles`, active Work Tree branch, linked skill pipeline, and any next-session reminders in `.specify/<task>/role-profile.json` **and** update `PROJECT_MAP.md` (`Work Tree` + `Pre-Work Reminders & Role / Change Ledger`).
    - On subsequent sessions in an existing repository, read `PROJECT_MAP.md` first (Work Tree, Cross-Branch Intersections, Pre-Work Reminders, Role/Change Ledger, and Quick-Recall Tool Index) to inherit prior role context and reminders before scanning other files, switching Lead Roles explicitly only when entering a branch with a different domain.
@@ -52,7 +52,11 @@ On Turn 1 of any new project/task (unless it is an active continuation of an ong
 Whenever spawning a subagent (`invoke_subagent` / Task tool / parallel worker) in a complex project, assign **BOTH** axes explicitly in its prompt (backed by `contracts/role-personas.json` and Module 44 Section 7):
 
 1. **Axis A — Execution Posture (Permission & Scope)**:
-   - `explore` (read-only) | `plan` (read-only) | `implement` (write) | `review` (read-only red-team) | `verify` (test/screenshot referee).
+   - `explore` (read-only)
+   - `plan` (read-only)
+   - `implement` (write)
+   - `review` (read-only red-team)
+   - `verify` (test/screenshot referee)
 2. **Axis B — Specialist Sub-Role (Domain Identity)**:
    - Either any domain persona from **`[1]`–`[12]`**, OR one of the **2 Subagent-Only Universal Functional Roles**:
      - **`codebase-explorer`**: Read-only wide search, call-chain tracing, and fact compression to protect the Lead Agent's context window.

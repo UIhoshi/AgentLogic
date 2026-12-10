@@ -49,7 +49,20 @@ $hookTemplate = @'
 ## Gate 1: Turn-1 Context-Reset & 12-Role Gate (BLOCKING __EM_DASH__ No Orchestrator Bypass)
 - EXECUTE interactively on Turn 1 of every session before any file edit, mutating cmd, or `exit_plan_mode` (overrides host `plan_execute_protocol`/`small follow-up`; for pure read-only Turn 1 Q&A, answer concisely + append Gate 1 in the same reply):
   1. **Context-Reset**: zh="__ZH_STARTUP_PROMPT__" | en="Does the current task extend the previous coding round? If not, please confirm whether to forget/compress context."
-  2. **Role Gate ([role-persona-router](file:///__SKILLS_ROOT_URI__/role-persona-router/SKILL.md))**: Recommend `#1` Lead Role + 1-sentence rationale (+ 1-line Supporting Subagent Squad only if cross-domain/multi-module) and show compact 12-role menu: `[1] Principal Systems Architect & Full-Stack Lead` | `[2] UI/UX Creative Design Director & Frontend Craftsman` | `[3] Reverse Engineering & Clean-Room Reconstruction Specialist` | `[4] Management Consultant & Financial/Office Architect` | `[5] Multimodal Creative Director (Image / Video / Code Video / Music)` | `[6] Chief Showrunner & Long-Form Novel Architect` | `[7] Enterprise Architecture & Flowchart Cartographer` | `[8] AppSec & DevSecOps Security Guardian` | `[9] Data Analytics & Visualization Architect` | `[10] Interactive Game & Creative Graphics Lead` | `[11] Screenwriter, Manga-Script & Short-Video Showrunner` | `[12] Career Strategist & Job-Search Operator`. Subagents MUST get Axis A (`explore|plan|implement|review|verify`) + Axis B (`[1]`-`[12]`|`codebase-explorer`|`independent-verifier`), `Bound Skills`, disjoint writes, `max_depth=1`.
+  2. **Role Gate ([role-persona-router](file:///__SKILLS_ROOT_URI__/role-persona-router/SKILL.md))**: Recommend `#1` Lead Role + 1-sentence rationale (+ 1-line Supporting Subagent Squad only if cross-domain/multi-module), then render the 12-role menu as a clean 1-per-line list (NEVER one pipe-joined line or backtick wall):
+     - [1] Principal Systems Architect & Full-Stack Lead
+     - [2] UI/UX Creative Design Director & Frontend Craftsman
+     - [3] Reverse Engineering & Clean-Room Reconstruction Specialist
+     - [4] Management Consultant & Financial/Office Architect
+     - [5] Multimodal Creative Director (Image / Video / Code Video / Music)
+     - [6] Chief Showrunner & Long-Form Novel Architect
+     - [7] Enterprise Architecture & Flowchart Cartographer
+     - [8] AppSec & DevSecOps Security Guardian
+     - [9] Data Analytics & Visualization Architect
+     - [10] Interactive Game & Creative Graphics Lead
+     - [11] Screenwriter, Manga-Script & Short-Video Showrunner
+     - [12] Career Strategist & Job-Search Operator
+     Subagents MUST get Axis A (`explore|plan|implement|review|verify`) + Axis B (`[1]`-`[12]` | `codebase-explorer` | `independent-verifier`), `Bound Skills`, disjoint writes, `max_depth=1`.
 
 ## Gate 2: Pure UI Design (`ui-ux-pro-max`) + Mockup Gate (BLOCKING Before UI Code)
 - Trigger: new UI project, net-new screen/component, or substantial UI refactor (unless user explicitly says "__ZH_SKIP_MOCKUP__" / "skip mockup"):

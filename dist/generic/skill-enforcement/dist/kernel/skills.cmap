@@ -6,8 +6,8 @@
 @F 02=skills/productivity/role-persona-router/SKILL.md
 @B sk:002=02:1+13|preamble+2|S|tok=300
 @B sk:003=02:14+21|2. The 12-Role Orthogonal Expert Matrix ([1]–[12])|S|tok=1149#hdr=Role Persona Router (role-persona-router) > 2. The 12-Role Orthogonal Expert Matrix ([1]–[12])
-@B sk:004=02:35+15|3. Turn 1 Interactive Recommendation Protocol|S|tok=453#hdr=Role Persona Router (role-persona-router) > 3. Turn 1 Interactive Recommendation Protocol
-@B sk:005=02:50+16|4. Dual-Axis Subagent Role Assignment & Squad Guardrails|S|tok=442#hdr=Role Persona Router (role-persona-router) > 4. Dual-Axis Subagent Role Assignment & Squad Guardrails
+@B sk:004=02:35+15|3. Turn 1 Interactive Recommendation Protocol|S|tok=507#hdr=Role Persona Router (role-persona-router) > 3. Turn 1 Interactive Recommendation Protocol
+@B sk:005=02:50+20|4. Dual-Axis Subagent Role Assignment & Squad Guardrails|S|tok=445#hdr=Role Persona Router (role-persona-router) > 4. Dual-Axis Subagent Role Assignment & Squad Guardrails
 @F 03=skills/design/ui-ux-pro-max/references/design-md-and-anti-slop.md
 @B sk:006=03:1+26|DESIGN.md Specification, Reverse Extraction & Anti-AI-Slop Frontend Craft+2|R|tok=290#hdr=DESIGN.md Specification, Reverse Extraction & Anti-AI-Slop Frontend Craft
 @B sk:007=03:27+59|Core YAML Token Schema+3|R|tok=558#hdr=DESIGN.md Specification, Reverse Extraction & Anti-AI-Slop Frontend Craft > Part 1: DESIGN.md Open Specification > Core
