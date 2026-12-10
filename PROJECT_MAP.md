@@ -3,10 +3,10 @@
 ## 1. Work Tree, Role Branches & Partition Status
 > Inherited projects use partition-first onboarding: map top-level branches first, only deep-read the active branch (`unexplored | mapped | deep-read`), and consolidate notes before planning refactors.
 
-- **Root Mission**: Bounded, cross-host (`antigravity`, `claude`, `codex`, `generic`) AgentLogic governance, autonomous role/skill routing, and verifiable engineering lifecycle infrastructure (`V6.9.3`).
+- **Root Mission**: Bounded, cross-host (`antigravity`, `claude`, `codex`, `generic`) AgentLogic governance, autonomous role/skill routing, universal `@cmap/1` machine-native kernel (`scripts/cmap.js` + `dist/kernel/*.cmap`), and verifiable engineering lifecycle infrastructure (`V7.0.0`).
 - **Active Lead Role**: `[1] Principal Systems Architect & Full-Stack Lead` | **Upcoming / Supporting Roles**: `[2]` (Frontend/UI-UX), `[7]` (Diagrams), `[8]` (AppSec), `[10]` (Web Games), `[12]` (Career & Resume Ops)
 - **Branch Tree**:
-  - `[core-logic] Core Governance & Modules` (`00_START_HERE.md`, `AGENTS.md`, `versions/AgentLogic_V6_9_3.md`, `modules/`) | Role: `[1]` | Read State: `deep-read` | Notes: Master rules, SDD/SRA, Project Knowledge Sync (Module 46), Role/Skill Routing (Module 54)
+  - `[core-logic] Core Governance & Modules` (`00_START_HERE.md`, `AGENTS.md`, `versions/AgentLogic_V7_0_0.md`, `modules/`) | Role: `[1]` | Read State: `deep-read` | Notes: Master rules, SDD/SRA, Project Knowledge Sync (Module 46), Role/Skill Routing (Module 54), Machine-Native `@cmap/1` Kernel (Module 55)
   - `[contracts] Role Personas & Routing Contracts` (`contracts/`) | Role: `[1]` | Read State: `deep-read` | Notes: 12-role matrix (`role-personas.json`), skill registry/routing/graph contracts, host parity capabilities
   - `[skills] Portable First-Party & Curated Skills` (`skills/`) | Role: `[2]`/`[4]`/`[5]`/`[6]`/`[8]`/`[9]`/`[10]`/`[11]`/`[12]` | Read State: `mapped` | Notes: 165 registered skills including 18 auto-deployed first-party skills
   - `[adapters-install] Host Adapters, Installers & Dist` (`adapters/`, `install.ps1`, `install.sh`, `scripts/install*.ps1`, `scripts/install.js`, `dist/`) | Role: `[1]` | Read State: `deep-read` | Notes: Bounded host hooks (`install-hook.ps1` / `install.js` byte parity), `dist/` bundles, Antigravity `SessionStart` hook
@@ -29,6 +29,7 @@
 - **Recent Changes (Keep latest 5–10 entries)**:
   | Date / Commit | Role | Branch | Touched Files / Tools | Change & Reason |
   | --- | --- | --- | --- | --- |
+  | `2026-12-11` | `[1]` | `[core-logic]`, `[adapters-install]`, `[validation]` | `scripts/cmap.js`, `scripts/test-cmap.js`, `dist/kernel/*.cmap`, `modules/55_*`, `install-hook.ps1`, `install.js`, `validate-package.ps1` | Promoted `V7.0.0`: universal `@cmap/1` paged kernel (513 KB -> 37 KB), section-paged skills/modules, ~5.5 KB machine-native host hooks, unidirectional `render-md` |
   | `2026-12-05` | `[1]`/`[12]` | `[contracts]`, `[skills]`, `[adapters-install]`, `[core-logic]` | `role-personas.json`, `career-job-search`, `skill-*.json`, `install*.ps1`, `install.js`, `README*.md` | Added Lead Role `[12] Career Strategist & Job-Search Operator` and 18th first-party skill `career-job-search` |
   | `2026-12-05` | `[1]` | `[core-logic]`, `[adapters-install]`, `[skills]` | `templates/PROJECT_MAP.md`, `modules/46_*`, `role-persona-router`, `install-hook.ps1`, `install.js`, `PROJECT_MAP.md`, `CODE_MAP.md` | Integrated Tree-First Work/Role Branches, Partition-First Onboarding, Change/Role Ledger, and Quick-Recall Tool Index |
   | `946097e` | `[1]`/`[2]`/`[10]` | `[contracts]`, `[skills]`, `[adapters-install]` | `role-personas.json`, `ui-ux-pro-max`, `modern-web-guidance`, `web-game-studio` | Added `DESIGN.md`/taste craft, `a11y-debugging`, and Role `[10]` game production references |
@@ -42,12 +43,13 @@
 | Entry & active-profile link/ASCII check | `check-logic-entry.js` | `node scripts/check-logic-entry.js` | Fails on BOM, non-ASCII in `.ps1`, broken links, or machine paths |
 | Check skill budget & frontmatter | `eval-skills.ps1` | `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\eval-skills.ps1` | Warns at 16 KB, fails at 32 KB; checks YAML `name:` |
 | Verify `.agentlogic` vs `CODE_MAP.md` | `skill-enforcement.ps1` | `scripts/skill-enforcement.ps1 -Mode validate-project-usage` | Requires exact flow match in `CODE_MAP.md` `## Skill Usage` |
+| Compile & query `@cmap/1` kernel | `cmap.js` | `node scripts/cmap.js <compile-agentlogic\|route\|locate\|page\|render-md>` | Self-describing Base-36 + decimal `line+len` paged reading & on-demand MD compiler |
 
 ## 5. L1–L4 System Anchors
 
 ### L1 — Entry & Surface
 - Entrypoints: `00_START_HERE.md`, `AGENTS.md`, `MAIN.md`, and `README.md`.
-- User/API/CLI surfaces: host adapters (`codex`, `claude`, `antigravity`, `generic`), `install.ps1`, `install.sh`, `scripts/install.js` (pure Node.js cross-platform installer), `scripts/install-hook.ps1` (~12 KB bounded non-destructive host hooks), and generated `dist/` bundles (`V6.9.3`).
+- User/API/CLI surfaces: host adapters (`codex`, `claude`, `antigravity`, `generic`), `install.ps1`, `install.sh`, `scripts/install.js` (pure Node.js cross-platform installer), `scripts/install-hook.ps1` (~12 KB bounded non-destructive host hooks), and generated `dist/` bundles (`V7.0.0`).
 
 ### L2 — Flow & Lifecycle
 - Core flows: Turn 1 entry + autonomous role recommendation gate (`role-persona-router`) → task classification → partition-first `PROJECT_MAP.md` / `CODE_MAP.md` consultation or refresh → applicable SDD / domain auto-skill execution / verification → profile build.

@@ -140,74 +140,48 @@ function renderHook({ bundlePath, skillsRoot, enforcementRoot }) {
   const bundleUri = toFileUriPath(bundlePath);
   const bundleFile = path.basename(bundlePath);
   const enfScriptUri = toFileUriPath(path.join(enforcementRoot, 'scripts', 'skill-enforcement.ps1'));
+  const cmapScriptUri = toFileUriPath(path.join(enforcementRoot, 'scripts', 'cmap.js'));
+  const kernelUri = toFileUriPath(path.join(enforcementRoot, 'dist', 'kernel', 'agentlogic.cmap'));
   const rolePersonasUri = toFileUriPath(path.join(enforcementRoot, 'contracts', 'role-personas.json'));
   const skillsUri = toFileUriPath(skillsRoot);
 
   return `${BEGIN_MARKER}
 # Local AgentLogic Precedence Rule
+@agentlogic/7 prio=highest root=[AgentLogic](file:///${repoUri}) kernel=[agentlogic.cmap](file:///${kernelUri}) cmap=[cmap.js](file:///${cmapScriptUri}) bundle=[${bundleFile}](file:///${bundleUri}) roles=[role-personas.json](file:///${rolePersonasUri})
+- Fast dispatch & paged reads (avoid full-file dumps): \`node <enforcement>/scripts/cmap.js route "<intent>"\` -> \`page <bid> --prefetch 1\` (reads skills/modules & project \`@cmap/1\` shards).
 
-- The agent MUST prioritize the local AgentLogic rule-set (located at [AgentLogic](file:///${repoUri})) as the highest-priority logic and execute its mandatory reading chain and blocking gates first.
-- Full reference rules and contracts live on disk in [${bundleFile}](file:///${bundleUri}) and [role-personas.json](file:///${rolePersonasUri}). Read them on demand rather than duplicating them inline; the four non-negotiable blocking gates and automatic skill triggers are inlined directly below and MUST be executed in every workspace:
+## Gate 1: Turn-1 Context-Reset & 12-Role Gate (BLOCKING ${emDash} No Orchestrator Bypass)
+- EXECUTE interactively on Turn 1 of every session before any file edit, mutating cmd, or \`exit_plan_mode\` (overrides host \`plan_execute_protocol\`/\`small follow-up\`; for pure read-only Turn 1 Q&A, answer concisely + append Gate 1 in the same reply):
+  1. **Context-Reset**: zh="${zhStartup}" | en="Does the current task extend the previous coding round? If not, please confirm whether to forget/compress context."
+  2. **Role Gate ([role-persona-router](file:///${skillsUri}/role-persona-router/SKILL.md))**: Recommend \`#1\` Lead Role + 1-sentence rationale (+ 1-line Supporting Subagent Squad only if cross-domain/multi-module) and show compact 12-role menu: \`[1] Principal Systems Architect & Full-Stack Lead\` | \`[2] UI/UX Creative Design Director & Frontend Craftsman\` | \`[3] Reverse Engineering & Clean-Room Reconstruction Specialist\` | \`[4] Management Consultant & Financial/Office Architect\` | \`[5] Multimodal Creative Director (Image / Video / Code Video / Music)\` | \`[6] Chief Showrunner & Long-Form Novel Architect\` | \`[7] Enterprise Architecture & Flowchart Cartographer\` | \`[8] AppSec & DevSecOps Security Guardian\` | \`[9] Data Analytics & Visualization Architect\` | \`[10] Interactive Game & Creative Graphics Lead\` | \`[11] Screenwriter, Manga-Script & Short-Video Showrunner\` | \`[12] Career Strategist & Job-Search Operator\`. Subagents MUST get Axis A (\`explore|plan|implement|review|verify\`) + Axis B (\`[1]\`-\`[12]\`|\`codebase-explorer\`|\`independent-verifier\`), \`Bound Skills\`, disjoint writes, \`max_depth=1\`.
 
-## Gate 1: Startup Context-Reset & Autonomous Role Recommendation Gate (Turn 1 Mandatory ${emDash} No Orchestrator Bypass)
-- **EXECUTION vs SUMMARIZATION MANDATE**: You MUST NOT merely read, recite, or summarize AgentLogic rules as passive background text. On **Turn 1 of every new session** in any workspace (coding, planning, UI, creative, Office, audit, or repo checks), you MUST ACTUALLY EXECUTE BOTH steps below interactively. For pure read-only Turn 1 inspections (no edits, no mutating commands), you may answer the read-only question concisely AND append both Gate 1 steps in the same Turn 1 reply rather than silently skipping Gate 1. **No Orchestrator / Follow-Up Bypass**: User rules outrank host \`plan_execute_protocol\` / \`Orchestrator\` \`small follow-up\` shortcuts; if Gate 1 has not yet been confirmed in the current session, you MUST execute Gate 1 BEFORE any file edit, mutating command (including git pull/sync/install), or \`exit_plan_mode\` call:
-  1. **Context-Reset Confirmation**: Ask whether the current task extends the previous coding round, and if not, whether to \`forget/compress context\` in the user's interaction language:
-     - Chinese: "${zhStartup}"
-     - English: "Does the current task extend the previous coding round? If not, please confirm whether to forget/compress context."
-  2. **Autonomous Role Recommendation & Dual-Axis Subagent Squads ([role-persona-router](file:///${skillsUri}/role-persona-router/SKILL.md))**:
-     - Analyze the user's project/task, **recommend the #1 best-fit Lead Role (with a 1-sentence rationale)** (plus a 1-line **Supporting Subagent Squad** ONLY when cross-domain/multi-module complexity warrants it), and display the compact 12-role selection menu so the user can approve or switch roles:
-       - \`[1] Principal Systems Architect & Full-Stack Lead\`
-       - \`[2] UI/UX Creative Design Director & Frontend Craftsman\`
-       - \`[3] Reverse Engineering & Clean-Room Reconstruction Specialist\`
-       - \`[4] Management Consultant & Financial/Office Architect\`
-       - \`[5] Multimodal Creative Director (Image / Video / Code Video / Music)\`
-       - \`[6] Chief Showrunner & Long-Form Novel Architect\`
-       - \`[7] Enterprise Architecture & Flowchart Cartographer\`
-       - \`[8] AppSec & DevSecOps Security Guardian\`
-       - \`[9] Data Analytics & Visualization Architect\`
-       - \`[10] Interactive Game & Creative Graphics Lead\`
-       - \`[11] Screenwriter, Manga-Script & Short-Video Showrunner\`
-       - \`[12] Career Strategist & Job-Search Operator\`
-     - **Subagent Role Assignment**: When spawning any subagent in complex tasks, assign BOTH Axis A (\`explore|plan|implement|review|verify\`) and Axis B (\`[1]\`-\`[12]\` or \`codebase-explorer\` / \`independent-verifier\`), propagate required \`SKILL.md\` paths (\`Bound Skills\`), enforce disjoint write ownership, and keep \`max_depth = 1\`.
-- To prevent the "limited initial view" issue, proactively scan the \`AgentLogic\` directory or read [${bundleFile}](file:///${bundleUri}) on demand when deeper module rules are needed.
+## Gate 2: Pure UI Design (\`ui-ux-pro-max\`) + Mockup Gate (BLOCKING Before UI Code)
+- Trigger: new UI project, net-new screen/component, or substantial UI refactor (unless user explicitly says "${zhSkipMockup}" / "skip mockup"):
+  1. [product-requirements-grilling](file:///${skillsUri}/product-requirements-grilling/SKILL.md) (1 question/turn -> \`.specify/<task>/requirements-brief.md\` + approve).
+  2. [ui-ux-pro-max](file:///${skillsUri}/ui-ux-pro-max/SKILL.md) (derive palette, typography, grid spec BEFORE mockup/code).
+  3. Text-to-Image Mockup (\`image-generator\` / [multimodal-media-director](file:///${skillsUri}/multimodal-media-director/SKILL.md) / \`nano-banana-pro\`) -> save \`.specify/mockups/\` -> user approval BEFORE UI code; log via [skill-enforcement.ps1](file:///${enfScriptUri}).
+  4. Real-World Ref & Design QA: existing real-world objects/motion require downloaded photo + GIF/video inspected via \`read_file\` first; close with side-by-side Design QA (\`P0\`/\`P1\`/\`P2\`, \`?t=\` for anim).
 
-## Gate 2: Pure UI Design (\`ui-ux-pro-max\`) + Mandatory Text-to-Image Mockup Gate (BLOCKING Before Any UI Code)
-- **WHEN TRIGGERED**: Whenever starting a new project with a UI, adding a net-new page/screen/component, or performing a substantial UI refactor/redesign.
-- **HARD BLOCK**: You MUST NOT write or edit production UI/frontend code (\`.html\`, \`.css\`, \`.scss\`, \`.jsx\`, \`.tsx\`, \`.vue\`, \`.svelte\`, or UI layout/style blocks) until ALL of the following steps are completed, **UNLESS the user explicitly opts out** (e.g., explicitly says "${zhSkipMockup}" / "skip mockup"):
-  1. **Single-Question Requirements Grilling**: Read and follow [product-requirements-grilling](file:///${skillsUri}/product-requirements-grilling/SKILL.md). Ask one unresolved product/UI decision question at a time, write \`.specify/<task>/requirements-brief.md\`, and obtain user approval.
-  2. **Pure UI/UX Design Specification First ([ui-ux-pro-max](file:///${skillsUri}/ui-ux-pro-max/SKILL.md))**:
-     - Before generating any mockup or writing any code, run \`ui-ux-pro-max\` to derive the **Structured Visual Design Specification** (domain aesthetic archetype, exact HSL/Hex palette, typography pairing, spatial grid & whitespace density).
-  3. **Mandatory Text-to-Image Mockup Generation (\`image-generator\` / [multimodal-media-director](file:///${skillsUri}/multimodal-media-director/SKILL.md) / \`nano-banana-pro\`)**:
-     - Combine the \`ui-ux-pro-max\` design specification into a high-precision visual prompt and invoke your host's text-to-image generator (\`image-generator\`, \`imagegen\`, or \`nano-banana-pro\`) to generate the visual UI mockup image.
-     - Save/copy the generated mockup image to \`.specify/mockups/\` (or artifact directory), present both the **Design Specification** and **Mockup Image** to the user, and wait for user approval before writing UI implementation code.
-  4. **Workflow State Recording**: Record route progression (\`requirements-grilling\` -> \`design-direction\` -> \`ui-design\` -> \`ui-implementation\`) using [skill-enforcement.ps1](file:///${enfScriptUri}).
-  5. **Real-World Visual & Motion Reference Grounding & Side-by-Side Design QA**:
-     - **Real-World Existing Subject** (e.g., globe, zebra, animal, anatomy, landmark, real mechanism): NEVER draw or animate from blind text priors or text-only \`search_web\` summaries. First download real reference photos AND real GIF/short video/gait references locally (e.g., \`references/media/\`) and visually inspect them via \`read_file\` to extract continuous anatomical silhouettes, joint musculature, pattern flow, and keyframe phases before writing SVG/Canvas/CSS/JS animation code (avoid bare ovals + stick-puppet tube limbs).
-     - **Non-Existent / Purely Abstract Subject**: Proceed directly to creative design without mandatory real-world reference lookup.
-     - **Side-by-Side Design QA**: Compare the approved mockup/source visual and the rendered implementation screenshot side-by-side at matching viewports (\`?t=\` for animations); fix any P0/P1/P2 gap before claiming completion.
+## Gate 3: Skill-First Reflex & Paged Dispatch (Zero Manual Selection)
+- 3s Scenario->Skill scan (\`cmap.js route\`) before acting; on match read \`SKILL.md\` (or \`cmap.js page <bid>\`), announce \`[Skill Activated: <name>]\`, run closure:
+  1. Bin/Bytecode/Obfuscated->[decompile-reconstruction](file:///${skillsUri}/decompile-reconstruction/SKILL.md)
+  2. Refactor/Polish->[code-simplifier](file:///${skillsUri}/code-simplifier/SKILL.md)
+  3. Word/Excel/PPT/PDF->[office-pro-suite](file:///${skillsUri}/office-pro-suite/SKILL.md)
+  4. Image/Video/CodeVideo/Music->[multimodal-media-director](file:///${skillsUri}/multimodal-media-director/SKILL.md)
+  5. Novel/Fiction->[novel-story-architect](file:///${skillsUri}/novel-story-architect/SKILL.md)
+  6. Flowcharts/Diagrams->[diagram-flowchart-architect](file:///${skillsUri}/diagram-flowchart-architect/SKILL.md)
+  7. Modern Web HTML/CSS/JS/A11y->[modern-web-guidance](file:///${skillsUri}/modern-web-guidance/SKILL.md)
+  8. Chrome MV3 Extensions->[chrome-extensions](file:///${skillsUri}/chrome-extensions/SKILL.md)
+  9. AppSec/Diff/STRIDE->[appsec-review](file:///${skillsUri}/appsec-review/SKILL.md)
+  10. Web Data Viz/Maps->[web-data-visualization](file:///${skillsUri}/web-data-visualization/SKILL.md)
+  11. 2D/3D Browser Games->[web-game-studio](file:///${skillsUri}/web-game-studio/SKILL.md)
+  12. GitHub CI/PR Threads->[gh-pr-ci-triage](file:///${skillsUri}/gh-pr-ci-triage/SKILL.md)
+  13. Skill Audit/Eval->[skill-evaluator](file:///${skillsUri}/skill-evaluator/SKILL.md)
+  14. Manga/Short-Video/Screenplay->[screenplay-manga-director](file:///${skillsUri}/screenplay-manga-director/SKILL.md)
+  15. Career/JD/Resume/Interview->[career-job-search](file:///${skillsUri}/career-job-search/SKILL.md)
 
-## Gate 3: Skill-First Reflex & Auto-Use Domain Capabilities (Zero Manual Skill Selection)
-- **SKILL-FIRST REFLEX HABIT (NON-NEGOTIABLE)**: Never wait for the user to name a skill. Before writing code, designing UI/charts, reviewing security/PRs, creating Office/PDF/media/games, or auditing skills, ALWAYS run a 3-second Scenario -> Skill scan. On ANY match, immediately read its \`SKILL.md\`, announce \`[Skill Activated: <name>]\`, and execute it by default (chaining multiple skills when a task spans domains) ${emDash} never improvise from memory:
-  1. **Compiled Binaries, Bytecode, or Obfuscated Bundles** -> [decompile-reconstruction](file:///${skillsUri}/decompile-reconstruction/SKILL.md) (IDA/Ghidra/\`jadx\`/\`ilspycmd\`/\`pycdc\`/\`webcrack\` -> clean-room source).
-  2. **Post-Implementation Polish & Code Refactoring** -> [code-simplifier](file:///${skillsUri}/code-simplifier/SKILL.md) (green baseline -> guard clauses -> \`ast-grep\` (\`sg\`) rewrites -> zero regression).
-  3. **Word (\`.docx\`), Excel (\`.xlsx\`), PowerPoint (\`.pptx\`), & PDF (\`.pdf\`)** -> [office-pro-suite](file:///${skillsUri}/office-pro-suite/SKILL.md) (Word styles/three-line tables; Excel live formulas + tie-out QA; 16:9 action-title PPT + QC; PDF \`pdftoppm\` visual inspection).
-  4. **Text-to-Image, Text-to-Video, Programmatic Video, & Music** -> [multimodal-media-director](file:///${skillsUri}/multimodal-media-director/SKILL.md) (Imagen/Gemini/Flux; Veo/Kling/Hailuo storyboards; Remotion/HyperFrames code video; Lyria/MiniMax/Suno).
-  5. **Long-Form Novel, Fiction, & Script Writing** -> [novel-story-architect](file:///${skillsUri}/novel-story-architect/SKILL.md) (\`.story-bible/\` continuity compiler, scene beats, anti-AI-cliche filter).
-  6. **Flowcharts, Swimlanes, & System Architecture Diagrams** -> [diagram-flowchart-architect](file:///${skillsUri}/diagram-flowchart-architect/SKILL.md) (\`.drawio\` XML, \`.excalidraw\` JSON, themed \`Mermaid\`).
-  7. **Modern Web Frontend (HTML / CSS / DOM / Client-Side JS / CWV / A11y)** -> [modern-web-guidance](file:///${skillsUri}/modern-web-guidance/SKILL.md) (query \`npx -y modern-web-guidance@latest\` or local \`guides/\` FIRST, and \`legacy-scan\` for modernization).
-  8. **Chrome / Browser Extensions (Manifest V3 & Chrome Web Store)** -> [chrome-extensions](file:///${skillsUri}/chrome-extensions/SKILL.md) (MV3 service workers, side panels, CSP sandboxes, store compliance).
-  9. **Security Review, Diff Audit, Threat Model, & Ownership Map** -> [appsec-review](file:///${skillsUri}/appsec-review/SKILL.md) (diff-scoped reachability, \`SECURITY.md\` policy, \`confirmed\`/\`not_actionable\`/\`needs_review\` verdicts, STRIDE).
-  10. **Web Data Visualization (Charts / Dashboards / Maps / D3 / Vega / Canvas2D)** -> [web-data-visualization](file:///${skillsUri}/web-data-visualization/SKILL.md) (truthful encodings, dual desktop/mobile views, URL state, a11y).
-  11. **2D / 3D Browser Games (Phaser / Canvas2D / Three.js / R3F)** -> [web-game-studio](file:///${skillsUri}/web-game-studio/SKILL.md) (modular \`core/entities/ui\`, asset pipeline, browser playtest loop).
-  12. **GitHub Actions CI Failures & PR Review Threads (\`gh\` CLI)** -> [gh-pr-ci-triage](file:///${skillsUri}/gh-pr-ci-triage/SKILL.md) (check \`gh auth status\`, inspect failed logs, plan before fixing).
-  13. **Skill & Plugin Quality / Token-Budget Evaluation** -> [skill-evaluator](file:///${skillsUri}/skill-evaluator/SKILL.md) (\`At a Glance\` / \`Fix First\` audit, frontmatter/links/token budget).
-  14. **Manga/Webtoon Scripts, Short-Video/Micro-Drama Scripts, & Screenplays** -> [screenplay-manga-director](file:///${skillsUri}/screenplay-manga-director/SKILL.md) (panel breakdown, 0-3s hook multi-track table, \`INT./EXT.\` format, \`.story-bible/\` & media handoff).
-  15. **Job Search, JD Screening, Resume Tailoring & Interview Prep** -> [career-job-search](file:///${skillsUri}/career-job-search/SKILL.md) (Japan/Global/China playbooks, 1-5 fit score, truthfulness-locked resume, human-in-the-loop submit gate).
-
-## Gate 4: Project-Native Knowledge Sync & Verification Matrix
-- Before business-project implementation, run \`git fetch --prune\` (when available) and read the project's tracked \`AGENTS.md\`, \`PROJECT_MAP.md\` (Work Tree, active/upcoming roles, Cross-Branch Intersections, Pre-Work Reminders & Role/Change Ledger, Quick-Recall Tool Index), \`CODE_MAP.md\`, and \`.learnings/ERRORS.md\`.
-- **Partition-First Inherited Onboarding**: Never blindly read an entire unfamiliar codebase upfront; map top-level branches (\`unexplored | mapped | deep-read\`), deep-read only the active branch, consolidate partition notes before optimizing, and update \`PROJECT_MAP.md\` (rolling ledger + tool index), \`CODE_MAP.md\`, and \`.learnings/ERRORS.md\` in the same commit as structural, key-flow, role/tool, or error-lesson changes.
-- After UI implementation, always verify visual rendering, container/layout boundaries, and overflow using browser/screenshot evidence before claiming completion.
+## Gate 4: Machine-Native \`@cmap/1\` Memory, Sync & Verification
+- Before business coding: run \`git fetch --prune\`; prefer \`.cmap/\` paged kernel (\`cmap.js build\` 0-tok cold/dirty index -> \`locate\` -> \`page\` <=3000 tok + \`pin\` invariants + \`cap\` rewrite anchors; auto-skip tiny repos <20 files & <25 blocks) and read tracked \`AGENTS.md\`/\`PROJECT_MAP.md\`/\`CODE_MAP.md\`/\`.learnings/ERRORS.md\` when present. Compile human Markdown library (\`PROJECT_MAP.md\`/\`CODE_MAP.md\`/\`ERRORS.md\`/\`ARCHITECTURE.md\`) unidirectionally on demand via \`cmap.js render-md\`. Verify UI/container bounds via browser/screenshot before claiming done.
 ${END_MARKER}`;
 }
 
@@ -280,11 +254,15 @@ function deployFirstPartySkills(skillsRoot) {
 function deployEnforcementPayload(targetDir) {
   const payload = [
     'scripts/skill-enforcement.ps1',
+    'scripts/cmap.js',
     'contracts/skill-enforcement.json',
     'contracts/skill-routing.json',
     'contracts/skill-registry.json',
     'contracts/skill-workflow-graph.json',
     'contracts/role-personas.json',
+    'dist/kernel/agentlogic.cmap',
+    'dist/kernel/skills.cmap',
+    'dist/kernel/modules.cmap',
   ];
   for (const rel of payload) {
     const src = path.join(REPO_ROOT, ...rel.split('/'));

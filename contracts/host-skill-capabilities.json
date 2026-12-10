@@ -83,11 +83,15 @@
                                                     "command_relative":  "scripts/skill-enforcement.ps1",
                                                     "required_files":  [
                                                                            "scripts/skill-enforcement.ps1",
+                                                                           "scripts/cmap.js",
                                                                            "contracts/skill-enforcement.json",
                                                                            "contracts/skill-routing.json",
                                                                            "contracts/skill-registry.json",
                                                                            "contracts/skill-workflow-graph.json",
-                                                                           "contracts/role-personas.json"
+                                                                           "contracts/role-personas.json",
+                                                                           "dist/kernel/agentlogic.cmap",
+                                                                           "dist/kernel/skills.cmap",
+                                                                           "dist/kernel/modules.cmap"
                                                                        ]
                                                 }
                             },
@@ -100,11 +104,15 @@
                                                      "command_relative":  "scripts/skill-enforcement.ps1",
                                                     "required_files":  [
                                                                             "scripts/skill-enforcement.ps1",
+                                                                            "scripts/cmap.js",
                                                                             "contracts/skill-enforcement.json",
                                                                             "contracts/skill-routing.json",
                                                                             "contracts/skill-registry.json",
                                                                             "contracts/skill-workflow-graph.json",
-                                                                            "contracts/role-personas.json"
+                                                                            "contracts/role-personas.json",
+                                                                            "dist/kernel/agentlogic.cmap",
+                                                                            "dist/kernel/skills.cmap",
+                                                                            "dist/kernel/modules.cmap"
                                                                         ]
                                                  }
                              },
@@ -117,11 +125,15 @@
                                                           "command_relative":  "scripts/skill-enforcement.ps1",
                                                           "required_files":  [
                                                                                  "scripts/skill-enforcement.ps1",
+                                                                                 "scripts/cmap.js",
                                                                                  "contracts/skill-enforcement.json",
                                                                                  "contracts/skill-routing.json",
                                                                                  "contracts/skill-registry.json",
                                                                                  "contracts/skill-workflow-graph.json",
-                                                                                 "contracts/role-personas.json"
+                                                                                 "contracts/role-personas.json",
+                                                                                 "dist/kernel/agentlogic.cmap",
+                                                                                 "dist/kernel/skills.cmap",
+                                                                                 "dist/kernel/modules.cmap"
                                                                              ]
                                                       }
                                   },
@@ -134,11 +146,15 @@
                                                       "command_relative":  "scripts/skill-enforcement.ps1",
                                                       "required_files":  [
                                                                              "scripts/skill-enforcement.ps1",
+                                                                             "scripts/cmap.js",
                                                                              "contracts/skill-enforcement.json",
                                                                              "contracts/skill-routing.json",
                                                                              "contracts/skill-registry.json",
                                                                              "contracts/skill-workflow-graph.json",
-                                                                             "contracts/role-personas.json"
+                                                                             "contracts/role-personas.json",
+                                                                             "dist/kernel/agentlogic.cmap",
+                                                                             "dist/kernel/skills.cmap",
+                                                                             "dist/kernel/modules.cmap"
                                                                          ]
                                                   }
                               }
@@ -149,11 +165,15 @@
                                 "description":  "A deployable preflight, invocation-record, and closure-validation command. It enforces recorded workflow state and must not be described as host-native tool interception.",
                                 "files":  [
                                               "scripts/skill-enforcement.ps1",
+                                              "scripts/cmap.js",
                                               "contracts/skill-enforcement.json",
                                               "contracts/skill-routing.json",
                                               "contracts/skill-registry.json",
                                               "contracts/skill-workflow-graph.json",
-                                              "contracts/role-personas.json"
+                                              "contracts/role-personas.json",
+                                              "dist/kernel/agentlogic.cmap",
+                                              "dist/kernel/skills.cmap",
+                                              "dist/kernel/modules.cmap"
                                           ]
                             }
 }

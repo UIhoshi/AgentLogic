@@ -20,11 +20,11 @@ or begin implementation before the logic-entry loop above has been completed.
 > 本文件为中文参考文档（非正式逻辑入口链）；规范英文主文档与入口请见 [README.md](./README.md) · [更新日志](./CHANGELOG.md) · [快速入门](./00_START_HERE.md) · [安全策略](./SECURITY.md)。
 
 
-# 🌌 AgentLogic: 智能体级本地自进化规则引擎 (V6.9.3)
+# 🌌 AgentLogic: 智能体级本地自进化规则引擎 (V7.0.0)
 
 [![Agentic Code](https://img.shields.io/badge/Agent-Autonomous-blueviolet?style=flat-square)](https://github.com/UIhoshi/AgentLogic)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/badge/Version-V6.9.3_Stable-emerald?style=flat-square)](./versions/AgentLogic_V6_9_3.md)
+[![Version](https://img.shields.io/badge/Version-V7.0.0_Stable-emerald?style=flat-square)](./versions/AgentLogic_V7_0_0.md)
 [![CI](https://github.com/UIhoshi/AgentLogic/actions/workflows/validate-package.yml/badge.svg)](https://github.com/UIhoshi/AgentLogic/actions/workflows/validate-package.yml)
 
 AgentLogic 是一套专为本地 AI 编码宿主（**Antigravity / Gemini**、**Claude Code**、**OpenAI Codex / GPT**）设计的**分层自进化规则引擎**。它将多轮会话规范、**12 大正交主控角色与双轴 Subagent 协同小队门（Gate 1 · Turn 1 Role Gate）**、**纯前端 UI/UX 设计与文生图强制联动门（Gate 2）**、**Skill-First 条件反射自动触发协议与 18 大第一方专业领域技能（Gate 3）**、**树状分区接手与项目记忆门（Gate 4 · Tree-First `PROJECT_MAP.md`）**、安全沙箱审计及项目知识同步集成打包，作为 AI 智能体的“主运行心智”。
@@ -61,7 +61,7 @@ node ./scripts/install.js --host claude
 
 ---
 
-## 🏛️ 架构矩阵与 V6.9.3 全自动触发流程图 (4-Layer Grid & Auto-Routing Flow)
+## 🏛️ 架构矩阵与 V7.0.0 全自动触发流程图 (4-Layer Grid & Auto-Routing Flow)
 
 本仓库拒绝线性的规则堆砌，将所有模块按**四层抽象 + 四大强制阻断门**进行分级治理，实现“遇到对应任务即自动触发对应技能，零手动指定”：
 
@@ -205,6 +205,7 @@ AgentLogic 的演进离不开开源社区的启发。我们在设计中深度参
 | **Resume Tailor** | [qazmataz/resume-tailor](https://github.com/qazmataz/resume-tailor) | 吸收严禁编造数据的本地经历事实库对齐契约（Truthfulness Contract） |
 | **Resume-Matcher** | [srbhr/Resume-Matcher](https://github.com/srbhr/Resume-Matcher) | 吸收 Apache-2.0 本地优先 ATS 关键词匹配与缺口分析思路 |
 | **JobSpy** | [speedyapply/JobSpy](https://github.com/speedyapply/JobSpy) | 吸收 MIT 多平台公开职位结构化聚合参考方案 |
+| **MFlashKV** | [MiniMax-AI/MFlashKV](https://github.com/MiniMax-AI/MFlashKV) | 启发 V7.0 `@cmap/1` 页对齐代码内存、预取调度与按需单向编译 `.md` 文档库理念 (`MIT`) |
 
 ---
 
@@ -212,7 +213,7 @@ AgentLogic 的演进离不开开源社区的启发。我们在设计中深度参
 
 1. **逻辑包纯粹性**：本仓库是规则元数据，不能写入具体的业务项目代码。
 2. **防盲目执行**：AI 助理在进行复杂重构或方案设计前，必须在 `.specify/` 下完成 `spec.md` (规格) 和 `plan.md` (技术规划)。
-3. **版本隔离**：修改核心机制时，应优先回写 `versions/AgentLogic_V6_9_3.md`，然后重新运行 `build-profile.ps1` 进行编译部署。
+3. **版本隔离**：修改核心机制时，应优先回写 `versions/AgentLogic_V7_0_0.md`，然后重新运行 `build-profile.ps1` 进行编译部署。
 
 > [!IMPORTANT]
 > **逻辑版本升级必查红线清单（防漏改与防历史踩坑）**：
@@ -228,5 +229,5 @@ AgentLogic 的演进离不开开源社区的启发。我们在设计中深度参
 ## 🛡️ 安全合规、净室重构与第三方开源致谢声明
 
 1. **合法授权与净室重构声明 (Authorized Security & Clean-Room Use Only)**：本仓库包含的二进制反编译与净室源码重构规则（`decompile-reconstruction`）以及安全审计技能路由包（`skills/reverse-skill/`）**仅限用于合法的互操作性净室研究（Clean-Room Reconstruction）、恶意样本防御分析、CTF 竞赛、安全教学及经明确书面授权的安全测试**。严禁用于任何未经授权的逆向破解或非法入侵行为。
-2. **开源致谢与许可证声明 (Third-Party Open-Source Attribution)**：AgentLogic 作为跨宿主元治理框架，致谢并吸收了上表列出的 56 个优秀开源项目的理念与可移植技能结构（其中 54 项纳入 `versions/AgentLogic_V6_9_3.md` 正式注册表校验，另含 2 项架构设计灵感来源）。各内嵌子模块（如 `spec-kit`、`taste-skill`、`agent-browser`、`reverse-skill`、`modern-web-guidance` 等）均保留其原有的 `MIT` / `Apache-2.0` 开源许可证文件与版权归属。
+2. **开源致谢与许可证声明 (Third-Party Open-Source Attribution)**：AgentLogic 作为跨宿主元治理框架，致谢并吸收了上表列出的 57 个优秀开源项目的理念与可移植技能结构（其中 55 项纳入 `versions/AgentLogic_V7_0_0.md` 正式注册表校验，另含 2 项架构设计灵感来源）。各内嵌子模块（如 `spec-kit`、`taste-skill`、`agent-browser`、`reverse-skill`、`modern-web-guidance` 等）均保留其原有的 `MIT` / `Apache-2.0` 开源许可证文件与版权归属。
 3. **纯规则与契约边界**：本仓库仅提供纯文本 Markdown 规则、JSON 路由契约与自动化校验脚本，不包含任何商业闭源软件的源码或专有二进制文件。

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "task": "v7-machine-native-kernel",
+  "lead_role": {
+    "number": 1,
+    "id": "systems-architect-lead",
+    "title": "Principal Systems Architect & Full-Stack Lead"
+  },
+  "supporting_roles": [
+    "independent-verifier"
+  ],
+  "strategy": "option-a-dual-track",
+  "version_target": "V7.0.0",
+  "baseline_rollback": {
+    "tag": "v6.9.3",
+    "commit": "7ce7091edcf15e9016e0b40cbe2f60011b655c91",
+    "archive": "AgentLogic-V6.9.3-complete.zip"
+  },
+  "bound_skills": [
+    "skills/productivity/role-persona-router/SKILL.md",
+    "skills/engineering/code-simplifier/SKILL.md",
+    "skills/engineering/skill-evaluator/SKILL.md"
+  ],
+  "confirmed_at": "2026-12-11"
+}

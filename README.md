@@ -17,11 +17,11 @@ Do not continue deeper reading, modify files, delete files, perform write action
 or begin implementation before the logic-entry loop above has been completed.
 -->
 
-# 🌌 AgentLogic (`V6.9.3`)
+# 🌌 AgentLogic (`V7.0.0`)
 
 **One autonomous operating mind for Claude Code, OpenAI Codex & Antigravity — Turn-1 12-role routing, mockup-before-code UI gates, and habitual skill-first execution.**
 
-[![Version](https://img.shields.io/badge/Version-V6.9.3_Stable-emerald?style=flat-square)](./versions/AgentLogic_V6_9_3.md)
+[![Version](https://img.shields.io/badge/Version-V7.0.0_Stable-emerald?style=flat-square)](./versions/AgentLogic_V7_0_0.md)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](./LICENSE)
 [![Auto-Skills](https://img.shields.io/badge/First--Party_Auto--Skills-18_(165_Registered)-indigo?style=flat-square)](#-18-built-in-auto-triggered-first-party-skills)
 [![Roles](https://img.shields.io/badge/Roles-12_Lead_%2B_Dual--Axis_Subagents-blueviolet?style=flat-square)](./contracts/role-personas.json)
@@ -30,7 +30,7 @@ or begin implementation before the logic-entry loop above has been completed.
 
 [中文文档 (`00_README.md`)](./00_README.md) · [Changelog](./CHANGELOG.md) · [Quick Start (`00_START_HERE.md`)](./00_START_HERE.md) · [Security Policy](./SECURITY.md)
 
-![AgentLogic V6.9.3 Architecture & Workflow Overview](./assets/agentlogic-hero.png)
+![AgentLogic V7.0.0 Architecture & Workflow Overview](./assets/agentlogic-hero.png)
 
 ### What Changes the Moment You Install It
 1. **Stops Skipped Skills & Random Prompting**: Every task runs a Turn-1 **12-Role + Dual-Axis Subagent Squad** gate and a **3-second Skill-First Reflex scan** across **27 deterministic auto-routes** and **18 auto-deployed first-party skills** (165 registered portable skills total).
@@ -85,7 +85,7 @@ node ./scripts/install.js --host claude
 
 ## ⚡ Why AgentLogic? (vs. Vanilla AI & Ad-hoc Skills)
 
-| Dimension | Vanilla AI (Raw Prompting) | Ad-hoc Skill Users | AgentLogic (`V6.9.3`) |
+| Dimension | Vanilla AI (Raw Prompting) | Ad-hoc Skill Users | AgentLogic (`V7.0.0`) |
 | :--- | :--- | :--- | :--- |
 | **Skill Dispatch** | Relies on ad-hoc prompting; resets every new session | Requires remembering & manually invoking skills | **Skill-First Reflex Habit**: Turn 1 **12-role + Subagent squad router** + **27 deterministic auto-routes** & **18 auto-deployed first-party skills** |
 | **Blocking Gates** | AI often skips planning and dumps boilerplate code | Soft suggestions only; skills can be bypassed | **Hard Blocking Gates**: 1-question requirements brief $\rightarrow$ `ui-ux-pro-max` spec $\rightarrow$ text-to-image mockup approval before UI code |
@@ -109,7 +109,7 @@ Every installed host receives all **18 first-party skills** automatically—no m
 
 ---
 
-## 🏛️ 4-Layer Architecture & V6.9.3 Autonomous Execution Flow
+## 🏛️ 4-Layer Architecture & V7.0.0 Autonomous Execution Flow
 
 Rules, blocking gates, and auto-triggered capabilities are organized into a **4-layer progressive abstraction model** so every host executes the same deterministic workflow:
 
@@ -243,7 +243,7 @@ flowchart TD
 
 | Abstraction Layer | Primary Core Responsibility | Included Files / Directories |
 | :--- | :--- | :--- |
-| **L1: Strategy & Entry** | Defines entrypoints, Turn 1 context-reset confirmation, autonomous `#1` 12-role recommendation & dual-axis Subagent squads (`role-persona-router`), and project-native knowledge sync. | - [00_START_HERE.md](./00_START_HERE.md) (Quick-Start Entry)<br>- [MAIN.md](./MAIN.md) (Stable Host Binding)<br>- [AGENTS.md](./AGENTS.md) (Agent Entry)<br>- [01_MasterLogic.md](./modules/01_MasterLogic.md) (Master Layer Spine)<br>- [15_LogicEntryChecklist.md](./modules/15_LogicEntryChecklist.md) (Gate Checklist)<br>- [46_V6_8_ProjectKnowledgeSync.md](./modules/46_V6_8_ProjectKnowledgeSync.md) (Partition-First & Tree-First Knowledge Sync)<br>- [templates/PROJECT_MAP.md](./templates/PROJECT_MAP.md) (5-Part Project Map Template)<br>- [54_V6_9_RoleAndMultimodalCreativeGovernance.md](./modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md) (V6.9 Role & Creative Gates)<br>- [role-personas.json](./contracts/role-personas.json) (12-Role + Subagent Contract) |
+| **L1: Strategy & Entry** | Defines entrypoints, Turn 1 context-reset confirmation, autonomous `#1` 12-role recommendation & dual-axis Subagent squads (`role-persona-router`), and project-native knowledge sync. | - [00_START_HERE.md](./00_START_HERE.md) (Quick-Start Entry)<br>- [MAIN.md](./MAIN.md) (Stable Host Binding)<br>- [AGENTS.md](./AGENTS.md) (Agent Entry)<br>- [01_MasterLogic.md](./modules/01_MasterLogic.md) (Master Layer Spine)<br>- [15_LogicEntryChecklist.md](./modules/15_LogicEntryChecklist.md) (Gate Checklist)<br>- [46_V6_8_ProjectKnowledgeSync.md](./modules/46_V6_8_ProjectKnowledgeSync.md) (Partition-First & Tree-First Knowledge Sync)<br>- [55_V7_0_MachineNativeKernelAndPagedMemory.md](./modules/55_V7_0_MachineNativeKernelAndPagedMemory.md) (V7.0 `@cmap/1` Machine-Native Kernel & Paged Memory)<br>- [templates/PROJECT_MAP.md](./templates/PROJECT_MAP.md) (5-Part Project Map Template)<br>- [54_V6_9_RoleAndMultimodalCreativeGovernance.md](./modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md) (V6.9 Role & Creative Gates)<br>- [role-personas.json](./contracts/role-personas.json) (12-Role + Subagent Contract) |
 | **L2: Session & Loop** | Manages the single-turn execution cycle, single-question requirements grilling, SDD lifecycle, and 27-route Skill-First Reflex zero-manual-selection dispatch. | - [03_AgenticLoop.md](./modules/03_AgenticLoop.md) (Agentic Cycle)<br>- [38_SpecDrivenDevelopment.md](./modules/38_V6_6_SpecDrivenDevelopment.md) (SDD Lifecycle)<br>- [48_V6_8_SkillAndToolRouting.md](./modules/48_V6_8_SkillAndToolRouting.md) (Autonomous Skill & Tool Routing)<br>- [53_V6_8_ProgrammingLevelSkillEnforcement.md](./modules/53_V6_8_ProgrammingLevelSkillEnforcement.md) (Skill Enforcement State Machine) |
 | **L3: Control & Auditing** | Establishes pure UI/UX design-first + mandatory text-to-image mockup gating, side-by-side Design QA, post-implementation code simplification, `skill-evaluator` / `scripts/eval-skills.ps1` auditing, and verification matrices. | - [29_MandatoryVerificationMatrix.md](./modules/29_MandatoryVerificationMatrix.md) (Verification Matrix)<br>- [39_TasteFrontendDesign.md](./modules/39_V6_6_TasteFrontendDesign.md) (Aesthetic, Spacing & Side-by-Side Design QA Audit)<br>- [30_ToolQuestionBoundaryMatrix.md](./modules/30_ToolQuestionBoundaryMatrix.md) (Credential Boundary)<br>- [31_ToolMisuseAndAntiPatternMatrix.md](./modules/31_ToolMisuseAndAntiPatternMatrix.md) (Anti-Pattern Gating) |
 | **L4: Base & Drivers** | 18 first-party auto-deployed domain skills across all hosts (`~/.gemini/skills`, `~/.claude/skills`, `~/.codex/skills`), 165 portable skills, 12 role personas (`contracts/role-personas.json`), Codex plugin bundle, and original UI templates. | - `skills/` (18 First-Party Auto-Triggered Skills + 165 Registered Portable Skills)<br>  * [role-persona-router](./skills/productivity/role-persona-router/) (Turn 1 12-Role Recommendation & Dual-Axis Subagent Squads)<br>  * [product-requirements-grilling](./skills/productivity/product-requirements-grilling/) (Single-Question Requirements Brief)<br>  * [ui-ux-pro-max](./skills/design/ui-ux-pro-max/) (Pure UI/UX Design Spec + Mandatory Text-to-Image Coupling)<br>  * [modern-web-guidance](./skills/frontend/modern-web-guidance/) (Modern Web Platform APIs, Baseline Compatibility, CWV & `legacy-scan`)<br>  * [chrome-extensions](./skills/frontend/chrome-extensions/) (Manifest V3 Browser Extensions & Chrome Web Store Publishing)<br>  * [web-data-visualization](./skills/frontend/web-data-visualization/) (Truthful Charts, Dashboards, Maps, D3/Vega/Canvas2D & Dual-Viewport QA)<br>  * [web-game-studio](./skills/frontend/web-game-studio/) (2D Phaser/Canvas2D & 3D Three.js/R3F Browser Games & Playtest)<br>  * [multimodal-media-director](./skills/creative/multimodal-media-director/) (Text-to-Image / Video Storyboard / Remotion & HyperFrames / Music Production)<br>  * [office-pro-suite](./skills/productivity/office-pro-suite/) (Executive Word `.docx`, Excel `.xlsx` + Tie-Out, PowerPoint `.pptx` & PDF `.pdf` Visual QA)<br>  * [career-job-search](./skills/productivity/career-job-search/) (Multi-Region Japan/Global/China JD Screening, Truthfulness-Locked Resume Tailoring & Interview Prep)<br>  * [novel-story-architect](./skills/creative/novel-story-architect/) (`.story-bible/` Continuity & Anti-AI-Cliché Fiction Engine)<br>  * [screenplay-manga-director](./skills/creative/screenplay-manga-director/) (Manga/Webtoon Panels, 0–3s Hook Short-Video Tables & Film/Animation Screenplays)<br>  * [diagram-flowchart-architect](./skills/engineering/diagram-flowchart-architect/) (`.drawio` XML, `.excalidraw` JSON & Themed Mermaid)<br>  * [appsec-review](./skills/engineering/appsec-review/) (Diff-Scoped AppSec Review, Tri-State Verdicts, STRIDE & Ownership Map)<br>  * [gh-pr-ci-triage](./skills/engineering/gh-pr-ci-triage/) (GitHub Actions CI Failure Logs & PR Review Resolution via `gh` CLI)<br>  * [skill-evaluator](./skills/engineering/skill-evaluator/) (Skill Quality, Trigger Precision, Link & Token-Budget Evaluation)<br>  * [code-simplifier](./skills/engineering/code-simplifier/) (Auto Post-Implementation Code Refinement & AST Rewrite)<br>  * [decompile-reconstruction](./skills/engineering/decompile-reconstruction/) (Auto Decompilation & Clean-Room Source Reconstruction)<br>- [`templates/frontend/`](./templates/frontend/) (Original, unbranded UI starting points) |
@@ -271,7 +271,7 @@ flowchart LR
 
 ## 📚 External References & Integrated Sources
 
-During its evolutionary cycles, AgentLogic has integrated concepts and structures from **56** open-source references (**54** registered & CI-verified in [versions/AgentLogic_V6_9_3.md](./versions/AgentLogic_V6_9_3.md) Section 4 plus 2 foundational architectural inspirations):
+During its evolutionary cycles, AgentLogic has integrated concepts and structures from **57** open-source references (**55** registered & CI-verified in [versions/AgentLogic_V7_0_0.md](./versions/AgentLogic_V7_0_0.md) Section 4 plus 2 foundational architectural inspirations):
 
 | Project Source | GitHub Repository | Primary Concept Integrated |
 | :--- | :--- | :--- |
@@ -331,6 +331,7 @@ During its evolutionary cycles, AgentLogic has integrated concepts and structure
 | **Resume Tailor** | [qazmataz/resume-tailor](https://github.com/qazmataz/resume-tailor) | Informs the strict zero-fabrication truthfulness contract anchored to verified experience fact banks |
 | **Resume-Matcher** | [srbhr/Resume-Matcher](https://github.com/srbhr/Resume-Matcher) | Informs local-first ATS keyword alignment and gap scoring (`Apache-2.0`) |
 | **JobSpy** | [speedyapply/JobSpy](https://github.com/speedyapply/JobSpy) | Informs multi-board public job listing aggregation schemas (`MIT`) |
+| **MFlashKV** | [MiniMax-AI/MFlashKV](https://github.com/MiniMax-AI/MFlashKV) | Inspires V7.0 `@cmap/1` page-aligned code memory, lookahead prefetching, and unidirectional on-demand Markdown compilation (`MIT`) |
 
 ---
 
@@ -341,7 +342,7 @@ During its evolutionary cycles, AgentLogic has integrated concepts and structure
 
 1. **Keep it Pure**: No business logic or project-specific implementations should be written into `AgentLogic` rule files.
 2. **Specify Before Writing**: For non-trivial features or refactors, compile technical blueprints under `.specify/` (`spec.md` / `plan.md`) before touching code.
-3. **Generate via Bundle**: Never edit `dist/` bundles manually. Always write updates to version files (e.g. `versions/AgentLogic_V6_9_3.md`), then run `build-profile.ps1` to rebuild the adapter targets.
+3. **Generate via Bundle**: Never edit `dist/` bundles manually. Always write updates to version files (e.g. `versions/AgentLogic_V7_0_0.md`), then run `build-profile.ps1` to rebuild the adapter targets.
 
 <details>
 <summary><strong>Mandatory Version Update &amp; Pitfall Checklist</strong></summary>
@@ -355,9 +356,9 @@ Whenever promoting a version or updating core rules/skills, verify all items bel
 
 </details>
 
-### V6.9.3 Role, Multimodal & Knowledge-Sync Governance
+### V7.0.0 Role, Machine-Native Kernel & Knowledge-Sync Governance
 
-The default `core-enhanced` profile includes [`modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md`](./modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md) alongside [`modules/44_V6_8_GrokBuildOperationalIntegration.md`](./modules/44_V6_8_GrokBuildOperationalIntegration.md), [`modules/46_V6_8_ProjectKnowledgeSync.md`](./modules/46_V6_8_ProjectKnowledgeSync.md), [`modules/47_V6_8_ReferenceToInterfaceWorkflow.md`](./modules/47_V6_8_ReferenceToInterfaceWorkflow.md), [`modules/48_V6_8_SkillAndToolRouting.md`](./modules/48_V6_8_SkillAndToolRouting.md), [`modules/49_V6_8_AutonomousSkillEnforcement.md`](./modules/49_V6_8_AutonomousSkillEnforcement.md), [`modules/50_V6_8_ExternalResearchAndArtifactIntegration.md`](./modules/50_V6_8_ExternalResearchAndArtifactIntegration.md), [`modules/51_V6_8_AffordanceFirstToolUse.md`](./modules/51_V6_8_AffordanceFirstToolUse.md), [`modules/52_V6_8_Img2ThreeJs3DWebIntegration.md`](./modules/52_V6_8_Img2ThreeJs3DWebIntegration.md), and [`modules/53_V6_8_ProgrammingLevelSkillEnforcement.md`](./modules/53_V6_8_ProgrammingLevelSkillEnforcement.md) (with [`modules/45_V6_8_GraphifyCodeMapIntegration.md`](./modules/45_V6_8_GraphifyCodeMapIntegration.md) available in `governance-reference` / `optional_modules`).
+The default `core-enhanced` profile includes [`modules/55_V7_0_MachineNativeKernelAndPagedMemory.md`](./modules/55_V7_0_MachineNativeKernelAndPagedMemory.md) and [`modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md`](./modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md) alongside [`modules/44_V6_8_GrokBuildOperationalIntegration.md`](./modules/44_V6_8_GrokBuildOperationalIntegration.md), [`modules/46_V6_8_ProjectKnowledgeSync.md`](./modules/46_V6_8_ProjectKnowledgeSync.md), [`modules/47_V6_8_ReferenceToInterfaceWorkflow.md`](./modules/47_V6_8_ReferenceToInterfaceWorkflow.md), [`modules/48_V6_8_SkillAndToolRouting.md`](./modules/48_V6_8_SkillAndToolRouting.md), [`modules/49_V6_8_AutonomousSkillEnforcement.md`](./modules/49_V6_8_AutonomousSkillEnforcement.md), [`modules/50_V6_8_ExternalResearchAndArtifactIntegration.md`](./modules/50_V6_8_ExternalResearchAndArtifactIntegration.md), [`modules/51_V6_8_AffordanceFirstToolUse.md`](./modules/51_V6_8_AffordanceFirstToolUse.md), [`modules/52_V6_8_Img2ThreeJs3DWebIntegration.md`](./modules/52_V6_8_Img2ThreeJs3DWebIntegration.md), and [`modules/53_V6_8_ProgrammingLevelSkillEnforcement.md`](./modules/53_V6_8_ProgrammingLevelSkillEnforcement.md) (with [`modules/45_V6_8_GraphifyCodeMapIntegration.md`](./modules/45_V6_8_GraphifyCodeMapIntegration.md) available in `governance-reference` / `optional_modules`).
 
 - **Gate 1 (Turn 1 Context & 12-Role + Subagent Squad Gate)**: Every new project or non-continuation task triggers context-reset confirmation and [`role-persona-router`](./skills/productivity/role-persona-router/SKILL.md) (`contracts/role-personas.json`) to recommend the `#1` best-fit Lead Role (+ optional Subagent Squad for complex tasks) & present the 12-role selection menu.
 - **Gate 2 (Pure UI Design + Mandatory Text-to-Image Coupling)**: Every net-new or substantially refactored UI runs [`product-requirements-grilling`](./skills/productivity/product-requirements-grilling/SKILL.md) $\rightarrow$ [`ui-ux-pro-max`](./skills/design/ui-ux-pro-max/SKILL.md) $\rightarrow$ [`multimodal-media-director`](./skills/creative/multimodal-media-director/SKILL.md) (`image-generator` / `nano-banana-pro`) and pauses for user approval before writing frontend code.

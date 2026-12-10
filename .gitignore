@@ -3,5 +3,6 @@ reference/
 scratch/
 .agentlogic-backup/
 graphify-out/
+.cmap/index.json
 *.tmp
 *.log

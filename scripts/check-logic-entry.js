@@ -51,6 +51,8 @@ const OPERATIONAL_ENTRY_FILES = [
   'scripts/eval-skills.ps1',
   'scripts/build-codex-plugin.ps1',
   'scripts/release-version.ps1',
+  'scripts/cmap.js',
+  'scripts/test-cmap.js',
   'adapters/codex/install.ps1',
   'adapters/claude/install.ps1',
   'adapters/antigravity/install.ps1',
@@ -83,6 +85,7 @@ const ACTIVE_VERSION_FILES = [
   'modules/49_V6_8_AutonomousSkillEnforcement.md',
   'modules/53_V6_8_ProgrammingLevelSkillEnforcement.md',
   'modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md',
+  'modules/55_V7_0_MachineNativeKernelAndPagedMemory.md',
   'PROJECT_MAP.md',
   'CODE_MAP.md',
   'CONTRIBUTING.md',
@@ -381,7 +384,7 @@ function checkProjectKnowledgeSyncContract() {
     return;
   }
 
-  if (!/^V6\.(8\.[2-9]|9\.)/.test(parsed.current_version || '')) return;
+  if (!/^(V6\.(8\.[2-9]|9\.)|V7\.)/.test(parsed.current_version || '')) return;
 
   const modulePath = 'modules/46_V6_8_ProjectKnowledgeSync.md';
   const content = readFileSafe(modulePath);

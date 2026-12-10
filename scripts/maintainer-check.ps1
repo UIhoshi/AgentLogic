@@ -29,6 +29,13 @@ if ($LASTEXITCODE -ne 0) {
     throw "check-logic-entry.js failed with exit code $LASTEXITCODE."
 }
 
+Write-Host "Compiling AgentLogic V7.0.0 machine-native kernel..."
+$cmapScript = [IO.Path]::Combine($RepoRoot, 'scripts', 'cmap.js')
+& node $cmapScript compile-agentlogic --repo $RepoRoot
+if ($LASTEXITCODE -ne 0) {
+    throw "cmap.js compile-agentlogic failed with exit code $LASTEXITCODE."
+}
+
 $targets = @("codex", "claude", "antigravity", "generic")
 foreach ($target in $targets) {
     Write-Host "Building default $target bundle..."
@@ -76,6 +83,12 @@ foreach ($testScript in @('test-skill-registry.ps1', 'test-skill-workflow-graph.
     if ($LASTEXITCODE -ne 0) {
         throw "$testScript failed with exit code $LASTEXITCODE."
     }
+}
+
+Write-Host "Running regression test: test-cmap.js..."
+& node ([IO.Path]::Combine($RepoRoot, 'scripts', 'test-cmap.js'))
+if ($LASTEXITCODE -ne 0) {
+    throw "test-cmap.js failed with exit code $LASTEXITCODE."
 }
 
 Write-Host "Maintainer check passed."

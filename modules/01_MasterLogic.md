@@ -1,4 +1,4 @@
-# AgentLogic V6.9.3 Master Logic
+# AgentLogic V7.0.0 Master Logic
 
 本文件是 AgentLogic 仓库的项目级主逻辑摘要。它描述本仓库中的规则、验证、安装和
 打包资产，不描述任何外部业务项目或某个具体 Agentic CLI 产品的源码事实。
@@ -23,7 +23,7 @@
 
 ### L2：会话规则与开发生命周期 (Session & Development Lifecycle)
 
-- 稳定版本源：`versions/AgentLogic_V6_9_3.md`
+- 稳定版本源：`versions/AgentLogic_V7_0_0.md`
 - 主逻辑摘要：`modules/01_MasterLogic.md`
 - Agent 强制规则：`modules/12_AgentEnforcement.md`
 - 入口清单：`modules/15_LogicEntryChecklist.md`
@@ -37,6 +37,7 @@
 - 交互式 3D 网页模型策略：`modules/52_V6_8_Img2ThreeJs3DWebIntegration.md`
 - 编程级技能强制：`modules/53_V6_8_ProgrammingLevelSkillEnforcement.md`、`contracts/skill-registry.json`、`contracts/skill-enforcement.json`
 - 角色推荐、Subagent 分工与多模态创意治理：`modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md`、`contracts/role-personas.json`
+- 机器原生 `@cmap/1` 内核与按页记忆治理：`modules/55_V7_0_MachineNativeKernelAndPagedMemory.md`、`scripts/cmap.js`、`dist/kernel/*.cmap`
 - 任务规格与状态：`.specify/`
 
 ### L3：安全、权限与验证控制 (Safety & Verification Control)
@@ -59,7 +60,8 @@
 - 可移植技能：`skills/`（含 18 个第一方自动触发技能：`product-requirements-grilling`、`role-persona-router`、`ui-ux-pro-max`、`multimodal-media-director`、`office-pro-suite`、`career-job-search`、`novel-story-architect`、`screenplay-manga-director`、`diagram-flowchart-architect`、`code-simplifier`、`decompile-reconstruction`、`modern-web-guidance`、`chrome-extensions`、`appsec-review`、`web-data-visualization`、`web-game-studio`、`gh-pr-ci-triage`、`skill-evaluator`）
 - SDD 工具层：`spec-kit/`
 - 原始参考层：不入库（仅保留在仓库外的本地存档；`reference/` 已被 `.gitignore` 排除）
-- 宿主 bundle：`dist/`
+- 宿主 bundle：`dist/`、`dist/kernel/`（`agentlogic.cmap`、`skills.cmap`、`modules.cmap`）
+- 机器原生内核引擎：`scripts/cmap.js`、`scripts/test-cmap.js`
 - bundle 生成器：`scripts/build-profile.ps1`
 - 版本与 profile 清单：`manifest.json`、`manifest.schema.json`
 

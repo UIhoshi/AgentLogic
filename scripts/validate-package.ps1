@@ -105,7 +105,7 @@ if (-not ($manifest.profiles.PSObject.Properties.Name -contains $manifest.defaul
     Fail "Default profile '$($manifest.default_profile)' is not defined in manifest.profiles."
 }
 
-if ($manifest.current_version -match '^V6\.(8|9)\.') {
+if ($manifest.current_version -match '^(V6\.(8|9)\.|V7\.)') {
     $operationalModule = "modules/44_V6_8_GrokBuildOperationalIntegration.md"
     Assert-Exists -Root $RepoRoot -RelativePath $operationalModule -Label "V6.8 operational integration module"
 
@@ -204,7 +204,7 @@ foreach ($outputProperty in $manifest.host_outputs.PSObject.Properties) {
     }
 }
 
-if ($manifest.current_version -match '^V6\.(8\.[2-9]|9\.)') {
+if ($manifest.current_version -match '^(V6\.(8\.[2-9]|9\.)|V7\.)') {
     $knowledgeModule = "modules/46_V6_8_ProjectKnowledgeSync.md"
     Assert-Exists -Root $RepoRoot -RelativePath $knowledgeModule -Label "V6.8 project-native knowledge-sync module"
 
@@ -228,7 +228,7 @@ if ($LASTEXITCODE -ne 0) { Fail 'Autonomous skill routing validation failed.' }
 & $psExe -NoProfile -ExecutionPolicy Bypass -File ([IO.Path]::Combine($RepoRoot, 'scripts', 'validate-role-personas.ps1')) -RepoRoot $RepoRoot
 if ($LASTEXITCODE -ne 0) { Fail 'Role personas contract validation failed.' }
 
-if ($manifest.current_version -match '^V6\.(8\.[3-9]|9\.)') {
+if ($manifest.current_version -match '^(V6\.(8\.[3-9]|9\.)|V7\.)') {
     $referenceWorkflowModule = "modules/47_V6_8_ReferenceToInterfaceWorkflow.md"
     $routingModule = "modules/48_V6_8_SkillAndToolRouting.md"
     Assert-Exists -Root $RepoRoot -RelativePath $referenceWorkflowModule -Label "V6.8 reference-to-interface workflow module"
@@ -335,6 +335,25 @@ if ($readme -notmatch [regex]::Escape($manifest.entry)) {
 $nodeCmd = Get-Command node -ErrorAction SilentlyContinue
 if (-not $nodeCmd) {
     Fail "node is required to validate Antigravity SessionStart hook and PS/Node hook parity."
+}
+if ($manifest.current_version -match '^V7\.') {
+    $kernelModule = "modules/55_V7_0_MachineNativeKernelAndPagedMemory.md"
+    Assert-Exists -Root $RepoRoot -RelativePath $kernelModule -Label "V7.0 machine-native kernel module"
+    Assert-Exists -Root $RepoRoot -RelativePath "scripts/cmap.js" -Label "V7.0 cmap engine"
+    Assert-Exists -Root $RepoRoot -RelativePath "scripts/test-cmap.js" -Label "V7.0 cmap test suite"
+    foreach ($kernelFile in @("dist/kernel/agentlogic.cmap", "dist/kernel/skills.cmap", "dist/kernel/modules.cmap")) {
+        Assert-Exists -Root $RepoRoot -RelativePath $kernelFile -Label "Compiled V7.0 kernel artifact"
+    }
+    $defaultFiles = @($manifest.profiles.$($manifest.default_profile).files)
+    if ($defaultFiles -notcontains $kernelModule) {
+        Fail "Default profile '$($manifest.default_profile)' does not include '$kernelModule'."
+    }
+    foreach ($jsRel in @("scripts/cmap.js", "scripts/test-cmap.js")) {
+        & node --check ([IO.Path]::Combine($RepoRoot, ($jsRel -replace '/', [IO.Path]::DirectorySeparatorChar)))
+        if ($LASTEXITCODE -ne 0) {
+            Fail "V7.0 JS script failed 'node --check': $jsRel"
+        }
+    }
 }
 $hookJsPath = [IO.Path]::Combine($RepoRoot, 'adapters', 'antigravity', 'session-start-hook.js')
 & node --check $hookJsPath

@@ -1,0 +1,264 @@
+@cmap/1 kind=modules-pages id=b36 span=dec(line+len) op=#hdr=section-breadcrumb
+@F 00=versions/AgentLogic_V7_0_0.md
+@B md:000=00:1+27|AgentLogic V7.0.0+4|M|tok=720#hdr=AgentLogic V7.0.0
+@B md:001=00:28+16|2.3 Tool Execution, Risk & Verification+2|M|tok=409#hdr=AgentLogic V7.0.0 > 2. Core Governance Modules > 2.3 Tool Execution, Risk & Verification
+@B md:002=00:44+172|4. Reference Source Registration|M|tok=3689#hdr=AgentLogic V7.0.0 > 4. Reference Source Registration
+@B md:003=00:216+7|5. Skill-System Integration & Cross-Host Execution Rule|M|tok=349#hdr=AgentLogic V7.0.0 > 5. Skill-System Integration & Cross-Host Execution Rule
+@F 01=modules/01_MasterLogic.md
+@B md:004=01:1+23|AgentLogic V7.0.0 Master Logic+3|M|tok=268#hdr=AgentLogic V7.0.0 Master Logic
+@B md:005=01:24+19|L2：会话规则与开发生命周期 (Session & Development Lifecycle)|M|tok=364#hdr=AgentLogic V7.0.0 Master Logic > 2. 当前仓库的四层映射 > L2：会话规则与开发生命周期 (Session & Development Lifecycle)
+@B md:006=01:43+15|L3：安全、权限与验证控制 (Safety & Verification Control)|M|tok=208#hdr=AgentLogic V7.0.0 Master Logic > 2. 当前仓库的四层映射 > L3：安全、权限与验证控制 (Safety & Verification Control)
+@B md:007=01:58+10|L4：规则资产、技能与生成输出 (Assets & Generated Outputs)|M|tok=269#hdr=AgentLogic V7.0.0 Master Logic > 2. 当前仓库的四层映射 > L4：规则资产、技能与生成输出 (Assets & Generated Outputs)
+@B md:008=01:68+26|3. 统一入口顺序+1|M|tok=298#hdr=AgentLogic V7.0.0 Master Logic > 3. 统一入口顺序
+@B md:009=01:94+12|5. UI 实施前置门槛|M|tok=309#hdr=AgentLogic V7.0.0 Master Logic > 5. UI 实施前置门槛
+@B md:00a=01:106+27|6. 项目知识与规则同步+2|M|tok=510#hdr=AgentLogic V7.0.0 Master Logic > 6. 项目知识与规则同步
+@B md:00b=01:133+26|8.1 逻辑版本升级与规则变更必查红线（防遗漏与防历史踩坑清单）|M|tok=749#hdr=AgentLogic V7.0.0 Master Logic > 8. 变更后的最小验证 > 8.1 逻辑版本升级与规则变更必查红线（防遗漏与防历史踩坑清单）
+@B md:00c=01:159+6|9. 持续执行边界|M|tok=85#hdr=AgentLogic V7.0.0 Master Logic > 9. 持续执行边界
+@B md:00d=01:165+16|10. 强制文本代码地图与可选图谱预览|M|tok=916#hdr=AgentLogic V7.0.0 Master Logic > 10. 强制文本代码地图与可选图谱预览
+@B md:00e=01:181+7|11. 项目内 L1-L4 地图|M|tok=114#hdr=AgentLogic V7.0.0 Master Logic > 11. 项目内 L1-L4 地图
+@F 02=modules/02_Architecture.md
+@B md:00f=02:1+65|Architecture+5|M|tok=447#hdr=Architecture
+@F 03=modules/03_AgenticLoop.md
+@B md:00g=03:1+66|Agentic Loop+6|M|tok=707#hdr=Agentic Loop
+@F 04=modules/04_Tools.md
+@B md:00h=04:1+132|Tools+13|M|tok=727#hdr=Tools
+@B md:00i=04:133+36|8. 文件智能增强候选+1|M|tok=312#hdr=Tools > 8. 文件智能增强候选
+@B md:00j=04:169+35|9. Mandatory Tool-Use Policy+3|M|tok=692#hdr=Tools > 9. Mandatory Tool-Use Policy
+@B md:00k=04:204+16|13. Skills Are Not Logic Replacements|M|tok=226#hdr=Tools > 13. Skills Are Not Logic Replacements
+@F 05=modules/05_PermissionsAndSafety.md
+@B md:00l=05:1+78|Permissions And Safety+8|M|tok=648#hdr=Permissions And Safety
+@F 06=modules/06_Extensibility.md
+@B md:00m=06:1+49|Extensibility+3|M|tok=217#hdr=Extensibility
+@B md:00n=06:50+54|3.1 V6.5 skill governance supplement+3|M|tok=439#hdr=Extensibility > 3. Skills > 3.1 V6.5 skill governance supplement
+@F 07=modules/07_CommandSurface.md
+@B md:00o=07:1+84|Command Surface+10|M|tok=377#hdr=Command Surface
+@F 08=modules/08_SourceIndex.md
+@B md:00p=08:1+89|Source Index+10|M|tok=609#hdr=Source Index
+@F 09=modules/09_CapabilityMatrix.md
+@B md:00q=09:1+41|Capability Matrix+3|M|tok=619#hdr=Capability Matrix
+@F 0a=modules/10_PackagingPolicy.md
+@B md:00r=0a:1+80|Packaging Policy+10|M|tok=776#hdr=Packaging Policy
+@F 0b=modules/11_CrossDirectoryMap.md
+@B md:00s=0b:1+42|preamble+3|M|tok=744
+@F 0c=modules/12_AgentEnforcement.md
+@B md:00t=0c:1+37|Agent Enforcement+4|M|tok=432#hdr=Agent Enforcement
+@B md:00u=0c:38+55|4. 强制执行内容+3|M|tok=778#hdr=Agent Enforcement > 4. 强制执行内容
+@B md:00v=0c:93+14|4.2.2 项目开始前必须确认逻辑入口+1|M|tok=225#hdr=Agent Enforcement > 4.2.2 项目开始前必须确认逻辑入口
+@B md:00w=0c:107+12|4.2.4 仓库级硬约束推荐落点|M|tok=237#hdr=Agent Enforcement > 4.2.4 仓库级硬约束推荐落点
+@B md:00x=0c:119+54|4.2.5 Real Entry / Starting Source Files Must Carry the Mandatory Logic Gate+1|M|tok=624#hdr=Agent Enforcement > 4.2.5 Real Entry / Starting Source Files Must Carry the Mandatory Logic Gate
+@B md:00y=0c:173+22|4.2.5 上下文重置提问属于最高优先强制规则+1|M|tok=445#hdr=Agent Enforcement > 4.2.5 上下文重置提问属于最高优先强制规则
+@B md:00z=0c:195+36|4.3.1 Mandatory Tool Verification Must Not Be Skipped+2|M|tok=577#hdr=Agent Enforcement > 4.3.1 Mandatory Tool Verification Must Not Be Skipped
+@B md:010=0c:231+37|4.3.4 Mandatory Skill-Use Situations Must Not Be Skipped+2|M|tok=643#hdr=Agent Enforcement > 4.3.4 Mandatory Skill-Use Situations Must Not Be Skipped
+@B md:011=0c:268+26|4.4.2 同提交更新义务+3|M|tok=477#hdr=Agent Enforcement > 4.4 项目内知识同步规则 (Project-Native Knowledge Sync) > 4.4.2 同提交更新义务
+@F 0d=modules/13_FutureEnhancements.md
+@B md:012=0d:1+48|Future Enhancements+6|M|tok=296#hdr=Future Enhancements
+@F 0e=modules/13_MandatoryLogicGateTemplate.md
+@B md:013=0e:1+77|Mandatory Logic Gate Template+2|M|tok=534#hdr=Mandatory Logic Gate Template
+@B md:014=0e:78+45|3. Repository Link Rule+1|M|tok=360#hdr=Mandatory Logic Gate Template > 3. Repository Link Rule
+@B md:015=0e:123+63|5. Mandatory Startup Gate Behavior+3|M|tok=440#hdr=Mandatory Logic Gate Template > 5. Mandatory Startup Gate Behavior
+@B md:016=0e:186+49|Plain text form+3|M|tok=407#hdr=Mandatory Logic Gate Template > 8. Standard Long Template > Plain text form
+@B md:017=0e:235+23|10.1 JS / TS / TSX|M|tok=233#hdr=Mandatory Logic Gate Template > 10. Language-Specific Header Forms > 10.1 JS / TS / TSX
+@B md:018=0e:258+21|10.2 Python|M|tok=224#hdr=Mandatory Logic Gate Template > 10. Language-Specific Header Forms > 10.2 Python
+@B md:019=0e:279+23|10.3 Markdown|M|tok=220#hdr=Mandatory Logic Gate Template > 10. Language-Specific Header Forms > 10.3 Markdown
+@B md:01a=0e:302+77|10.4 PowerShell / Shell+3|M|tok=725#hdr=Mandatory Logic Gate Template > 10. Language-Specific Header Forms > 10.4 PowerShell / Shell
+@B md:01b=0e:379+28|14. Relationship To Other Logic Files+1|M|tok=256#hdr=Mandatory Logic Gate Template > 14. Relationship To Other Logic Files
+@F 0f=modules/14_ProjectFactMapTemplate.md
+@B md:01c=0f:1+88|Project Fact Map Template+10|M|tok=545#hdr=Project Fact Map Template
+@F 0g=modules/15_LogicEntryChecklist.md
+@B md:01d=0g:1+70|Logic Entry Checklist+7|M|tok=717#hdr=Logic Entry Checklist
+@B md:01e=0g:71+12|8. Continuous Execution Authorization Checks+1|M|tok=272#hdr=Logic Entry Checklist > 8. Continuous Execution Authorization Checks
+@B md:01f=0g:83+10|10. 逻辑包自身版本升级与规则修改必查清单 (AgentLogic Self-Update Gate)|M|tok=342#hdr=Logic Entry Checklist > 10. 逻辑包自身版本升级与规则修改必查清单 (AgentLogic Self-Update Gate)
+@F 0h=modules/16_GitHubREADMETemplate_V1.md
+@B md:01g=0h:1+67|GitHub README Template V1+5|M|tok=598#hdr=GitHub README Template V1
+@B md:01h=0h:68+50|Required Output Rules+3|M|tok=509#hdr=GitHub README Template V1 > Required Output Rules
+@B md:01i=0h:118+82|Private Testing Repository Rule+5|M|tok=776#hdr=GitHub README Template V1 > Private Testing Repository Rule
+@B md:01j=0h:200+24|Version Evolution Rule+1|M|tok=205#hdr=GitHub README Template V1 > Version Evolution Rule
+@B md:01k=0h:224+146|Template|M|tok=771#hdr=GitHub README Template V1 > Template
+@B md:01l=0h:370+40|Style Pairing Rule+6|M|tok=330#hdr=GitHub README Template V1 > Style Pairing Rule
+@F 0i=modules/17_GitHubREADMEStyleRules_V1.md
+@B md:01m=0i:1+90|GitHub README Style Rules V1+9|M|tok=789#hdr=GitHub README Style Rules V1
+@B md:01n=0i:91+61|Top-Half Locked Order+2|M|tok=508#hdr=GitHub README Style Rules V1 > Section Order Rigidity Rules > Top-Half Locked Order
+@B md:01o=0i:152+61|Preview Section Rules+2|M|tok=591#hdr=GitHub README Style Rules V1 > Preview Section Rules
+@B md:01p=0i:213+29|At-A-Glance Table Rules|M|tok=217#hdr=GitHub README Style Rules V1 > At-A-Glance Table Rules
+@B md:01q=0i:242+117|Badge Rules+4|M|tok=764#hdr=GitHub README Style Rules V1 > Badge Rules
+@B md:01r=0i:359+59|Badge Selection Guardrails+4|M|tok=424#hdr=GitHub README Style Rules V1 > Badge Selection Guardrails
+@B md:01s=0i:418+90|Screenshot Asset Rules+6|M|tok=744#hdr=GitHub README Style Rules V1 > Screenshot Asset Rules
+@B md:01t=0i:508+41|Developer Style+1|M|tok=393#hdr=GitHub README Style Rules V1 > Two Default Style Modes > Developer Style
+@B md:01u=0i:549+75|Private Testing Product-Style Rule+5|M|tok=785#hdr=GitHub README Style Rules V1 > Private Testing Product-Style Rule
+@B md:01v=0i:624+49|Maintenance / Stable Repository+6|M|tok=611#hdr=GitHub README Style Rules V1 > README Density By Repository Maturity > Maintenance / Stable Repository
+@F 0j=modules/18_GitHubREADMEExamples_V1.md
+@B md:01w=0j:1+16|GitHub README Examples V1|M|tok=100#hdr=GitHub README Examples V1
+@B md:01x=0j:17+150|Product Style Example|M|tok=882#hdr=GitHub README Examples V1 > Product Style Example
+@B md:01y=0j:167+122|Developer Style Example+2|M|tok=737#hdr=GitHub README Examples V1 > Developer Style Example
+@F 0k=modules/19_GitHubREADMEReviewChecklist_V1.md
+@B md:01z=0k:1+58|GitHub README Review Checklist V1+5|M|tok=744#hdr=GitHub README Review Checklist V1
+@B md:020=0k:59+47|4. Content Truthfulness Check+4|M|tok=725#hdr=GitHub README Review Checklist V1 > 4. Content Truthfulness Check
+@B md:021=0k:106+26|9. Optional Section Check+2|M|tok=297#hdr=GitHub README Review Checklist V1 > 9. Optional Section Check
+@F 0l=modules/20_V6_5_RuntimeModes.md
+@B md:022=0l:1+122|V6.5 Stable Module: Runtime Mode Taxonomy+8|M|tok=685#hdr=V6.5 Stable Module: Runtime Mode Taxonomy
+@B md:023=0l:123+33|3. Mandatory runtime-mode questions+2|M|tok=232#hdr=V6.5 Stable Module: Runtime Mode Taxonomy > 3. Mandatory runtime-mode questions
+@F 0m=modules/21_V6_5_ToolUsageAndSelection.md
+@B md:024=0m:1+129|V6.5 Stable Module: Tool Usage And Selection+7|M|tok=702#hdr=V6.5 Stable Module: Tool Usage And Selection
+@B md:025=0m:130+131|3. Default tool-use order+10|M|tok=779#hdr=V6.5 Stable Module: Tool Usage And Selection > 3. Default tool-use order
+@B md:026=0m:261+112|6.3 File edit/write tools+9|M|tok=799#hdr=V6.5 Stable Module: Tool Usage And Selection > 6. Specific guidance by tool family > 6.3 File edit/write tools
+@B md:027=0m:373+67|7.4 Release pattern+4|M|tok=442#hdr=V6.5 Stable Module: Tool Usage And Selection > 7. Tool choreography patterns > 7.4 Release pattern
+@F 0n=modules/22_V6_5_HookLifecycle.md
+@B md:028=0n:1+59|V6.5 Stable Module: Agent Loop Hook Lifecycle+5|M|tok=480#hdr=V6.5 Stable Module: Agent Loop Hook Lifecycle
+@F 0o=modules/23_V6_5_PermissionAndOutputPipeline.md
+@B md:029=0o:1+60|V6.5 Stable Module: Permission And Output Pipeline+4|M|tok=382#hdr=V6.5 Stable Module: Permission And Output Pipeline
+@F 0p=modules/24_V6_5_ToolUsageMatrix.md
+@B md:02a=0p:1+119|V6.5 Stable Module: Tool Usage Matrix+8|M|tok=785#hdr=V6.5 Stable Module: Tool Usage Matrix
+@B md:02b=0p:120+105|6. Matrix by runtime mode+11|M|tok=785#hdr=V6.5 Stable Module: Tool Usage Matrix > 6. Matrix by runtime mode
+@B md:02c=0p:225+14|Packaging/release+2|M|tok=102#hdr=V6.5 Stable Module: Tool Usage Matrix > 10. Fast default recipes > Packaging/release
+@F 0q=modules/25_V6_5_ToolCapabilityMapping.md
+@B md:02d=0q:1+159|V6.5 Stable Module: Tool Capability Mapping+20|M|tok=789#hdr=V6.5 Stable Module: Tool Capability Mapping
+@B md:02e=0q:160+146|Best at answering+21|M|tok=774#hdr=V6.5 Stable Module: Tool Capability Mapping > 5. Local command tools > Best at answering
+@B md:02f=0q:306+25|9. Capability-to-question cheat sheet+1|M|tok=269#hdr=V6.5 Stable Module: Tool Capability Mapping > 9. Capability-to-question cheat sheet
+@F 0r=modules/26_V6_5_INDEX.md
+@B md:02g=0r:1+55|V6.5 Module Index+5|M|tok=602#hdr=V6.5 Module Index
+@F 0s=modules/27_V6_5_ToolPermissionRiskMatrix.md
+@B md:02h=0s:1+57|V6.5 Stable Module: Tool Permission Risk Matrix+2|M|tok=370#hdr=V6.5 Stable Module: Tool Permission Risk Matrix
+@B md:02i=0s:58+73|3. Default family-level matrix+8|M|tok=795#hdr=V6.5 Stable Module: Tool Permission Risk Matrix > 3. Default family-level matrix
+@B md:02j=0s:131+157|5.1 Low-risk tools+10|M|tok=781#hdr=V6.5 Stable Module: Tool Permission Risk Matrix > 5. Execution gates by risk class > 5.1 Low-risk tools
+@B md:02k=0s:288+104|6.7 External read-only tools+10|M|tok=745#hdr=V6.5 Stable Module: Tool Permission Risk Matrix > 6. Tool-family constraints > 6.7 External read-only tools
+@F 0t=modules/28_V6_5_TerminologyAndModuleBoundaries.md
+@B md:02l=0t:1+142|V6.5 Stable Module: Terminology And Module Boundaries+10|M|tok=759#hdr=V6.5 Stable Module: Terminology And Module Boundaries
+@B md:02m=0t:143+135|2.9 Governance module+11|M|tok=782#hdr=V6.5 Stable Module: Terminology And Module Boundaries > 2. Preferred terminology > 2.9 Governance module
+@B md:02n=0t:278+94|3.7 23_V6_5_PermissionAndOutputPipeline.md+9|M|tok=724#hdr=V6.5 Stable Module: Terminology And Module Boundaries > 3. Module ownership boundaries > 3.7 23_V6_5_PermissionAndOutput
+@F 0u=modules/29_MandatoryVerificationMatrix.md
+@B md:02o=0u:1+15|Mandatory Verification Matrix+2|M|tok=133#hdr=Mandatory Verification Matrix
+@B md:02p=0u:16+14|3. Matrix|M|tok=718#hdr=Mandatory Verification Matrix > 3. Matrix
+@B md:02q=0u:30+41|4. Escalation Rule+7|M|tok=371#hdr=Mandatory Verification Matrix > 4. Escalation Rule
+@F 0v=modules/30_ToolQuestionBoundaryMatrix.md
+@B md:02r=0v:1+31|Tool Question-Boundary Matrix+4|M|tok=784#hdr=Tool Question-Boundary Matrix
+@B md:02s=0v:32+60|4.1 Search-hit closure+5|M|tok=418#hdr=Tool Question-Boundary Matrix > 4. Common Failure Patterns > 4.1 Search-hit closure
+@F 0w=modules/31_ToolMisuseAndAntiPatternMatrix.md
+@B md:02t=0w:1+17|Tool Misuse And Anti-Pattern Matrix+2|M|tok=135#hdr=Tool Misuse And Anti-Pattern Matrix
+@B md:02u=0w:18+18|3. Matrix|M|tok=961#hdr=Tool Misuse And Anti-Pattern Matrix > 3. Matrix
+@B md:02v=0w:36+71|4. High-Frequency Failure Patterns+9|M|tok=570#hdr=Tool Misuse And Anti-Pattern Matrix > 4. High-Frequency Failure Patterns
+@F 0x=modules/32_V6_5_ContextAssemblyAndInstructionStacking.md
+@B md:02w=0x:1+70|V6.5 Stable Module: Context Assembly and Instruction Stacking+9|M|tok=756#hdr=V6.5 Stable Module: Context Assembly and Instruction Stacking
+@B md:02x=0x:71+3|V6.8.0 Complementary Instruction Map|M|tok=123#hdr=V6.5 Stable Module: Context Assembly and Instruction Stacking > V6.8.0 Complementary Instruction Map
+@F 0y=modules/33_V6_5_BackgroundConsolidationAndIdleLifecycle.md
+@B md:02y=0y:1+67|V6.5 Stable Module: Background Consolidation and Idle Lifecycle+9|M|tok=736#hdr=V6.5 Stable Module: Background Consolidation and Idle Lifecycle
+@B md:02z=0y:68+4|V6.8.0 Complementary State Freshness|M|tok=131#hdr=V6.5 Stable Module: Background Consolidation and Idle Lifecycle > V6.8.0 Complementary State Freshness
+@F 0z=modules/34_V6_5_ProjectFactMap_V2.md
+@B md:030=0z:1+51|Project Fact Map Template+8|M|tok=434#hdr=Project Fact Map Template
+@F 10=modules/35_V6_5_SkillGovernanceAndMandatoryUse.md
+@B md:031=10:1+54|V6.5 Skill Governance And Mandatory Use+4|M|tok=478#hdr=V6.5 Skill Governance And Mandatory Use
+@B md:032=10:55+83|3.2 Partial-overlap skills that should be kept+5|M|tok=750#hdr=V6.5 Skill Governance And Mandatory Use > 3. Current Audit Result > 3.2 Partial-overlap skills that should be kept
+@B md:033=10:138+67|5.1 Screenshot skill+6|M|tok=571#hdr=V6.5 Skill Governance And Mandatory Use > 5. Mandatory Skill-Use Situations > 5.1 Screenshot skill
+@B md:034=10:205+16|5.8 Dynamic browser, UI mockup, and project learning capabilities+1|M|tok=343#hdr=V6.5 Skill Governance And Mandatory Use > 5. Mandatory Skill-Use Situations > 5.8 Dynamic browser, UI mockup, and projec
+@F 11=modules/36_V6_5_SkillZoneSeparation.md
+@B md:035=11:1+111|V6.5 Skill Zone Separation+8|M|tok=798#hdr=V6.5 Skill Zone Separation
+@F 12=modules/37_V6_6_CybersecuritySkillsRouter.md
+@B md:036=12:1+20|V6.6 Cybersecurity Skills Router Integration+1|M|tok=245#hdr=V6.6 Cybersecurity Skills Router Integration
+@B md:037=12:21+27|2. Classification & Routing Workflow+1|M|tok=685#hdr=V6.6 Cybersecurity Skills Router Integration > 2. Classification & Routing Workflow
+@B md:038=12:48+9|4. Location of Assets|M|tok=116#hdr=V6.6 Cybersecurity Skills Router Integration > 4. Location of Assets
+@F 13=modules/38_V6_6_SpecDrivenDevelopment.md
+@B md:039=13:1+16|V6.6 Spec-Driven Development (SDD) Integration+1|M|tok=284#hdr=V6.6 Spec-Driven Development (SDD) Integration
+@B md:03a=13:17+31|2. Mandatory SDD Lifecycle Phases|M|tok=1062#hdr=V6.6 Spec-Driven Development (SDD) Integration > 2. Mandatory SDD Lifecycle Phases
+@B md:03b=13:48+19|3. Enforcement & Verification Rules+1|M|tok=483#hdr=V6.6 Spec-Driven Development (SDD) Integration > 3. Enforcement & Verification Rules
+@F 14=modules/39_V6_6_TasteFrontendDesign.md
+@B md:03c=14:1+32|V6.6 Taste Frontend Design Integration+2|M|tok=411#hdr=V6.6 Taste Frontend Design Integration
+@B md:03d=14:33+10|3. The Anti-Slop Redesign & tasteskill 2.5.1 Workflow|M|tok=352#hdr=V6.6 Taste Frontend Design Integration > 3. The Anti-Slop Redesign & tasteskill 2.5.1 Workflow
+@B md:03e=14:43+20|3.1 Visual Prototyping Gate (Design First Protocol)|M|tok=682#hdr=V6.6 Taste Frontend Design Integration > 3.1 Visual Prototyping Gate (Design First Protocol)
+@B md:03f=14:63+25|5. Location of Assets+2|M|tok=410#hdr=V6.6 Taste Frontend Design Integration > 5. Location of Assets
+@B md:03g=14:88+12|8. Modern Web Platform & Baseline Integration (modern-web-guidance)|M|tok=466#hdr=V6.6 Taste Frontend Design Integration > 8. Modern Web Platform & Baseline Integration (modern-web-guidance)
+@B md:03h=14:100+22|9. Real-World Visual & Motion Reference Grounding Gate (SVG / Canvas / 3D / Animation)|M|tok=897#hdr=V6.6 Taste Frontend Design Integration > 9. Real-World Visual & Motion Reference Grounding Gate (SVG / Canvas / 3D / Ani
+@B md:03i=14:122+9|10. Side-by-Side Design QA & P0/P1/P2 Blocking Iteration Loop|M|tok=297#hdr=V6.6 Taste Frontend Design Integration > 10. Side-by-Side Design QA & P0/P1/P2 Blocking Iteration Loop
+@B md:03j=14:131+9|11. DESIGN.md Persistence, Anti-AI-Slop Craft & Browser A11y Closure|M|tok=471#hdr=V6.6 Taste Frontend Design Integration > 11. DESIGN.md Persistence, Anti-AI-Slop Craft & Browser A11y Closure
+@F 15=modules/40_AgentLogicSystemMap.md
+@B md:03k=15:1+26|preamble+1|M|tok=750
+@B md:03l=15:27+33|Control flow+3|M|tok=376#hdr=AgentLogic System Map > Control flow
+@F 16=modules/41_V6_7_AIShippingAndReviewabilityAudit.md
+@B md:03m=16:1+26|V6.7.2 AI Shipping & Reviewability Audit Integration+2|M|tok=429#hdr=V6.7.2 AI Shipping & Reviewability Audit Integration
+@B md:03n=16:27+14|2.1 Core Documents|M|tok=663#hdr=V6.7.2 AI Shipping & Reviewability Audit Integration > 2. Standard Shipping Artifacts > 2.1 Core Documents
+@B md:03o=16:41+13|2.2 Conditional Documents|M|tok=224#hdr=V6.7.2 AI Shipping & Reviewability Audit Integration > 2. Standard Shipping Artifacts > 2.2 Conditional Documents
+@B md:03p=16:54+22|3. Universal Audit Principle: Self-Refute First+1|M|tok=314#hdr=V6.7.2 AI Shipping & Reviewability Audit Integration > 3. Universal Audit Principle: Self-Refute First
+@B md:03q=16:76+9|4.1 App Reverse-Engineering (/document-app workflow)|M|tok=205#hdr=V6.7.2 AI Shipping & Reviewability Audit Integration > 4. Operational SRA Workflows > 4.1 App Reverse-Engineering (/docu
+@B md:03r=16:85+26|4.2 Intended vs. Implemented Gap Analysis (/derive-tests workflow)+2|M|tok=543#hdr=V6.7.2 AI Shipping & Reviewability Audit Integration > 4. Operational SRA Workflows > 4.2 Intended vs. Implemented Gap A
+@B md:03s=16:111+18|5. Trust Boundary Crossing Enumeration|M|tok=285#hdr=V6.7.2 AI Shipping & Reviewability Audit Integration > 5. Trust Boundary Crossing Enumeration
+@B md:03t=16:129+16|6. Gated Shipping Checklist (/ship-check execution)|M|tok=444#hdr=V6.7.2 AI Shipping & Reviewability Audit Integration > 6. Gated Shipping Checklist (/ship-check execution)
+@B md:03u=16:145+11|7. Integration with Verification Matrix|M|tok=219#hdr=V6.7.2 AI Shipping & Reviewability Audit Integration > 7. Integration with Verification Matrix
+@F 17=modules/42_V6_7_PonytailLazySeniorDevLadder.md
+@B md:03v=17:1+18|V6.7.2 Ponytail Lazy Senior Developer's Ladder+1|M|tok=277#hdr=V6.7.2 Ponytail Lazy Senior Developer's Ladder
+@B md:03w=17:19+27|2. The 7-Rung Lazy Developer's Ladder+1|M|tok=648#hdr=V6.7.2 Ponytail Lazy Senior Developer's Ladder > 2. The 7-Rung Lazy Developer's Ladder
+@B md:03x=17:46+27|4. Strict Safety Boundaries: Lazy but Safe+1|M|tok=381#hdr=V6.7.2 Ponytail Lazy Senior Developer's Ladder > 4. Strict Safety Boundaries: Lazy but Safe
+@B md:03y=17:73+6|6. Integration with Taste Design & Verification|M|tok=274#hdr=V6.7.2 Ponytail Lazy Senior Developer's Ladder > 6. Integration with Taste Design & Verification
+@F 18=modules/43_V6_7_MattPocockSkillsIntegration.md
+@B md:03z=18:1+33|V6.7.2 Matt Pocock Skills Integration+3|M|tok=691#hdr=V6.7.2 Matt Pocock Skills Integration
+@B md:040=18:34+31|2.2 Content Constraints+4|M|tok=504#hdr=V6.7.2 Matt Pocock Skills Integration > 2. Ubiquitous Vocabulary: CONTEXT.md > 2.2 Content Constraints
+@B md:041=18:65+10|4. Integration with Spec-Driven Development (SDD) & Portable Skill Suite+1|M|tok=333#hdr=V6.7.2 Matt Pocock Skills Integration > 4. Integration with Spec-Driven Development (SDD) & Portable Skill Suite
+@F 19=modules/44_V6_8_GrokBuildOperationalIntegration.md
+@B md:042=19:1+28|AgentLogic V6.8.0 — Grok Build Complementary Operational Integration+1|M|tok=337#hdr=AgentLogic V6.8.0 — Grok Build Complementary Operational Integration
+@B md:043=19:29+20|2. Instruction and project-rule discovery contract|M|tok=273#hdr=AgentLogic V6.8.0 — Grok Build Complementary Operational Integration > 2. Instruction and project-rule discovery contrac
+@B md:044=19:49+19|3. Session lineage and resumability|M|tok=228#hdr=AgentLogic V6.8.0 — Grok Build Complementary Operational Integration > 3. Session lineage and resumability
+@B md:045=19:68+30|4. Active-state-preserving compaction|M|tok=382#hdr=AgentLogic V6.8.0 — Grok Build Complementary Operational Integration > 4. Active-state-preserving compaction
+@B md:046=19:98+36|5. Policy compilation and command safety+1|M|tok=453#hdr=AgentLogic V6.8.0 — Grok Build Complementary Operational Integration > 5. Policy compilation and command safety
+@B md:047=19:134+46|7. Subagent contract+2|M|tok=797#hdr=AgentLogic V6.8.0 — Grok Build Complementary Operational Integration > 7. Subagent contract
+@B md:048=19:180+53|10. Resilient execution and bounded resource use+4|M|tok=654#hdr=AgentLogic V6.8.0 — Grok Build Complementary Operational Integration > 10. Resilient execution and bounded resource use
+@F 1a=modules/45_V6_8_GraphifyCodeMapIntegration.md
+@B md:049=1a:1+33|V6.8 Graphify Code Map and Graph Preview Gate+2|M|tok=409#hdr=V6.8 Graphify Code Map and Graph Preview Gate
+@B md:04a=1a:34+26|3. Graph Preview Gate|M|tok=297#hdr=V6.8 Graphify Code Map and Graph Preview Gate > 3. Graph Preview Gate
+@B md:04b=1a:60+16|4. Installation and Trust Boundary|M|tok=205#hdr=V6.8 Graphify Code Map and Graph Preview Gate > 4. Installation and Trust Boundary
+@B md:04c=1a:76+31|5. Data and Output Boundary+2|M|tok=460#hdr=V6.8 Graphify Code Map and Graph Preview Gate > 5. Data and Output Boundary
+@F 1b=modules/46_V6_8_ProjectKnowledgeSync.md
+@B md:04d=1b:1+41|V6.8.3 Project-Native Knowledge Sync+1|M|tok=560#hdr=V6.8.3 Project-Native Knowledge Sync
+@B md:04e=1b:42+18|2. Required project-entry synchronization|M|tok=253#hdr=V6.8.3 Project-Native Knowledge Sync > 2. Required project-entry synchronization
+@B md:04f=1b:60+14|2.1 Partition-First Inherited Project Protocol (No Blind Full-Repo Reads)|M|tok=379#hdr=V6.8.3 Project-Native Knowledge Sync > 2.1 Partition-First Inherited Project Protocol (No Blind Full-Repo Reads)
+@B md:04g=1b:74+46|3. Update contract+3|M|tok=665#hdr=V6.8.3 Project-Native Knowledge Sync > 3. Update contract
+@B md:04h=1b:120+8|6.1 V7.0 Machine-Native Kernel Mode (.cmap/ + On-Demand render-md)+1|M|tok=282#hdr=V6.8.3 Project-Native Knowledge Sync > 6.1 V7.0 Machine-Native Kernel Mode (.cmap/ + On-Demand render-md)
+@B md:04i=1b:128+78|PROJECT_MAP.md+3|M|tok=662#hdr=V6.8.3 Project-Native Knowledge Sync > 7. Reusable project templates > PROJECT_MAP.md
+@F 1c=modules/47_V6_8_ReferenceToInterfaceWorkflow.md
+@B md:04j=1c:1+33|V6.8 Reference-to-Interface Workflow+2|M|tok=447#hdr=V6.8 Reference-to-Interface Workflow
+@B md:04k=1c:34+33|3. Required workflow+1|M|tok=687#hdr=V6.8 Reference-to-Interface Workflow > 3. Required workflow
+@B md:04l=1c:67+20|5. Relationship to other modules+1|M|tok=352#hdr=V6.8 Reference-to-Interface Workflow > 5. Relationship to other modules
+@F 1d=modules/48_V6_8_SkillAndToolRouting.md
+@B md:04m=1d:1+23|V6.8 Skill and Tool Routing+1|M|tok=275#hdr=V6.8 Skill and Tool Routing
+@B md:04n=1d:24+28|2. Problem-to-path matrix|M|tok=1912#hdr=V6.8 Skill and Tool Routing > 2. Problem-to-path matrix
+@B md:04o=1d:52+31|3. Fallback and conflict rules+3|M|tok=608#hdr=V6.8 Skill and Tool Routing > 3. Fallback and conflict rules
+@F 1e=modules/49_V6_8_AutonomousSkillEnforcement.md
+@B md:04p=1e:1+21|Autonomous Skill Enforcement+2|M|tok=231#hdr=Autonomous Skill Enforcement
+@B md:04q=1e:22+11|Portable-skill activation metadata|M|tok=206#hdr=Autonomous Skill Enforcement > Portable-skill activation metadata
+@B md:04r=1e:33+13|Strict missing-capability policy|M|tok=235#hdr=Autonomous Skill Enforcement > Strict missing-capability policy
+@B md:04s=1e:46+33|Prerequisite bundle and single-consent installation|M|tok=680#hdr=Autonomous Skill Enforcement > Prerequisite bundle and single-consent installation
+@B md:04t=1e:79+35|Core routes+2|M|tok=617#hdr=Autonomous Skill Enforcement > Core routes
+@B md:04u=1e:114+27|Product requirements and UI generation+1|M|tok=621#hdr=Autonomous Skill Enforcement > Product requirements and UI generation
+@B md:04v=1e:141+15|Cross-host first-party skill availability|M|tok=292#hdr=Autonomous Skill Enforcement > Cross-host first-party skill availability
+@B md:04w=1e:156+24|Non-default and persistent-memory skills+1|M|tok=415#hdr=Autonomous Skill Enforcement > Non-default and persistent-memory skills
+@F 1f=modules/50_V6_8_ExternalResearchAndArtifactIntegration.md
+@B md:04x=1f:1+33|V6.8 External Research and Artifact Integration+2|M|tok=528#hdr=V6.8 External Research and Artifact Integration
+@B md:04y=1f:34+15|Availability, trust, and install boundary|M|tok=280#hdr=V6.8 External Research and Artifact Integration > 2. OfficeCLI — mandatory route for requested Office-file processing >
+@B md:04z=1f:49+48|Required processing and verification path+4|M|tok=751#hdr=V6.8 External Research and Artifact Integration > 2. OfficeCLI — mandatory route for requested Office-file processing >
+@B md:050=1f:97+26|4. Firecrawl — optional external web-collection path+2|M|tok=394#hdr=V6.8 External Research and Artifact Integration > 4. Firecrawl — optional external web-collection path
+@B md:051=1f:123+19|5. Selection guide+1|M|tok=382#hdr=V6.8 External Research and Artifact Integration > 5. Selection guide
+@F 1g=modules/51_V6_8_AffordanceFirstToolUse.md
+@B md:052=1g:1+19|Affordance-First Tool Use+1|M|tok=181#hdr=Affordance-First Tool Use
+@B md:053=1g:20+22|2. Outcome-to-tool reflexes|M|tok=673#hdr=Affordance-First Tool Use > 2. Outcome-to-tool reflexes
+@B md:054=1g:42+21|3. Map before search, and maintain the map|M|tok=301#hdr=Affordance-First Tool Use > 3. Map before search, and maintain the map
+@B md:055=1g:63+13|4. Skills are specialist tools, not ceremony|M|tok=224#hdr=Affordance-First Tool Use > 4. Skills are specialist tools, not ceremony
+@B md:056=1g:76+14|5. Friction proportionality|M|tok=205#hdr=Affordance-First Tool Use > 5. Friction proportionality
+@F 1h=modules/52_V6_8_Img2ThreeJs3DWebIntegration.md
+@B md:057=1h:1+19|V6.8 img2threejs Interactive 3D Web Integration+1|M|tok=279#hdr=V6.8 img2threejs Interactive 3D Web Integration
+@B md:058=1h:20+14|2. Trigger decision|M|tok=269#hdr=V6.8 img2threejs Interactive 3D Web Integration > 2. Trigger decision
+@B md:059=1h:34+20|3. Required route|M|tok=374#hdr=V6.8 img2threejs Interactive 3D Web Integration > 3. Required route
+@B md:05a=1h:54+32|4. Safety, trust, and performance+2|M|tok=518#hdr=V6.8 img2threejs Interactive 3D Web Integration > 4. Safety, trust, and performance
+@F 1i=modules/53_V6_8_ProgrammingLevelSkillEnforcement.md
+@B md:05b=1i:1+24|V6.8 Programming-Level Skill Enforcement+1|M|tok=333#hdr=V6.8 Programming-Level Skill Enforcement
+@B md:05c=1i:25+19|1.1 Product-first automatic orchestration|M|tok=354#hdr=V6.8 Programming-Level Skill Enforcement > 1.1 Product-first automatic orchestration
+@B md:05d=1i:44+23|2. Canonical contracts|M|tok=440#hdr=V6.8 Programming-Level Skill Enforcement > 2. Canonical contracts
+@B md:05e=1i:67+22|2.1 Durable artifact evidence|M|tok=387#hdr=V6.8 Programming-Level Skill Enforcement > 2. Canonical contracts > 2.1 Durable artifact evidence
+@B md:05f=1i:89+17|3. Required task state machine|M|tok=229#hdr=V6.8 Programming-Level Skill Enforcement > 3. Required task state machine
+@B md:05g=1i:106+31|4. Multi-route ordering and exemptions+2|M|tok=500#hdr=V6.8 Programming-Level Skill Enforcement > 4. Multi-route ordering and exemptions
+@B md:05h=1i:137+20|7. Validation and future integration|M|tok=260#hdr=V6.8 Programming-Level Skill Enforcement > 7. Validation and future integration
+@F 1j=modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md
+@B md:05i=1j:1+14|V6.9 Role Persona Routing, Dual-Axis Subagent Squads, Skill-First Reflex & Multimodal Creative Governance+1|M|tok=491#hdr=V6.9 Role Persona Routing, Dual-Axis Subagent Squads, Skill-First Reflex & Multimodal Creative Governance
+@B md:05j=1j:15+22|2. Gate 1 Extension: Startup 12-Role Recommendation & Dual-Axis Subagent Squads (role-persona-router)|M|tok=598#hdr=V6.9 Role Persona Routing, Dual-Axis Subagent Squads, Skill-First Reflex & Multimodal Creative Governance > 2. Gate 1 Ex
+@B md:05k=1j:37+11|3. Gate 2 Extension: Pure UI Design (ui-ux-pro-max) + Text-to-Image Coupling+1|M|tok=267#hdr=V6.9 Role Persona Routing, Dual-Axis Subagent Squads, Skill-First Reflex & Multimodal Creative Governance > 3. Gate 2 Ex
+@B md:05l=1j:48+6|4.1 The 3-Step Habit Loop ("Encounter -> Auto-Use Habit")|M|tok=251#hdr=V6.9 Role Persona Routing, Dual-Axis Subagent Squads, Skill-First Reflex & Multimodal Creative Governance > 4. Gate 3 Ex
+@B md:05m=1j:54+23|4.2 Encounter -> Auto-Use Domain Matrix (18 First-Party Skills)|M|tok=1086#hdr=V6.9 Role Persona Routing, Dual-Axis Subagent Squads, Skill-First Reflex & Multimodal Creative Governance > 4. Gate 3 Ex
+@F 1k=modules/55_V7_0_MachineNativeKernelAndPagedMemory.md
+@B md:05n=1k:1+20|V7.0 Machine-Native @cmap/1 Kernel & Paged Memory Governance+1|M|tok=422#hdr=V7.0 Machine-Native @cmap/1 Kernel & Paged Memory Governance
+@B md:05o=1k:21+26|2. 4-Tier Virtual-Memory Paging Stack+1|M|tok=458#hdr=V7.0 Machine-Native @cmap/1 Kernel & Paged Memory Governance > 2. 4-Tier Virtual-Memory Paging Stack
+@B md:05p=1k:47+8|4. Business Project Lifecycle (Greenfield, Brownfield, Rewrite)|M|tok=314#hdr=V7.0 Machine-Native @cmap/1 Kernel & Paged Memory Governance > 4. Business Project Lifecycle (Greenfield, Brownfield, Re

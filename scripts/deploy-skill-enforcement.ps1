@@ -15,11 +15,15 @@ param(
 $ErrorActionPreference = 'Stop'
 $payload = @(
     'scripts/skill-enforcement.ps1',
+    'scripts/cmap.js',
     'contracts/skill-enforcement.json',
     'contracts/skill-routing.json',
     'contracts/skill-registry.json',
     'contracts/skill-workflow-graph.json',
-    'contracts/role-personas.json'
+    'contracts/role-personas.json',
+    'dist/kernel/agentlogic.cmap',
+    'dist/kernel/skills.cmap',
+    'dist/kernel/modules.cmap'
 )
 foreach ($relative in $payload) {
     $segments = $relative.Split('/')

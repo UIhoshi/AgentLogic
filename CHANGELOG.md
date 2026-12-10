@@ -1,5 +1,20 @@
 # Changelog
 
+## V7.0.0 — 2026-12-11
+
+### Added
+- **Universal Machine-Native `@cmap/1` Kernel & 4-Tier Virtual-Memory Paging (`scripts/cmap.js`, `scripts/test-cmap.js`, `modules/55_V7_0_MachineNativeKernelAndPagedMemory.md`)**:
+  - Inspired by `MiniMax-AI/MFlashKV` page-aligned storage I/O and lookahead prefetching, introduced the open, self-describing `@cmap/1` protocol (`Base-36` IDs, decimal `line+len` spans, single-char flags, `>` static / `~>` contract / `!>` overlay edges, `@cap` implementation-agnostic capability anchors, and `@pin` symbol-anchored invariants).
+  - Semantic soft-chunking (`500–1,200 tok` target, `<200 tok` coalescing, `>1,600 tok` sub-paging with `#hdr=` stubs), deterministic cross-OS LF-normalized sharded page tables (`ShardID:LocalID` at `>=300` blocks), 0-token brownfield cold scanning with Git hotspots (`H`), 3-tier Overlay re-attachment with explicit `@O` orphan tracking, and unidirectional `cmap render-md` human Markdown library compilation (`PROJECT_MAP.md`, `CODE_MAP.md`, `ERRORS.md`, `ARCHITECTURE.md`).
+- **AgentLogic Self-Compilation (`dist/kernel/agentlogic.cmap`, `skills.cmap`, `modules.cmap`)**:
+  - Compressed 513 KB of `contracts/*.json` into `dist/kernel/agentlogic.cmap` (~37 KB, 92.7% reduction) while preserving all 12 Lead Roles, 27 auto-routes, 16 pipelines, and 165 registered skills.
+  - Added read-only section page tables (`skills.cmap`, `modules.cmap`) so skills and modules can be paged section-by-section via `cmap route` / `cmap page` without altering any `SKILL.md` source files.
+
+### Changed
+- **Slimmed Machine-Native Cross-Host Executive Hooks (`scripts/install-hook.ps1`, `scripts/install.js`)**:
+  - Refactored host hooks from ~12.5 KB prose into compact ~5.5 KB `@agentlogic/7` machine-native directives with exact PS/Node byte parity while retaining 100% of Gates 1–4, all 12 role titles, all 18 first-party skills, and `cmap.js` fast-dispatch pointers.
+  - Deployed `scripts/cmap.js` and `dist/kernel/*.cmap` inside every host's `skill-enforcement` payload (`contracts/host-skill-capabilities.json`, `scripts/deploy-skill-enforcement.ps1`, `scripts/install.js`), and updated `modules/46_V6_8_ProjectKnowledgeSync.md`, `scripts/maintainer-check.ps1`, `scripts/validate-package.ps1`, and `scripts/check-logic-entry.js` for `V7.0.0`.
+
 ## V6.9.3 — 2026-11-24
 
 ### Security & Reliability Fixes (Full Logic Audit)

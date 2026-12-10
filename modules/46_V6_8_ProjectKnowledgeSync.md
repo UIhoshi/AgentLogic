@@ -117,6 +117,12 @@ archive material. It is no longer a blocking checkout, retrieval, or pre-push de
 ordinary business-project work. Promote a lesson to AgentLogic or that optional archive only
 when it is demonstrably reusable beyond one project.
 
+## 6.1 V7.0 Machine-Native Kernel Mode (`.cmap/` + On-Demand `render-md`)
+
+For medium/large business projects (`>= 20` files or `>= 25` blocks; tiny repos auto-skip), V7.0 defaults AI working memory to the universal `@cmap/1` kernel (`modules/55_V7_0_MachineNativeKernelAndPagedMemory.md`, `scripts/cmap.js`):
+- Run `node scripts/cmap.js build` (0 LLM tokens) to build `.cmap/root.cmap`, `.cmap/shards/*.cmap`, and git-ignored `.cmap/index.json`; store durable invariants in `.cmap/overlay.jsonl` (`cmap pin`) and rewrite-safe capability anchors in `.cmap/caps.jsonl` (`cmap cap`).
+- Keep `AGENTS.md` minimal (pointer to `.cmap/` or tracked maps) and compile process Markdown (`PROJECT_MAP.md`, `CODE_MAP.md`, `ERRORS.md`, `ARCHITECTURE.md`) **unidirectionally on demand** via `node scripts/cmap.js render-md` whenever humans request documentation or project handover. Where a project explicitly tracks `PROJECT_MAP.md` / `CODE_MAP.md` / `.learnings/ERRORS.md` in Git, update or re-compile them in the same commit as structural changes.
+
 ## 7. Reusable project templates
 
 ### `PROJECT_MAP.md`

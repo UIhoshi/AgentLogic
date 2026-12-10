@@ -1,0 +1,209 @@
+#!/usr/bin/env node
+
+// MANDATORY LOGIC GATE
+//
+// Read `AGENTS.md` and `README.md` before making changes here.
+// Then follow the repository-declared logic entry chain.
+// Before every new coding round, determine whether this task extends the previous round.
+// If not, explicitly ask whether to forget/compress context first.
+// This is a blocking gate; do not begin implementation before it is complete.
+
+const assert = require('assert');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const cmap = require('./cmap.js');
+
+const REPO_ROOT = path.resolve(__dirname, '..');
+
+function writeLf(filePath, content) {
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  fs.writeFileSync(filePath, content.replace(/\r\n|\r/g, '\n'), 'utf8');
+}
+
+function writeCrlf(filePath, content) {
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  fs.writeFileSync(filePath, content.replace(/\r\n|\r/g, '\n').replace(/\n/g, '\r\n'), 'utf8');
+}
+
+function runTests() {
+  // 1. AgentLogic kernel compilation & compression assertions
+  const kernelDir = path.join(REPO_ROOT, 'dist', 'kernel');
+  const compiled = cmap.compileAgentLogicKernel({ repoDir: REPO_ROOT, outDir: kernelDir });
+  assert(fs.existsSync(path.join(kernelDir, 'agentlogic.cmap')), 'agentlogic.cmap missing');
+  assert(fs.existsSync(path.join(kernelDir, 'skills.cmap')), 'skills.cmap missing');
+  assert(fs.existsSync(path.join(kernelDir, 'modules.cmap')), 'modules.cmap missing');
+  assert.strictEqual(compiled.counts.roles, 12, 'Expected 12 lead roles');
+  assert.strictEqual(compiled.counts.routes, 27, 'Expected 27 routes');
+  assert.strictEqual(compiled.counts.skills, 165, 'Expected 165 registered skills');
+  assert(compiled.compressionPct > 80, `Expected >80% compression, got ${compiled.compressionPct}%`);
+  assert(compiled.kernelBytes < 60000, `Expected agentlogic.cmap < 60KB, got ${compiled.kernelBytes}`);
+
+  // 2. Deterministic route assertions
+  const rXlsx = cmap.routeFromKernel('xlsx', kernelDir);
+  assert(rXlsx.roles.some((l) => l.startsWith('@L 4=')), 'xlsx must match role [4]');
+  assert(rXlsx.routes.some((l) => l.startsWith('@R office-document=')), 'xlsx must match office-document');
+  assert(rXlsx.skills.some((l) => l.includes('office-pro-suite')), 'xlsx must match office-pro-suite');
+  assert(rXlsx.skillPages.length > 0, 'xlsx must return paged skill section');
+
+  const rUi = cmap.routeFromKernel('net_new_ui', kernelDir);
+  assert(rUi.roles.some((l) => l.startsWith('@L 2=')), 'net_new_ui must match role [2]');
+  assert(rUi.routes.some((l) => l.startsWith('@R requirements-grilling=')), 'net_new_ui must include requirements-grilling');
+  assert(rUi.routes.some((l) => l.startsWith('@R ui-design=')), 'net_new_ui must include ui-design');
+
+  const rSec = cmap.routeFromKernel('appsec', kernelDir);
+  assert(rSec.roles.some((l) => l.startsWith('@L 8=')), 'appsec must match role [8]');
+  assert(rSec.routes.some((l) => l.startsWith('@R security-review=')), 'appsec must match security-review');
+
+  const rCareer = cmap.routeFromKernel('career japan', kernelDir);
+  assert(rCareer.roles.some((l) => l.startsWith('@L 12=')), 'career japan must match role [12]');
+  assert(rCareer.routes.some((l) => l.startsWith('@R career-job-search=')), 'career japan must match career-job-search');
+
+  const rDecomp = cmap.routeFromKernel('decompile', kernelDir);
+  assert(rDecomp.roles.some((l) => l.startsWith('@L 3=')), 'decompile must match role [3]');
+  assert(rDecomp.routes.some((l) => l.startsWith('@R decompile-reconstruction=')), 'decompile must match decompile-reconstruction');
+
+  const rExt = cmap.routeFromKernel('chrome extension', kernelDir);
+  assert(rExt.routes.some((l) => l.startsWith('@R chrome-extension-development=')), 'chrome extension must match chrome-extension-development');
+
+  // Measure section page vs full skill file token savings
+  const excelPageId = rXlsx.skillPages[0].split('=')[0];
+  const pagedSkill = cmap.pageBlocks({ bids: [excelPageId], kernelDir, rootDir: REPO_ROOT, prefetch: 0 });
+  const fullOfficeBytes = fs.statSync(path.join(REPO_ROOT, 'skills', 'productivity', 'office-pro-suite', 'SKILL.md')).size;
+  const fullOfficeTok = Math.ceil(fullOfficeBytes / 3.8);
+  assert(pagedSkill.tokUsed < fullOfficeTok, `Paged skill (${pagedSkill.tokUsed} tok) should be smaller than full file (${fullOfficeTok} tok)`);
+
+  // 3. Synthetic multi-file repo: coalescing, >1600 tok sub-paging with Header Stub, CRLF/LF parity, prefetch budget
+  const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), 'agentlogic-cmap-test-'));
+  try {
+    const repoLf = path.join(tmpBase, 'repo-lf');
+    const repoCrlf = path.join(tmpBase, 'repo-crlf');
+
+    const smallHelpers = [
+      'export function add(a, b) {\n  return a + b;\n}\n',
+      'export function sub(a, b) {\n  return a - b;\n}\n',
+      'export function mul(a, b) {\n  return a * b;\n}\n',
+    ].join('\n');
+
+    const bigLines = ['export function processBatchOrder(items, context) {'];
+    for (let i = 0; i < 240; i++) {
+      bigLines.push(`  const step_${i} = validateLineItem(items[${i}], context, ${i});`);
+    }
+    bigLines.push('  return true;\n}\n');
+    const bigFile = bigLines.join('\n');
+
+    const callerFile = [
+      "import { add } from './helpers.js';",
+      "import { processBatchOrder } from './order.js';",
+      '',
+      'export function checkoutOrder(items, ctx) {',
+      '  const sum = add(1, 2);',
+      '  return processBatchOrder(items, { ...ctx, sum });',
+      '}',
+      '',
+    ].join('\n');
+
+    const readmeDoc = '# Demo Service\n\n## Checkout Flow\nHandles checkout and batch order processing.\n';
+
+    for (const [dir, writer] of [[repoLf, writeLf], [repoCrlf, writeCrlf]]) {
+      writer(path.join(dir, 'src', 'helpers.js'), smallHelpers);
+      writer(path.join(dir, 'src', 'order.js'), bigFile);
+      writer(path.join(dir, 'src', 'checkout.js'), callerFile);
+      writer(path.join(dir, 'README.md'), readmeDoc);
+    }
+
+    const resLf = cmap.buildRepoIndex({ rootDir: repoLf, outDir: path.join(repoLf, '.cmap'), noGit: true });
+    const resCrlf = cmap.buildRepoIndex({ rootDir: repoCrlf, outDir: path.join(repoCrlf, '.cmap'), noGit: true });
+
+    const shardLf = fs.readFileSync(path.join(repoLf, '.cmap', 'shards', '00.cmap'), 'utf8');
+    const shardCrlf = fs.readFileSync(path.join(repoCrlf, '.cmap', 'shards', '00.cmap'), 'utf8');
+    assert.strictEqual(shardLf, shardCrlf, 'CRLF and LF repos must produce identical deterministic shard page tables');
+    assert(resLf.stats.blocks >= 4, 'Expected coalesced helpers + sub-paged order + checkout + README');
+
+    // Verify <200 tok coalescing happened for smallHelpers (3 functions -> 1 coalesced block)
+    const idxLf = JSON.parse(fs.readFileSync(path.join(repoLf, '.cmap', 'index.json'), 'utf8'));
+    const helperBlocks = Object.values(idxLf.blocks).filter((b) => b.relPath === 'src/helpers.js');
+    assert.strictEqual(helperBlocks.length, 1, 'Expected 3 small helpers (<200 tok each) to coalesce into 1 block');
+
+    // Verify >1600 tok sub-paging with #hdr= Header Stub
+    const orderBlocks = Object.values(idxLf.blocks).filter((b) => b.relPath === 'src/order.js');
+    assert(orderBlocks.length >= 2, `Expected >1600 tok function to split into >=2 sub-pages, got ${orderBlocks.length}`);
+    assert(orderBlocks.every((b) => b.hdr && b.hdr.includes('processBatchOrder')), 'Sub-pages must carry Header Stub');
+    assert(orderBlocks.every((b) => b.flags.includes('X')), 'Oversized sub-pages must carry X flag');
+
+    // Locate + page + prefetch + impact
+    const loc = cmap.locateBlocks({ query: 'checkoutOrder', cmapDir: path.join(repoLf, '.cmap') });
+    assert(loc.length >= 1, 'locate must find checkoutOrder');
+    const checkoutBid = loc[0].slice(3).split('=')[0];
+    const pagedCode = cmap.pageBlocks({
+      bids: [checkoutBid],
+      cmapDir: path.join(repoLf, '.cmap'),
+      rootDir: repoLf,
+      prefetch: 1,
+      maxTok: 2000,
+    });
+    assert(pagedCode.pagesReturned >= 2, 'Expected prefetch=1 to include called neighbor block');
+    assert(pagedCode.tokUsed <= 2000, 'Expected token budget clamping <= 2000');
+
+    const helperBid = helperBlocks[0].bid;
+    const imp = cmap.impactAnalysis({ bid: helperBid, cmapDir: path.join(repoLf, '.cmap') });
+    assert(imp.callers.some((c) => c.includes('checkoutOrder')), 'impact must identify checkoutOrder as caller of helpers');
+
+    // 4. Overlay 3-tier re-attachment + @orphan + @cap rewrite inheritance
+    cmap.upsertOverlayPin({
+      cmapDir: path.join(repoLf, '.cmap'),
+      symAnchor: 'src/checkout.js::checkoutOrder',
+      rule: '!keep-idempotency-key',
+    });
+    cmap.upsertCapability({
+      cmapDir: path.join(repoLf, '.cmap'),
+      id: 'C01',
+      name: 'order.checkout',
+      legacy: checkoutBid,
+      inv: '!no-double-charge',
+      verify: 'T01:idempotent-checkout',
+    });
+    cmap.buildRepoIndex({ rootDir: repoLf, outDir: path.join(repoLf, '.cmap'), noGit: true });
+    const pagedWithPin = cmap.pageBlocks({
+      bids: [checkoutBid],
+      cmapDir: path.join(repoLf, '.cmap'),
+      rootDir: repoLf,
+      prefetch: 0,
+    });
+    assert(pagedWithPin.text.includes('!keep-idempotency-key'), 'Pinned overlay invariant must surface on page read');
+    assert(pagedWithPin.text.includes('@cap:C01:!no-double-charge'), 'Capability invariant must surface on page read');
+
+    // Rename/move checkoutOrder -> moved.js::checkoutOrderRenamed (same body -> Tier-2 structHash re-attach!)
+    fs.unlinkSync(path.join(repoLf, 'src', 'checkout.js'));
+    writeLf(
+      path.join(repoLf, 'src', 'moved.js'),
+      callerFile.replace('checkoutOrder', 'checkoutOrderRenamed')
+    );
+    const afterMove = cmap.buildRepoIndex({ rootDir: repoLf, outDir: path.join(repoLf, '.cmap'), noGit: true });
+    assert.strictEqual(afterMove.orphans.length, 0, 'Tier-2 structural fingerprint must re-attach moved symbol with 0 orphans');
+
+    // Delete moved.js -> Tier-3 @orphan detection (must NOT silently drop)
+    fs.unlinkSync(path.join(repoLf, 'src', 'moved.js'));
+    const afterDelete = cmap.buildRepoIndex({ rootDir: repoLf, outDir: path.join(repoLf, '.cmap'), noGit: true });
+    assert.strictEqual(afterDelete.orphans.length, 1, 'Deleted symbol must surface explicitly in @orphan queue');
+
+    // 5. Unidirectional render-md
+    const rendered = cmap.renderMarkdownDocs({ cmapDir: path.join(repoLf, '.cmap') });
+    for (const f of rendered.files) {
+      const p = path.join(rendered.outDir, f);
+      assert(fs.existsSync(p), `Missing rendered markdown: ${f}`);
+      const content = fs.readFileSync(p, 'utf8');
+      assert(content.includes('GENERATED FROM .cmap'), `Missing generated banner in ${f}`);
+    }
+
+    // 6. Report measured A/B benchmarks
+    console.log('cmap.js regression & A/B benchmark passed:');
+    console.log(`- Contracts JSON (${compiled.rawContractBytes} B) -> dist/kernel/agentlogic.cmap (${compiled.kernelBytes} B) [${compiled.compressionPct}% reduction]`);
+    console.log(`- office-pro-suite full SKILL.md (~${fullOfficeTok} tok) -> single section page (${pagedSkill.tokUsed} tok)`);
+    console.log(`- Synthetic repo CRLF/LF parity, coalescing (<200 tok), sub-paging (>1600 tok), prefetch, 3-tier overlay/orphan, @cap, and render-md all verified.`);
+  } finally {
+    fs.rmSync(tmpBase, { recursive: true, force: true });
+  }
+}
+
+runTests();

@@ -1,9 +1,9 @@
-# MANDATORY AGENT EXECUTIVE PROTOCOL (AgentLogic V6.9.3)
+# MANDATORY AGENT EXECUTIVE PROTOCOL (AgentLogic V7.0.0)
 
 - Host target: codex
 - Profile: core-enhanced
 - Stable entry: MAIN.md
-- Version: V6.9.3
+- Version: V7.0.0
 
 > [!CRITICAL]
 > **CROSS-HOST MANDATORY BLOCKING GATES (Antigravity / Claude Code / OpenAI Codex / Generic)**:
@@ -103,7 +103,7 @@ validation, review, packaging, or rule synchronization work, the agent MUST full
 following files from beginning to end in this exact order:
 
 1. `README.md`
-2. `versions/AgentLogic_V6_9_3.md`
+2. `versions/AgentLogic_V7_0_0.md`
 3. `modules/01_MasterLogic.md`
 4. `modules/15_LogicEntryChecklist.md`
 
@@ -186,11 +186,11 @@ Do not continue deeper reading, modify files, delete files, perform write action
 or begin implementation before the logic-entry loop above has been completed.
 -->
 
-# 🌌 AgentLogic (`V6.9.3`)
+# 🌌 AgentLogic (`V7.0.0`)
 
 **One autonomous operating mind for Claude Code, OpenAI Codex & Antigravity — Turn-1 12-role routing, mockup-before-code UI gates, and habitual skill-first execution.**
 
-[![Version](https://img.shields.io/badge/Version-V6.9.3_Stable-emerald?style=flat-square)](./versions/AgentLogic_V6_9_3.md)
+[![Version](https://img.shields.io/badge/Version-V7.0.0_Stable-emerald?style=flat-square)](./versions/AgentLogic_V7_0_0.md)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](./LICENSE)
 [![Auto-Skills](https://img.shields.io/badge/First--Party_Auto--Skills-18_(165_Registered)-indigo?style=flat-square)](#-18-built-in-auto-triggered-first-party-skills)
 [![Roles](https://img.shields.io/badge/Roles-12_Lead_%2B_Dual--Axis_Subagents-blueviolet?style=flat-square)](./contracts/role-personas.json)
@@ -199,7 +199,7 @@ or begin implementation before the logic-entry loop above has been completed.
 
 [中文文档 (`00_README.md`)](./00_README.md) · [Changelog](./CHANGELOG.md) · [Quick Start (`00_START_HERE.md`)](./00_START_HERE.md) · [Security Policy](./SECURITY.md)
 
-![AgentLogic V6.9.3 Architecture & Workflow Overview](./assets/agentlogic-hero.png)
+![AgentLogic V7.0.0 Architecture & Workflow Overview](./assets/agentlogic-hero.png)
 
 ### What Changes the Moment You Install It
 1. **Stops Skipped Skills & Random Prompting**: Every task runs a Turn-1 **12-Role + Dual-Axis Subagent Squad** gate and a **3-second Skill-First Reflex scan** across **27 deterministic auto-routes** and **18 auto-deployed first-party skills** (165 registered portable skills total).
@@ -254,7 +254,7 @@ node ./scripts/install.js --host claude
 
 ## ⚡ Why AgentLogic? (vs. Vanilla AI & Ad-hoc Skills)
 
-| Dimension | Vanilla AI (Raw Prompting) | Ad-hoc Skill Users | AgentLogic (`V6.9.3`) |
+| Dimension | Vanilla AI (Raw Prompting) | Ad-hoc Skill Users | AgentLogic (`V7.0.0`) |
 | :--- | :--- | :--- | :--- |
 | **Skill Dispatch** | Relies on ad-hoc prompting; resets every new session | Requires remembering & manually invoking skills | **Skill-First Reflex Habit**: Turn 1 **12-role + Subagent squad router** + **27 deterministic auto-routes** & **18 auto-deployed first-party skills** |
 | **Blocking Gates** | AI often skips planning and dumps boilerplate code | Soft suggestions only; skills can be bypassed | **Hard Blocking Gates**: 1-question requirements brief $\rightarrow$ `ui-ux-pro-max` spec $\rightarrow$ text-to-image mockup approval before UI code |
@@ -278,7 +278,7 @@ Every installed host receives all **18 first-party skills** automatically—no m
 
 ---
 
-## 🏛️ 4-Layer Architecture & V6.9.3 Autonomous Execution Flow
+## 🏛️ 4-Layer Architecture & V7.0.0 Autonomous Execution Flow
 
 Rules, blocking gates, and auto-triggered capabilities are organized into a **4-layer progressive abstraction model** so every host executes the same deterministic workflow:
 
@@ -412,7 +412,7 @@ flowchart TD
 
 | Abstraction Layer | Primary Core Responsibility | Included Files / Directories |
 | :--- | :--- | :--- |
-| **L1: Strategy & Entry** | Defines entrypoints, Turn 1 context-reset confirmation, autonomous `#1` 12-role recommendation & dual-axis Subagent squads (`role-persona-router`), and project-native knowledge sync. | - [00_START_HERE.md](./00_START_HERE.md) (Quick-Start Entry)<br>- [MAIN.md](./MAIN.md) (Stable Host Binding)<br>- [AGENTS.md](./AGENTS.md) (Agent Entry)<br>- [01_MasterLogic.md](./modules/01_MasterLogic.md) (Master Layer Spine)<br>- [15_LogicEntryChecklist.md](./modules/15_LogicEntryChecklist.md) (Gate Checklist)<br>- [46_V6_8_ProjectKnowledgeSync.md](./modules/46_V6_8_ProjectKnowledgeSync.md) (Partition-First & Tree-First Knowledge Sync)<br>- [templates/PROJECT_MAP.md](./templates/PROJECT_MAP.md) (5-Part Project Map Template)<br>- [54_V6_9_RoleAndMultimodalCreativeGovernance.md](./modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md) (V6.9 Role & Creative Gates)<br>- [role-personas.json](./contracts/role-personas.json) (12-Role + Subagent Contract) |
+| **L1: Strategy & Entry** | Defines entrypoints, Turn 1 context-reset confirmation, autonomous `#1` 12-role recommendation & dual-axis Subagent squads (`role-persona-router`), and project-native knowledge sync. | - [00_START_HERE.md](./00_START_HERE.md) (Quick-Start Entry)<br>- [MAIN.md](./MAIN.md) (Stable Host Binding)<br>- [AGENTS.md](./AGENTS.md) (Agent Entry)<br>- [01_MasterLogic.md](./modules/01_MasterLogic.md) (Master Layer Spine)<br>- [15_LogicEntryChecklist.md](./modules/15_LogicEntryChecklist.md) (Gate Checklist)<br>- [46_V6_8_ProjectKnowledgeSync.md](./modules/46_V6_8_ProjectKnowledgeSync.md) (Partition-First & Tree-First Knowledge Sync)<br>- [55_V7_0_MachineNativeKernelAndPagedMemory.md](./modules/55_V7_0_MachineNativeKernelAndPagedMemory.md) (V7.0 `@cmap/1` Machine-Native Kernel & Paged Memory)<br>- [templates/PROJECT_MAP.md](./templates/PROJECT_MAP.md) (5-Part Project Map Template)<br>- [54_V6_9_RoleAndMultimodalCreativeGovernance.md](./modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md) (V6.9 Role & Creative Gates)<br>- [role-personas.json](./contracts/role-personas.json) (12-Role + Subagent Contract) |
 | **L2: Session & Loop** | Manages the single-turn execution cycle, single-question requirements grilling, SDD lifecycle, and 27-route Skill-First Reflex zero-manual-selection dispatch. | - [03_AgenticLoop.md](./modules/03_AgenticLoop.md) (Agentic Cycle)<br>- [38_SpecDrivenDevelopment.md](./modules/38_V6_6_SpecDrivenDevelopment.md) (SDD Lifecycle)<br>- [48_V6_8_SkillAndToolRouting.md](./modules/48_V6_8_SkillAndToolRouting.md) (Autonomous Skill & Tool Routing)<br>- [53_V6_8_ProgrammingLevelSkillEnforcement.md](./modules/53_V6_8_ProgrammingLevelSkillEnforcement.md) (Skill Enforcement State Machine) |
 | **L3: Control & Auditing** | Establishes pure UI/UX design-first + mandatory text-to-image mockup gating, side-by-side Design QA, post-implementation code simplification, `skill-evaluator` / `scripts/eval-skills.ps1` auditing, and verification matrices. | - [29_MandatoryVerificationMatrix.md](./modules/29_MandatoryVerificationMatrix.md) (Verification Matrix)<br>- [39_TasteFrontendDesign.md](./modules/39_V6_6_TasteFrontendDesign.md) (Aesthetic, Spacing & Side-by-Side Design QA Audit)<br>- [30_ToolQuestionBoundaryMatrix.md](./modules/30_ToolQuestionBoundaryMatrix.md) (Credential Boundary)<br>- [31_ToolMisuseAndAntiPatternMatrix.md](./modules/31_ToolMisuseAndAntiPatternMatrix.md) (Anti-Pattern Gating) |
 | **L4: Base & Drivers** | 18 first-party auto-deployed domain skills across all hosts (`~/.gemini/skills`, `~/.claude/skills`, `~/.codex/skills`), 165 portable skills, 12 role personas (`contracts/role-personas.json`), Codex plugin bundle, and original UI templates. | - `skills/` (18 First-Party Auto-Triggered Skills + 165 Registered Portable Skills)<br>  * [role-persona-router](./skills/productivity/role-persona-router/) (Turn 1 12-Role Recommendation & Dual-Axis Subagent Squads)<br>  * [product-requirements-grilling](./skills/productivity/product-requirements-grilling/) (Single-Question Requirements Brief)<br>  * [ui-ux-pro-max](./skills/design/ui-ux-pro-max/) (Pure UI/UX Design Spec + Mandatory Text-to-Image Coupling)<br>  * [modern-web-guidance](./skills/frontend/modern-web-guidance/) (Modern Web Platform APIs, Baseline Compatibility, CWV & `legacy-scan`)<br>  * [chrome-extensions](./skills/frontend/chrome-extensions/) (Manifest V3 Browser Extensions & Chrome Web Store Publishing)<br>  * [web-data-visualization](./skills/frontend/web-data-visualization/) (Truthful Charts, Dashboards, Maps, D3/Vega/Canvas2D & Dual-Viewport QA)<br>  * [web-game-studio](./skills/frontend/web-game-studio/) (2D Phaser/Canvas2D & 3D Three.js/R3F Browser Games & Playtest)<br>  * [multimodal-media-director](./skills/creative/multimodal-media-director/) (Text-to-Image / Video Storyboard / Remotion & HyperFrames / Music Production)<br>  * [office-pro-suite](./skills/productivity/office-pro-suite/) (Executive Word `.docx`, Excel `.xlsx` + Tie-Out, PowerPoint `.pptx` & PDF `.pdf` Visual QA)<br>  * [career-job-search](./skills/productivity/career-job-search/) (Multi-Region Japan/Global/China JD Screening, Truthfulness-Locked Resume Tailoring & Interview Prep)<br>  * [novel-story-architect](./skills/creative/novel-story-architect/) (`.story-bible/` Continuity & Anti-AI-Cliché Fiction Engine)<br>  * [screenplay-manga-director](./skills/creative/screenplay-manga-director/) (Manga/Webtoon Panels, 0–3s Hook Short-Video Tables & Film/Animation Screenplays)<br>  * [diagram-flowchart-architect](./skills/engineering/diagram-flowchart-architect/) (`.drawio` XML, `.excalidraw` JSON & Themed Mermaid)<br>  * [appsec-review](./skills/engineering/appsec-review/) (Diff-Scoped AppSec Review, Tri-State Verdicts, STRIDE & Ownership Map)<br>  * [gh-pr-ci-triage](./skills/engineering/gh-pr-ci-triage/) (GitHub Actions CI Failure Logs & PR Review Resolution via `gh` CLI)<br>  * [skill-evaluator](./skills/engineering/skill-evaluator/) (Skill Quality, Trigger Precision, Link & Token-Budget Evaluation)<br>  * [code-simplifier](./skills/engineering/code-simplifier/) (Auto Post-Implementation Code Refinement & AST Rewrite)<br>  * [decompile-reconstruction](./skills/engineering/decompile-reconstruction/) (Auto Decompilation & Clean-Room Source Reconstruction)<br>- [`templates/frontend/`](./templates/frontend/) (Original, unbranded UI starting points) |
@@ -440,7 +440,7 @@ flowchart LR
 
 ## 📚 External References & Integrated Sources
 
-During its evolutionary cycles, AgentLogic has integrated concepts and structures from **56** open-source references (**54** registered & CI-verified in [versions/AgentLogic_V6_9_3.md](./versions/AgentLogic_V6_9_3.md) Section 4 plus 2 foundational architectural inspirations):
+During its evolutionary cycles, AgentLogic has integrated concepts and structures from **57** open-source references (**55** registered & CI-verified in [versions/AgentLogic_V7_0_0.md](./versions/AgentLogic_V7_0_0.md) Section 4 plus 2 foundational architectural inspirations):
 
 | Project Source | GitHub Repository | Primary Concept Integrated |
 | :--- | :--- | :--- |
@@ -500,6 +500,7 @@ During its evolutionary cycles, AgentLogic has integrated concepts and structure
 | **Resume Tailor** | [qazmataz/resume-tailor](https://github.com/qazmataz/resume-tailor) | Informs the strict zero-fabrication truthfulness contract anchored to verified experience fact banks |
 | **Resume-Matcher** | [srbhr/Resume-Matcher](https://github.com/srbhr/Resume-Matcher) | Informs local-first ATS keyword alignment and gap scoring (`Apache-2.0`) |
 | **JobSpy** | [speedyapply/JobSpy](https://github.com/speedyapply/JobSpy) | Informs multi-board public job listing aggregation schemas (`MIT`) |
+| **MFlashKV** | [MiniMax-AI/MFlashKV](https://github.com/MiniMax-AI/MFlashKV) | Inspires V7.0 `@cmap/1` page-aligned code memory, lookahead prefetching, and unidirectional on-demand Markdown compilation (`MIT`) |
 
 ---
 
@@ -510,7 +511,7 @@ During its evolutionary cycles, AgentLogic has integrated concepts and structure
 
 1. **Keep it Pure**: No business logic or project-specific implementations should be written into `AgentLogic` rule files.
 2. **Specify Before Writing**: For non-trivial features or refactors, compile technical blueprints under `.specify/` (`spec.md` / `plan.md`) before touching code.
-3. **Generate via Bundle**: Never edit `dist/` bundles manually. Always write updates to version files (e.g. `versions/AgentLogic_V6_9_3.md`), then run `build-profile.ps1` to rebuild the adapter targets.
+3. **Generate via Bundle**: Never edit `dist/` bundles manually. Always write updates to version files (e.g. `versions/AgentLogic_V7_0_0.md`), then run `build-profile.ps1` to rebuild the adapter targets.
 
 <details>
 <summary><strong>Mandatory Version Update &amp; Pitfall Checklist</strong></summary>
@@ -524,9 +525,9 @@ Whenever promoting a version or updating core rules/skills, verify all items bel
 
 </details>
 
-### V6.9.3 Role, Multimodal & Knowledge-Sync Governance
+### V7.0.0 Role, Machine-Native Kernel & Knowledge-Sync Governance
 
-The default `core-enhanced` profile includes [`modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md`](./modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md) alongside [`modules/44_V6_8_GrokBuildOperationalIntegration.md`](./modules/44_V6_8_GrokBuildOperationalIntegration.md), [`modules/46_V6_8_ProjectKnowledgeSync.md`](./modules/46_V6_8_ProjectKnowledgeSync.md), [`modules/47_V6_8_ReferenceToInterfaceWorkflow.md`](./modules/47_V6_8_ReferenceToInterfaceWorkflow.md), [`modules/48_V6_8_SkillAndToolRouting.md`](./modules/48_V6_8_SkillAndToolRouting.md), [`modules/49_V6_8_AutonomousSkillEnforcement.md`](./modules/49_V6_8_AutonomousSkillEnforcement.md), [`modules/50_V6_8_ExternalResearchAndArtifactIntegration.md`](./modules/50_V6_8_ExternalResearchAndArtifactIntegration.md), [`modules/51_V6_8_AffordanceFirstToolUse.md`](./modules/51_V6_8_AffordanceFirstToolUse.md), [`modules/52_V6_8_Img2ThreeJs3DWebIntegration.md`](./modules/52_V6_8_Img2ThreeJs3DWebIntegration.md), and [`modules/53_V6_8_ProgrammingLevelSkillEnforcement.md`](./modules/53_V6_8_ProgrammingLevelSkillEnforcement.md) (with [`modules/45_V6_8_GraphifyCodeMapIntegration.md`](./modules/45_V6_8_GraphifyCodeMapIntegration.md) available in `governance-reference` / `optional_modules`).
+The default `core-enhanced` profile includes [`modules/55_V7_0_MachineNativeKernelAndPagedMemory.md`](./modules/55_V7_0_MachineNativeKernelAndPagedMemory.md) and [`modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md`](./modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md) alongside [`modules/44_V6_8_GrokBuildOperationalIntegration.md`](./modules/44_V6_8_GrokBuildOperationalIntegration.md), [`modules/46_V6_8_ProjectKnowledgeSync.md`](./modules/46_V6_8_ProjectKnowledgeSync.md), [`modules/47_V6_8_ReferenceToInterfaceWorkflow.md`](./modules/47_V6_8_ReferenceToInterfaceWorkflow.md), [`modules/48_V6_8_SkillAndToolRouting.md`](./modules/48_V6_8_SkillAndToolRouting.md), [`modules/49_V6_8_AutonomousSkillEnforcement.md`](./modules/49_V6_8_AutonomousSkillEnforcement.md), [`modules/50_V6_8_ExternalResearchAndArtifactIntegration.md`](./modules/50_V6_8_ExternalResearchAndArtifactIntegration.md), [`modules/51_V6_8_AffordanceFirstToolUse.md`](./modules/51_V6_8_AffordanceFirstToolUse.md), [`modules/52_V6_8_Img2ThreeJs3DWebIntegration.md`](./modules/52_V6_8_Img2ThreeJs3DWebIntegration.md), and [`modules/53_V6_8_ProgrammingLevelSkillEnforcement.md`](./modules/53_V6_8_ProgrammingLevelSkillEnforcement.md) (with [`modules/45_V6_8_GraphifyCodeMapIntegration.md`](./modules/45_V6_8_GraphifyCodeMapIntegration.md) available in `governance-reference` / `optional_modules`).
 
 - **Gate 1 (Turn 1 Context & 12-Role + Subagent Squad Gate)**: Every new project or non-continuation task triggers context-reset confirmation and [`role-persona-router`](./skills/productivity/role-persona-router/SKILL.md) (`contracts/role-personas.json`) to recommend the `#1` best-fit Lead Role (+ optional Subagent Squad for complex tasks) & present the 12-role selection menu.
 - **Gate 2 (Pure UI Design + Mandatory Text-to-Image Coupling)**: Every net-new or substantially refactored UI runs [`product-requirements-grilling`](./skills/productivity/product-requirements-grilling/SKILL.md) $\rightarrow$ [`ui-ux-pro-max`](./skills/design/ui-ux-pro-max/SKILL.md) $\rightarrow$ [`multimodal-media-director`](./skills/creative/multimodal-media-director/SKILL.md) (`image-generator` / `nano-banana-pro`) and pauses for user approval before writing frontend code.
@@ -601,7 +602,7 @@ The current logic-entry chain is:
 
 1. `00_START_HERE.md`
 2. `README.md`
-3. `versions/AgentLogic_V6_9_3.md`
+3. `versions/AgentLogic_V7_0_0.md`
 4. `modules/01_MasterLogic.md`
 5. `modules/15_LogicEntryChecklist.md`
 
@@ -708,34 +709,34 @@ This repository is logic infrastructure, not a business-project workspace.
 
 - Human-first entry: `00_START_HERE.md`
 - Stable host binding entry: `MAIN.md`
-- Versioned main logic source: `versions/AgentLogic_V6_9_3.md`
+- Versioned main logic source: `versions/AgentLogic_V7_0_0.md`
 
 ## END FILE: AGENTS.md
 
 ---
 
-## BEGIN FILE: versions/AgentLogic_V6_9_3.md
+## BEGIN FILE: versions/AgentLogic_V7_0_0.md
 
-# AgentLogic V6.9.3
+# AgentLogic V7.0.0
 
-Status: **Current Stable V6.9.3 Line**.
-Promoted from V6.9.2 with **Bounded ~11 KB Non-Destructive Executive Hooks (`scripts/install-hook.ps1`)** for Antigravity, Claude Code & Codex (eliminating 774 KB inline prompt bloat and protecting user-authored rules with automatic `.agentlogic-backup/` snapshots), **Zero-`pwsh` Cross-Platform Node.js Installer (`scripts/install.js` + `install.sh` fallback)**, **Closed `skill-enforcement.ps1` Bypass & Dynamic 21-`TaskClass` Validation**, **Strict Image-Generator Gating on `ui-design`**, **42 Verified External Reference Registrations**, **Self-Validating `.agentlogic/skill-usage.json` & `dist/generic` Parity**, and **Full Regression + CI Enforcement** alongside **Habitual Skill-First Reflex ("Encounter -> Auto-Use Habit")**, **11 Orthogonal Lead Roles + Dual-Axis Subagent Squads**, **17 First-Party Auto-Deployed Skills**, **164 Registered Portable Skills**, and **26 Deterministic Auto-Routes**.
+Status: **Current Active V7.0.0 Line**.
+Promoted from V6.9.3 with **Universal Machine-Native `@cmap/1` Kernel & Paged Memory (`scripts/cmap.js` + `dist/kernel/*.cmap`)**, **92.7% Contract Compression (513 KB -> 37 KB `agentlogic.cmap`)**, **Read-Only Section Paging over `SKILL.md` & `modules/*.md`**, **Slimmed ~5–6 KB Machine-Native Cross-Host Executive Hooks (`scripts/install-hook.ps1` + `scripts/install.js`)**, and **Unidirectional On-Demand Markdown Doc Library Compilation (`cmap render-md`)** while keeping all **4 Blocking Gates, 12 Orthogonal Lead Roles + Dual-Axis Subagent Squads, 18 First-Party Auto-Deployed Skills, 165 Registered Portable Skills, and 27 Deterministic Auto-Routes** 100% intact.
 
 ---
 
-## 1. The V6.9.3 Mandate
+## 1. The V7.0.0 Mandate
 
-V6.9.3 hardens execution reliability, context-window efficiency, and cross-platform portability across Antigravity, Claude Code, OpenAI Codex/GPT, and Generic bundles while keeping every V6.9.x role, Design QA, and Skill-First governance gate intact.
+V7.0.0 separates AI working memory from human prose documentation without altering any underlying governance rules, inspired by `MiniMax-AI/MFlashKV` page-aligned storage I/O and lookahead prefetching:
 
 Key Enhancements:
-- **Bounded ~11 KB Non-Destructive Host Hooks & Context Efficiency (`scripts/install-hook.ps1`, `scripts/install.js`)**: Strips the 338 KB `contracts/skill-registry.json` from prompt bundles, compacts embedded JSON contracts, and installs `<!-- BEGIN AGENTLOGIC HOOK --> ... <!-- END AGENTLOGIC HOOK -->` marker-bounded hooks across `~/.gemini/GEMINI.md`, `~/.claude/CLAUDE.md`, and `~/.codex/agentlogic/model_instructions.md` (with automatic `.agentlogic-backup/` snapshots before first hook insertion and zero truncation of user-authored rules), while `install.sh` falls back natively to Node.js (`scripts/install.js`) on macOS/Linux without requiring PowerShell.
-- **Closed State-Machine, Routing & Validator Bypasses (`scripts/skill-enforcement.ps1`, `scripts/check-logic-entry.js`, `scripts/eval-skills.ps1`)**: Validates all 21 `task_class` values directly from `contracts/skill-enforcement.json`, rejects unclosed routes in `-Mode validate` unless `-AllowIncomplete` is explicitly passed, strips text-only aliases (`ui-ux-pro-max`, `taste-skill`) from `ui-design` image-generator aliases, detects YAML `#` truncation & escaping skill links in `eval-skills.ps1`, and enforces CI execution of all regression suites in `.github/workflows/validate-package.yml`.
+- **Universal `@cmap/1` Kernel & 4-Tier Virtual-Memory Paging (`scripts/cmap.js`, `modules/55_V7_0_MachineNativeKernelAndPagedMemory.md`)**: Introduces an open, self-describing, tool-agnostic machine index (`Base-36` IDs, decimal `line+len` spans, single-char flags, `500–1200 tok` semantic soft-chunking with `<200 tok` coalescing and `>1600 tok` sub-paging + `#hdr=` stubs, multi-level auto-sharding at `>=300` blocks, 0-token brownfield cold indexing with Git hotspots, 3-tier symbol-anchored Overlay re-attachment, `@cap` rewrite inheritance, and unidirectional `cmap render-md` human doc generation).
+- **AgentLogic Self-Compilation & Slimmed Machine-Native Hooks (`dist/kernel/*.cmap`, `scripts/install-hook.ps1`, `scripts/install.js`)**: Compiles 513 KB of `contracts/*.json` into `dist/kernel/agentlogic.cmap` (~37 KB), adds read-only section page tables (`dist/kernel/skills.cmap`, `dist/kernel/modules.cmap`) so skills/modules can be paged on demand without editing original `SKILL.md` files, shrinks host executive hooks by >50% with byte-for-byte PS/Node parity, and deploys `cmap.js` + `dist/kernel/*.cmap` across Antigravity, Claude Code, Codex, and Generic bundles while keeping Option A backward compatibility.
 
 ---
 
 ## 2. Core Governance Modules
 
-The V6.9.3 line is supported by the complete modular suite of governance rules:
+The V7.0.0 line is supported by the complete modular suite of governance rules:
 
 ### 2.1 Entry & Master Logic
 - `modules/01_MasterLogic.md`, `modules/03_AgenticLoop.md`, `modules/12_AgentEnforcement.md`, `modules/13_MandatoryLogicGateTemplate.md`, `modules/15_LogicEntryChecklist.md`.
@@ -746,22 +747,22 @@ The V6.9.3 line is supported by the complete modular suite of governance rules:
 ### 2.3 Tool Execution, Risk & Verification
 - `modules/05_PermissionsAndSafety.md`, `modules/21_V6_5_ToolUsageAndSelection.md`, `modules/23_V6_5_PermissionAndOutputPipeline.md`, `modules/24_V6_5_ToolUsageMatrix.md`, `modules/25_V6_5_ToolCapabilityMapping.md`, `modules/27_V6_5_ToolPermissionRiskMatrix.md`, `modules/29_MandatoryVerificationMatrix.md`, `modules/30_ToolQuestionBoundaryMatrix.md`, `modules/31_ToolMisuseAndAntiPatternMatrix.md`.
 
-### 2.4 Domain, Skill Routing & V6.9 Creative/Role Modules
-- `modules/35_V6_5_SkillGovernanceAndMandatoryUse.md`, `modules/36_V6_5_SkillZoneSeparation.md`, `modules/37_V6_6_CybersecuritySkillsRouter.md`, `modules/38_V6_6_SpecDrivenDevelopment.md`, `modules/39_V6_6_TasteFrontendDesign.md`, `modules/41_V6_7_AIShippingAndReviewabilityAudit.md`, `modules/42_V6_7_PonytailLazySeniorDevLadder.md`, `modules/43_V6_7_MattPocockSkillsIntegration.md`, `modules/44_V6_8_GrokBuildOperationalIntegration.md`, `modules/47_V6_8_ReferenceToInterfaceWorkflow.md`, `modules/48_V6_8_SkillAndToolRouting.md`, `modules/49_V6_8_AutonomousSkillEnforcement.md`, `modules/50_V6_8_ExternalResearchAndArtifactIntegration.md`, `modules/51_V6_8_AffordanceFirstToolUse.md`, `modules/52_V6_8_Img2ThreeJs3DWebIntegration.md`, `modules/53_V6_8_ProgrammingLevelSkillEnforcement.md`, `modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md`.
+### 2.4 Domain, Skill Routing & V6.9–V7.0 Kernel Modules
+- `modules/35_V6_5_SkillGovernanceAndMandatoryUse.md`, `modules/36_V6_5_SkillZoneSeparation.md`, `modules/37_V6_6_CybersecuritySkillsRouter.md`, `modules/38_V6_6_SpecDrivenDevelopment.md`, `modules/39_V6_6_TasteFrontendDesign.md`, `modules/41_V6_7_AIShippingAndReviewabilityAudit.md`, `modules/42_V6_7_PonytailLazySeniorDevLadder.md`, `modules/43_V6_7_MattPocockSkillsIntegration.md`, `modules/44_V6_8_GrokBuildOperationalIntegration.md`, `modules/47_V6_8_ReferenceToInterfaceWorkflow.md`, `modules/48_V6_8_SkillAndToolRouting.md`, `modules/49_V6_8_AutonomousSkillEnforcement.md`, `modules/50_V6_8_ExternalResearchAndArtifactIntegration.md`, `modules/51_V6_8_AffordanceFirstToolUse.md`, `modules/52_V6_8_Img2ThreeJs3DWebIntegration.md`, `modules/53_V6_8_ProgrammingLevelSkillEnforcement.md`, `modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md`, `modules/55_V7_0_MachineNativeKernelAndPagedMemory.md`.
 
 ---
 
 ## 3. Stable Promotion Summary
 
 - **Stable Entry**: `MAIN.md`
-- **Current Version**: `V6.9.3`
+- **Current Version**: `V7.0.0`
 - **Default Profile**: `core-enhanced`
 
 ---
 
 ## 4. Reference Source Registration
 
-The V6.9.3 stable line integrates the following external source repositories:
+The V7.0.0 stable line integrates the following external source repositories:
 
 - **Cybersecurity Skills Router**:
   - Source URL: `https://github.com/zhaoxuya520/reverse-skill`
@@ -925,23 +926,26 @@ The V6.9.3 stable line integrates the following external source repositories:
 - **JobSpy (`speedyapply/JobSpy` — MIT structured public multi-board job listing aggregation reference)**:
   - Source URL: `https://github.com/speedyapply/JobSpy`
   - Integration path: `skills/productivity/career-job-search/references/platform-and-resume-playbooks.md`
+- **MFlashKV (`MiniMax-AI/MFlashKV` — MIT page-aligned NVMe KV-Cache offloading & MSA2 lookahead prefetching architectural inspiration for V7.0 `@cmap/1` paged code memory)**:
+  - Source URL: `https://github.com/MiniMax-AI/MFlashKV`
+  - Integration path: `modules/55_V7_0_MachineNativeKernelAndPagedMemory.md`, `scripts/cmap.js`
 
 ---
 
 ## 5. Skill-System Integration & Cross-Host Execution Rule
 
-V6.9.3 enforces identical automatic routing across Antigravity (`~/.gemini/GEMINI.md` + `AGENTS_BUNDLE.md`), Claude Code (`~/.claude/CLAUDE.md` + `~/.claude/AgentLogic/CLAUDE.md`), OpenAI Codex (`~/.codex/agentlogic/model_instructions.md`), and Generic bundles (`dist/generic/AGENTLOGIC.md`):
+V7.0.0 enforces identical automatic routing across Antigravity (`~/.gemini/GEMINI.md` + `AGENTS_BUNDLE.md`), Claude Code (`~/.claude/CLAUDE.md` + `~/.claude/AgentLogic/CLAUDE.md`), OpenAI Codex (`~/.codex/agentlogic/model_instructions.md`), and Generic bundles (`dist/generic/AGENTLOGIC.md`):
 - Every new project starts with **Gate 1 (Context-Reset + 12-Role Recommendation & Optional Subagent Squad)** via `role-persona-router` and `contracts/role-personas.json`.
 - Every new UI or substantial UI refactor passes **Gate 2 (`product-requirements-grilling` $\rightarrow$ `ui-ux-pro-max` pure design specification $\rightarrow$ text-to-image mockup preview $\rightarrow$ user approval $\rightarrow$ side-by-side Design QA)** before and after UI code is written.
 - Every encountered domain task activates its matching first-party skill automatically via the **Skill-First Reflex Habit** (`decompile-reconstruction`, `code-simplifier`, `office-pro-suite`, `career-job-search`, `multimodal-media-director`, `novel-story-architect`, `screenplay-manga-director`, `diagram-flowchart-architect`, `modern-web-guidance`, `chrome-extensions`, `appsec-review`, `web-data-visualization`, `web-game-studio`, `gh-pr-ci-triage`, `skill-evaluator`) without manual skill selection.
 
-## END FILE: versions/AgentLogic_V6_9_3.md
+## END FILE: versions/AgentLogic_V7_0_0.md
 
 ---
 
 ## BEGIN FILE: modules/01_MasterLogic.md
 
-# AgentLogic V6.9.3 Master Logic
+# AgentLogic V7.0.0 Master Logic
 
 本文件是 AgentLogic 仓库的项目级主逻辑摘要。它描述本仓库中的规则、验证、安装和
 打包资产，不描述任何外部业务项目或某个具体 Agentic CLI 产品的源码事实。
@@ -966,7 +970,7 @@ V6.9.3 enforces identical automatic routing across Antigravity (`~/.gemini/GEMIN
 
 ### L2：会话规则与开发生命周期 (Session & Development Lifecycle)
 
-- 稳定版本源：`versions/AgentLogic_V6_9_3.md`
+- 稳定版本源：`versions/AgentLogic_V7_0_0.md`
 - 主逻辑摘要：`modules/01_MasterLogic.md`
 - Agent 强制规则：`modules/12_AgentEnforcement.md`
 - 入口清单：`modules/15_LogicEntryChecklist.md`
@@ -980,6 +984,7 @@ V6.9.3 enforces identical automatic routing across Antigravity (`~/.gemini/GEMIN
 - 交互式 3D 网页模型策略：`modules/52_V6_8_Img2ThreeJs3DWebIntegration.md`
 - 编程级技能强制：`modules/53_V6_8_ProgrammingLevelSkillEnforcement.md`、`contracts/skill-registry.json`、`contracts/skill-enforcement.json`
 - 角色推荐、Subagent 分工与多模态创意治理：`modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md`、`contracts/role-personas.json`
+- 机器原生 `@cmap/1` 内核与按页记忆治理：`modules/55_V7_0_MachineNativeKernelAndPagedMemory.md`、`scripts/cmap.js`、`dist/kernel/*.cmap`
 - 任务规格与状态：`.specify/`
 
 ### L3：安全、权限与验证控制 (Safety & Verification Control)
@@ -1002,7 +1007,8 @@ V6.9.3 enforces identical automatic routing across Antigravity (`~/.gemini/GEMIN
 - 可移植技能：`skills/`（含 18 个第一方自动触发技能：`product-requirements-grilling`、`role-persona-router`、`ui-ux-pro-max`、`multimodal-media-director`、`office-pro-suite`、`career-job-search`、`novel-story-architect`、`screenplay-manga-director`、`diagram-flowchart-architect`、`code-simplifier`、`decompile-reconstruction`、`modern-web-guidance`、`chrome-extensions`、`appsec-review`、`web-data-visualization`、`web-game-studio`、`gh-pr-ci-triage`、`skill-evaluator`）
 - SDD 工具层：`spec-kit/`
 - 原始参考层：不入库（仅保留在仓库外的本地存档；`reference/` 已被 `.gitignore` 排除）
-- 宿主 bundle：`dist/`
+- 宿主 bundle：`dist/`、`dist/kernel/`（`agentlogic.cmap`、`skills.cmap`、`modules.cmap`）
+- 机器原生内核引擎：`scripts/cmap.js`、`scripts/test-cmap.js`
 - bundle 生成器：`scripts/build-profile.ps1`
 - 版本与 profile 清单：`manifest.json`、`manifest.schema.json`
 
@@ -3328,6 +3334,12 @@ archive material. It is no longer a blocking checkout, retrieval, or pre-push de
 ordinary business-project work. Promote a lesson to AgentLogic or that optional archive only
 when it is demonstrably reusable beyond one project.
 
+## 6.1 V7.0 Machine-Native Kernel Mode (`.cmap/` + On-Demand `render-md`)
+
+For medium/large business projects (`>= 20` files or `>= 25` blocks; tiny repos auto-skip), V7.0 defaults AI working memory to the universal `@cmap/1` kernel (`modules/55_V7_0_MachineNativeKernelAndPagedMemory.md`, `scripts/cmap.js`):
+- Run `node scripts/cmap.js build` (0 LLM tokens) to build `.cmap/root.cmap`, `.cmap/shards/*.cmap`, and git-ignored `.cmap/index.json`; store durable invariants in `.cmap/overlay.jsonl` (`cmap pin`) and rewrite-safe capability anchors in `.cmap/caps.jsonl` (`cmap cap`).
+- Keep `AGENTS.md` minimal (pointer to `.cmap/` or tracked maps) and compile process Markdown (`PROJECT_MAP.md`, `CODE_MAP.md`, `ERRORS.md`, `ARCHITECTURE.md`) **unidirectionally on demand** via `node scripts/cmap.js render-md` whenever humans request documentation or project handover. Where a project explicitly tracks `PROJECT_MAP.md` / `CODE_MAP.md` / `.learnings/ERRORS.md` in Git, update or re-compile them in the same commit as structural changes.
+
 ## 7. Reusable project templates
 
 ### `PROJECT_MAP.md`
@@ -4120,7 +4132,7 @@ For the reference-based interactive 3D route:
 
 ## BEGIN FILE: contracts/host-skill-capabilities.json
 
-{"schema_version":2,"purpose":"Host deployment contract for AgentLogic first-party skills. It does not claim third-party or system skills are installed.","first_party_skill":"product-requirements-grilling","source":"skills/productivity/product-requirements-grilling","additional_first_party_skills":[{"id":"role-persona-router","source":"skills/productivity/role-persona-router"},{"id":"ui-ux-pro-max","source":"skills/design/ui-ux-pro-max"},{"id":"multimodal-media-director","source":"skills/creative/multimodal-media-director"},{"id":"office-pro-suite","source":"skills/productivity/office-pro-suite"},{"id":"novel-story-architect","source":"skills/creative/novel-story-architect"},{"id":"diagram-flowchart-architect","source":"skills/engineering/diagram-flowchart-architect"},{"id":"code-simplifier","source":"skills/engineering/code-simplifier"},{"id":"decompile-reconstruction","source":"skills/engineering/decompile-reconstruction"},{"id":"modern-web-guidance","source":"skills/frontend/modern-web-guidance"},{"id":"chrome-extensions","source":"skills/frontend/chrome-extensions"},{"id":"appsec-review","source":"skills/engineering/appsec-review"},{"id":"web-data-visualization","source":"skills/frontend/web-data-visualization"},{"id":"gh-pr-ci-triage","source":"skills/engineering/gh-pr-ci-triage"},{"id":"skill-evaluator","source":"skills/engineering/skill-evaluator"},{"id":"web-game-studio","source":"skills/frontend/web-game-studio"},{"id":"screenplay-manga-director","source":"skills/creative/screenplay-manga-director"},{"id":"career-job-search","source":"skills/productivity/career-job-search"}],"hosts":{"codex":{"target_relative":".codex/skills/product-requirements-grilling","enforcement":{"level":"workflow_enforced","native_tool_interception":false,"target_relative":".codex/agentlogic/skill-enforcement","command_relative":"scripts/skill-enforcement.ps1","required_files":["scripts/skill-enforcement.ps1","contracts/skill-enforcement.json","contracts/skill-routing.json","contracts/skill-registry.json","contracts/skill-workflow-graph.json","contracts/role-personas.json"]}},"claude":{"target_relative":".claude/skills/product-requirements-grilling","enforcement":{"level":"workflow_enforced","native_tool_interception":false,"target_relative":".claude/AgentLogic/skill-enforcement","command_relative":"scripts/skill-enforcement.ps1","required_files":["scripts/skill-enforcement.ps1","contracts/skill-enforcement.json","contracts/skill-routing.json","contracts/skill-registry.json","contracts/skill-workflow-graph.json","contracts/role-personas.json"]}},"antigravity":{"target_relative":".gemini/skills/product-requirements-grilling","enforcement":{"level":"workflow_enforced","native_tool_interception":false,"target_relative":".gemini/antigravity-cli/AgentLogic/skill-enforcement","command_relative":"scripts/skill-enforcement.ps1","required_files":["scripts/skill-enforcement.ps1","contracts/skill-enforcement.json","contracts/skill-routing.json","contracts/skill-registry.json","contracts/skill-workflow-graph.json","contracts/role-personas.json"]}},"generic":{"target_relative":"\u003cbundle-directory\u003e/skills/product-requirements-grilling","enforcement":{"level":"workflow_enforced","native_tool_interception":false,"target_relative":"\u003cbundle-directory\u003e/skill-enforcement","command_relative":"scripts/skill-enforcement.ps1","required_files":["scripts/skill-enforcement.ps1","contracts/skill-enforcement.json","contracts/skill-routing.json","contracts/skill-registry.json","contracts/skill-workflow-graph.json","contracts/role-personas.json"]}}},"enforcement_payload":{"level":"workflow_enforced","native_tool_interception":false,"description":"A deployable preflight, invocation-record, and closure-validation command. It enforces recorded workflow state and must not be described as host-native tool interception.","files":["scripts/skill-enforcement.ps1","contracts/skill-enforcement.json","contracts/skill-routing.json","contracts/skill-registry.json","contracts/skill-workflow-graph.json","contracts/role-personas.json"]}}
+{"schema_version":2,"purpose":"Host deployment contract for AgentLogic first-party skills. It does not claim third-party or system skills are installed.","first_party_skill":"product-requirements-grilling","source":"skills/productivity/product-requirements-grilling","additional_first_party_skills":[{"id":"role-persona-router","source":"skills/productivity/role-persona-router"},{"id":"ui-ux-pro-max","source":"skills/design/ui-ux-pro-max"},{"id":"multimodal-media-director","source":"skills/creative/multimodal-media-director"},{"id":"office-pro-suite","source":"skills/productivity/office-pro-suite"},{"id":"novel-story-architect","source":"skills/creative/novel-story-architect"},{"id":"diagram-flowchart-architect","source":"skills/engineering/diagram-flowchart-architect"},{"id":"code-simplifier","source":"skills/engineering/code-simplifier"},{"id":"decompile-reconstruction","source":"skills/engineering/decompile-reconstruction"},{"id":"modern-web-guidance","source":"skills/frontend/modern-web-guidance"},{"id":"chrome-extensions","source":"skills/frontend/chrome-extensions"},{"id":"appsec-review","source":"skills/engineering/appsec-review"},{"id":"web-data-visualization","source":"skills/frontend/web-data-visualization"},{"id":"gh-pr-ci-triage","source":"skills/engineering/gh-pr-ci-triage"},{"id":"skill-evaluator","source":"skills/engineering/skill-evaluator"},{"id":"web-game-studio","source":"skills/frontend/web-game-studio"},{"id":"screenplay-manga-director","source":"skills/creative/screenplay-manga-director"},{"id":"career-job-search","source":"skills/productivity/career-job-search"}],"hosts":{"codex":{"target_relative":".codex/skills/product-requirements-grilling","enforcement":{"level":"workflow_enforced","native_tool_interception":false,"target_relative":".codex/agentlogic/skill-enforcement","command_relative":"scripts/skill-enforcement.ps1","required_files":["scripts/skill-enforcement.ps1","scripts/cmap.js","contracts/skill-enforcement.json","contracts/skill-routing.json","contracts/skill-registry.json","contracts/skill-workflow-graph.json","contracts/role-personas.json","dist/kernel/agentlogic.cmap","dist/kernel/skills.cmap","dist/kernel/modules.cmap"]}},"claude":{"target_relative":".claude/skills/product-requirements-grilling","enforcement":{"level":"workflow_enforced","native_tool_interception":false,"target_relative":".claude/AgentLogic/skill-enforcement","command_relative":"scripts/skill-enforcement.ps1","required_files":["scripts/skill-enforcement.ps1","scripts/cmap.js","contracts/skill-enforcement.json","contracts/skill-routing.json","contracts/skill-registry.json","contracts/skill-workflow-graph.json","contracts/role-personas.json","dist/kernel/agentlogic.cmap","dist/kernel/skills.cmap","dist/kernel/modules.cmap"]}},"antigravity":{"target_relative":".gemini/skills/product-requirements-grilling","enforcement":{"level":"workflow_enforced","native_tool_interception":false,"target_relative":".gemini/antigravity-cli/AgentLogic/skill-enforcement","command_relative":"scripts/skill-enforcement.ps1","required_files":["scripts/skill-enforcement.ps1","scripts/cmap.js","contracts/skill-enforcement.json","contracts/skill-routing.json","contracts/skill-registry.json","contracts/skill-workflow-graph.json","contracts/role-personas.json","dist/kernel/agentlogic.cmap","dist/kernel/skills.cmap","dist/kernel/modules.cmap"]}},"generic":{"target_relative":"\u003cbundle-directory\u003e/skills/product-requirements-grilling","enforcement":{"level":"workflow_enforced","native_tool_interception":false,"target_relative":"\u003cbundle-directory\u003e/skill-enforcement","command_relative":"scripts/skill-enforcement.ps1","required_files":["scripts/skill-enforcement.ps1","scripts/cmap.js","contracts/skill-enforcement.json","contracts/skill-routing.json","contracts/skill-registry.json","contracts/skill-workflow-graph.json","contracts/role-personas.json","dist/kernel/agentlogic.cmap","dist/kernel/skills.cmap","dist/kernel/modules.cmap"]}}},"enforcement_payload":{"level":"workflow_enforced","native_tool_interception":false,"description":"A deployable preflight, invocation-record, and closure-validation command. It enforces recorded workflow state and must not be described as host-native tool interception.","files":["scripts/skill-enforcement.ps1","scripts/cmap.js","contracts/skill-enforcement.json","contracts/skill-routing.json","contracts/skill-registry.json","contracts/skill-workflow-graph.json","contracts/role-personas.json","dist/kernel/agentlogic.cmap","dist/kernel/skills.cmap","dist/kernel/modules.cmap"]}}
 
 ## END FILE: contracts/host-skill-capabilities.json
 
@@ -4391,4 +4403,64 @@ Before writing code, designing UI/charts, reviewing diffs/PRs, creating Office/P
 | **Post-Implementation / Code Refactor** | `code-refinement` | `code-simplifier` | Lock green test baseline $\rightarrow$ guard-clause flattening $\rightarrow$ `ast-grep` (`sg`) structural rewrites $\rightarrow$ zero behavior regression. |
 
 ## END FILE: modules/54_V6_9_RoleAndMultimodalCreativeGovernance.md
+
+---
+
+## BEGIN FILE: modules/55_V7_0_MachineNativeKernelAndPagedMemory.md
+
+# V7.0 Machine-Native `@cmap/1` Kernel & Paged Memory Governance
+
+Status: **Current Active V7.0.0 Line**.
+
+Inspired by `MiniMax-AI/MFlashKV` (4 KiB page-aligned direct storage I/O and lookahead prefetching; [https://github.com/MiniMax-AI/MFlashKV](https://github.com/MiniMax-AI/MFlashKV)), AgentLogic V7.0.0 separates **AI working memory** from **human prose documentation** without changing any underlying Gate 1–4, SDD, SRA, or Verification Matrix rules.
+
+---
+
+## 1. Core Principle: Machine-Native Kernel First, Markdown On Demand
+
+1. **Zero Governance Dilution**: All 4 blocking gates, 12 Lead Roles, Dual-Axis Subagents, 27 deterministic auto-routes, and 18 first-party auto-triggered skills remain 100% intact.
+2. **Self-Describing Open Protocol (`@cmap/1`)**: A tool-agnostic, plain-text machine index readable directly by any LLM without plugins and built deterministically by zero-dependency `scripts/cmap.js`.
+   - Identifiers (`@B`, `@S`, `@C`): Base-36 (`0-9a-z`) compact keys.
+   - Line Spans: decimal `line+len` (zero hex-arithmetic hallucinations, direct `read_file` compatibility).
+   - Single-char flags (`E:exp,W:write,N:net,A:auth,T:test,H:hot,X:big,U:untested`; Skill lifecycle `M/C/U/A/D`).
+   - Operators: `>` static call/import edge, `~>` contract/schema/doc edge, `!>` overlay edge, `!` invariant.
+3. **Unidirectional Human Documentation (`cmap render-md`)**: Process Markdown (`PROJECT_MAP.md`, `CODE_MAP.md`, `ERRORS.md`, `ARCHITECTURE.md`) is treated as a **read-only compiled projection**, generated only when humans need to inspect, review, or hand over a repository.
+
+---
+
+## 2. 4-Tier Virtual-Memory Paging Stack
+
+| Tier | Carrier | Budget | Contract |
+| :--- | :--- | :--- | :--- |
+| **L1: Working-Set Root** | `.cmap/root.cmap` / slimmed Host Hook | `<= 600 tok` | Active working-set shards, global `@pin` invariants, `@cap` anchors, orphan alerts. |
+| **L2: Route & Cluster Topology** | `dist/kernel/agentlogic.cmap` / `.cmap/shards/*.cmap` | `<= 1,500 tok` | 12 Lead Roles, 27 Routes, 165 Skills, domain shards, skeleton edges. |
+| **L3: Sharded Page Table + Overlay + `@cap`** | `.cmap/shards/*.cmap`, `.cmap/overlay.jsonl`, `.cmap/caps.jsonl`, `.cmap/index.json` (git-ignored) | `0 tok` resident | Cross-OS deterministic POSIX `relPath` + normalized LF line spans, symbol-anchored invariants, implementation-agnostic `@cap` anchors. |
+| **L4: Paged I/O & Compiler** | `scripts/cmap.js` (`route`, `locate`, `page`, `impact`, `render-md`) | `<= 3,000 tok / turn` | Reads 1–3 semantic pages (`500–1,200 tok` target, `<200 tok` coalesced, `>1,600 tok` sub-paged with `#hdr=` stub) + neighbor prefetch. |
+
+---
+
+## 3. AgentLogic Self-Compilation (`dist/kernel/*.cmap`)
+
+`node scripts/cmap.js compile-agentlogic` compiles:
+- **`dist/kernel/agentlogic.cmap`**: Compresses `contracts/*.json` (513 KB -> ~37 KB, >90% reduction) into `@V`, `@G`, `@FP`, `@L`, `@LS`, `@R`, `@P`, `@S` primitives.
+- **`dist/kernel/skills.cmap`**: Read-only section page table over all `SKILL.md` and `references/*.md` files (zero edits to any `SKILL.md`).
+- **`dist/kernel/modules.cmap`**: Read-only section page table over `modules/*.md` and active `versions/AgentLogic_*.md`.
+
+Fast dispatch workflow:
+```bash
+node scripts/cmap.js route "<intent or file ext>"
+node scripts/cmap.js page <skill_section_bid> --prefetch 0
+```
+
+---
+
+## 4. Business Project Lifecycle (Greenfield, Brownfield, Rewrite)
+
+1. **Auto-Skip Threshold for Tiny Repos**: Repos with `< 20` files and (`< 200` total lines or `< 25` blocks) carry `tinySkip=true` and may be read directly without index overhead.
+2. **Brownfield Cold Start (0 LLM Tokens)**: Run `node scripts/cmap.js build --root <project>` to generate sharded page tables, `H` Git hotspots (`git log -n 100`), `X` oversized warnings, and `U` untested flags with zero LLM tokens; warm only touched blocks lazily via `cmap pin`.
+3. **Incremental Dirty Refresh & 3-Tier Overlay Re-Attachment**: Rebuilds only files whose `(mtime, size)` changed. Overlay rules re-attach via: (1) `relPath::sym`, (2) normalized structural fingerprint `structHash`, or (3) explicit `@O` orphan queue (never silently dropped).
+4. **Rewrite Inheritance (`@cap`)**: Store domain invariants and verification contracts in `.cmap/caps.jsonl` (`legacy` -> `next` pointers) so full codebase rewrites inherit all business rules without loss.
+5. **On-Demand Human Doc Library**: Run `node scripts/cmap.js render-md` whenever human stakeholders request `PROJECT_MAP.md`, `CODE_MAP.md`, `ERRORS.md`, or `ARCHITECTURE.md`.
+
+## END FILE: modules/55_V7_0_MachineNativeKernelAndPagedMemory.md
 
