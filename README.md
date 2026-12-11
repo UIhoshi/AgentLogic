@@ -33,7 +33,7 @@ or begin implementation before the logic-entry loop above has been completed.
 ![AgentLogic V7.1.0 Architecture & Workflow Overview](./assets/agentlogic-hero.png)
 
 ### What Changes the Moment You Install It
-1. **Machine-Native `@cmap/1` Kernel & Zero Prose Bloat**: Replaces 56 redundant `modules/*.md` files and 11 process/template `.md` files with 8 compact lossless `@cmap/1` rule kernels (`41.9 KB`, [`kernel/`](./kernel/01_entry_and_gates.cmap)), a `36.6 KB` compiled routing kernel ([`dist/kernel/agentlogic.cmap`](./dist/kernel/agentlogic.cmap), `92.7%` reduction from `515 KB` contracts), `3.3 KB` [`dist/kernel/rules.cmap`](./dist/kernel/rules.cmap) (`22` rule pages), and `~103.6 KB` 4-host runtime bundles (`< 150 KB`)—retaining 100% of `M01`–`M55`, Gates 1–4, 12 roles, 27 routes, 18 first-party / 165 registered skills, and 55 external `@ref` sources. Generate a full human Markdown doc library anytime on demand via `node scripts/cmap.js render-md --kernel --out docs-md`.
+1. **Machine-Native `@cmap/1` Kernel & Zero Prose Bloat**: Replaces 56 redundant `modules/*.md` files and 11 process/template `.md` files with 8 compact lossless `@cmap/1` rule kernels (`41.9 KB`, [`kernel/`](./kernel/01_entry_and_gates.cmap)), a `36.8 KB` compiled routing kernel ([`dist/kernel/agentlogic.cmap`](./dist/kernel/agentlogic.cmap), `92.7%` reduction from `515 KB` contracts), `3.3 KB` [`dist/kernel/rules.cmap`](./dist/kernel/rules.cmap) (`22` rule pages), and `~103.6 KB` 4-host runtime bundles (`< 150 KB`)—retaining 100% of `M01`–`M55`, Gates 1–4, 12 roles, 27 routes, 18 first-party / 165 registered skills, and 55 external `@ref` sources. Generate a full human Markdown doc library anytime on demand via `node scripts/cmap.js render-md --kernel --out docs-md`.
 2. **Stops Skipped Skills & Random Prompting**: Every task runs a Turn-1 **12-Role + Dual-Axis Subagent Squad** gate and a **3-second Skill-First Reflex scan** across **27 deterministic auto-routes** and **18 auto-deployed first-party skills** (165 registered portable skills total).
 3. **Stops Blind Code-Dumping on Frontend UI**: Net-new UI and major refactors are **hard-blocked** until your agent finishes 1-question-at-a-time requirements grilling $\rightarrow$ derives an explicit palette/typography/grid spec (`ui-ux-pro-max`) $\rightarrow$ generates a **visual text-to-image mockup** for your approval $\rightarrow$ grounds real-world visuals/motion in downloaded references and verifies via **side-by-side Design QA (`P0`/`P1`/`P2`)**.
 4. **One Single Source of Truth Across All 3 Coding Hosts + `@cmap/1` Repo Memory**: Compiles into **Antigravity** (respecting its 24 KB rule limit with a ~6.3 KB hook), **Claude Code**, **OpenAI Codex** (plus native `.codex-plugin`), and **Generic**, while indexing business repos with sharded `.cmap/` page tables, symbol-anchored invariants (`@pin`), and rewrite-safe `@cap` capability anchors (with [`role-persona-router`](./skills/productivity/role-persona-router/SKILL.md) cross-session inheritance).
@@ -41,7 +41,7 @@ or begin implementation before the logic-entry loop above has been completed.
 | V7.1.0 Artifact | Role | Measured Footprint |
 | :--- | :--- | :--- |
 | [`kernel/*.cmap`](./kernel/01_entry_and_gates.cmap) (8 shards) | Lossless machine-native rule kernels (`M01`–`M55`) | `41.9 KB` |
-| [`dist/kernel/agentlogic.cmap`](./dist/kernel/agentlogic.cmap) · [`skills.cmap`](./dist/kernel/skills.cmap) · [`rules.cmap`](./dist/kernel/rules.cmap) | Compiled routing (`92.7%` smaller), skill (`1,682` pages) & rule (`22` pages) kernels | `36.6 KB` · `228.9 KB` · `3.3 KB` |
+| [`dist/kernel/agentlogic.cmap`](./dist/kernel/agentlogic.cmap) · [`skills.cmap`](./dist/kernel/skills.cmap) · [`rules.cmap`](./dist/kernel/rules.cmap) | Compiled routing (`92.7%` smaller), skill (`1,682` pages) & rule (`22` pages) kernels | `36.8 KB` · `230.9 KB` · `3.3 KB` |
 | [`.cmap/root.cmap`](./.cmap/root.cmap) + `shards/` | Project working-set index (`2,999` files, `16,315` blocks, `14` shards, `0` orphans) | `1.4 KB` root |
 | `dist/` 4-Host Bundles | `antigravity`, `claude`, `codex`, `generic` (`core-enhanced` < `150 KB` cap) | `~103.6 KB` each |
 | [`node scripts/cmap.js render-md --kernel --out docs-md`](./scripts/cmap.js) | On-demand unidirectional 6-doc human Markdown generator | `0 KB` tracked |
@@ -88,6 +88,17 @@ node ./scripts/install.js --host claude
 *(Uses `pwsh` when present and automatically falls back to pure `node` ([`scripts/install.js`](./scripts/install.js)); generate offline human docs anytime with `node scripts/cmap.js render-md --kernel --out docs-md`.)*
 
 </details>
+
+---
+
+## 📸 Live Runtime Visuals (V7.1.0)
+
+![AgentLogic Live Skill Router](./assets/agentlogic-live-skill-router.png)
+*Live `node scripts/cmap.js route` dispatch returning matched roles, blocking routes, skills, and paged slices.*
+
+| Turn-1 12-Role Gate & Mockup-Before-Code Lock | Cross-Host `doctor.ps1` Check & 92.7% `@cmap/1` Compression |
+| :---: | :---: |
+| ![Turn-1 12-Role Intercept and Mockup-Before-Code Gate](./assets/agentlogic-blocking-gates.png) | ![Cross-Host Parity and @cmap/1 Compression Benchmark](./assets/agentlogic-cross-host-doctor.png) |
 
 ---
 
