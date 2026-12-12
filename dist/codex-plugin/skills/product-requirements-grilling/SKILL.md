@@ -19,3 +19,5 @@ After approval, proceed directly to `ui-ux-pro-max` (pure visual design specific
 
 Use `scripts/validate-requirements-brief.ps1` before mockup generation and UI implementation. If it
 fails, report the missing sections and continue the one-question flow.
+
+If requirements change after mockup approval, treat the earlier mockup approval as stale and block UI coding. Reopen `requirements-grilling` via `scripts/skill-enforcement.ps1 -Mode reopen`, update `requirements-brief.md`, and ask the user whether to (A) generate a new mockup revision or (B) reuse the base mockup after explicitly confirming changed feature placement, visual hierarchy, and key interaction details in a recorded delta-confirmation artifact.

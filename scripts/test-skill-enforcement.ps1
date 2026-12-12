@@ -231,6 +231,87 @@ try {
     (Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $projectRoot 'CODE_MAP.md')).Replace('behavior_change','incorrect_trigger') | Set-Content -LiteralPath (Join-Path $projectRoot 'CODE_MAP.md') -Encoding utf8
     Expect-Failure { & $gate -Mode validate-project-usage -RepoRoot $RepoRoot -ProjectRoot $projectRoot } 'inconsistent CODE_MAP Skill Usage row'
 
+    $handoffPath = Join-Path $root 'mockup-handoff.json'
+    $hBriefV1 = New-Artifact 'handoff-brief-v1'
+    $hDirV1 = New-Artifact 'handoff-dir-v1'
+    $hMockupV1 = New-Artifact 'handoff-mockup-v1'
+    $hBriefV2 = New-Artifact 'handoff-brief-v2'
+    $hDirV2 = New-Artifact 'handoff-dir-v2'
+    $hMockupV2 = New-Artifact 'handoff-mockup-v2'
+    $hImplV2 = New-Artifact 'handoff-impl-v2'
+    $hBriefV3 = New-Artifact 'handoff-brief-v3'
+    $hDirV3 = New-Artifact 'handoff-dir-v3'
+    $hDeltaV3 = New-Artifact 'handoff-delta-v3'
+    $hImplV3 = New-Artifact 'handoff-impl-v3'
+
+    & $gate -Mode initialize -RepoRoot $RepoRoot -TaskStatePath $handoffPath -TaskId mockup-handoff -TaskClass major_feature -ChangeScope multi_file -UiScope net_new -ExternalEffect none -ClaimType behavior_change
+    & $gate -Mode preflight -RepoRoot $RepoRoot -TaskStatePath $handoffPath -AvailableSkill product-requirements-grilling,ui-ux-pro-max,imagegen,senior-frontend,tdd-guide,playwright,screenshot,code-reviewer
+    & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId requirements-grilling -Evidence skill_file_read
+    & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId requirements-grilling -Evidence single_question_dialogue,approved_requirements_brief,brief_validator_result -Artifact "requirements_brief=$hBriefV1"
+    & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId design-direction -Evidence ui_ux_pro_max_run
+    & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId design-direction -Evidence selected_or_user_confirmed_design_direction -Artifact "design_direction_record=$hDirV1"
+    & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId ui-design -Evidence imagegen_run
+    & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId ui-design -Evidence approved_requirements_brief,mockup_requested_or_explicit_opt_out,approved_mockup_or_explicit_opt_out,visual_verification_plan -Artifact "mockup_or_opt_out_record=$hMockupV1"
+
+    $handoffState = Get-Content -Raw -Encoding UTF8 -LiteralPath $handoffPath | ConvertFrom-Json
+    $uiDesignNode = @($handoffState.routes | Where-Object route_id -eq 'ui-design')[0]
+    $briefRev = @($uiDesignNode.dependency_revisions | Where-Object { $_.route_id -eq 'requirements-grilling' -and $_.kind -eq 'requirements_brief' })
+    $expectedBriefV1Hash = (Get-FileHash -LiteralPath $hBriefV1 -Algorithm SHA256).Hash
+    if ($briefRev.Count -ne 1 -or $briefRev[0].sha256 -ne $expectedBriefV1Hash) { throw 'ui-design closure did not record requirements_brief SHA-256 revision.' }
+
+    # Case 1: Editing requirements brief on disk after mockup approval must block ui-implementation.
+    Set-Content -LiteralPath $hBriefV1 -Value 'v2: add OAuth and SSO login tabs' -Encoding utf8
+    Expect-Failure { & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId ui-implementation -Evidence senior_frontend_run } 'ui-implementation must fail when brief changed on disk after mockup approval'
+
+    # Case 2: Updating upstream brief hash in state without re-approving stale ui-design must still block.
+    $stalePath = Join-Path $root 'stale-handoff.json'
+    Copy-Item -LiteralPath $handoffPath -Destination $stalePath -Force
+    $staleObj = Get-Content -Raw -Encoding UTF8 -LiteralPath $stalePath | ConvertFrom-Json
+    $staleReqRec = @($staleObj.routes | Where-Object route_id -eq 'requirements-grilling')[0]
+    $staleReqArt = @($staleReqRec.artifacts | Where-Object kind -eq 'requirements_brief')[0]
+    $staleReqArt.sha256 = (Get-FileHash -LiteralPath $hBriefV1 -Algorithm SHA256).Hash
+    [IO.File]::WriteAllText($stalePath, ($staleObj | ConvertTo-Json -Depth 30), [Text.UTF8Encoding]::new($false))
+    Expect-Failure { & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $stalePath -RouteId ui-implementation -Evidence senior_frontend_run } 'ui-implementation must reject stale ui-design approval bound to older brief revision'
+    Expect-Failure { & $gate -Mode validate -RepoRoot $RepoRoot -TaskStatePath $stalePath -AllowIncomplete } 'validate must reject stale ui-design approval bound to older brief revision'
+
+    # Case 3 (Path A): Reopen cascade invalidates downstream approvals and allows code after mockup v2 approval.
+    & $gate -Mode reopen -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId requirements-grilling -Reason 'Requirement changed: add OAuth and SSO tabs'
+    $reopenedObj = Get-Content -Raw -Encoding UTF8 -LiteralPath $handoffPath | ConvertFrom-Json
+    foreach ($rid in @('requirements-grilling','design-direction','ui-design')) {
+        $r = @($reopenedObj.routes | Where-Object route_id -eq $rid)[0]
+        if ($r.state -ne 'preflight_passed' -or $r.invalidated_by -ne 'requirements-grilling') { throw "Route '$rid' was not cleanly reset by reopen cascade." }
+    }
+    & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId requirements-grilling -Evidence skill_file_read
+    & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId requirements-grilling -Evidence single_question_dialogue,approved_requirements_brief,brief_validator_result -Artifact "requirements_brief=$hBriefV2"
+    Expect-Failure { & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId ui-implementation -Evidence senior_frontend_run } 'ui-implementation must remain blocked before design-direction and ui-design re-close for brief v2'
+    & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId design-direction -Evidence ui_ux_pro_max_run
+    & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId design-direction -Evidence selected_or_user_confirmed_design_direction -Artifact "design_direction_record=$hDirV2"
+    & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId ui-design -Evidence imagegen_run
+    & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId ui-design -Evidence approved_requirements_brief,mockup_requested_or_explicit_opt_out,approved_mockup_or_explicit_opt_out,visual_verification_plan -Artifact "mockup_or_opt_out_record=$hMockupV2"
+    & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId ui-implementation -Evidence senior_frontend_run
+    & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId ui-implementation -Evidence approved_requirements_brief,approved_mockup_or_explicit_opt_out,implementation_validation,visual_verification_plan,real_world_reference_grounding_if_applicable -Artifact "implementation_validation_record=$hImplV2"
+    & $gate -Mode validate -RepoRoot $RepoRoot -TaskStatePath $handoffPath -AllowIncomplete
+
+    # Case 4 (Path B): Small requirement addition after implementation -> reopen -> keep base mockup + explicit delta confirmation.
+    Set-Content -LiteralPath $hDeltaV3 -Value 'base_mockup=handoff-mockup-v1; placement=below_email_input; priority=secondary; states=loading,error' -Encoding utf8
+    & $gate -Mode reopen -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId requirements-grilling -Reason 'Small addition: magic-link button below email input'
+    $reopenedB = Get-Content -Raw -Encoding UTF8 -LiteralPath $handoffPath | ConvertFrom-Json
+    if (@($reopenedB.routes | Where-Object route_id -eq 'ui-implementation')[0].state -ne 'preflight_passed') { throw 'ui-implementation was not invalidated when requirements-grilling reopened.' }
+    Expect-Failure { & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId ui-implementation -Evidence senior_frontend_run } 'ui-implementation must fail after reopen before delta confirmation'
+    & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId requirements-grilling -Evidence skill_file_read
+    & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId requirements-grilling -Evidence single_question_dialogue,approved_requirements_brief,brief_validator_result -Artifact "requirements_brief=$hBriefV3"
+    & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId design-direction -Evidence ui_ux_pro_max_run
+    & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId design-direction -Evidence selected_or_user_confirmed_design_direction -Artifact "design_direction_record=$hDirV3"
+    & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId ui-design -Evidence delta_confirmation_without_regeneration
+    & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId ui-design -Evidence approved_requirements_brief,mockup_requested_or_explicit_opt_out,approved_mockup_or_explicit_opt_out,visual_verification_plan -Artifact "mockup_or_opt_out_record=$hDeltaV3"
+    $stateAfterDelta = Get-Content -Raw -Encoding UTF8 -LiteralPath $handoffPath | ConvertFrom-Json
+    $deltaNode = @($stateAfterDelta.routes | Where-Object route_id -eq 'ui-design')[0]
+    $deltaRev = @($deltaNode.dependency_revisions | Where-Object { $_.route_id -eq 'requirements-grilling' -and $_.kind -eq 'requirements_brief' })
+    if ($deltaRev.Count -ne 1 -or $deltaRev[0].sha256 -ne (Get-FileHash -LiteralPath $hBriefV3 -Algorithm SHA256).Hash) { throw 'Delta confirmation did not bind to brief v3 SHA-256.' }
+    & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId ui-implementation -Evidence senior_frontend_run
+    & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId ui-implementation -Evidence approved_requirements_brief,approved_mockup_or_explicit_opt_out,implementation_validation,visual_verification_plan,real_world_reference_grounding_if_applicable -Artifact "implementation_validation_record=$hImplV3"
+    & $gate -Mode validate -RepoRoot $RepoRoot -TaskStatePath $handoffPath -AllowIncomplete
+
     Write-Host 'Skill enforcement tests passed.'
 }
 finally {

@@ -8,6 +8,7 @@
 
 ## 2. Gate 2: Requirements -> Pure UI Spec -> Mandatory Text-to-Image Mockup (M39)
 @gate2_seq 1=`product-requirements-grilling`(1 question/turn -> `.specify/<task>/requirements-brief.md` + `validate-requirements-brief.ps1`) > 2=`ui-ux-pro-max`(derive industry palette, font pairing, grid anatomy FIRST) > 3=text2img mockup(`imagegen`/`image-generator`/`multimodal-media-director`/`nano-banana-pro` -> save `.specify/mockups/`) > 4=user approval OR explicit opt-out BEFORE production UI code > 5=UI implementation > 6=Visual Verification & Side-by-Side Design QA (`P0`/`P1`/`P2`)
+@mockup_revision_gate if requirements change AFTER mockup approval, prior approval becomes STALE and BLOCKS ui-implementation; reopen requirements-grilling (`skill-enforcement.ps1 -Mode reopen -RouteId requirements-grilling`), update `.specify/<task>/requirements-brief.md`, then explicitly ask the user to choose: (A) regenerate and approve a new mockup revision, OR (B) keep the approved base mockup AND explicitly confirm changed/new feature placement, visual priority, and interaction/state details in a recorded delta-confirmation artifact bound to the updated brief revision before coding
 @small_correction_rule isolated small visual corrections (single copy/spacing/color/a11y fix) may skip a NEW mockup under Module 49/Gate 2 ONLY, never skip screenshot + container/overflow boundary verification; net-new pages/screens or substantial refactors NEVER misclassified as small corrections
 
 ## 3. Real-World Visual & Motion Reference Grounding + Design QA (M39)

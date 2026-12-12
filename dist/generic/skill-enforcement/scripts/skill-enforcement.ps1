@@ -7,7 +7,7 @@
 # This is a blocking gate; do not begin implementation before it is complete.
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('initialize','preflight','record-invocation','closure','validate','validate-project-usage')]
+    [ValidateSet('initialize','preflight','record-invocation','closure','reopen','validate','validate-project-usage')]
     [string]$Mode,
     [string]$RepoRoot,
     [string]$TaskStatePath,
@@ -25,6 +25,7 @@ param(
     [string]$RouteId,
     [string[]]$Evidence = @(),
     [string]$RemoteTarget,
+    [string]$Reason,
     [string]$ProjectRoot,
     [switch]$AllowIncomplete,
     [switch]$NewSession
@@ -53,13 +54,88 @@ function Get-RouteRecord([object]$State, [string]$Id) {
     if ($record.Count -ne 1) { throw "Task state is missing exactly one record for route '$Id'." }
     return $record[0]
 }
+function Get-UpstreamDependencyIds([object]$Route, [object]$RouteRecord) {
+    return @(@($Route.requires_routes) + @($RouteRecord.workflow_requires) | Where-Object { $_ } | Sort-Object -Unique)
+}
+function Get-DependencyRevisions([object]$State, [object]$Route, [object]$RouteRecord) {
+    $revisions = @()
+    foreach ($depId in @(Get-UpstreamDependencyIds -Route $Route -RouteRecord $RouteRecord)) {
+        $depRecord = Get-RouteRecord -State $State -Id $depId
+        $depRoute = Get-Route -Routing $script:routing -Id $depId
+        foreach ($kind in @($depRoute.artifact_requirements | Sort-Object)) {
+            $artifact = @($depRecord.artifacts | Where-Object kind -eq $kind)
+            if ($artifact.Count -eq 1) {
+                $revisions += [pscustomobject]@{
+                    route_id = $depId
+                    kind     = $kind
+                    sha256   = [string]$artifact[0].sha256
+                }
+            }
+        }
+    }
+    return @($revisions)
+}
+function Assert-DependencyRevisions([object]$State, [object]$RouteRecord) {
+    if ($null -eq $RouteRecord.dependency_revisions) { return }
+    foreach ($rev in @($RouteRecord.dependency_revisions)) {
+        $upRecord = Get-RouteRecord -State $State -Id $rev.route_id
+        if ($upRecord.state -ne 'closed') {
+            throw "Route '$($RouteRecord.route_id)' approval is stale: upstream route '$($rev.route_id)' is '$($upRecord.state)', not closed."
+        }
+        $upArtifact = @($upRecord.artifacts | Where-Object kind -eq $rev.kind)
+        if ($upArtifact.Count -ne 1) {
+            throw "Route '$($RouteRecord.route_id)' approval is stale: upstream '$($rev.route_id):$($rev.kind)' artifact record is missing."
+        }
+        if ([string]$upArtifact[0].sha256 -ne [string]$rev.sha256) {
+            throw "Route '$($RouteRecord.route_id)' approval is stale: upstream '$($rev.route_id):$($rev.kind)' changed revision since approval."
+        }
+        if (-not (Test-Path -LiteralPath $upArtifact[0].path -PathType Leaf)) {
+            throw "Route '$($RouteRecord.route_id)' approval is stale: upstream file '$($rev.route_id):$($rev.kind)' no longer exists: $($upArtifact[0].path)"
+        }
+        $diskHash = (Get-FileHash -LiteralPath $upArtifact[0].path -Algorithm SHA256).Hash
+        if ($diskHash -ne [string]$rev.sha256) {
+            throw "Route '$($RouteRecord.route_id)' approval is stale: upstream file '$($rev.route_id):$($rev.kind)' changed on disk since approval."
+        }
+    }
+}
+function Get-DownstreamRouteIds([object]$State, [string]$RootRouteId) {
+    $visited = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    [void]$visited.Add($RootRouteId)
+    $queue = [Collections.Generic.Queue[string]]::new()
+    $queue.Enqueue($RootRouteId)
+    $downstream = @()
+    while ($queue.Count -gt 0) {
+        $current = $queue.Dequeue()
+        foreach ($cand in @($State.routes)) {
+            $candRoute = Get-Route -Routing $script:routing -Id $cand.route_id
+            $deps = @(Get-UpstreamDependencyIds -Route $candRoute -RouteRecord $cand)
+            if (($deps -contains $current) -and (-not $visited.Contains($cand.route_id))) {
+                [void]$visited.Add($cand.route_id)
+                $queue.Enqueue($cand.route_id)
+                $downstream += [string]$cand.route_id
+            }
+        }
+    }
+    return @($downstream)
+}
+function Reset-RouteRecordForReopen([object]$TargetRecord, [string]$RootRouteId, [string]$ReasonText) {
+    $TargetRecord.state = 'preflight_passed'
+    $TargetRecord.invocation_evidence = @($TargetRecord.invocation_evidence | Where-Object { $_ -in @('selected_skill','availability_check') })
+    $TargetRecord.closure_evidence = @()
+    $TargetRecord | Add-Member -Force -NotePropertyName artifacts -NotePropertyValue @()
+    $TargetRecord | Add-Member -Force -NotePropertyName dependency_revisions -NotePropertyValue @()
+    $TargetRecord | Add-Member -Force -NotePropertyName invalidated_by -NotePropertyValue $RootRouteId
+    $TargetRecord.blocked_reason = $ReasonText
+}
 function Assert-ClosedDependencies([object]$State, [object]$Route, [object]$RouteRecord, [string]$Transition) {
-    foreach ($dependency in @($Route.requires_routes) + @($RouteRecord.workflow_requires) | Sort-Object -Unique) {
+    foreach ($dependency in @(Get-UpstreamDependencyIds -Route $Route -RouteRecord $RouteRecord)) {
         $dependencyRecord = Get-RouteRecord -State $State -Id $dependency
         if ($dependencyRecord.state -ne 'closed') {
             throw "Route '$($Route.id)' cannot $Transition before required route '$dependency' closes."
         }
-        Assert-ArtifactIntegrity -RouteRecord $dependencyRecord -Route (Get-Route -Routing $script:routing -Id $dependency)
+        $depRoute = Get-Route -Routing $script:routing -Id $dependency
+        Assert-ArtifactIntegrity -RouteRecord $dependencyRecord -Route $depRoute
+        Assert-DependencyRevisions -State $State -RouteRecord $dependencyRecord
     }
 }
 function Get-Signals([object]$Classification, [object]$Contract) {
@@ -126,7 +202,7 @@ function Add-UniqueEvidence([object]$RouteRecord, [string]$Property, [string[]]$
     $RouteRecord | Add-Member -Force -NotePropertyName $Property -NotePropertyValue @($existing)
 }
 function Add-ArtifactEvidence([object]$RouteRecord, [string[]]$Specs) {
-    $records = @($RouteRecord.artifacts)
+    $records = @($RouteRecord.artifacts | Where-Object { $null -ne $_ -and -not [string]::IsNullOrWhiteSpace([string]$_.kind) })
     foreach ($spec in @($Specs)) {
         $parts = $spec -split '=',2
         if ($parts.Count -ne 2 -or [string]::IsNullOrWhiteSpace($parts[0]) -or [string]::IsNullOrWhiteSpace($parts[1])) { throw "Artifact must use kind=path: $spec" }
@@ -164,6 +240,7 @@ function Assert-ClosedRouteComplete([object]$State, [object]$Route, [object]$Rou
         }
     }
     Assert-ArtifactIntegrity -RouteRecord $RouteRecord -Route $Route
+    Assert-DependencyRevisions -State $State -RouteRecord $RouteRecord
 }
 function Get-RequiredClosureEvidence([object]$Route, [object]$Classification) {
     $required = @($Route.closure_evidence)
@@ -287,6 +364,22 @@ if ($Mode -eq 'preflight') {
 if (-not $RouteId) { throw "$Mode requires -RouteId." }
 $route = Get-Route -Routing $script:routing -Id $RouteId
 $record = Get-RouteRecord -State $state -Id $RouteId
+if ($Mode -eq 'reopen') {
+    if ($record.state -notin @('preflight_passed','invoked','closed')) { throw "Route '$RouteId' cannot be reopened from state '$($record.state)'." }
+    $effectiveReason = if ([string]::IsNullOrWhiteSpace($Reason)) { "Reopened route '$RouteId' after upstream or requirement revision." } else { $Reason.Trim() }
+    Reset-RouteRecordForReopen -TargetRecord $record -RootRouteId $RouteId -ReasonText $effectiveReason
+    $invalidated = @()
+    foreach ($downId in @(Get-DownstreamRouteIds -State $state -RootRouteId $RouteId)) {
+        $downRecord = Get-RouteRecord -State $state -Id $downId
+        if ($downRecord.state -in @('invoked','closed')) {
+            Reset-RouteRecordForReopen -TargetRecord $downRecord -RootRouteId $RouteId -ReasonText "Invalidated because upstream route '$RouteId' was reopened: $effectiveReason"
+            $invalidated += $downId
+        }
+    }
+    Write-Json -Path $TaskStatePath -Value $state
+    Write-Host "Reopened route '$RouteId' (invalidated downstream: $($invalidated -join ', '))."
+    exit 0
+}
 if ($Mode -eq 'record-invocation') {
     if ($record.state -notin @('preflight_passed','invoked')) { throw "Route '$RouteId' requires preflight before invocation." }
     Assert-ClosedDependencies -State $state -Route $route -RouteRecord $record -Transition 'record invocation'
@@ -319,6 +412,10 @@ if ($Mode -eq 'closure') {
     $missingClosure = @(Get-RequiredClosureEvidence -Route $route -Classification $state.classification | Where-Object { @($record.closure_evidence) -notcontains $_ })
     if ($missingInvocation.Count -gt 0 -or $missingClosure.Count -gt 0) { throw "Route '$RouteId' cannot close. Missing invocation evidence: $($missingInvocation -join ', '); missing closure evidence: $($missingClosure -join ', ')." }
     Assert-ArtifactIntegrity -RouteRecord $record -Route $route
+    $depRevs = @(Get-DependencyRevisions -State $state -Route $route -RouteRecord $record)
+    $record | Add-Member -Force -NotePropertyName dependency_revisions -NotePropertyValue @($depRevs)
+    $record | Add-Member -Force -NotePropertyName invalidated_by -NotePropertyValue $null
+    $record.blocked_reason = $null
     $record.state = 'closed'
     Write-Json -Path $TaskStatePath -Value $state
     Write-Host "Closed skill enforcement route '$RouteId'."

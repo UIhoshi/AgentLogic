@@ -20,9 +20,9 @@
 @B rk:00d=04:38+18|4. Turn-1 12-Role Gate, Dual-Axis Subagents & Skill-First Reflex (M54)|R|tok=574#hdr=4. Turn-1 12-Role Gate, Dual-Axis Subagents & Skill-First Reflex (M54)
 @F 05=kernel/05_frontend_visual_3d.cmap
 @B rk:00e=05:1+8|preamble+1|R|tok=339
-@B rk:00f=05:9+4|2. Gate 2: Requirements -> Pure UI Spec -> Mandatory Text-to-Image Mockup (M39)|R|tok=232#hdr=2. Gate 2: Requirements -> Pure UI Spec -> Mandatory Text-to-Image Mockup (M39)
-@B rk:00g=05:13+6|3. Real-World Visual & Motion Reference Grounding + Design QA (M39)|R|tok=272#hdr=3. Real-World Visual & Motion Reference Grounding + Design QA (M39)
-@B rk:00h=05:19+10|4. Reference-to-Interface Workflow (M47 — Source: https://github.com/MengTo/Skills)+1|R|tok=395#hdr=4. Reference-to-Interface Workflow (M47 — Source: https://github.com/MengTo/Skills)
+@B rk:00f=05:9+5|2. Gate 2: Requirements -> Pure UI Spec -> Mandatory Text-to-Image Mockup (M39)|R|tok=388#hdr=2. Gate 2: Requirements -> Pure UI Spec -> Mandatory Text-to-Image Mockup (M39)
+@B rk:00g=05:14+6|3. Real-World Visual & Motion Reference Grounding + Design QA (M39)|R|tok=272#hdr=3. Real-World Visual & Motion Reference Grounding + Design QA (M39)
+@B rk:00h=05:20+10|4. Reference-to-Interface Workflow (M47 — Source: https://github.com/MengTo/Skills)+1|R|tok=395#hdr=4. Reference-to-Interface Workflow (M47 — Source: https://github.com/MengTo/Skills)
 @F 06=kernel/06_memory_and_maps.cmap
 @B rk:00i=06:1+10|preamble+1|R|tok=270
 @B rk:00j=06:11+18|2. Universal Machine-Native @cmap/1 Kernel & 4-Tier Paging (M55 — Source: https://github.com/MiniMax-AI/MFlashKV)|R|tok=535#hdr=2. Universal Machine-Native @cmap/1 Kernel & 4-Tier Paging (M55 — Source: https://github.com/MiniMax-AI/MFlashKV)
