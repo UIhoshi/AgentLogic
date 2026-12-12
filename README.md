@@ -19,11 +19,11 @@ or begin implementation before the logic-entry loop above has been completed.
 
 # 🌌 AgentLogic (`V7.1.0`)
 
-**One autonomous, machine-native operating mind for Claude Code, OpenAI Codex & Antigravity — `@cmap/1` zero-prose rule kernels, Turn-1 12-role routing, mockup-before-code UI gates, and habitual skill-first execution.**
+**Stop AI coding agents from blindly dumping UI code before sign-off — AgentLogic enforces mockup-before-code approval gates, Turn-1 role routing, and machine-native `@cmap/1` governance across Claude Code, OpenAI Codex & Antigravity.**
 
 [![Version](https://img.shields.io/badge/Version-V7.1.0_Machine_Native-emerald?style=flat-square)](./kernel/00_version_v7_1_0.cmap)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](./LICENSE)
-[![Auto-Skills](https://img.shields.io/badge/First--Party_Auto--Skills-18_(165_Registered)-indigo?style=flat-square)](#-18-built-in-auto-triggered-first-party-skills)
+[![UI Gate](https://img.shields.io/badge/UI_Gate-Mockup_Before_Code-indigo?style=flat-square)](#what-changes-the-moment-you-install-it)
 [![Roles](https://img.shields.io/badge/Roles-12_Lead_%2B_Dual--Axis_Subagents-blueviolet?style=flat-square)](./contracts/role-personas.json)
 [![Hosts](https://img.shields.io/badge/Hosts-Claude_%7C_Codex_%7C_Antigravity-slate?style=flat-square)](#-30-second-zero-friction-install)
 [![CI](https://github.com/UIhoshi/AgentLogic/actions/workflows/validate-package.yml/badge.svg)](https://github.com/UIhoshi/AgentLogic/actions/workflows/validate-package.yml)
@@ -33,10 +33,10 @@ or begin implementation before the logic-entry loop above has been completed.
 ![AgentLogic V7.1.0 Architecture & Workflow Overview](./assets/agentlogic-hero.png)
 
 ### What Changes the Moment You Install It
-1. **Machine-Native `@cmap/1` Kernel & Zero Prose Bloat**: Replaces 56 redundant `modules/*.md` files and 11 process/template `.md` files with 8 compact lossless `@cmap/1` rule kernels (`41.9 KB`, [`kernel/`](./kernel/01_entry_and_gates.cmap)), a `36.8 KB` compiled routing kernel ([`dist/kernel/agentlogic.cmap`](./dist/kernel/agentlogic.cmap), `92.7%` reduction from `515 KB` contracts), `3.3 KB` [`dist/kernel/rules.cmap`](./dist/kernel/rules.cmap) (`22` rule pages), and `~103.6 KB` 4-host runtime bundles (`< 150 KB`)—retaining 100% of `M01`–`M55`, Gates 1–4, 12 roles, 27 routes, 18 first-party / 165 registered skills, and 55 external `@ref` sources. Generate a full human Markdown doc library anytime on demand via `node scripts/cmap.js render-md --kernel --out docs-md`.
-2. **Stops Skipped Skills & Random Prompting**: Every task runs a Turn-1 **12-Role + Dual-Axis Subagent Squad** gate and a **3-second Skill-First Reflex scan** across **27 deterministic auto-routes** and **18 auto-deployed first-party skills** (165 registered portable skills total).
-3. **Stops Blind Code-Dumping on Frontend UI**: Net-new UI and major refactors are **hard-blocked** until your agent finishes 1-question-at-a-time requirements grilling $\rightarrow$ derives an explicit palette/typography/grid spec (`ui-ux-pro-max`) $\rightarrow$ generates a **visual text-to-image mockup** for your approval $\rightarrow$ grounds real-world visuals/motion in downloaded references and verifies via **side-by-side Design QA (`P0`/`P1`/`P2`)**.
-4. **One Single Source of Truth Across All 3 Coding Hosts + `@cmap/1` Repo Memory**: Compiles into **Antigravity** (respecting its 24 KB rule limit with a ~6.3 KB hook), **Claude Code**, **OpenAI Codex** (plus native `.codex-plugin`), and **Generic**, while indexing business repos with sharded `.cmap/` page tables, symbol-anchored invariants (`@pin`), and rewrite-safe `@cap` capability anchors (with [`role-persona-router`](./skills/productivity/role-persona-router/SKILL.md) cross-session inheritance).
+1. **Stops Blind UI Code-Dumping & Costly Redos (Mockup-Before-Code Gate)**: Net-new UI and major refactors are **hard-blocked** until your agent finishes 1-question-at-a-time requirements grilling $\rightarrow$ derives an explicit palette/typography/grid spec (`ui-ux-pro-max`) $\rightarrow$ generates a **visual text-to-image mockup** for explicit sign-off (backed by SHA-256 artifact integrity checks) $\rightarrow$ grounds real-world visuals/motion in real references and verifies via **side-by-side Design QA (`P0`/`P1`/`P2`)**. Built for solo builders, teams, and small agencies who want visual sign-off before a single line of frontend code is written.
+2. **One Single Source of Truth Across Claude Code, OpenAI Codex & Antigravity**: Compiles into **Claude Code**, **OpenAI Codex** (plus native `.codex-plugin`), **Antigravity** (respecting its 24 KB rule limit with a ~6.4 KB hook), and **Generic**, while indexing business repos with sharded `.cmap/` page tables, symbol-anchored invariants (`@pin`), and rewrite-safe `@cap` capability anchors (with [`role-persona-router`](./skills/productivity/role-persona-router/SKILL.md) cross-session inheritance).
+3. **Machine-Native `@cmap/1` Kernel & Zero Prose Bloat (`92.7%` Smaller)**: Replaces 56 redundant `modules/*.md` files and 11 process/template `.md` files with 8 compact lossless `@cmap/1` rule kernels (`41.9 KB`, [`kernel/`](./kernel/01_entry_and_gates.cmap)), a `36.8 KB` compiled routing kernel ([`dist/kernel/agentlogic.cmap`](./dist/kernel/agentlogic.cmap), `92.7%` reduction from `515 KB` contracts), `3.3 KB` [`dist/kernel/rules.cmap`](./dist/kernel/rules.cmap) (`22` rule pages), and `~103.6 KB` 4-host runtime bundles (`< 150 KB`)—retaining 100% of `M01`–`M55`, Gates 1–4, 12 roles, 27 deterministic routes, 18 core auto-skills, and 55 external `@ref` sources. Generate a full human Markdown doc library anytime on demand via `node scripts/cmap.js render-md --kernel --out docs-md`.
+4. **Stops Skipped Skills & Random Prompting**: Every task runs a Turn-1 **12-Role + Dual-Axis Subagent Squad** gate and a **3-second Skill-First Reflex scan** across **27 deterministic auto-routes** and **18 auto-deployed core skills** (backed by an optional catalog of 165 registered portable skills).
 
 | V7.1.0 Artifact | Role | Measured Footprint |
 | :--- | :--- | :--- |
@@ -93,12 +93,12 @@ node ./scripts/install.js --host claude
 
 ## 📸 Live Runtime Visuals (V7.1.0)
 
-![AgentLogic Live Skill Router](./assets/agentlogic-live-skill-router.png)
-*Live `node scripts/cmap.js route` dispatch returning matched roles, blocking routes, skills, and paged slices.*
+![Turn-1 12-Role Intercept and Mockup-Before-Code Gate](./assets/agentlogic-blocking-gates.png)
+*Hard-blocking Turn-1 role routing and the mockup-before-code approval gate before any frontend code is written.*
 
-| Turn-1 12-Role Gate & Mockup-Before-Code Lock | Cross-Host `doctor.ps1` Check & 92.7% `@cmap/1` Compression |
+| Live CLI Skill & Role Dispatch (`cmap.js route`) | Cross-Host `doctor.ps1` Check & 92.7% `@cmap/1` Compression |
 | :---: | :---: |
-| ![Turn-1 12-Role Intercept and Mockup-Before-Code Gate](./assets/agentlogic-blocking-gates.png) | ![Cross-Host Parity and @cmap/1 Compression Benchmark](./assets/agentlogic-cross-host-doctor.png) |
+| ![AgentLogic Live Skill Router](./assets/agentlogic-live-skill-router.png) | ![Cross-Host Parity and @cmap/1 Compression Benchmark](./assets/agentlogic-cross-host-doctor.png) |
 
 ---
 
