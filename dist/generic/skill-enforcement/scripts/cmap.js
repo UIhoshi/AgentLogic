@@ -31,6 +31,12 @@ const SKIP_DIRS = new Set([
   '.git', 'node_modules', 'dist', '.cmap', '.specify',
   '.agentlogic-backup', 'graphify-out', 'coverage', 'build', 'out', 'target',
   'reference', 'scratch',
+  '.next', '.vercel', '.turbo', '.nuxt', '.svelte-kit', '.cache',
+  '__pycache__', '.venv', 'venv',
+]);
+const SKIP_FILES = new Set([
+  'package-lock.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lock',
+  'Cargo.lock', 'poetry.lock',
 ]);
 
 function normalizeLf(text) {
@@ -115,6 +121,13 @@ function walkRepoFiles(rootDir, scope = 'all') {
         const childRel = relPrefix ? `${relPrefix}/${entry.name}` : entry.name;
         walk(path.join(absDir, entry.name), childRel);
       } else if (entry.isFile()) {
+        if (
+          SKIP_FILES.has(entry.name) ||
+          /\.min\.(?:js|css)$/i.test(entry.name) ||
+          entry.name.endsWith('.map')
+        ) {
+          continue;
+        }
         const relPath = relPrefix ? `${relPrefix}/${entry.name}` : entry.name;
         const kind = classifyExt(relPath);
         if (!kind) continue;
