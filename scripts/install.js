@@ -58,6 +58,28 @@ function sha256(filePath) {
   return crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
 }
 
+function escapeJsSingleQuotedNoSpaces(input) {
+  let out = '';
+  for (let i = 0; i < input.length; i += 1) {
+    const code = input.charCodeAt(i);
+    if (
+      (code >= 48 && code <= 57) ||
+      (code >= 65 && code <= 90) ||
+      (code >= 97 && code <= 122) ||
+      code === 95 || // _
+      code === 46 || // .
+      code === 47 || // /
+      code === 58 || // :
+      code === 45    // -
+    ) {
+      out += input[i];
+    } else {
+      out += `\\u${code.toString(16).padStart(4, '0')}`;
+    }
+  }
+  return out;
+}
+
 function copyDirClean(src, dest) {
   if (fs.existsSync(dest)) fs.rmSync(dest, { recursive: true, force: true });
   fs.mkdirSync(dest, { recursive: true });
@@ -486,6 +508,75 @@ function main() {
       };
       fs.writeFileSync(hooksCfgPath, `${JSON.stringify(hooksCfg, null, 2)}\n`, 'utf8');
       installedTargets.push(hookDst, hooksCfgPath);
+
+      const statusLineSrc = path.join(REPO_ROOT, 'adapters', 'antigravity', 'status-line.js');
+      if (!fs.existsSync(statusLineSrc)) {
+        throw new Error(`Missing Antigravity statusLine script: ${statusLineSrc}`);
+      }
+      const statusLineDst = path.join(opts.userHome, '.gemini', 'antigravity-cli', 'AgentLogic', 'hooks', 'status-line.js');
+      fs.mkdirSync(path.dirname(statusLineDst), { recursive: true });
+      fs.copyFileSync(statusLineSrc, statusLineDst);
+      const resolvedStatusLinePath = path.resolve(statusLineDst).replace(/\\/g, '/');
+      const statusLineCommand = process.platform === 'win32'
+        ? `node -e require('${escapeJsSingleQuotedNoSpaces(resolvedStatusLinePath)}')`
+        : `"${resolvedNodeExe}" "${resolvedStatusLinePath}"`;
+
+      const settingsPath = path.join(opts.userHome, '.gemini', 'antigravity-cli', 'settings.json');
+      fs.mkdirSync(path.dirname(settingsPath), { recursive: true });
+      const settingsExisted = fs.existsSync(settingsPath);
+      let settingsCfg = {};
+      if (settingsExisted) {
+        const rawSettingsCfg = fs.readFileSync(settingsPath, 'utf8');
+        if (rawSettingsCfg.trim()) {
+          let parsedSettings;
+          try {
+            parsedSettings = JSON.parse(rawSettingsCfg);
+          } catch (err) {
+            const bakDir = path.join(opts.userHome, '.agentlogic-backup', timestampSlug());
+            fs.mkdirSync(bakDir, { recursive: true });
+            const bakPath = path.join(bakDir, 'antigravity.settings.json.corrupt.bak');
+            fs.copyFileSync(settingsPath, bakPath);
+            throw new Error(`Existing '${settingsPath}' is not valid JSON (${err.message}). Backed up raw file to '${bakPath}' and aborted without overwriting.`);
+          }
+          if (!parsedSettings || typeof parsedSettings !== 'object' || Array.isArray(parsedSettings)) {
+            const bakDir = path.join(opts.userHome, '.agentlogic-backup', timestampSlug());
+            fs.mkdirSync(bakDir, { recursive: true });
+            const bakPath = path.join(bakDir, 'antigravity.settings.json.corrupt.bak');
+            fs.copyFileSync(settingsPath, bakPath);
+            throw new Error(`Existing '${settingsPath}' must be a JSON object. Backed up raw file to '${bakPath}' and aborted without overwriting.`);
+          }
+          settingsCfg = parsedSettings;
+        }
+      }
+
+      const existingStatusLine = settingsCfg.statusLine && typeof settingsCfg.statusLine === 'object' && !Array.isArray(settingsCfg.statusLine)
+        ? settingsCfg.statusLine
+        : null;
+      const existingCmdNorm = existingStatusLine && typeof existingStatusLine.command === 'string'
+        ? existingStatusLine.command.replace(/\\/g, '/')
+        : '';
+      const existingEnabled = Boolean(existingStatusLine && existingStatusLine.enabled === true);
+      const isAgentLogicStatusLine = existingCmdNorm.toLowerCase().includes('agentlogic/hooks/status-line.js');
+      const hasCustomThirdPartyStatusLine = existingEnabled && existingCmdNorm.trim().length > 0 && !isAgentLogicStatusLine;
+
+      installedTargets.push(statusLineDst);
+      if (hasCustomThirdPartyStatusLine) {
+        console.log(`Preserved existing custom statusLine in '${settingsPath}'. Deployed AgentLogic statusLine script to: ${resolvedStatusLinePath}`);
+      } else {
+        if (settingsExisted && !isAgentLogicStatusLine) {
+          const bakDir = path.join(opts.userHome, '.agentlogic-backup', timestampSlug());
+          fs.mkdirSync(bakDir, { recursive: true });
+          fs.copyFileSync(settingsPath, path.join(bakDir, 'antigravity.settings.json.bak'));
+        }
+        settingsCfg.statusLine = {
+          type: 'command',
+          command: statusLineCommand,
+          enabled: true,
+          stack_with_default: true,
+        };
+        fs.writeFileSync(settingsPath, `${JSON.stringify(settingsCfg, null, 2)}\n`, 'utf8');
+        installedTargets.push(settingsPath);
+      }
     }
   } else if (opts.host === 'claude') {
     bundlePath = opts.targetPath || path.join(opts.userHome, '.claude', 'AgentLogic', 'CLAUDE.md');

@@ -8,32 +8,141 @@
 
 'use strict';
 
-const payload = {
-  injectSteps: [
-    {
-      systemMessage: {
-        systemMessage:
-          '[AgentLogic Startup Gate Active] Prioritize local AgentLogic governance over host shortcuts. Execute Gate 1 interactively on Turn 1 of every session and before any file edit, git/shell command, or Orchestrator exit_plan_mode (overrides plan_execute_protocol small-followup shortcuts): (1) Context-Reset Confirmation in the user\'s active language, and (2) #1 Lead Role recommendation with 1-sentence rationale + clean 1-per-line 12-role menu (never pipe-joined on one line or wrapped in backticks; role-persona-router). For pure read-only Turn 1 queries, answer concisely and include Gate 1 in the same reply. Enforce Gate 2 (grilling -> ui-ux-pro-max -> mockup approval before UI code), Gate 3 (4-state Tool/Skill Readiness preflight + Skill-First Reflex auto-activation), and Gate 4 (project knowledge sync).',
-      },
-    },
-  ],
-};
+const fs = require('fs');
+const path = require('path');
+
+const SYSTEM_MESSAGE_TEXT =
+  '[AgentLogic Startup Gate Active] Prioritize local AgentLogic governance over host shortcuts. Execute Gate 1 interactively on Turn 1 of every session and before any file edit, git/shell command, or Orchestrator exit_plan_mode (overrides plan_execute_protocol small-followup shortcuts): (1) Context-Reset Confirmation in the user\'s active language, and (2) #1 Lead Role recommendation with 1-sentence rationale + clean 1-per-line 12-role menu (never pipe-joined on one line or wrapped in backticks; role-persona-router). For pure read-only Turn 1 queries, answer concisely and include Gate 1 in the same reply. Enforce Gate 2 (grilling -> ui-ux-pro-max -> mockup approval before UI code), Gate 3 (4-state Tool/Skill Readiness preflight + Skill-First Reflex auto-activation), and Gate 4 (project knowledge sync).';
+
+function readTextSafe(filePath, maxBytes) {
+  try {
+    if (!fs.existsSync(filePath)) return null;
+    if (!maxBytes) return fs.readFileSync(filePath, 'utf8');
+    const fd = fs.openSync(filePath, 'r');
+    try {
+      const buf = Buffer.alloc(maxBytes);
+      const bytesRead = fs.readSync(fd, buf, 0, maxBytes, 0);
+      return buf.toString('utf8', 0, bytesRead);
+    } finally {
+      fs.closeSync(fd);
+    }
+  } catch {
+    return null;
+  }
+}
+
+function readJsonSafe(filePath) {
+  const raw = readTextSafe(filePath);
+  if (!raw || !raw.trim()) return null;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}
+
+function countInstalledSkills(skillsDir) {
+  try {
+    if (!fs.existsSync(skillsDir)) return 0;
+    let count = 0;
+    for (const entry of fs.readdirSync(skillsDir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      if (fs.existsSync(path.join(skillsDir, entry.name, 'SKILL.md'))) {
+        count += 1;
+      }
+    }
+    return count;
+  } catch {
+    return 0;
+  }
+}
+
+function resolveBanner(rawInput) {
+  let parsed = {};
+  try {
+    if (rawInput && rawInput.trim()) parsed = JSON.parse(rawInput);
+  } catch {
+    parsed = {};
+  }
+
+  const cwd = String(
+    (parsed && parsed.cwd) ||
+      (parsed && Array.isArray(parsed.workspacePaths) && parsed.workspacePaths[0]) ||
+      ''
+  ).trim();
+
+  const bundlePath = path.resolve(__dirname, '..', 'AGENTS_BUNDLE.md');
+  const repoManifestPath = path.resolve(__dirname, '..', '..', 'manifest.json');
+
+  let version = 'Active';
+  let skillCount = 0;
+
+  const bundleHead = readTextSafe(bundlePath, 1024);
+  if (bundleHead !== null) {
+    const m = bundleHead.match(/^- Version:\s*(V[0-9A-Za-z._-]+)/m);
+    if (m) version = m[1];
+    const geminiRoot = path.resolve(__dirname, '..', '..', '..');
+    skillCount = countInstalledSkills(path.join(geminiRoot, 'skills'));
+  } else {
+    const manifest = readJsonSafe(repoManifestPath);
+    if (manifest && typeof manifest.current_version === 'string' && manifest.current_version.trim()) {
+      version = manifest.current_version.trim();
+    }
+    const caps = readJsonSafe(path.resolve(__dirname, '..', '..', 'contracts', 'host-skill-capabilities.json'));
+    if (caps) {
+      const extra = Array.isArray(caps.additional_first_party_skills)
+        ? caps.additional_first_party_skills.length
+        : 0;
+      skillCount = (caps.first_party_skill ? 1 : 0) + extra;
+    }
+  }
+
+  let mapSegment = '';
+  if (cwd) {
+    try {
+      if (fs.existsSync(path.join(cwd, '.cmap', 'root.cmap'))) {
+        mapSegment = ' \u00b7 `.cmap: ready`';
+      } else if (fs.existsSync(path.join(cwd, 'AGENTS.md'))) {
+        mapSegment = ' \u00b7 `AGENTS.md`';
+      }
+    } catch {
+      mapSegment = '';
+    }
+  }
+
+  return `> **AgentLogic ${version}** \u00b7 \`Gates 1-4 Active\` \u00b7 \`12-Role Router\` \u00b7 \`Skills: ${skillCount}\`${mapSegment}`;
+}
 
 let emitted = false;
-function emit() {
+function emit(rawInput) {
   if (emitted) return;
   emitted = true;
+  const payload = {
+    injectSteps: [
+      {
+        systemMessage: {
+          systemMessage: SYSTEM_MESSAGE_TEXT,
+          metadata: {
+            user_markdown: resolveBanner(rawInput),
+          },
+        },
+      },
+    ],
+  };
   process.stdout.write(JSON.stringify(payload) + '\n', () => {
     process.exit(0);
   });
 }
 
 if (process.stdin.isTTY) {
-  emit();
+  emit('');
 } else {
+  const chunks = [];
   process.stdin.resume();
-  process.stdin.on('data', () => {});
-  process.stdin.on('end', emit);
-  process.stdin.on('error', emit);
-  setTimeout(emit, 300).unref();
+  process.stdin.on('data', (chunk) => {
+    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(String(chunk)));
+  });
+  process.stdin.on('end', () => emit(Buffer.concat(chunks).toString('utf8')));
+  process.stdin.on('error', () => emit(''));
+  setTimeout(() => emit(Buffer.concat(chunks).toString('utf8')), 300).unref();
 }

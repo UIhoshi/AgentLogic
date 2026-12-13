@@ -56,7 +56,7 @@ You don't need to manually wire rules or copy skill folders. Give your coding ag
 > `Read AGENTS.md and kernel/01_entry_and_gates.cmap in this repository, install AgentLogic for my local host non-destructively, and verify with scripts/doctor.ps1.`
 
 > [!NOTE]
-> **Safe, Lean & Non-Destructive by Design**: The installer backs up existing user rules before updating, injects a compact **~6.4 KB machine-native bounded hook** (`<!-- BEGIN AGENTLOGIC HOOK --> ... <!-- END AGENTLOGIC HOOK -->`) pointing to [`dist/kernel/agentlogic.cmap`](./dist/kernel/agentlogic.cmap), [`scripts/cmap.js`](./scripts/cmap.js), and compact kernel bundles (never bloating prompts, and strictly respecting Antigravity's 24 KB limit), and for Antigravity registers only a lightweight, read-only `SessionStart` reminder hook (`agentlogic-startup` in `~/.gemini/config/hooks.json`).
+> **Safe, Lean & Non-Destructive by Design**: The installer backs up existing user rules before updating, injects a compact **~6.4 KB machine-native bounded hook** (`<!-- BEGIN AGENTLOGIC HOOK --> ... <!-- END AGENTLOGIC HOOK -->`) pointing to [`dist/kernel/agentlogic.cmap`](./dist/kernel/agentlogic.cmap), [`scripts/cmap.js`](./scripts/cmap.js), and compact kernel bundles (never bloating prompts, and strictly respecting Antigravity's 24 KB limit), and for Antigravity registers a lightweight `SessionStart` hook (`agentlogic-startup` in `~/.gemini/config/hooks.json` with an inline `user_markdown` banner) plus a non-destructive CLI `statusLine` indicator (`stack_with_default: true` in `~/.gemini/antigravity-cli/settings.json`).
 
 <details>
 <summary><strong>Manual CLI Install (Windows PowerShell &amp; macOS / Linux Bash + Node.js) + Verification Commands</strong></summary>

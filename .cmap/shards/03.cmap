@@ -1,16 +1,25 @@
 @cmap/1 id=b36 span=dec(line+len) f=E:exp,W:write,N:net,A:auth,T:test,H:hot,X:big,U:untested op=>calls,~>contract,!>overlay,!inv
 @shard 03=adapters
-@F 07=adapters/README.md
+@F 08=adapters/README.md
 @F 02=adapters/antigravity/install.ps1
 @F 03=adapters/antigravity/session-start-hook.js
-@F 04=adapters/claude/install.ps1
-@F 05=adapters/codex/install.ps1
-@F 06=adapters/generic/install.ps1
-@B 03:00=02:1+67|install.ps1#0|EHX>0a:1q#hdr=# MANDATORY LOGIC GATE
-@B 03:01=02:68+64|install.ps1#1|WHX>0a:1q#hdr=# MANDATORY LOGIC GATE
-@B 03:02=02:132+73|install.ps1#2|WHX>0a:1q#hdr=# MANDATORY LOGIC GATE
-@B 03:03=03:1+40|emit+1|H
-@B 03:04=04:1+60|install.ps1|EH
-@B 03:05=05:1+91|install.ps1|EWH>0a:1q
-@B 03:06=06:1+49|install.ps1|EH
-@B 03:07=07:1+35|Host Adapters|W
+@F 04=adapters/antigravity/status-line.js
+@F 05=adapters/claude/install.ps1
+@F 06=adapters/codex/install.ps1
+@F 07=adapters/generic/install.ps1
+@B 03:00=02:1+68|install.ps1#0|EHX>0a:1r#hdr=# MANDATORY LOGIC GATE
+@B 03:01=02:69+65|install.ps1#1|WHX>0a:1r#hdr=# MANDATORY LOGIC GATE
+@B 03:02=02:134+72|install.ps1#2|WHX>0a:1r#hdr=# MANDATORY LOGIC GATE
+@B 03:03=02:206+67|install.ps1#3|WHX>0a:1r#hdr=# MANDATORY LOGIC GATE
+@B 03:04=02:273+40|install.ps1#4|WHX#hdr=# MANDATORY LOGIC GATE
+@B 03:05=03:1+59|readTextSafe+3|H>0b:12r
+@B 03:06=03:60+57|resolveBanner|H>0b:12r,0b:1hs,03:05
+@B 03:07=03:117+33|emit|H>03:06,0b:62a
+@B 03:08=04:1+56|readTextSafe+3|->03:05,0b:12r
+@B 03:09=04:57+54|resolveState|->0b:1hs,03:05
+@B 03:0a=04:111+33|formatLine|->03:09
+@B 03:0b=04:144+36|emit|->03:07,0b:12r,03:0a,0b:62a
+@B 03:0c=05:1+60|install.ps1|EH
+@B 03:0d=06:1+91|install.ps1|EWH>0a:1r
+@B 03:0e=07:1+49|install.ps1|EH
+@B 03:0f=08:1+35|Host Adapters|W

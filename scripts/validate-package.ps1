@@ -50,6 +50,7 @@ Assert-Exists -Root $RepoRoot -RelativePath "install.sh" -Label "Shell installer
 Assert-Exists -Root $RepoRoot -RelativePath "scripts/doctor.ps1" -Label "Install doctor"
 Assert-Exists -Root $RepoRoot -RelativePath "scripts/release-version.ps1" -Label "Release version script"
 Assert-Exists -Root $RepoRoot -RelativePath "adapters/antigravity/session-start-hook.js" -Label "Antigravity SessionStart hook"
+Assert-Exists -Root $RepoRoot -RelativePath "adapters/antigravity/status-line.js" -Label "Antigravity statusLine script"
 Assert-Exists -Root $RepoRoot -RelativePath "scripts/deploy-first-party-skill.ps1" -Label "First-party skill deployer"
 Assert-Exists -Root $RepoRoot -RelativePath "scripts/deploy-skill-enforcement.ps1" -Label "Skill enforcement deployer"
 Assert-Exists -Root $RepoRoot -RelativePath "scripts/skill-enforcement.ps1" -Label "Skill enforcement workflow gate"
@@ -406,11 +407,30 @@ $sysMsg = [string]$hookJson.injectSteps[0].systemMessage.systemMessage
 if ($sysMsg -notmatch 'AgentLogic Startup Gate Active' -or $sysMsg -notmatch 'Gate 1') {
     Fail "Antigravity SessionStart hook JSON payload is missing Gate 1 startup prompt."
 }
+$userMd = [string]$hookJson.injectSteps[0].systemMessage.metadata.user_markdown
+if ($userMd -notmatch 'AgentLogic') {
+    Fail "Antigravity SessionStart hook JSON payload is missing metadata.user_markdown startup banner."
+}
+
+$statusLineJsPath = [IO.Path]::Combine($RepoRoot, 'adapters', 'antigravity', 'status-line.js')
+& node --check $statusLineJsPath
+if ($LASTEXITCODE -ne 0) {
+    Fail "Antigravity statusLine script failed 'node --check': $statusLineJsPath"
+}
+$statusLineOut = '{"cwd":"."}' | & node $statusLineJsPath
+if ($LASTEXITCODE -ne 0) {
+    Fail "Antigravity statusLine script exited with code $LASTEXITCODE."
+}
+$statusLineText = ($statusLineOut -join "`n")
+if ($statusLineText -notmatch 'AgentLogic' -or $statusLineText -notmatch 'Gates 1-4') {
+    Fail "Antigravity statusLine output did not contain expected AgentLogic status segments. Got: [$statusLineText]"
+}
 
 $parityTemp = Join-Path ([IO.Path]::GetTempPath()) ("agentlogic-hook-parity-" + [guid]::NewGuid().ToString('N'))
 try {
     $psTarget = Join-Path $parityTemp 'ps-GEMINI.md'
-    $nodeHome = Join-Path $parityTemp 'node-home'
+    $nodeHome = Join-Path $parityTemp 'node home'
+    $psHomeDir = Join-Path $parityTemp 'ps home'
     $nodeTarget = [IO.Path]::Combine($nodeHome, '.gemini', 'GEMINI.md')
     $bundleDummy = [IO.Path]::Combine($nodeHome, '.gemini', 'antigravity-cli', 'AgentLogic', 'AGENTS_BUNDLE.md')
     $skillsDummy = [IO.Path]::Combine($nodeHome, '.gemini', 'skills')
@@ -427,6 +447,65 @@ try {
     $nodeHookText = ([System.IO.File]::ReadAllText($nodeTarget, $utf8NoBom)).Replace("`r`n", "`n")
     if (-not [string]::Equals($psHookText, $nodeHookText, [System.StringComparison]::Ordinal)) {
         Fail "PowerShell install-hook.ps1 and Node.js install.js produced divergent hook content."
+    }
+
+    $nodeStatusLinePath = [IO.Path]::Combine($nodeHome, '.gemini', 'antigravity-cli', 'AgentLogic', 'hooks', 'status-line.js')
+    if (-not (Test-Path -LiteralPath $nodeStatusLinePath)) {
+        Fail "Antigravity Node installer did not deploy status-line.js: $nodeStatusLinePath"
+    }
+    $nodeSettingsPath = [IO.Path]::Combine($nodeHome, '.gemini', 'antigravity-cli', 'settings.json')
+    if (-not (Test-Path -LiteralPath $nodeSettingsPath)) {
+        Fail "Antigravity Node installer did not write settings.json: $nodeSettingsPath"
+    }
+    $nodeSettingsJson = Get-Content -Raw -Encoding UTF8 -LiteralPath $nodeSettingsPath | ConvertFrom-Json
+    if (-not ($nodeSettingsJson.statusLine -and $nodeSettingsJson.statusLine.enabled -eq $true -and $nodeSettingsJson.statusLine.stack_with_default -eq $true -and $nodeSettingsJson.statusLine.type -eq 'command')) {
+        Fail "Antigravity Node installer settings.json statusLine block did not match expected configuration."
+    }
+
+    & $psExe -NoProfile -ExecutionPolicy Bypass -File ([IO.Path]::Combine($RepoRoot, 'adapters', 'antigravity', 'install.ps1')) -UserHome $psHomeDir | Out-Null
+    if ($LASTEXITCODE -ne 0) { Fail "Antigravity PS installer parity check invocation failed." }
+    $psSettingsPath = [IO.Path]::Combine($psHomeDir, '.gemini', 'antigravity-cli', 'settings.json')
+    if (-not (Test-Path -LiteralPath $psSettingsPath)) {
+        Fail "Antigravity PS installer did not write settings.json: $psSettingsPath"
+    }
+    $psSettingsJson = Get-Content -Raw -Encoding UTF8 -LiteralPath $psSettingsPath | ConvertFrom-Json
+    if (-not ($psSettingsJson.statusLine -and $psSettingsJson.statusLine.enabled -eq $true -and $psSettingsJson.statusLine.stack_with_default -eq $true -and $psSettingsJson.statusLine.type -eq 'command')) {
+        Fail "Antigravity PS installer settings.json statusLine block did not match expected configuration."
+    }
+
+    if ($env:OS -eq 'Windows_NT') {
+        foreach ($pair in @(
+            @{ Label = 'Node'; Cmd = [string]$nodeSettingsJson.statusLine.command },
+            @{ Label = 'PS'; Cmd = [string]$psSettingsJson.statusLine.command }
+        )) {
+            $cmdStr = $pair.Cmd
+            if ($cmdStr.Contains('"')) {
+                Fail "Antigravity $($pair.Label) statusLine.command must not contain double quotes on Windows: $cmdStr"
+            }
+            if ($cmdStr -notmatch 'AgentLogic/hooks/status-line\.js') {
+                Fail "Antigravity $($pair.Label) statusLine.command missing AgentLogic/hooks/status-line.js marker: $cmdStr"
+            }
+            $cmdParts = $cmdStr -split '\s+'
+            if ($cmdParts.Count -ne 3 -or $cmdParts[0] -ne 'node' -or $cmdParts[1] -ne '-e') {
+                Fail "Antigravity $($pair.Label) statusLine.command must split into 3 tokens (node -e <expr>): $cmdStr"
+            }
+            $cmdOut1 = '{"cwd":"."}' | cmd /c $cmdStr
+            if ($LASTEXITCODE -ne 0) {
+                Fail "Antigravity $($pair.Label) statusLine.command failed under cmd /c with exit code ${LASTEXITCODE}: $cmdStr"
+            }
+            $cmdText1 = ($cmdOut1 -join "`n")
+            if ($cmdText1 -notmatch 'AgentLogic' -or $cmdText1 -notmatch 'Gates 1-4') {
+                Fail "Antigravity $($pair.Label) statusLine.command cmd /c output missing expected segments. Got: [$cmdText1]"
+            }
+            $cmdOut2 = '{"cwd":"."}' | & $cmdParts[0] $cmdParts[1] $cmdParts[2]
+            if ($LASTEXITCODE -ne 0) {
+                Fail "Antigravity $($pair.Label) statusLine.command failed under split execution with exit code ${LASTEXITCODE}: $cmdStr"
+            }
+            $cmdText2 = ($cmdOut2 -join "`n")
+            if ($cmdText2 -notmatch 'AgentLogic' -or $cmdText2 -notmatch 'Gates 1-4') {
+                Fail "Antigravity $($pair.Label) statusLine.command split execution output missing expected segments. Got: [$cmdText2]"
+            }
+        }
     }
 } finally {
     if (Test-Path -LiteralPath $parityTemp) {

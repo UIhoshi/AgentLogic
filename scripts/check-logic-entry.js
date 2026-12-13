@@ -59,6 +59,7 @@ const OPERATIONAL_ENTRY_FILES = [
   'adapters/claude/install.ps1',
   'adapters/antigravity/install.ps1',
   'adapters/antigravity/session-start-hook.js',
+  'adapters/antigravity/status-line.js',
   'adapters/generic/install.ps1',
 ];
 

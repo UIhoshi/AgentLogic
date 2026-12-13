@@ -51,6 +51,9 @@ if ($LASTEXITCODE -ne 0) { throw "skills-governance.ps1 failed with exit code $L
 
 $configSkillsPath = $null
 $configHooksPath = $null
+$statusLinePath = $null
+$settingsPath = $null
+$statusLineConfigured = $false
 if ($isDefaultGlobalTarget) {
     $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
 
@@ -179,6 +182,107 @@ if ($isDefaultGlobalTarget) {
         )
     }
     [System.IO.File]::WriteAllText($configHooksPath, (($hooksMap | ConvertTo-Json -Depth 10) + "`n"), $utf8NoBom)
+
+    # 2c. Deploy and register Antigravity CLI statusLine indicator in ~/.gemini/antigravity-cli/settings.json
+    $statusLineSourceScript = [IO.Path]::Combine($repoRoot, 'adapters', 'antigravity', 'status-line.js')
+    if (-not (Test-Path -LiteralPath $statusLineSourceScript)) {
+        throw "Missing Antigravity statusLine source script: $statusLineSourceScript"
+    }
+    $statusLineTarget = [IO.Path]::Combine($UserHome, '.gemini', 'antigravity-cli', 'AgentLogic', 'hooks', 'status-line.js')
+    $statusLineDir = Split-Path -Parent $statusLineTarget
+    if ($statusLineDir -and -not (Test-Path -LiteralPath $statusLineDir)) {
+        New-Item -ItemType Directory -Force -Path $statusLineDir | Out-Null
+    }
+    Copy-Item -LiteralPath $statusLineSourceScript -Destination $statusLineTarget -Force
+    $statusLinePath = $statusLineTarget
+    $statusLineResolved = ([IO.Path]::GetFullPath($statusLineTarget)).Replace('\', '/')
+    if ($isWin) {
+        $escapedStatusLineSb = [System.Text.StringBuilder]::new()
+        foreach ($ch in $statusLineResolved.ToCharArray()) {
+            $code = [int]$ch
+            if (($code -ge 48 -and $code -le 57) -or ($code -ge 65 -and $code -le 90) -or ($code -ge 97 -and $code -le 122) -or $ch -eq '_' -or $ch -eq '.' -or $ch -eq '/' -or $ch -eq ':' -or $ch -eq '-') {
+                [void]$escapedStatusLineSb.Append($ch)
+            } else {
+                [void]$escapedStatusLineSb.Append(('\u{0:x4}' -f $code))
+            }
+        }
+        $statusLineCommand = ("node -e require('{0}')" -f $escapedStatusLineSb.ToString())
+    } else {
+        $nodeCmd = Get-Command node -ErrorAction SilentlyContinue
+        if ($nodeCmd -and $nodeCmd.Source) {
+            $resolvedNodeExe = ([IO.Path]::GetFullPath($nodeCmd.Source)).Replace('\', '/')
+            $statusLineCommand = ('"{0}" "{1}"' -f $resolvedNodeExe, $statusLineResolved)
+        } else {
+            $statusLineCommand = ('node "{0}"' -f $statusLineResolved)
+        }
+    }
+
+    $settingsPath = [IO.Path]::Combine($UserHome, '.gemini', 'antigravity-cli', 'settings.json')
+    $settingsDir = Split-Path -Parent $settingsPath
+    if ($settingsDir -and -not (Test-Path -LiteralPath $settingsDir)) {
+        New-Item -ItemType Directory -Force -Path $settingsDir | Out-Null
+    }
+    $settingsMap = [ordered]@{}
+    $settingsExisted = Test-Path -LiteralPath $settingsPath
+    if ($settingsExisted) {
+        $rawSettingsJson = Get-Content -Raw -Encoding UTF8 -LiteralPath $settingsPath
+        if (-not [string]::IsNullOrWhiteSpace($rawSettingsJson)) {
+            $parsedSettings = $null
+            try {
+                $parsedSettings = $rawSettingsJson | ConvertFrom-Json
+            } catch {
+                $bakDir = [IO.Path]::Combine($UserHome, '.agentlogic-backup', (Get-Date -Format 'yyyyMMdd-HHmmss'))
+                New-Item -ItemType Directory -Force -Path $bakDir | Out-Null
+                $bakPath = Join-Path $bakDir 'antigravity.settings.json.corrupt.bak'
+                Copy-Item -LiteralPath $settingsPath -Destination $bakPath -Force
+                throw "Existing '$settingsPath' is not valid JSON: $($_.Exception.Message). Backed up raw file to '$bakPath' and aborted without overwriting."
+            }
+            if ($null -eq $parsedSettings -or ($parsedSettings -is [System.Array]) -or ($parsedSettings -isnot [pscustomobject])) {
+                $bakDir = [IO.Path]::Combine($UserHome, '.agentlogic-backup', (Get-Date -Format 'yyyyMMdd-HHmmss'))
+                New-Item -ItemType Directory -Force -Path $bakDir | Out-Null
+                $bakPath = Join-Path $bakDir 'antigravity.settings.json.corrupt.bak'
+                Copy-Item -LiteralPath $settingsPath -Destination $bakPath -Force
+                throw "Existing '$settingsPath' must be a JSON object. Backed up raw file to '$bakPath' and aborted without overwriting."
+            }
+            foreach ($prop in $parsedSettings.PSObject.Properties) {
+                $settingsMap[$prop.Name] = $prop.Value
+            }
+        }
+    }
+
+    $existingStatusLine = if ($settingsMap.Contains('statusLine')) { $settingsMap['statusLine'] } else { $null }
+    $existingCmdNorm = ''
+    $existingEnabled = $false
+    if ($null -ne $existingStatusLine -and ($existingStatusLine -is [pscustomobject])) {
+        if ($existingStatusLine.PSObject.Properties.Name -contains 'command' -and $null -ne $existingStatusLine.command) {
+            $existingCmdNorm = ([string]$existingStatusLine.command).Replace('\', '/')
+        }
+        if ($existingStatusLine.PSObject.Properties.Name -contains 'enabled') {
+            $existingEnabled = [bool]$existingStatusLine.enabled
+        }
+    }
+    $isAgentLogicStatusLine = $existingCmdNorm.IndexOf('AgentLogic/hooks/status-line.js', [System.StringComparison]::OrdinalIgnoreCase) -ge 0
+    $hasCustomThirdPartyStatusLine = $existingEnabled -and (-not [string]::IsNullOrWhiteSpace($existingCmdNorm)) -and (-not $isAgentLogicStatusLine)
+
+    if ($hasCustomThirdPartyStatusLine) {
+        $statusLineConfigured = $false
+        Write-Host "Preserved existing custom statusLine in '$settingsPath'. Deployed AgentLogic statusLine script to: $statusLineResolved" -ForegroundColor Yellow
+    } else {
+        if ($settingsExisted -and (-not $isAgentLogicStatusLine)) {
+            $bakDir = [IO.Path]::Combine($UserHome, '.agentlogic-backup', (Get-Date -Format 'yyyyMMdd-HHmmss'))
+            New-Item -ItemType Directory -Force -Path $bakDir | Out-Null
+            $bakPath = Join-Path $bakDir 'antigravity.settings.json.bak'
+            Copy-Item -LiteralPath $settingsPath -Destination $bakPath -Force
+        }
+        $settingsMap['statusLine'] = [ordered]@{
+            type = 'command'
+            command = $statusLineCommand
+            enabled = $true
+            stack_with_default = $true
+        }
+        [System.IO.File]::WriteAllText($settingsPath, (($settingsMap | ConvertTo-Json -Depth 10) + "`n"), $utf8NoBom)
+        $statusLineConfigured = $true
+    }
 }
 
 # 3. Install/update bounded AgentLogic delegation hook without clobbering user rules
@@ -199,5 +303,9 @@ Write-Host "Workspace rule hook configured at: $TargetPath"
 if ($isDefaultGlobalTarget) {
     Write-Host "Registered global skills discovery at: $configSkillsPath"
     Write-Host "Registered Antigravity SessionStart hook at: $configHooksPath"
+    Write-Host "Deployed Antigravity statusLine script at: $statusLinePath"
+    if ($statusLineConfigured) {
+        Write-Host "Configured Antigravity CLI statusLine (stack_with_default=true) at: $settingsPath"
+    }
 }
 Write-Host "Skill governance inventory: complete (no archive moves applied)"
