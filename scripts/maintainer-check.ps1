@@ -103,4 +103,10 @@ if ($LASTEXITCODE -ne 0) {
     throw "test-skill-radar.js failed with exit code $LASTEXITCODE."
 }
 
+Write-Host "Running regression test: test-history-hygiene.js..."
+& node ([IO.Path]::Combine($RepoRoot, 'scripts', 'test-history-hygiene.js'))
+if ($LASTEXITCODE -ne 0) {
+    throw "test-history-hygiene.js failed with exit code $LASTEXITCODE."
+}
+
 Write-Host "Maintainer check passed."

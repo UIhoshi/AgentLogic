@@ -32,4 +32,4 @@
 @B 07:0l=0v:1+10|1. Cross-Directory & 4-Layer System Architecture (M07,M08,M11,M26,M40)+1|->0b:09
 @B 07:0m=0v:11+18|2. Universal Machine-Native @cmap/1 Kernel & 4-Tier Paging (M55 — Source: https://github.com/MiniMax-AI/MFlashKV)|NA
 @B 07:0n=0v:29+7|3. Project-Native Knowledge Sync & Graphify Preview Gate (M14,M34,M45,M46)|WNA>0c:nw
-@B 07:0o=0w:1+22|1. GitHub Storefront & Human Doc Compilation (M16,M17,M18,M19)+2|WA>0c:ul,0b:67n,0a:1r
+@B 07:0o=0w:1+22|1. GitHub Storefront & Human Doc Compilation (M16,M17,M18,M19)+2|WA>0c:ul,0b:67n,0a:29

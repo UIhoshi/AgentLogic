@@ -9,7 +9,8 @@
 param(
     [string]$ProfileName = "core-enhanced",
     [string]$TargetPath,
-    [string]$UserHome = $(if ($env:USERPROFILE) { $env:USERPROFILE } else { $HOME })
+    [string]$UserHome = $(if ($env:USERPROFILE) { $env:USERPROFILE } else { $HOME }),
+    [switch]$NonInteractive
 )
 
 $ErrorActionPreference = "Stop"
@@ -32,6 +33,19 @@ $defaultGlobalTarget = [IO.Path]::Combine($UserHome, '.gemini', 'GEMINI.md')
 $isDefaultGlobalTarget = [string]::Equals([IO.Path]::GetFullPath($TargetPath), [IO.Path]::GetFullPath($defaultGlobalTarget), [System.StringComparison]::OrdinalIgnoreCase)
 
 $bundlePath = [IO.Path]::Combine($UserHome, '.gemini', 'antigravity-cli', 'AgentLogic', 'AGENTS_BUNDLE.md')
+$installKind = 'fresh'
+if (Test-Path -LiteralPath $bundlePath) {
+    $priorBundleHead = Get-Content -LiteralPath $bundlePath -Encoding UTF8 -TotalCount 20 -ErrorAction SilentlyContinue
+    $priorJoined = ($priorBundleHead -join "`n")
+    $priorVerMatch = [regex]::Match($priorJoined, '(?m)^- Version:\s*(V[0-9A-Za-z._-]+)')
+    $manifestObj = Get-Content -Raw -Encoding UTF8 -LiteralPath ([IO.Path]::Combine($repoRoot, 'manifest.json')) | ConvertFrom-Json
+    $targetVer = [string]$manifestObj.current_version
+    if ($priorVerMatch.Success -and $priorVerMatch.Groups[1].Value -eq $targetVer) {
+        $installKind = 'same'
+    } else {
+        $installKind = 'upgrade'
+    }
+}
 $bundleDir = Split-Path -Parent $bundlePath
 if ($bundleDir) {
     New-Item -ItemType Directory -Force -Path $bundleDir | Out-Null
@@ -282,6 +296,23 @@ if ($isDefaultGlobalTarget) {
         }
         [System.IO.File]::WriteAllText($settingsPath, (($settingsMap | ConvertTo-Json -Depth 10) + "`n"), $utf8NoBom)
         $statusLineConfigured = $true
+    }
+
+    $hygieneScript = [IO.Path]::Combine($enforcementTarget, 'scripts', 'history-hygiene.js')
+    if (Test-Path -LiteralPath $hygieneScript) {
+        $manifestObj2 = Get-Content -Raw -Encoding UTF8 -LiteralPath ([IO.Path]::Combine($repoRoot, 'manifest.json')) | ConvertFrom-Json
+        $hygieneArgs = @(
+            $hygieneScript,
+            'interactive-install-check',
+            '--user-home', $UserHome,
+            '--version', [string]$manifestObj2.current_version,
+            '--install-kind', $installKind
+        )
+        if ($NonInteractive) {
+            $hygieneArgs += '--non-interactive'
+        }
+        & node @hygieneArgs
+        if ($LASTEXITCODE -ne 0) { throw "history-hygiene.js interactive-install-check failed with exit code $LASTEXITCODE." }
     }
 }
 

@@ -7,19 +7,20 @@
 @F 05=adapters/claude/install.ps1
 @F 06=adapters/codex/install.ps1
 @F 07=adapters/generic/install.ps1
-@B 03:00=02:1+68|install.ps1#0|EHX>0a:1r#hdr=# MANDATORY LOGIC GATE
-@B 03:01=02:69+65|install.ps1#1|WHX>0a:1r#hdr=# MANDATORY LOGIC GATE
-@B 03:02=02:134+72|install.ps1#2|WHX>0a:1r#hdr=# MANDATORY LOGIC GATE
-@B 03:03=02:206+67|install.ps1#3|WHX>0a:1r#hdr=# MANDATORY LOGIC GATE
-@B 03:04=02:273+40|install.ps1#4|WHX#hdr=# MANDATORY LOGIC GATE
-@B 03:05=03:1+59|readTextSafe+3|H>0b:12r
-@B 03:06=03:60+57|resolveBanner|H>0b:12r,0b:1hs,03:05
-@B 03:07=03:117+33|emit|H>03:06,0b:62a
-@B 03:08=04:1+56|readTextSafe+3|->03:05,0b:12r
-@B 03:09=04:57+54|resolveState|->0b:1hs,03:05
-@B 03:0a=04:111+33|formatLine|->03:09
-@B 03:0b=04:144+36|emit|->03:07,0b:12r,03:0a,0b:62a
-@B 03:0c=05:1+60|install.ps1|EH
-@B 03:0d=06:1+91|install.ps1|EWH>0a:1r
-@B 03:0e=07:1+49|install.ps1|EH
-@B 03:0f=08:1+35|Host Adapters|W
+@B 03:00=02:1+68|install.ps1#0|EHX#hdr=# MANDATORY LOGIC GATE
+@B 03:01=02:69+68|install.ps1#1|WHX>0a:29#hdr=# MANDATORY LOGIC GATE
+@B 03:02=02:137+71|install.ps1#2|WHX>0a:29#hdr=# MANDATORY LOGIC GATE
+@B 03:03=02:208+70|install.ps1#3|WHX>0a:29#hdr=# MANDATORY LOGIC GATE
+@B 03:04=02:278+66|install.ps1#4|WHX#hdr=# MANDATORY LOGIC GATE
+@B 03:05=03:1+72|readTextSafe+4|H>0b:12r
+@B 03:06=03:73+34|buildHygieneNotice|H>03:05,0b:12r,0b:1hs,0c:4u8
+@B 03:07=03:107+61|resolveStartupContext|H>0b:12r,0b:1hs,03:05,03:06
+@B 03:08=03:168+34|emit|H>03:07,0b:62a
+@B 03:09=04:1+56|readTextSafe+3|->03:05,0b:12r
+@B 03:0a=04:57+54|resolveState|->0b:1hs,03:05
+@B 03:0b=04:111+33|formatLine|->03:0a
+@B 03:0c=04:144+36|emit|->03:08,0b:12r,03:0b,0b:62a
+@B 03:0d=05:1+60|install.ps1|EH
+@B 03:0e=06:1+91|install.ps1|EWH>0a:29
+@B 03:0f=07:1+49|install.ps1|EH
+@B 03:0g=08:1+35|Host Adapters|W

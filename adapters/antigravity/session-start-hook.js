@@ -57,7 +57,54 @@ function countInstalledSkills(skillsDir) {
   }
 }
 
-function resolveBanner(rawInput) {
+function countBrainEntries(brainDir) {
+  try {
+    if (!fs.existsSync(brainDir)) return 0;
+    let count = 0;
+    for (const entry of fs.readdirSync(brainDir, { withFileTypes: true })) {
+      if (entry.isDirectory()) count += 1;
+    }
+    return count;
+  } catch {
+    return 0;
+  }
+}
+
+function buildHygieneNotice(version, geminiRoot) {
+  try {
+    if (!geminiRoot) return '';
+    const agyCliRoot = path.join(geminiRoot, 'antigravity-cli');
+    const statePath = path.join(agyCliRoot, 'AgentLogic', 'hygiene-state.json');
+    const brainDir = path.join(agyCliRoot, 'brain');
+    const state = readJsonSafe(statePath);
+    const brainCount = countBrainEntries(brainDir);
+    if (brainCount === 0) return '';
+
+    const cooldownMs = 30 * 86400 * 1000;
+    let dueReason = '';
+    if (state && state.pendingPrompt === true) {
+      dueReason = state.installKind === 'fresh' ? 'first-install' : 'upgrade';
+    } else {
+      const lastAt = state && state.lastActionAt ? Date.parse(state.lastActionAt) : 0;
+      const stale = !Number.isFinite(lastAt) || lastAt === 0 || (Date.now() - lastAt) >= cooldownMs;
+      if (stale && brainCount >= 30) {
+        dueReason = '30d-cooldown';
+      }
+    }
+    if (!dueReason) return '';
+
+    const deployedScript = path.join(agyCliRoot, 'AgentLogic', 'skill-enforcement', 'scripts', 'history-hygiene.js');
+    const repoScript = path.resolve(__dirname, '..', '..', 'scripts', 'history-hygiene.js');
+    const scriptPath = fs.existsSync(deployedScript) ? deployedScript : repoScript;
+    const verLabel = version || (state && state.installedVersion) || 'Active';
+
+    return ` [History Hygiene Due (${dueReason}, ~${brainCount} local sessions)] During Gate 1 role selection on Turn 1, also concisely ask whether the user wants to clean up old chats/caches (offer retention presets: 7d / 15d / 30d [default] / 90d / Custom days / Skip). Before pruning, run \`node "${scriptPath}" scan --days <N> --json\`; if design/doc artifacts exist in candidate sessions, ask whether to rescue them into each matched project's \`mockups/\` folder via \`rescue-artifacts --days <N> --apply\` before running \`prune --days <N> --apply\`. Always record the user's decision (prune or skip) via \`node "${scriptPath}" mark-state --version "${verLabel}" --action <pruned|skipped> --retention-days <N>\` so subsequent sessions stop prompting.`;
+  } catch {
+    return '';
+  }
+}
+
+function resolveStartupContext(rawInput) {
   let parsed = {};
   try {
     if (rawInput && rawInput.trim()) parsed = JSON.parse(rawInput);
@@ -76,12 +123,13 @@ function resolveBanner(rawInput) {
 
   let version = 'Active';
   let skillCount = 0;
+  let geminiRoot = '';
 
   const bundleHead = readTextSafe(bundlePath, 1024);
   if (bundleHead !== null) {
     const m = bundleHead.match(/^- Version:\s*(V[0-9A-Za-z._-]+)/m);
     if (m) version = m[1];
-    const geminiRoot = path.resolve(__dirname, '..', '..', '..');
+    geminiRoot = path.resolve(__dirname, '..', '..', '..');
     skillCount = countInstalledSkills(path.join(geminiRoot, 'skills'));
   } else {
     const manifest = readJsonSafe(repoManifestPath);
@@ -110,20 +158,24 @@ function resolveBanner(rawInput) {
     }
   }
 
-  return `> **AgentLogic ${version}** \u00b7 \`Gates 1-4 Active\` \u00b7 \`12-Role Router\` \u00b7 \`Skills: ${skillCount}\`${mapSegment}`;
+  return {
+    userMarkdown: `> **AgentLogic ${version}** \u00b7 \`Gates 1-4 Active\` \u00b7 \`12-Role Router\` \u00b7 \`Skills: ${skillCount}\`${mapSegment}`,
+    hygieneNotice: buildHygieneNotice(version, geminiRoot),
+  };
 }
 
 let emitted = false;
 function emit(rawInput) {
   if (emitted) return;
   emitted = true;
+  const ctx = resolveStartupContext(rawInput);
   const payload = {
     injectSteps: [
       {
         systemMessage: {
-          systemMessage: SYSTEM_MESSAGE_TEXT,
+          systemMessage: `${SYSTEM_MESSAGE_TEXT}${ctx.hygieneNotice}`,
           metadata: {
-            user_markdown: resolveBanner(rawInput),
+            user_markdown: ctx.userMarkdown,
           },
         },
       },

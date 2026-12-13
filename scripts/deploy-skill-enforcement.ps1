@@ -17,6 +17,7 @@ $payload = @(
     'scripts/skill-enforcement.ps1',
     'scripts/skill-radar.js',
     'scripts/cmap.js',
+    'scripts/history-hygiene.js',
     'contracts/skill-enforcement.json',
     'contracts/skill-provenance.json',
     'contracts/skill-routing.json',

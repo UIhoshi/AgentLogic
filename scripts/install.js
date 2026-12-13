@@ -24,6 +24,7 @@ function parseArgs(argv) {
     profile: 'core-enhanced',
     targetPath: '',
     userHome: os.homedir(),
+    nonInteractive: false,
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -31,8 +32,9 @@ function parseArgs(argv) {
     else if (a === '--profile') opts.profile = argv[++i] || 'core-enhanced';
     else if (a === '--target-path') opts.targetPath = argv[++i] || '';
     else if (a === '--user-home') opts.userHome = argv[++i] || opts.userHome;
+    else if (a === '--non-interactive') opts.nonInteractive = true;
     else if (a === '-h' || a === '--help') {
-      console.log('Usage: node scripts/install.js [--host codex|claude|antigravity|generic] [--profile NAME] [--target-path PATH] [--user-home PATH]');
+      console.log('Usage: node scripts/install.js [--host codex|claude|antigravity|generic] [--profile NAME] [--target-path PATH] [--user-home PATH] [--non-interactive]');
       process.exit(0);
     } else {
       throw new Error(`Unknown argument: ${a}`);
@@ -307,6 +309,7 @@ function deployEnforcementPayload(targetDir) {
     'scripts/skill-enforcement.ps1',
     'scripts/skill-radar.js',
     'scripts/cmap.js',
+    'scripts/history-hygiene.js',
     'contracts/skill-enforcement.json',
     'contracts/skill-provenance.json',
     'contracts/skill-routing.json',
@@ -387,6 +390,8 @@ function main() {
   let bundlePath;
   let skillsRoot;
   let enforcementRoot;
+  let isAntigravityGlobal = false;
+  let antigravityInstallKind = 'same';
   const installedTargets = [];
 
   if (opts.host === 'antigravity') {
@@ -395,9 +400,18 @@ function main() {
     const isDefaultGlobalTarget = process.platform === 'win32'
       ? path.resolve(hookTarget).toLowerCase() === path.resolve(defaultGlobalTarget).toLowerCase()
       : path.resolve(hookTarget) === path.resolve(defaultGlobalTarget);
+    isAntigravityGlobal = isDefaultGlobalTarget;
     bundlePath = path.join(opts.userHome, '.gemini', 'antigravity-cli', 'AgentLogic', 'AGENTS_BUNDLE.md');
     skillsRoot = path.join(opts.userHome, '.gemini', 'skills');
     enforcementRoot = path.join(opts.userHome, '.gemini', 'antigravity-cli', 'AgentLogic', 'skill-enforcement');
+
+    if (fs.existsSync(bundlePath)) {
+      const priorHead = fs.readFileSync(bundlePath, 'utf8').slice(0, 1024);
+      const m = priorHead.match(/^- Version:\s*(V[0-9A-Za-z._-]+)/m);
+      antigravityInstallKind = m && m[1] === manifest.current_version ? 'same' : 'upgrade';
+    } else {
+      antigravityInstallKind = 'fresh';
+    }
 
     fs.mkdirSync(path.dirname(bundlePath), { recursive: true });
     fs.writeFileSync(bundlePath, bundleText, 'utf8');
@@ -639,6 +653,23 @@ function main() {
 
   const deployedCount = deployFirstPartySkills(skillsRoot);
   deployEnforcementPayload(enforcementRoot);
+
+  if (isAntigravityGlobal) {
+    const hygieneScript = path.join(enforcementRoot, 'scripts', 'history-hygiene.js');
+    if (fs.existsSync(hygieneScript)) {
+      const hygieneArgs = [
+        hygieneScript,
+        'interactive-install-check',
+        '--user-home', opts.userHome,
+        '--version', manifest.current_version,
+        '--install-kind', antigravityInstallKind,
+      ];
+      if (opts.nonInteractive || !process.stdin.isTTY || !process.stdout.isTTY) {
+        hygieneArgs.push('--non-interactive');
+      }
+      execFileSync(process.execPath, hygieneArgs, { stdio: 'inherit' });
+    }
+  }
 
   for (const t of installedTargets) {
     if (!fs.existsSync(t)) throw new Error(`Missing installed target: ${t}`);

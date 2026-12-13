@@ -122,3 +122,14 @@ Write-Host ""
 Write-Host "Tool & skill readiness preflight"
 Write-Host "--------------------------------"
 Write-Host "node .\scripts\skill-radar.js preflight --project ."
+
+$hygieneScript = Join-Path $RepoRoot "scripts\history-hygiene.js"
+if ((Test-Path -LiteralPath $hygieneScript) -and (Get-Command node -ErrorAction SilentlyContinue)) {
+    Write-Host ""
+    Write-Host "History & artifact hygiene"
+    Write-Host "--------------------------"
+    & node $hygieneScript scan
+    Write-Host "Preview cleanup: node .\scripts\history-hygiene.js scan --days 30"
+    Write-Host "Rescue design mockups: node .\scripts\history-hygiene.js rescue-artifacts --days 30 --apply"
+    Write-Host "Apply cleanup: node .\scripts\history-hygiene.js prune --days 30 --apply"
+}

@@ -11,7 +11,8 @@ param(
     [string]$TargetHost = "generic",
     [string]$ProfileName = "core-enhanced",
     [string]$TargetPath,
-    [string]$UserHome = $(if ($env:USERPROFILE) { $env:USERPROFILE } else { $HOME })
+    [string]$UserHome = $(if ($env:USERPROFILE) { $env:USERPROFILE } else { $HOME }),
+    [switch]$NonInteractive
 )
 
 $ErrorActionPreference = "Stop"
@@ -62,6 +63,7 @@ switch ($TargetHost) {
     "antigravity" {
         if ($TargetPath) { $arguments += @("-TargetPath", $TargetPath) }
         if ($UserHome) { $arguments += @("-UserHome", $UserHome) }
+        if ($NonInteractive) { $arguments += "-NonInteractive" }
     }
     "generic" {
         if ($TargetPath) { $arguments += @("-TargetPath", $TargetPath) }

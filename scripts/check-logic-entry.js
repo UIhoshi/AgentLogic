@@ -55,6 +55,8 @@ const OPERATIONAL_ENTRY_FILES = [
   'scripts/release-version.ps1',
   'scripts/cmap.js',
   'scripts/test-cmap.js',
+  'scripts/history-hygiene.js',
+  'scripts/test-history-hygiene.js',
   'adapters/codex/install.ps1',
   'adapters/claude/install.ps1',
   'adapters/antigravity/install.ps1',

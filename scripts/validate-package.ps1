@@ -56,6 +56,8 @@ Assert-Exists -Root $RepoRoot -RelativePath "scripts/deploy-skill-enforcement.ps
 Assert-Exists -Root $RepoRoot -RelativePath "scripts/skill-enforcement.ps1" -Label "Skill enforcement workflow gate"
 Assert-Exists -Root $RepoRoot -RelativePath "scripts/skill-radar.js" -Label "Skill readiness radar"
 Assert-Exists -Root $RepoRoot -RelativePath "scripts/test-skill-radar.js" -Label "Skill readiness radar test suite"
+Assert-Exists -Root $RepoRoot -RelativePath "scripts/history-hygiene.js" -Label "History and artifact hygiene manager"
+Assert-Exists -Root $RepoRoot -RelativePath "scripts/test-history-hygiene.js" -Label "History hygiene test suite"
 Assert-Exists -Root $RepoRoot -RelativePath "scripts/validate-skill-registry.ps1" -Label "Skill registry validator"
 Assert-Exists -Root $RepoRoot -RelativePath "scripts/audit-skill-duplicates.ps1" -Label "Skill duplicate auditor"
 Assert-Exists -Root $RepoRoot -RelativePath "scripts/test-skill-registry.ps1" -Label "Skill registry activation test"
@@ -417,6 +419,11 @@ $statusLineJsPath = [IO.Path]::Combine($RepoRoot, 'adapters', 'antigravity', 'st
 if ($LASTEXITCODE -ne 0) {
     Fail "Antigravity statusLine script failed 'node --check': $statusLineJsPath"
 }
+$hygieneJsPath = [IO.Path]::Combine($RepoRoot, 'scripts', 'history-hygiene.js')
+& node --check $hygieneJsPath
+if ($LASTEXITCODE -ne 0) {
+    Fail "History hygiene script failed 'node --check': $hygieneJsPath"
+}
 $statusLineOut = '{"cwd":"."}' | & node $statusLineJsPath
 if ($LASTEXITCODE -ne 0) {
     Fail "Antigravity statusLine script exited with code $LASTEXITCODE."
@@ -439,7 +446,7 @@ try {
     & $psExe -NoProfile -ExecutionPolicy Bypass -File ([IO.Path]::Combine($RepoRoot, 'scripts', 'install-hook.ps1')) -TargetHost antigravity -TargetPath $psTarget -RepoRoot $RepoRoot -BundlePath $bundleDummy -SkillsRoot $skillsDummy -EnforcementRoot $enfDummy -UserHome $parityTemp | Out-Null
     if ($LASTEXITCODE -ne 0) { Fail "install-hook.ps1 parity check invocation failed." }
 
-    & node ([IO.Path]::Combine($RepoRoot, 'scripts', 'install.js')) --host antigravity --user-home $nodeHome | Out-Null
+    & node ([IO.Path]::Combine($RepoRoot, 'scripts', 'install.js')) --host antigravity --user-home $nodeHome --non-interactive | Out-Null
     if ($LASTEXITCODE -ne 0) { Fail "install.js parity check invocation failed." }
 
     $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
@@ -462,7 +469,7 @@ try {
         Fail "Antigravity Node installer settings.json statusLine block did not match expected configuration."
     }
 
-    & $psExe -NoProfile -ExecutionPolicy Bypass -File ([IO.Path]::Combine($RepoRoot, 'adapters', 'antigravity', 'install.ps1')) -UserHome $psHomeDir | Out-Null
+    & $psExe -NoProfile -ExecutionPolicy Bypass -File ([IO.Path]::Combine($RepoRoot, 'adapters', 'antigravity', 'install.ps1')) -UserHome $psHomeDir -NonInteractive | Out-Null
     if ($LASTEXITCODE -ne 0) { Fail "Antigravity PS installer parity check invocation failed." }
     $psSettingsPath = [IO.Path]::Combine($psHomeDir, '.gemini', 'antigravity-cli', 'settings.json')
     if (-not (Test-Path -LiteralPath $psSettingsPath)) {

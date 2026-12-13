@@ -4,7 +4,7 @@
 @F 0a=CHANGELOG.md
 @F 0i=CONTRIBUTING.md
 @F 10=README.md
-@F 1t=SECURITY.md
+@F 1v=SECURITY.md
 @F 0n=install.ps1
 @F 0o=install.sh
 @F 0x=manifest.json
@@ -28,7 +28,7 @@
 @B 09:0g=0i:92+53|Mandatory Version Promotion & Historical Pitfall Checklist+2|WNAH>0b:62a
 @B 09:0h=0i:145+18|Practical Workflow+1|WH
 @B 09:0i=0n:1+96|install.ps1#0|EHX#hdr=# MANDATORY LOGIC GATE
-@B 09:0j=0n:97+71|install.ps1#1|HX#hdr=# MANDATORY LOGIC GATE
+@B 09:0j=0n:97+73|install.ps1#1|HX#hdr=# MANDATORY LOGIC GATE
 @B 09:0k=0o:1+91|install.sh|H
 @B 09:0l=0x:1+8|name+7|H
 @B 09:0m=0x:9+48|profiles#0|HX#hdr="profiles"
@@ -42,7 +42,7 @@
 @B 09:0u=10:1+19|README.md:head|WH
 @B 09:0v=10:20+15|🌌 AgentLogic (V7.1.1)|NAH>07:00,04:05,09:00,07:03,09:02,09:1c~>09:00,07:03,09:02,09:1c
 @B 09:0w=10:35+16|What Changes the Moment You Install It|H>0b:3fc,07:03,0a:0f,0b:1gd~>0b:3fc,07:03,0a:0f
-@B 09:0x=10:51+43|🚀 30-Second Zero-Friction Install|H>0a:0f,09:0k,0a:1c,0c:0a~>0a:0f,0a:1c
+@B 09:0x=10:51+43|🚀 30-Second Zero-Friction Install|H>0a:0f,0a:18,09:0k,0a:1s~>0a:0f,0a:18,0a:1s
 @B 09:0y=10:94+24|📸 Live Runtime Visuals (V7.1.1)+1|EH
 @B 09:0z=10:118+13|🎯 18 Built-in Auto-Triggered First-Party Skills|AH
 @B 09:10=10:131+59|🏛️ 4-Layer Architecture & V7.1.1 Autonomous Execution Flow#0|HX>0b:5c5,0b:7q#hdr=🌌 AgentLogic (V7.1.1) > 🏛️ 4-Layer Architecture & V7.1.1 Autonomous Execution Flow
@@ -57,4 +57,4 @@
 @B 09:19=10:358+21|⚖️ Maintenance Constraints & Governance|WAH>09:00,07:03,07:0o,0b:62a~>09:00,07:03,07:0o
 @B 09:1a=10:379+11|V7.1.1 Machine-Native Kernel & Cross-Host Governance|NAH>07:00,07:0l,0b:3fc,0b:3fa,0b:2e8,0b:2dl,0b:2f6,0b:2ew,0b:3dq,0b:2k7,0b:3f4,0b:3et,0b:2dp,0b:2dy,0b:2fh,0b:2ee,0b:3dy,0b:3e6,0b:2fu,0b:2hf,09:02~>07:00,07:0l,0b:3fc,0b:3fa,0b:2e8,0b:2dl,0b:2f6,0b:2ew,0b:3dq,0b:2k7,0b:3f4,0b:3et,0b:2dp,0b:2dy,0b:2fh,0b:2ee,0b:3dy,0b:3e6,0b:2fu,0b:2hf,09:02
 @B 09:1b=10:390+6|🛡️ Security, Clean-Room & Third-Party Attribution Disclaimer|AH>0b:1jx,0b:29l
-@B 09:1c=1t:1+25|Security Policy+3|A>01:01
+@B 09:1c=1v:1+25|Security Policy+3|A>01:01
