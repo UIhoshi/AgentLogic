@@ -112,6 +112,7 @@ function buildBundleContent(manifest, profileName, targetHost) {
     '> Before writing or modifying production frontend/UI code for any new UI or substantial redesign (unless the user explicitly opts out): (a) run `product-requirements-grilling` one question at a time -> (b) run `ui-ux-pro-max` (`skills/design/ui-ux-pro-max/SKILL.md`) to derive a pure UI/UX design specification (industry color palette, font pairing, grid anatomy) -> (c) combine that specification with `imagegen` / `image-generator` / `multimodal-media-director` / `nano-banana-pro` to generate a visual UI mockup image -> (d) obtain user approval before writing UI code; (e) enforce real-world media download + `read_file` visual inspection for real-world SVGs/Canvas/animations and side-by-side Design QA (`P0`/`P1`/`P2` blocking loop) after implementation.',
     '>',
     `> **Gate 3 ${emDash} Skill-First Reflex & Auto-Use Domain Capabilities (Zero Manual Skill Selection)**:`,
+    '> **TOOL & SKILL READINESS PREFLIGHT (Mandatory Execution Strategy)**: Before acting on unfamiliar or domain tasks, run `node scripts/skill-radar.js preflight --project <dir> --intent "<intent>" --online` to inspect 4 states (`broken` | `missing` | `outdated` | `superseded`) across dual read-only sources (GitHub API + `skills.sh`), filter via core-stack fit + `@dedup_test` + trust/license/security gates, check Tree-SHA freshness, and propose `@consent_bundle` installs, controlled updates, or replace-and-uninstall of obsolete skills.',
     '> **SKILL-FIRST REFLEX HABIT**: Never wait for the user to name a skill. Before writing code, designing UI/charts, reviewing security/PRs, creating Office/PDF/media/games, or auditing skills, ALWAYS run a 3-second Scenario -> Skill scan; on any match, immediately read its `SKILL.md`, announce `[Skill Activated: <name>]`, and execute it by default (chaining multiple skills across multi-domain tasks):',
     '> - **Binaries / Bytecode / Obfuscated Bundles** -> `decompile-reconstruction` (`GhidraMCP` / `ida-reverse` / `jadx` / `ilspycmd` / `pycdc` / `webcrack`)',
     '> - **Post-Implementation Polish / Code Refactoring** -> `code-simplifier` (`ast-grep` structural rewrite + guard clauses + zero behavior regression)',
@@ -153,6 +154,7 @@ function renderHook({ bundlePath, skillsRoot, enforcementRoot }) {
   const bundleUri = toFileUriPath(bundlePath);
   const bundleFile = path.basename(bundlePath);
   const enfScriptUri = toFileUriPath(path.join(enforcementRoot, 'scripts', 'skill-enforcement.ps1'));
+  const radarScriptUri = toFileUriPath(path.join(enforcementRoot, 'scripts', 'skill-radar.js'));
   const cmapScriptUri = toFileUriPath(path.join(enforcementRoot, 'scripts', 'cmap.js'));
   const kernelUri = toFileUriPath(path.join(enforcementRoot, 'dist', 'kernel', 'agentlogic.cmap'));
   const rolePersonasUri = toFileUriPath(path.join(enforcementRoot, 'contracts', 'role-personas.json'));
@@ -189,6 +191,7 @@ function renderHook({ bundlePath, skillsRoot, enforcementRoot }) {
   4. Real-World Ref & Design QA: existing real-world objects/motion require downloaded photo + GIF/video inspected via \`read_file\` first; close with side-by-side Design QA (\`P0\`/\`P1\`/\`P2\`, \`?t=\` for anim).
 
 ## Gate 3: Skill-First Reflex & Paged Dispatch (Zero Manual Selection)
+- **Readiness Preflight (Mandatory)**: Run 4-state Tool & Skill Readiness check (\`broken\` | \`missing\` | \`outdated\` | \`superseded\`) via [skill-radar.js](file:///${radarScriptUri}) (\`node <enforcement>/scripts/skill-radar.js preflight --project . --intent "<intent>" --online\`), honoring \`@consent_bundle\` for gap installs, Tree-SHA updates, and replace-and-uninstall of obsolete skills.
 - 3s Scenario->Skill scan (\`cmap.js route\`) before acting; on match read \`SKILL.md\` (or \`cmap.js page <bid>\`), announce \`[Skill Activated: <name>]\`, run closure:
   1. Bin/Bytecode/Obfuscated->[decompile-reconstruction](file:///${skillsUri}/decompile-reconstruction/SKILL.md)
   2. Refactor/Polish->[code-simplifier](file:///${skillsUri}/code-simplifier/SKILL.md)
@@ -280,8 +283,10 @@ function deployFirstPartySkills(skillsRoot) {
 function deployEnforcementPayload(targetDir) {
   const payload = [
     'scripts/skill-enforcement.ps1',
+    'scripts/skill-radar.js',
     'scripts/cmap.js',
     'contracts/skill-enforcement.json',
+    'contracts/skill-provenance.json',
     'contracts/skill-routing.json',
     'contracts/skill-registry.json',
     'contracts/skill-workflow-graph.json',

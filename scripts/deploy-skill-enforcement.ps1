@@ -15,8 +15,10 @@ param(
 $ErrorActionPreference = 'Stop'
 $payload = @(
     'scripts/skill-enforcement.ps1',
+    'scripts/skill-radar.js',
     'scripts/cmap.js',
     'contracts/skill-enforcement.json',
+    'contracts/skill-provenance.json',
     'contracts/skill-routing.json',
     'contracts/skill-registry.json',
     'contracts/skill-workflow-graph.json',

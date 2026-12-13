@@ -1,9 +1,9 @@
-# MANDATORY AGENT EXECUTIVE PROTOCOL (AgentLogic V7.1.0)
+# MANDATORY AGENT EXECUTIVE PROTOCOL (AgentLogic V7.1.1)
 
 - Host target: claude
 - Profile: core-enhanced
 - Stable entry: kernel/01_entry_and_gates.cmap
-- Version: V7.1.0
+- Version: V7.1.1
 
 > [!CRITICAL]
 > **CROSS-HOST MANDATORY BLOCKING GATES (Antigravity / Claude Code / OpenAI Codex / Generic)**:
@@ -32,6 +32,7 @@
 > Before writing or modifying production frontend/UI code for any new UI or substantial redesign (unless the user explicitly opts out): (a) run `product-requirements-grilling` one question at a time -> (b) run `ui-ux-pro-max` (`skills/design/ui-ux-pro-max/SKILL.md`) to derive a pure UI/UX design specification (industry color palette, font pairing, grid anatomy) -> (c) combine that specification with `imagegen` / `image-generator` / `multimodal-media-director` / `nano-banana-pro` to generate a visual UI mockup image -> (d) obtain user approval before writing UI code; (e) enforce real-world media download + `read_file` visual inspection for real-world SVGs/Canvas/animations and side-by-side Design QA (`P0`/`P1`/`P2` blocking loop) after implementation.
 >
 > **Gate 3 — Skill-First Reflex & Auto-Use Domain Capabilities (Zero Manual Skill Selection)**:
+> **TOOL & SKILL READINESS PREFLIGHT (Mandatory Execution Strategy)**: Before acting on unfamiliar or domain tasks, run `node scripts/skill-radar.js preflight --project <dir> --intent "<intent>" --online` to inspect 4 states (`broken` | `missing` | `outdated` | `superseded`) across dual read-only sources (GitHub API + `skills.sh`), filter via core-stack fit + `@dedup_test` + trust/license/security gates, check Tree-SHA freshness, and propose `@consent_bundle` installs, controlled updates, or replace-and-uninstall of obsolete skills.
 > **SKILL-FIRST REFLEX HABIT**: Never wait for the user to name a skill. Before writing code, designing UI/charts, reviewing security/PRs, creating Office/PDF/media/games, or auditing skills, ALWAYS run a 3-second Scenario -> Skill scan; on any match, immediately read its `SKILL.md`, announce `[Skill Activated: <name>]`, and execute it by default (chaining multiple skills across multi-domain tasks):
 > - **Binaries / Bytecode / Obfuscated Bundles** -> `decompile-reconstruction` (`GhidraMCP` / `ida-reverse` / `jadx` / `ilspycmd` / `pycdc` / `webcrack`)
 > - **Post-Implementation Polish / Code Refactoring** -> `code-simplifier` (`ast-grep` structural rewrite + guard clauses + zero behavior regression)
@@ -59,7 +60,7 @@ This is a generated primary-logic bundle. Regenerate it from scripts/build-profi
 MANDATORY LOGIC GATE
 
 Before making changes here, read `AGENTS.md` and `README.md` first.
-Then follow the repository-declared logic entry chain (`kernel/01_entry_and_gates.cmap`, `kernel/00_version_v7_1_0.cmap`, `dist/kernel/agentlogic.cmap`).
+Then follow the repository-declared logic entry chain (`kernel/01_entry_and_gates.cmap`, `kernel/00_version_v7_1_1.cmap`, `dist/kernel/agentlogic.cmap`).
 
 Before every new coding round, explicitly decide whether the current task extends
 the previous coding round.
@@ -73,13 +74,13 @@ Do not continue deeper reading, modify files, delete files, perform write action
 or begin implementation before the logic-entry loop above has been completed.
 -->
 
-# AGENTS.md (`AgentLogic V7.1.0` — Machine-Native Entry Shell)
+# AGENTS.md (`AgentLogic V7.1.1` — Machine-Native Entry Shell)
 
-`@agentlogic/7.1` prio=highest type=method-layer-infra version=V7.1.0
+`@agentlogic/7.1` prio=highest type=method-layer-infra version=V7.1.1
 
 ## Machine Entry Chain (Read Before Modifying Repo)
 - `entry_gates`: `kernel/01_entry_and_gates.cmap` (Startup Gate, Priority, Task Applicability, Entry Checklist)
-- `version_kernel`: `kernel/00_version_v7_1_0.cmap` (`V7.1.0` mandate + 55 `@ref` sources)
+- `version_kernel`: `kernel/00_version_v7_1_1.cmap` (`V7.1.1` mandate + 55 `@ref` sources)
 - `compiled_kernel`: `dist/kernel/agentlogic.cmap` + `dist/kernel/rules.cmap` + `dist/kernel/skills.cmap`
 - `repo_memory`: `.cmap/root.cmap` (query via `node scripts/cmap.js locate|page|impact`)
 - `fast_dispatch`: `node scripts/cmap.js route "<intent>"` -> `node scripts/cmap.js page <bid>`
@@ -96,17 +97,17 @@ or begin implementation before the logic-entry loop above has been completed.
 
 ---
 
-## BEGIN FILE: kernel/00_version_v7_1_0.cmap
+## BEGIN FILE: kernel/00_version_v7_1_1.cmap
 
-@cmap/1 kind=version-kernel ver=V7.1.0 entry=kernel/01_entry_and_gates.cmap profile=core-enhanced op=>next,!inv
-@V V7.1.0|prev=V7.0.0|status=active|hosts=antigravity,claude,codex,generic|main=kernel/00_version_v7_1_0.cmap
-@mandate V7.1.0 eliminates redundant human-prose Markdown from active rule/map/bundle layers while preserving 100% of AgentLogic governance logic (Gates 1-4, M01-M55, 12 Lead Roles, Dual-Axis Subagent Squads, 27 auto-routes, 18 first-party / 165 registered portable skills, SDD, Red-Team Gate, SRA, Self-Refute First, Taste/Mockup/Real-World-Ref/Design-QA, Verification & Tool-Risk Matrices, and 55 external reference attributions).
+@cmap/1 kind=version-kernel ver=V7.1.1 entry=kernel/01_entry_and_gates.cmap profile=core-enhanced op=>next,!inv
+@V V7.1.1|prev=V7.1.0|status=active|hosts=antigravity,claude,codex,generic|main=kernel/00_version_v7_1_1.cmap
+@mandate V7.1.1 enforces mandatory 4-state Tool & Skill Readiness Preflight (`skill-radar.js`, `contracts/skill-provenance.json`) alongside V7.1 machine-native `@cmap/1` rule/map/bundle layers while preserving 100% of AgentLogic governance logic (Gates 1-4, M01-M55, 12 Lead Roles, Dual-Axis Subagent Squads, 27 auto-routes, 18 first-party / 165 registered portable skills, SDD, Red-Team Gate, SRA, Self-Refute First, Taste/Mockup/Real-World-Ref/Design-QA, Verification & Tool-Risk Matrices, and 56 external reference attributions).
 @arch src=kernel/*.cmap+contracts/*.json+skills/**/SKILL.md -> compile=dist/kernel/{agentlogic,skills,rules}.cmap -> repo-mem=.cmap/{root.cmap,shards/*.cmap,overlay.jsonl,caps.jsonl} -> human-view=on-demand `node scripts/cmap.js render-md --kernel`
 
 @parity hosts=antigravity(.gemini/GEMINI.md+AGENTS_BUNDLE.md),claude(.claude/CLAUDE.md+AgentLogic/CLAUDE.md),codex(.codex/agentlogic/model_instructions.md+AGENTLOGIC_BUNDLE.md),generic(dist/generic/AGENTLOGIC.md)
 @parity_rules Turn1=Gate1(context-reset+12-role-menu+dual-axis-subagents) Gate2=grilling>ui-ux-pro-max>text2img-mockup>approval>real-world-ref>design-qa Gate3=3s-scan>read-skill>announce>closure(18-first-party) Gate4=.cmap-paged-memory+render-md-on-demand
 
-@refs count=55
+@refs count=56
 @ref zhaoxuya520/reverse-skill|https://github.com/zhaoxuya520/reverse-skill|skills/reverse-skill/,kernel/04_skills_and_roles.cmap
 @ref github/spec-kit|https://github.com/github/spec-kit|spec-kit/,kernel/02_loop_sdd_sra.cmap
 @ref Leonxlnx/taste-skill|https://github.com/Leonxlnx/taste-skill|skills/taste-skill/,kernel/05_frontend_visual_3d.cmap
@@ -162,8 +163,9 @@ or begin implementation before the logic-entry loop above has been completed.
 @ref srbhr/Resume-Matcher|https://github.com/srbhr/Resume-Matcher|skills/productivity/career-job-search/SKILL.md
 @ref speedyapply/JobSpy|https://github.com/speedyapply/JobSpy|skills/productivity/career-job-search/references/platform-and-resume-playbooks.md
 @ref MiniMax-AI/MFlashKV|https://github.com/MiniMax-AI/MFlashKV|kernel/06_memory_and_maps.cmap,scripts/cmap.js
+@ref vercel-labs/skills|https://github.com/vercel-labs/skills|kernel/04_skills_and_roles.cmap,contracts/skill-provenance.json,scripts/skill-radar.js
 
-## END FILE: kernel/00_version_v7_1_0.cmap
+## END FILE: kernel/00_version_v7_1_1.cmap
 
 ---
 
@@ -172,7 +174,7 @@ or begin implementation before the logic-entry loop above has been completed.
 # MANDATORY LOGIC GATE
 #
 # Read `AGENTS.md` and `README.md` before making changes here.
-# Then follow the repository-declared logic entry chain (`kernel/01_entry_and_gates.cmap`, `kernel/00_version_v7_1_0.cmap`, `dist/kernel/agentlogic.cmap`).
+# Then follow the repository-declared logic entry chain (`kernel/01_entry_and_gates.cmap`, `kernel/00_version_v7_1_1.cmap`, `dist/kernel/agentlogic.cmap`).
 # Before every new coding round, explicitly decide whether the current task extends the previous coding round.
 # If it does not, explicitly ask whether to forget/compress context before continuing.
 # Treat this flow as a blocking gate; do not begin implementation before it is complete.
@@ -187,7 +189,7 @@ or begin implementation before the logic-entry loop above has been completed.
 @lang_adapt !adapt-all-prompts-and-gate1-dialogue-to-user-active-language(zh/en/ja/de/fr/es/ko/etc)
 
 ## 2. Startup Gate & Logic Entry Checklist (M12,M13,M15)
-@startup_seq 1=confirm-logic-entry(manifest.json+kernel/01+kernel/00+dist/kernel/agentlogic.cmap) > 2=classify-task(applicability-table) > 3=judge-extension-of-prev-coding-round > 4=if-not-extension:ask-forget/compress-context(!never-skip-by-token-threshold) > 5=execute-Gate1-RoleGate(role-persona-router) > 6=sync-repo-fact-map(.cmap/ or PROJECT_MAP/CODE_MAP) > 7=cwd-and-boundary-audit
+@startup_seq 1=confirm-logic-entry(manifest.json+kernel/01+kernel/00+dist/kernel/agentlogic.cmap) > 2=classify-task(applicability-table) > 3=judge-extension-of-prev-coding-round > 4=if-not-extension:ask-forget/compress-context(!never-skip-by-token-threshold) > 5=execute-Gate1-RoleGate(role-persona-router) > 6=sync-repo-fact-map(.cmap/ or PROJECT_MAP/CODE_MAP) > 7=tool-skill-readiness-preflight(broken|missing|outdated|superseded) > 8=cwd-and-boundary-audit
 @entry_header_rule required-on=real-entry/starting-source-files(CLI,control,routes,preload,renderer-roots,entrypoints); skip-on=leaf-helpers/pure-styles/unrelated-fixtures; lang=English-default; anchors=(MANDATORY LOGIC GATE,AGENTS.md,README.md,forget/compress context,blocking gate); no-abs-paths
 @full_read_rule !no-skimming !no-keyword-only-subst !no-memory-subst; in V7.1 use `cmap.js route` + `cmap.js page` over `kernel/*.cmap` and `dist/kernel/*.cmap` rather than dumping deleted prose bundles
 
@@ -348,6 +350,17 @@ or begin implementation before the logic-entry loop above has been completed.
 @candidates Software candidate reporting: when user asks what tooling is missing, inspect host and report relevant entries with trigger, source class, and `review-required` status (never auto-trusted):
   OpenTofu (`opentofu/opentofu`), kubectl (Kubernetes), PostgreSQL `psql`, FFmpeg, Go (`golang/go`), Playwright, agent-browser (`vercel-labs/agent-browser`), OfficeCLI (`iOfficeAI/OfficeCLI`), PixelRAG (`StarTrail-org/PixelRAG`), Firecrawl (`firecrawl/firecrawl`), img2threejs (`img2threejs/img2threejs`), Ghidra+GhidraMCP (`NationalSecurityAgency/ghidra`+`LaurieWired/GhidraMCP`), REA/jadx/ILSpy/pycdc/webcrack, ast-grep (`ast-grep/ast-grep`), Docker Desktop
 
+## 2.5 Tool & Skill Readiness Preflight Policy (Mandatory Execution Strategy)
+@readiness_policy Before executing non-trivial domain work or unfamiliar projects, ALWAYS run a Tool & Skill Readiness Preflight (`node scripts/skill-radar.js preflight --project <dir> --intent "<intent>" --online`) alongside Gate 3 routing as a mandatory operational check (not an optional side command).
+@readiness_states Inspect 4 states before execution:
+  broken => missing `SKILL.md` / YAML frontmatter (`name:`/`description:`), broken relative links, or unsafe patterns (`curl|sh`, `irm|iex`, prompt injection) -> block & repair/reinstall
+  missing => project stack fingerprint + intent minus AgentLogic coverage (`capability_coverage_map` + installed `host-local` skills + dismissed keys) -> precision discovery across GitHub + `skills.sh`
+  outdated => upstream `folder_tree_sha` (Tree-SHA) mismatch on `mirrored`/`adapted` skills -> `mirrored` offers `direct_sync_after_consent`; `adapted` enforces `controlled_merge_preserve_gates` (never blind overwrite)
+  superseded => functionally overlapping obsolete `host-local`/`manual_only` skill (via `supersedes` map, archived/stale upstream, or `score_delta >= 20`) -> propose `@consent_bundle` `install_replacement_and_uninstall_old` (backup old skill before removal)
+@readiness_sources Query dual read-only sources (`github_api` official orgs/repos + `skills.sh/api/search`); NEVER auto-run `npx skills add -g -y` or silent overwrite.
+@readiness_filter Precision 4-dimension filter: (1) core project-stack fit (no generic noise) (2) `@dedup_test` clear vs AgentLogic 18 core skills (3) trust & maintenance (`official_orgs`, `trusted_github_orgs`, stars/installs threshold, non-archived) (4) security & license safe (no `AGPL` code import, no pipe-to-shell/injection); cap Top 1-3 `@consent_bundle` cards with `dismiss` support.
+@readiness_ttl Check upstream freshness at most once per `freshness_ttl_days` (`7d`) via local state cache unless `--force` is passed.
+
 ## 3. Cybersecurity Router & External Source Policy (M37,M50)
 @cybersec authorized/CTF/clean-room ONLY; classify APK/ELF/PE/Mach-O/Go-Rust/JS-Ext/Web/Cloud/AD/CTF/Firmware -> `skills/reverse-skill/skills/` or `skills/engineering/decompile-reconstruction/SKILL.md`; pre-check tool versions; Field Journal (`skills/reverse-skill/skills/field-journal/`); verify with `jadx`/`readelf`/sandbox stdout/Burp/Frida logs
 @ext_sources OfficeCLI (`https://github.com/iOfficeAI/OfficeCLI`, Apache-2.0): mandatory for `.docx/.xlsx/.pptx` when installed+trusted (never `curl|bash`/`irm|iex`, backup source, batch edit, flush, render HTML/PNG QA) | PixelRAG (`https://github.com/StarTrail-org/PixelRAG`, Apache-2.0): visual-doc tile discovery only (never replaces Playwright/screenshots) | Firecrawl (`https://github.com/firecrawl/firecrawl`, AGPL-3.0): consent-bound web collection only (no AGPL code import, confirm side-effect clicks/submits)
@@ -416,7 +429,7 @@ or begin implementation before the logic-entry loop above has been completed.
 
 ## 1. Cross-Directory & 4-Layer System Architecture (M07,M08,M11,M26,M40)
 @layers
-  L1(Strategy/Entry): `AGENTS.md`, `README.md`, `kernel/01_entry_and_gates.cmap`, `kernel/00_version_v7_1_0.cmap`, `manifest.json`
+  L1(Strategy/Entry): `AGENTS.md`, `README.md`, `kernel/01_entry_and_gates.cmap`, `kernel/00_version_v7_1_1.cmap`, `manifest.json`
   L2(Loop/Lifecycle/Contracts): `kernel/02_loop_sdd_sra.cmap`, `kernel/04_skills_and_roles.cmap`, `kernel/05_frontend_visual_3d.cmap`, `kernel/06_memory_and_maps.cmap`, `dist/kernel/agentlogic.cmap`, `contracts/*.json`, `spec-kit/`, `.specify/`
   L3(Control/Safety/Verify): `kernel/03_tools_safety_verify.cmap`, `kernel/07_publishing_and_release.cmap`, `scripts/{check-logic-entry.js,validate-package.ps1,maintainer-check.ps1,eval-skills.ps1,skill-enforcement.ps1,test-cmap.js,doctor.ps1}`
   L4(Drivers/Engines/Outputs): `skills/`(18 first-party auto + 165 registered), `scripts/cmap.js`, `dist/`, `dist/kernel/{agentlogic,skills,rules}.cmap`, `dist/codex-plugin/`, `templates/frontend/`, `adapters/`

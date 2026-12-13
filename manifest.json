@@ -1,184 +1,187 @@
 {
-    "name": "AgentLogic",
-    "role": "primary-local-logic",
-    "description": "Machine-native @cmap/1 primary logic package intended to be pulled into local AI coding hosts as the default operating logic.",
-    "entry": "kernel/01_entry_and_gates.cmap",
-    "current_version": "V7.1.0",
-    "main_logic_file": "kernel/00_version_v7_1_0.cmap",
-    "default_profile": "core-enhanced",
-    "profiles": {
-        "minimal": {
-            "description": "Bootstrap entry set for hosts with tight context budgets; load core-enhanced before feature work, refactors, releases, or packaging.",
-            "files": [
-                "AGENTS.md",
-                "kernel/00_version_v7_1_0.cmap",
-                "kernel/01_entry_and_gates.cmap",
-                "kernel/03_tools_safety_verify.cmap",
-                "kernel/04_skills_and_roles.cmap",
-                "contracts/skill-enforcement.json",
-                "contracts/role-personas.json"
-            ]
-        },
-        "core-enhanced": {
-            "description": "Lean default machine-native execution bundle: kernel/@cmap rules plus skill contracts. Use governance-reference for full audit/publishing artifacts.",
-            "files": [
-                "AGENTS.md",
-                "kernel/00_version_v7_1_0.cmap",
-                "kernel/01_entry_and_gates.cmap",
-                "kernel/02_loop_sdd_sra.cmap",
-                "kernel/03_tools_safety_verify.cmap",
-                "kernel/04_skills_and_roles.cmap",
-                "kernel/05_frontend_visual_3d.cmap",
-                "kernel/06_memory_and_maps.cmap",
-                "contracts/skill-routing.json",
-                "contracts/host-skill-capabilities.json",
-                "contracts/skill-enforcement.json",
-                "contracts/skill-workflow-graph.json",
-                "contracts/role-personas.json"
-            ]
-        },
-        "github-publishing": {
-            "description": "Core enhanced bundle plus publishing, release, and GitHub README kernel rules.",
-            "files": [
-                "AGENTS.md",
-                "README.md",
-                "kernel/00_version_v7_1_0.cmap",
-                "kernel/01_entry_and_gates.cmap",
-                "kernel/02_loop_sdd_sra.cmap",
-                "kernel/03_tools_safety_verify.cmap",
-                "kernel/04_skills_and_roles.cmap",
-                "kernel/05_frontend_visual_3d.cmap",
-                "kernel/06_memory_and_maps.cmap",
-                "kernel/07_publishing_and_release.cmap",
-                "contracts/skill-routing.json",
-                "contracts/host-skill-capabilities.json",
-                "contracts/skill-enforcement.json",
-                "contracts/skill-registry.json",
-                "contracts/skill-workflow-graph.json",
-                "contracts/role-personas.json"
-            ]
-        },
-        "governance-reference": {
-            "description": "Full machine-native kernel and contract reference set for policy maintenance, deep audits, and release review.",
-            "files": [
-                "AGENTS.md",
-                "README.md",
-                "kernel/00_version_v7_1_0.cmap",
-                "kernel/01_entry_and_gates.cmap",
-                "kernel/02_loop_sdd_sra.cmap",
-                "kernel/03_tools_safety_verify.cmap",
-                "kernel/04_skills_and_roles.cmap",
-                "kernel/05_frontend_visual_3d.cmap",
-                "kernel/06_memory_and_maps.cmap",
-                "kernel/07_publishing_and_release.cmap",
-                "contracts/skill-routing.json",
-                "contracts/host-skill-capabilities.json",
-                "contracts/skill-enforcement.json",
-                "contracts/skill-registry.json",
-                "contracts/skill-workflow-graph.json",
-                "contracts/role-personas.json"
-            ]
-        }
-    },
-    "optional_modules": {
-        "mandatory_logic_gate": [
-            "kernel/01_entry_and_gates.cmap"
-        ],
-        "github_readme": [
-            "kernel/07_publishing_and_release.cmap"
-        ],
-        "external_code_map": [
-            "kernel/06_memory_and_maps.cmap"
-        ],
-        "project_knowledge_sync": [
-            "kernel/06_memory_and_maps.cmap"
-        ],
-        "reference_to_interface": [
-            "kernel/05_frontend_visual_3d.cmap"
-        ],
-        "skill_and_tool_routing": [
-            "kernel/04_skills_and_roles.cmap"
-        ],
-        "autonomous_skill_enforcement": [
-            "kernel/04_skills_and_roles.cmap",
-            "contracts/skill-routing.json"
-        ],
-        "external_research_and_artifacts": [
-            "kernel/06_memory_and_maps.cmap"
-        ],
-        "affordance_first_tool_use": [
-            "kernel/03_tools_safety_verify.cmap"
-        ],
-        "img2threejs_3d_web_integration": [
-            "kernel/05_frontend_visual_3d.cmap"
-        ],
-        "programming_level_skill_enforcement": [
-            "kernel/04_skills_and_roles.cmap",
-            "contracts/skill-registry.json",
-            "contracts/skill-routing.json",
-            "contracts/skill-enforcement.json",
-            "contracts/host-skill-capabilities.json"
-        ],
-        "machine_native_kernel": [
-            "kernel/00_version_v7_1_0.cmap",
-            "kernel/06_memory_and_maps.cmap",
-            "dist/kernel/agentlogic.cmap",
-            "dist/kernel/rules.cmap"
-        ]
-    },
-    "host_outputs": {
-        "codex": "dist/codex/model_instructions.md",
-        "claude": "dist/claude/CLAUDE.md",
-        "antigravity": "dist/antigravity/AGENTS.md",
-        "generic": "dist/generic/AGENTLOGIC.md"
-    },
-    "adapters": {
-        "codex": "adapters/codex/install.ps1",
-        "claude": "adapters/claude/install.ps1",
-        "antigravity": "adapters/antigravity/install.ps1",
-        "generic": "adapters/generic/install.ps1"
-    },
-    "notes": [
-        "Hosts should bind to kernel/01_entry_and_gates.cmap, dist/kernel/agentlogic.cmap, or a built bundle, never directly to legacy narrative files.",
-        "Profile bundles should be generated by scripts/build-profile.ps1 instead of hand-curating prompt files.",
-        "Human-readable Markdown views are compiled on demand via node scripts/cmap.js render-md --kernel --out docs-md.",
-        "The default operating profile is core-enhanced unless a host explicitly opts into another profile.",
-        "Project starts, project updates, refactors, reviews, version iteration, and context-forget rules are all part of the primary logic, not optional guidance."
-    ],
-    "install": {
-        "default_profile": "core-enhanced",
-        "stable_entry": "kernel/01_entry_and_gates.cmap",
-        "agent_guide": "AGENTS.md",
-        "human_guide": "README.md",
-        "doctor": {
-            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\doctor.ps1",
-            "script": "scripts/doctor.ps1"
-        },
-        "hosts": {
-            "codex": {
-                "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\install.ps1 -TargetHost codex",
-                "adapter": "adapters/codex/install.ps1",
-                "output": "dist/codex/model_instructions.md"
-            },
-            "claude": {
-                "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\install.ps1 -TargetHost claude",
-                "adapter": "adapters/claude/install.ps1",
-                "output": "dist/claude/CLAUDE.md"
-            },
-            "antigravity": {
-                "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\install.ps1 -TargetHost antigravity",
-                "adapter": "adapters/antigravity/install.ps1",
-                "output": "dist/antigravity/AGENTS.md"
-            },
-            "generic": {
-                "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\install.ps1 -TargetHost generic",
-                "adapter": "adapters/generic/install.ps1",
-                "output": "dist/generic/AGENTLOGIC.md"
-            }
-        },
-        "validation": {
-            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\validate-package.ps1",
-            "script": "scripts/validate-package.ps1"
-        }
-    }
+    "name":  "AgentLogic",
+    "role":  "primary-local-logic",
+    "description":  "Machine-native @cmap/1 primary logic package intended to be pulled into local AI coding hosts as the default operating logic.",
+    "entry":  "kernel/01_entry_and_gates.cmap",
+    "current_version":  "V7.1.1",
+    "main_logic_file":  "kernel/00_version_v7_1_1.cmap",
+    "default_profile":  "core-enhanced",
+    "profiles":  {
+                     "minimal":  {
+                                     "description":  "Bootstrap entry set for hosts with tight context budgets; load core-enhanced before feature work, refactors, releases, or packaging.",
+                                     "files":  [
+                                                   "AGENTS.md",
+                                                   "kernel/00_version_v7_1_1.cmap",
+                                                   "kernel/01_entry_and_gates.cmap",
+                                                   "kernel/03_tools_safety_verify.cmap",
+                                                   "kernel/04_skills_and_roles.cmap",
+                                                   "contracts/skill-enforcement.json",
+                                                   "contracts/role-personas.json"
+                                               ]
+                                 },
+                     "core-enhanced":  {
+                                           "description":  "Lean default machine-native execution bundle: kernel/@cmap rules plus skill contracts. Use governance-reference for full audit/publishing artifacts.",
+                                           "files":  [
+                                                         "AGENTS.md",
+                                                         "kernel/00_version_v7_1_1.cmap",
+                                                         "kernel/01_entry_and_gates.cmap",
+                                                         "kernel/02_loop_sdd_sra.cmap",
+                                                         "kernel/03_tools_safety_verify.cmap",
+                                                         "kernel/04_skills_and_roles.cmap",
+                                                         "kernel/05_frontend_visual_3d.cmap",
+                                                         "kernel/06_memory_and_maps.cmap",
+                                                         "contracts/skill-routing.json",
+                                                         "contracts/host-skill-capabilities.json",
+                                                         "contracts/skill-enforcement.json",
+                                                         "contracts/skill-workflow-graph.json",
+                                                         "contracts/role-personas.json"
+                                                     ]
+                                       },
+                     "github-publishing":  {
+                                               "description":  "Core enhanced bundle plus publishing, release, and GitHub README kernel rules.",
+                                               "files":  [
+                                                             "AGENTS.md",
+                                                             "README.md",
+                                                             "kernel/00_version_v7_1_1.cmap",
+                                                             "kernel/01_entry_and_gates.cmap",
+                                                             "kernel/02_loop_sdd_sra.cmap",
+                                                             "kernel/03_tools_safety_verify.cmap",
+                                                             "kernel/04_skills_and_roles.cmap",
+                                                             "kernel/05_frontend_visual_3d.cmap",
+                                                             "kernel/06_memory_and_maps.cmap",
+                                                             "kernel/07_publishing_and_release.cmap",
+                                                             "contracts/skill-routing.json",
+                                                             "contracts/host-skill-capabilities.json",
+                                                             "contracts/skill-enforcement.json",
+                                                             "contracts/skill-registry.json",
+                                                             "contracts/skill-provenance.json",
+                                                             "contracts/skill-workflow-graph.json",
+                                                             "contracts/role-personas.json"
+                                                         ]
+                                           },
+                     "governance-reference":  {
+                                                  "description":  "Full machine-native kernel and contract reference set for policy maintenance, deep audits, and release review.",
+                                                  "files":  [
+                                                                "AGENTS.md",
+                                                                "README.md",
+                                                                "kernel/00_version_v7_1_1.cmap",
+                                                                "kernel/01_entry_and_gates.cmap",
+                                                                "kernel/02_loop_sdd_sra.cmap",
+                                                                "kernel/03_tools_safety_verify.cmap",
+                                                                "kernel/04_skills_and_roles.cmap",
+                                                                "kernel/05_frontend_visual_3d.cmap",
+                                                                "kernel/06_memory_and_maps.cmap",
+                                                                "kernel/07_publishing_and_release.cmap",
+                                                                "contracts/skill-routing.json",
+                                                                "contracts/host-skill-capabilities.json",
+                                                                "contracts/skill-enforcement.json",
+                                                                "contracts/skill-registry.json",
+                                                                "contracts/skill-provenance.json",
+                                                                "contracts/skill-workflow-graph.json",
+                                                                "contracts/role-personas.json"
+                                                            ]
+                                              }
+                 },
+    "optional_modules":  {
+                             "mandatory_logic_gate":  [
+                                                          "kernel/01_entry_and_gates.cmap"
+                                                      ],
+                             "github_readme":  [
+                                                   "kernel/07_publishing_and_release.cmap"
+                                               ],
+                             "external_code_map":  [
+                                                       "kernel/06_memory_and_maps.cmap"
+                                                   ],
+                             "project_knowledge_sync":  [
+                                                            "kernel/06_memory_and_maps.cmap"
+                                                        ],
+                             "reference_to_interface":  [
+                                                            "kernel/05_frontend_visual_3d.cmap"
+                                                        ],
+                             "skill_and_tool_routing":  [
+                                                            "kernel/04_skills_and_roles.cmap"
+                                                        ],
+                             "autonomous_skill_enforcement":  [
+                                                                  "kernel/04_skills_and_roles.cmap",
+                                                                  "contracts/skill-routing.json"
+                                                              ],
+                             "external_research_and_artifacts":  [
+                                                                     "kernel/06_memory_and_maps.cmap"
+                                                                 ],
+                             "affordance_first_tool_use":  [
+                                                               "kernel/03_tools_safety_verify.cmap"
+                                                           ],
+                             "img2threejs_3d_web_integration":  [
+                                                                    "kernel/05_frontend_visual_3d.cmap"
+                                                                ],
+                             "programming_level_skill_enforcement":  [
+                                                                         "kernel/04_skills_and_roles.cmap",
+                                                                         "contracts/skill-registry.json",
+                                                                         "contracts/skill-routing.json",
+                                                                         "contracts/skill-provenance.json",
+                                                                         "contracts/skill-enforcement.json",
+                                                                         "contracts/host-skill-capabilities.json"
+                                                                     ],
+                             "machine_native_kernel":  [
+                                                           "kernel/00_version_v7_1_1.cmap",
+                                                           "kernel/06_memory_and_maps.cmap",
+                                                           "dist/kernel/agentlogic.cmap",
+                                                           "dist/kernel/rules.cmap"
+                                                       ]
+                         },
+    "host_outputs":  {
+                         "codex":  "dist/codex/model_instructions.md",
+                         "claude":  "dist/claude/CLAUDE.md",
+                         "antigravity":  "dist/antigravity/AGENTS.md",
+                         "generic":  "dist/generic/AGENTLOGIC.md"
+                     },
+    "adapters":  {
+                     "codex":  "adapters/codex/install.ps1",
+                     "claude":  "adapters/claude/install.ps1",
+                     "antigravity":  "adapters/antigravity/install.ps1",
+                     "generic":  "adapters/generic/install.ps1"
+                 },
+    "notes":  [
+                  "Hosts should bind to kernel/01_entry_and_gates.cmap, dist/kernel/agentlogic.cmap, or a built bundle, never directly to legacy narrative files.",
+                  "Profile bundles should be generated by scripts/build-profile.ps1 instead of hand-curating prompt files.",
+                  "Human-readable Markdown views are compiled on demand via node scripts/cmap.js render-md --kernel --out docs-md.",
+                  "The default operating profile is core-enhanced unless a host explicitly opts into another profile.",
+                  "Project starts, project updates, refactors, reviews, version iteration, and context-forget rules are all part of the primary logic, not optional guidance."
+              ],
+    "install":  {
+                    "default_profile":  "core-enhanced",
+                    "stable_entry":  "kernel/01_entry_and_gates.cmap",
+                    "agent_guide":  "AGENTS.md",
+                    "human_guide":  "README.md",
+                    "doctor":  {
+                                   "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\doctor.ps1",
+                                   "script":  "scripts/doctor.ps1"
+                               },
+                    "hosts":  {
+                                  "codex":  {
+                                                "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File .\\install.ps1 -TargetHost codex",
+                                                "adapter":  "adapters/codex/install.ps1",
+                                                "output":  "dist/codex/model_instructions.md"
+                                            },
+                                  "claude":  {
+                                                 "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File .\\install.ps1 -TargetHost claude",
+                                                 "adapter":  "adapters/claude/install.ps1",
+                                                 "output":  "dist/claude/CLAUDE.md"
+                                             },
+                                  "antigravity":  {
+                                                      "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File .\\install.ps1 -TargetHost antigravity",
+                                                      "adapter":  "adapters/antigravity/install.ps1",
+                                                      "output":  "dist/antigravity/AGENTS.md"
+                                                  },
+                                  "generic":  {
+                                                  "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File .\\install.ps1 -TargetHost generic",
+                                                  "adapter":  "adapters/generic/install.ps1",
+                                                  "output":  "dist/generic/AGENTLOGIC.md"
+                                              }
+                              },
+                    "validation":  {
+                                       "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\validate-package.ps1",
+                                       "script":  "scripts/validate-package.ps1"
+                                   }
+                }
 }

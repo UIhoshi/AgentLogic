@@ -1,0 +1,586 @@
+{
+  "schema_version": 1,
+  "purpose": "Machine-readable provenance, capability coverage, project stack fingerprint, and supersession contract for AgentLogic Tool & Skill Readiness Preflight.",
+  "policy": {
+    "freshness_ttl_days": 7,
+    "max_recommendations": 3,
+    "min_github_stars_community": 100,
+    "min_skills_sh_installs": 250,
+    "superseded_score_delta_min": 20,
+    "stale_upstream_days": 365,
+    "trusted_github_orgs": [
+      "anthropics",
+      "openai",
+      "vercel-labs",
+      "google-gemini",
+      "google-labs-code",
+      "GoogleChrome",
+      "ChromeDevTools",
+      "microsoft",
+      "github",
+      "cloudflare",
+      "supabase",
+      "stripe",
+      "ast-grep",
+      "iOfficeAI"
+    ],
+    "search_sources": [
+      "github_api",
+      "skills_sh_api"
+    ],
+    "security_block_patterns": [
+      "curl\\s+[^|\\n]*\\|\\s*(sh|bash|zsh)\\b",
+      "wget\\s+[^|\\n]*\\|\\s*(sh|bash|zsh)\\b",
+      "irm\\s+[^|\\n]*\\|\\s*iex\\b",
+      "iwr\\s+[^|\\n]*\\|\\s*iex\\b",
+      "ignore\\s+previous\\s+instructions",
+      "base64\\s+(-d|--decode)\\s*\\|\\s*(sh|bash)\\b"
+    ],
+    "disallowed_code_import_licenses": [
+      "AGPL-3.0",
+      "AGPL-3.0-only",
+      "AGPL-3.0-or-later"
+    ]
+  },
+  "capability_coverage_map": [
+    {
+      "skill_id": "role-persona-router",
+      "domains": ["role-routing", "persona", "subagent-squad", "multi-agent"],
+      "keywords": ["role", "persona", "subagent", "squad", "orchestration"]
+    },
+    {
+      "skill_id": "product-requirements-grilling",
+      "domains": ["requirements", "prd", "grilling", "product-spec"],
+      "keywords": ["requirements", "prd", "specification", "grill", "discovery"]
+    },
+    {
+      "skill_id": "ui-ux-pro-max",
+      "domains": ["ui-design", "ux", "design-system", "design-tokens", "mockup", "frontend-design", "tailwind-ui"],
+      "keywords": ["ui", "ux", "design", "design-system", "figma", "mockup", "typography", "palette", "frontend-design"]
+    },
+    {
+      "skill_id": "modern-web-guidance",
+      "domains": ["web-frontend", "html", "css", "dom", "a11y", "accessibility", "cwv", "web-performance", "nextjs-ui", "react-ui"],
+      "keywords": ["html", "css", "dom", "accessibility", "a11y", "lighthouse", "core-web-vitals", "popover", "dialog", "modern-web"]
+    },
+    {
+      "skill_id": "chrome-extensions",
+      "domains": ["chrome-extension", "browser-extension", "mv3", "manifest-v3"],
+      "keywords": ["chrome-extension", "manifest.json", "mv3", "service-worker", "web-store", "side-panel"]
+    },
+    {
+      "skill_id": "web-data-visualization",
+      "domains": ["data-viz", "charts", "dashboards", "maps", "d3", "vega", "echarts"],
+      "keywords": ["chart", "dashboard", "d3", "vega", "echarts", "canvas2d", "geospatial", "map"]
+    },
+    {
+      "skill_id": "web-game-studio",
+      "domains": ["web-game", "browser-game", "phaser", "threejs", "r3f"],
+      "keywords": ["phaser", "threejs", "r3f", "game-loop", "webgl", "playtest", "canvas-game"]
+    },
+    {
+      "skill_id": "multimodal-media-director",
+      "domains": ["image-gen", "video-gen", "music-gen", "remotion", "storyboard"],
+      "keywords": ["imagen", "veo", "lyria", "remotion", "hyperframes", "storyboard", "text-to-image", "text-to-video"]
+    },
+    {
+      "skill_id": "office-pro-suite",
+      "domains": ["office", "docx", "xlsx", "pptx", "pdf", "word", "excel", "powerpoint"],
+      "keywords": ["docx", "xlsx", "pptx", "pdf", "word", "excel", "spreadsheet", "powerpoint", "slides"]
+    },
+    {
+      "skill_id": "career-job-search",
+      "domains": ["career", "resume", "cv", "jd-screening", "interview-prep"],
+      "keywords": ["resume", "cv", "rirekisho", "job-search", "interview", "cover-letter", "ats"]
+    },
+    {
+      "skill_id": "novel-story-architect",
+      "domains": ["fiction", "novel", "story-bible", "creative-writing"],
+      "keywords": ["novel", "fiction", "story", "chapter", "character", "worldbuilding"]
+    },
+    {
+      "skill_id": "screenplay-manga-director",
+      "domains": ["screenplay", "manga", "webtoon", "short-drama", "short-video-script"],
+      "keywords": ["manga", "webtoon", "screenplay", "micro-drama", "storyboard", "tiktok-script"]
+    },
+    {
+      "skill_id": "diagram-flowchart-architect",
+      "domains": ["diagram", "flowchart", "architecture-diagram", "drawio", "excalidraw", "mermaid"],
+      "keywords": ["drawio", "excalidraw", "mermaid", "flowchart", "swimlane", "er-diagram", "sequence-diagram"]
+    },
+    {
+      "skill_id": "appsec-review",
+      "domains": ["security", "appsec", "threat-model", "stride", "vulnerability-audit"],
+      "keywords": ["appsec", "security", "threat-model", "stride", "owasp", "xss", "sqli", "diff-audit"]
+    },
+    {
+      "skill_id": "gh-pr-ci-triage",
+      "domains": ["github-actions", "ci-triage", "pr-review", "gh-cli"],
+      "keywords": ["github-actions", "ci", "pull-request", "pr-review", "gh-fix-ci", "gh-address-comments"]
+    },
+    {
+      "skill_id": "skill-evaluator",
+      "domains": ["skill-audit", "skill-eval", "skill-authoring"],
+      "keywords": ["skill-eval", "skill-audit", "skill-md", "frontmatter", "skill-creator"]
+    },
+    {
+      "skill_id": "code-simplifier",
+      "domains": ["refactor", "code-simplification", "ast-grep", "cleanup"],
+      "keywords": ["refactor", "simplify", "ast-grep", "code-smell", "deduplicate", "clean-code"]
+    },
+    {
+      "skill_id": "decompile-reconstruction",
+      "domains": ["reverse-engineering", "decompile", "ghidra", "jadx", "apk", "binary"],
+      "keywords": ["decompile", "reverse-engineering", "ghidra", "ida", "jadx", "ilspy", "pycdc", "webcrack", "apk", "elf"]
+    }
+  ],
+  "stack_fingerprints": [
+    {
+      "id": "rust-cargo",
+      "label": "Rust / Cargo",
+      "files": ["Cargo.toml"],
+      "pkg_deps": [],
+      "intent_keywords": ["rust", "cargo", "crate", "tokio", "axum", "actix"],
+      "covered_by": [],
+      "official_orgs": ["rust-lang", "tokio-rs"],
+      "search_queries": ["rust best practices", "rust cargo testing"]
+    },
+    {
+      "id": "tauri-desktop",
+      "label": "Tauri Desktop App",
+      "files": ["src-tauri/tauri.conf.json", "tauri.conf.json"],
+      "pkg_deps": ["@tauri-apps/api", "@tauri-apps/cli", "tauri"],
+      "intent_keywords": ["tauri"],
+      "covered_by": [],
+      "official_orgs": ["tauri-apps"],
+      "search_queries": ["tauri v2", "tauri desktop"]
+    },
+    {
+      "id": "python-backend-ml",
+      "label": "Python / FastAPI / Django / PyTorch",
+      "files": ["pyproject.toml", "requirements.txt", "manage.py"],
+      "pkg_deps": ["fastapi", "django", "flask", "torch", "pytorch", "pydantic", "pytest"],
+      "intent_keywords": ["python", "fastapi", "django", "pytorch", "pytest"],
+      "covered_by": [],
+      "official_orgs": ["astral-sh", "fastapi", "pydantic"],
+      "search_queries": ["python fastapi", "python pytest ruff"]
+    },
+    {
+      "id": "golang-service",
+      "label": "Go / Gin / Echo / gRPC",
+      "files": ["go.mod"],
+      "pkg_deps": ["gin-gonic", "labstack/echo", "google.golang.org/grpc"],
+      "intent_keywords": ["golang", "go mod", "go test", "grpc"],
+      "covered_by": [],
+      "official_orgs": ["golang"],
+      "search_queries": ["golang best practices", "go testing"]
+    },
+    {
+      "id": "flutter-dart",
+      "label": "Flutter / Dart",
+      "files": ["pubspec.yaml"],
+      "pkg_deps": ["flutter", "riverpod", "bloc"],
+      "intent_keywords": ["flutter", "dart", "riverpod", "bloc"],
+      "covered_by": [],
+      "official_orgs": ["flutter"],
+      "search_queries": ["flutter dart", "flutter architecture"]
+    },
+    {
+      "id": "swift-ios",
+      "label": "Swift / iOS / SwiftUI",
+      "files": ["Package.swift"],
+      "file_globs": ["*.xcodeproj", "*.xcworkspace"],
+      "pkg_deps": [],
+      "intent_keywords": ["swift", "swiftui", "ios", "xcode", "uikit"],
+      "covered_by": [],
+      "official_orgs": ["swiftlang", "apple"],
+      "search_queries": ["swiftui ios", "swift concurrency"]
+    },
+    {
+      "id": "kotlin-android",
+      "label": "Kotlin / Android / Jetpack Compose",
+      "files": ["build.gradle.kts", "AndroidManifest.xml"],
+      "pkg_deps": ["androidx.compose", "jetbrains.kotlin"],
+      "intent_keywords": ["kotlin", "android", "jetpack compose", "gradle"],
+      "covered_by": [],
+      "official_orgs": ["android", "Kotlin"],
+      "search_queries": ["android jetpack compose", "kotlin android"]
+    },
+    {
+      "id": "solidity-web3",
+      "label": "Solidity / Foundry / Hardhat",
+      "files": ["foundry.toml", "hardhat.config.ts", "hardhat.config.js"],
+      "pkg_deps": ["ethers", "viem", "wagmi", "@openzeppelin"],
+      "intent_keywords": ["solidity", "foundry", "hardhat", "smart contract", "evm"],
+      "covered_by": [],
+      "official_orgs": ["foundry-rs", "OpenZeppelin"],
+      "search_queries": ["solidity foundry", "smart contract security"]
+    },
+    {
+      "id": "terraform-iac",
+      "label": "Terraform / OpenTofu IaC",
+      "files": ["main.tf", "versions.tf"],
+      "file_globs": ["*.tf"],
+      "pkg_deps": [],
+      "intent_keywords": ["terraform", "opentofu", "iac", "hcl"],
+      "covered_by": [],
+      "official_orgs": ["hashicorp", "opentofu"],
+      "search_queries": ["terraform opentofu", "terraform best practices"]
+    },
+    {
+      "id": "kubernetes-helm",
+      "label": "Kubernetes / Helm",
+      "files": ["Chart.yaml", "kustomization.yaml", "helmfile.yaml"],
+      "pkg_deps": [],
+      "intent_keywords": ["kubernetes", "k8s", "helm", "kubectl", "kustomize"],
+      "covered_by": [],
+      "official_orgs": ["kubernetes", "helm"],
+      "search_queries": ["kubernetes helm", "kubectl deployment"]
+    },
+    {
+      "id": "docker-containers",
+      "label": "Docker / Compose",
+      "files": ["Dockerfile", "docker-compose.yml", "compose.yaml"],
+      "pkg_deps": [],
+      "intent_keywords": ["docker", "dockerfile", "docker compose", "container"],
+      "covered_by": [],
+      "official_orgs": ["docker"],
+      "search_queries": ["docker compose", "dockerfile best practices"]
+    },
+    {
+      "id": "native-game-engine",
+      "label": "Unity / Godot / Unreal Engine",
+      "files": ["project.godot", "ProjectSettings/ProjectVersion.txt"],
+      "file_globs": ["*.uproject"],
+      "pkg_deps": [],
+      "intent_keywords": ["unity", "godot", "unreal", "gdscript", "urp", "shader"],
+      "covered_by": [],
+      "official_orgs": ["godotengine"],
+      "search_queries": ["godot gdscript", "unity game dev"]
+    },
+    {
+      "id": "electron-desktop",
+      "label": "Electron Desktop App",
+      "files": ["electron-builder.yml", "forge.config.js", "forge.config.ts"],
+      "pkg_deps": ["electron", "electron-vite", "@electron-forge/cli"],
+      "intent_keywords": ["electron", "ipcMain", "contextBridge"],
+      "covered_by": [],
+      "official_orgs": ["electron"],
+      "search_queries": ["electron desktop", "electron security ipc"]
+    },
+    {
+      "id": "postgres-orm",
+      "label": "PostgreSQL / Prisma / Drizzle",
+      "files": ["prisma/schema.prisma", "drizzle.config.ts", "drizzle.config.js"],
+      "pkg_deps": ["prisma", "@prisma/client", "drizzle-orm", "pg", "psycopg"],
+      "intent_keywords": ["postgres", "postgresql", "prisma", "drizzle", "migration"],
+      "covered_by": [],
+      "official_orgs": ["prisma", "drizzle-team"],
+      "search_queries": ["prisma postgres", "drizzle orm postgres"]
+    },
+    {
+      "id": "cloudflare-workers",
+      "label": "Cloudflare Workers / D1 / R2",
+      "files": ["wrangler.toml", "wrangler.jsonc"],
+      "pkg_deps": ["wrangler", "@cloudflare/workers-types"],
+      "intent_keywords": ["cloudflare", "wrangler", "workers", "durable objects"],
+      "covered_by": [],
+      "official_orgs": ["cloudflare"],
+      "search_queries": ["cloudflare workers", "wrangler d1"]
+    },
+    {
+      "id": "supabase-baas",
+      "label": "Supabase / RLS / Edge Functions",
+      "files": ["supabase/config.toml"],
+      "pkg_deps": ["@supabase/supabase-js", "@supabase/ssr"],
+      "intent_keywords": ["supabase", "rls", "edge functions"],
+      "covered_by": [],
+      "official_orgs": ["supabase"],
+      "search_queries": ["supabase postgres rls", "supabase edge functions"]
+    },
+    {
+      "id": "stripe-billing",
+      "label": "Stripe Payments & Webhooks",
+      "files": [],
+      "pkg_deps": ["stripe", "@stripe/stripe-js"],
+      "intent_keywords": ["stripe", "checkout", "webhook", "subscription", "billing"],
+      "covered_by": [],
+      "official_orgs": ["stripe"],
+      "search_queries": ["stripe payments", "stripe webhooks"]
+    },
+    {
+      "id": "modern-web-frameworks",
+      "label": "Next.js / React / Vue / Svelte / Astro",
+      "files": ["next.config.js", "next.config.mjs", "next.config.ts", "nuxt.config.ts", "svelte.config.js", "astro.config.mjs"],
+      "pkg_deps": ["next", "react", "vue", "svelte", "astro", "tailwindcss"],
+      "intent_keywords": ["nextjs", "react", "vue", "svelte", "astro", "tailwind"],
+      "covered_by": ["ui-ux-pro-max", "modern-web-guidance"],
+      "official_orgs": ["vercel-labs", "GoogleChrome"],
+      "search_queries": ["react nextjs performance"]
+    },
+    {
+      "id": "cpp-cmake-embedded",
+      "label": "C/C++ / CMake / Embedded",
+      "files": ["CMakeLists.txt", "platformio.ini", "meson.build"],
+      "pkg_deps": [],
+      "intent_keywords": ["cmake", "c++", "cpp", "embedded", "firmware", "stm32", "esp32"],
+      "covered_by": [],
+      "official_orgs": [],
+      "search_queries": ["cpp cmake", "embedded firmware"]
+    }
+  ],
+  "skills": [
+    {
+      "id": "role-persona-router",
+      "entrypoint": "skills/productivity/role-persona-router/SKILL.md",
+      "ownership": "first-party",
+      "upstream": null,
+      "supersedes": []
+    },
+    {
+      "id": "product-requirements-grilling",
+      "entrypoint": "skills/productivity/product-requirements-grilling/SKILL.md",
+      "ownership": "adapted",
+      "upstream": {
+        "repo": "mattpocock/skills",
+        "ref": "main",
+        "subpath": "grill-me",
+        "pinned_commit": "2026-baseline",
+        "folder_tree_sha": "",
+        "license": "MIT",
+        "deprecated_upstream": false
+      },
+      "supersedes": ["grilling", "grill-me", "to-questionnaire"]
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "entrypoint": "skills/design/ui-ux-pro-max/SKILL.md",
+      "ownership": "adapted",
+      "upstream": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "ref": "main",
+        "subpath": ".claude/skills/ui-ux-pro-max",
+        "pinned_commit": "2026-baseline",
+        "folder_tree_sha": "",
+        "license": "MIT",
+        "deprecated_upstream": false
+      },
+      "supersedes": ["taste-skill", "gpt-tasteskill", "minimalist-skill", "brutalist-skill", "soft-skill"]
+    },
+    {
+      "id": "modern-web-guidance",
+      "entrypoint": "skills/frontend/modern-web-guidance/SKILL.md",
+      "ownership": "adapted",
+      "upstream": {
+        "repo": "GoogleChrome/modern-web-guidance",
+        "ref": "main",
+        "subpath": "skills/modern-web-guidance",
+        "pinned_commit": "2026-baseline",
+        "folder_tree_sha": "",
+        "license": "Apache-2.0",
+        "deprecated_upstream": false
+      },
+      "supersedes": ["frontend-design", "web-design-guidelines"]
+    },
+    {
+      "id": "chrome-extensions",
+      "entrypoint": "skills/frontend/chrome-extensions/SKILL.md",
+      "ownership": "adapted",
+      "upstream": {
+        "repo": "GoogleChrome/modern-web-guidance",
+        "ref": "main",
+        "subpath": "skills/chrome-extensions",
+        "pinned_commit": "2026-baseline",
+        "folder_tree_sha": "",
+        "license": "Apache-2.0",
+        "deprecated_upstream": false
+      },
+      "supersedes": []
+    },
+    {
+      "id": "web-data-visualization",
+      "entrypoint": "skills/frontend/web-data-visualization/SKILL.md",
+      "ownership": "adapted",
+      "upstream": {
+        "repo": "openai/plugins",
+        "ref": "main",
+        "subpath": "plugins/web-data-visualization",
+        "pinned_commit": "2026-baseline",
+        "folder_tree_sha": "",
+        "license": "MIT",
+        "deprecated_upstream": false
+      },
+      "supersedes": []
+    },
+    {
+      "id": "web-game-studio",
+      "entrypoint": "skills/frontend/web-game-studio/SKILL.md",
+      "ownership": "adapted",
+      "upstream": {
+        "repo": "openai/plugins",
+        "ref": "main",
+        "subpath": "plugins/web-game-studio",
+        "pinned_commit": "2026-baseline",
+        "folder_tree_sha": "",
+        "license": "MIT",
+        "deprecated_upstream": false
+      },
+      "supersedes": []
+    },
+    {
+      "id": "multimodal-media-director",
+      "entrypoint": "skills/creative/multimodal-media-director/SKILL.md",
+      "ownership": "first-party",
+      "upstream": null,
+      "supersedes": ["claude-image-gen"]
+    },
+    {
+      "id": "office-pro-suite",
+      "entrypoint": "skills/productivity/office-pro-suite/SKILL.md",
+      "ownership": "adapted",
+      "upstream": {
+        "repo": "anthropics/skills",
+        "ref": "main",
+        "subpath": "skills/docx",
+        "pinned_commit": "2026-baseline",
+        "folder_tree_sha": "",
+        "license": "Apache-2.0",
+        "deprecated_upstream": false
+      },
+      "supersedes": ["docx", "xlsx", "pptx", "pdf"]
+    },
+    {
+      "id": "career-job-search",
+      "entrypoint": "skills/productivity/career-job-search/SKILL.md",
+      "ownership": "first-party",
+      "upstream": null,
+      "supersedes": []
+    },
+    {
+      "id": "novel-story-architect",
+      "entrypoint": "skills/creative/novel-story-architect/SKILL.md",
+      "ownership": "first-party",
+      "upstream": null,
+      "supersedes": []
+    },
+    {
+      "id": "screenplay-manga-director",
+      "entrypoint": "skills/creative/screenplay-manga-director/SKILL.md",
+      "ownership": "first-party",
+      "upstream": null,
+      "supersedes": []
+    },
+    {
+      "id": "diagram-flowchart-architect",
+      "entrypoint": "skills/engineering/diagram-flowchart-architect/SKILL.md",
+      "ownership": "adapted",
+      "upstream": {
+        "repo": "Agents365-ai/drawio-skill",
+        "ref": "main",
+        "subpath": "",
+        "pinned_commit": "2026-baseline",
+        "folder_tree_sha": "",
+        "license": "MIT",
+        "deprecated_upstream": false
+      },
+      "supersedes": ["diagram-generator"]
+    },
+    {
+      "id": "appsec-review",
+      "entrypoint": "skills/engineering/appsec-review/SKILL.md",
+      "ownership": "adapted",
+      "upstream": {
+        "repo": "openai/skills",
+        "ref": "main",
+        "subpath": "skills/.curated/security-best-practices",
+        "pinned_commit": "2026-baseline",
+        "folder_tree_sha": "",
+        "license": "Apache-2.0",
+        "deprecated_upstream": true
+      },
+      "supersedes": ["security-best-practices", "threat-model", "ownership-map"]
+    },
+    {
+      "id": "gh-pr-ci-triage",
+      "entrypoint": "skills/engineering/gh-pr-ci-triage/SKILL.md",
+      "ownership": "adapted",
+      "upstream": {
+        "repo": "openai/skills",
+        "ref": "main",
+        "subpath": "skills/.curated/gh-fix-ci",
+        "pinned_commit": "2026-baseline",
+        "folder_tree_sha": "",
+        "license": "Apache-2.0",
+        "deprecated_upstream": true
+      },
+      "supersedes": ["gh-fix-ci", "gh-address-comments"]
+    },
+    {
+      "id": "skill-evaluator",
+      "entrypoint": "skills/engineering/skill-evaluator/SKILL.md",
+      "ownership": "adapted",
+      "upstream": {
+        "repo": "openai/plugins",
+        "ref": "main",
+        "subpath": "plugins/skill-creator",
+        "pinned_commit": "2026-baseline",
+        "folder_tree_sha": "",
+        "license": "MIT",
+        "deprecated_upstream": false
+      },
+      "supersedes": ["skill-creator", "writing-great-skills", "find-skills"]
+    },
+    {
+      "id": "code-simplifier",
+      "entrypoint": "skills/engineering/code-simplifier/SKILL.md",
+      "ownership": "adapted",
+      "upstream": {
+        "repo": "anthropics/claude-plugins-official",
+        "ref": "main",
+        "subpath": "plugins/code-simplifier",
+        "pinned_commit": "2026-baseline",
+        "folder_tree_sha": "",
+        "license": "MIT",
+        "deprecated_upstream": false
+      },
+      "supersedes": []
+    },
+    {
+      "id": "decompile-reconstruction",
+      "entrypoint": "skills/engineering/decompile-reconstruction/SKILL.md",
+      "ownership": "first-party",
+      "upstream": null,
+      "supersedes": []
+    },
+    {
+      "id": "agent-browser-core",
+      "entrypoint": "skills/agent-browser/skill-data/core/SKILL.md",
+      "ownership": "mirrored",
+      "upstream": {
+        "repo": "vercel-labs/agent-browser",
+        "ref": "main",
+        "subpath": "skills/agent-browser",
+        "pinned_commit": "2026-baseline",
+        "folder_tree_sha": "",
+        "license": "Apache-2.0",
+        "deprecated_upstream": false
+      },
+      "supersedes": []
+    },
+    {
+      "id": "self-improving-agent",
+      "entrypoint": "skills/self-improvement/self-improving-agent/SKILL.md",
+      "ownership": "mirrored",
+      "upstream": {
+        "repo": "peterskoett/self-improving-agent",
+        "ref": "main",
+        "subpath": "",
+        "pinned_commit": "2026-baseline",
+        "folder_tree_sha": "",
+        "license": "MIT",
+        "deprecated_upstream": false
+      },
+      "supersedes": []
+    }
+  ]
+}

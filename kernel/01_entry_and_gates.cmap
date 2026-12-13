@@ -1,7 +1,7 @@
 # MANDATORY LOGIC GATE
 #
 # Read `AGENTS.md` and `README.md` before making changes here.
-# Then follow the repository-declared logic entry chain (`kernel/01_entry_and_gates.cmap`, `kernel/00_version_v7_1_0.cmap`, `dist/kernel/agentlogic.cmap`).
+# Then follow the repository-declared logic entry chain (`kernel/01_entry_and_gates.cmap`, `kernel/00_version_v7_1_1.cmap`, `dist/kernel/agentlogic.cmap`).
 # Before every new coding round, explicitly decide whether the current task extends the previous coding round.
 # If it does not, explicitly ask whether to forget/compress context before continuing.
 # Treat this flow as a blocking gate; do not begin implementation before it is complete.
@@ -16,7 +16,7 @@
 @lang_adapt !adapt-all-prompts-and-gate1-dialogue-to-user-active-language(zh/en/ja/de/fr/es/ko/etc)
 
 ## 2. Startup Gate & Logic Entry Checklist (M12,M13,M15)
-@startup_seq 1=confirm-logic-entry(manifest.json+kernel/01+kernel/00+dist/kernel/agentlogic.cmap) > 2=classify-task(applicability-table) > 3=judge-extension-of-prev-coding-round > 4=if-not-extension:ask-forget/compress-context(!never-skip-by-token-threshold) > 5=execute-Gate1-RoleGate(role-persona-router) > 6=sync-repo-fact-map(.cmap/ or PROJECT_MAP/CODE_MAP) > 7=cwd-and-boundary-audit
+@startup_seq 1=confirm-logic-entry(manifest.json+kernel/01+kernel/00+dist/kernel/agentlogic.cmap) > 2=classify-task(applicability-table) > 3=judge-extension-of-prev-coding-round > 4=if-not-extension:ask-forget/compress-context(!never-skip-by-token-threshold) > 5=execute-Gate1-RoleGate(role-persona-router) > 6=sync-repo-fact-map(.cmap/ or PROJECT_MAP/CODE_MAP) > 7=tool-skill-readiness-preflight(broken|missing|outdated|superseded) > 8=cwd-and-boundary-audit
 @entry_header_rule required-on=real-entry/starting-source-files(CLI,control,routes,preload,renderer-roots,entrypoints); skip-on=leaf-helpers/pure-styles/unrelated-fixtures; lang=English-default; anchors=(MANDATORY LOGIC GATE,AGENTS.md,README.md,forget/compress context,blocking gate); no-abs-paths
 @full_read_rule !no-skimming !no-keyword-only-subst !no-memory-subst; in V7.1 use `cmap.js route` + `cmap.js page` over `kernel/*.cmap` and `dist/kernel/*.cmap` rather than dumping deleted prose bundles
 

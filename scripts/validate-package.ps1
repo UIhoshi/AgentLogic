@@ -37,7 +37,7 @@ Assert-Exists -Root $RepoRoot -RelativePath "manifest.json" -Label "Manifest"
 Assert-Exists -Root $RepoRoot -RelativePath "manifest.schema.json" -Label "Manifest schema"
 Assert-Exists -Root $RepoRoot -RelativePath "AGENTS.md" -Label "Agent discovery shell"
 Assert-Exists -Root $RepoRoot -RelativePath "README.md" -Label "Repository human guide"
-Assert-Exists -Root $RepoRoot -RelativePath "kernel/00_version_v7_1_0.cmap" -Label "Version kernel"
+Assert-Exists -Root $RepoRoot -RelativePath "kernel/00_version_v7_1_1.cmap" -Label "Version kernel"
 Assert-Exists -Root $RepoRoot -RelativePath "kernel/01_entry_and_gates.cmap" -Label "Entry gates kernel"
 Assert-Exists -Root $RepoRoot -RelativePath "kernel/02_loop_sdd_sra.cmap" -Label "Loop SDD/SRA kernel"
 Assert-Exists -Root $RepoRoot -RelativePath "kernel/03_tools_safety_verify.cmap" -Label "Tools/safety/verify kernel"
@@ -53,6 +53,8 @@ Assert-Exists -Root $RepoRoot -RelativePath "adapters/antigravity/session-start-
 Assert-Exists -Root $RepoRoot -RelativePath "scripts/deploy-first-party-skill.ps1" -Label "First-party skill deployer"
 Assert-Exists -Root $RepoRoot -RelativePath "scripts/deploy-skill-enforcement.ps1" -Label "Skill enforcement deployer"
 Assert-Exists -Root $RepoRoot -RelativePath "scripts/skill-enforcement.ps1" -Label "Skill enforcement workflow gate"
+Assert-Exists -Root $RepoRoot -RelativePath "scripts/skill-radar.js" -Label "Skill readiness radar"
+Assert-Exists -Root $RepoRoot -RelativePath "scripts/test-skill-radar.js" -Label "Skill readiness radar test suite"
 Assert-Exists -Root $RepoRoot -RelativePath "scripts/validate-skill-registry.ps1" -Label "Skill registry validator"
 Assert-Exists -Root $RepoRoot -RelativePath "scripts/audit-skill-duplicates.ps1" -Label "Skill duplicate auditor"
 Assert-Exists -Root $RepoRoot -RelativePath "scripts/test-skill-registry.ps1" -Label "Skill registry activation test"
@@ -63,6 +65,7 @@ Assert-Exists -Root $RepoRoot -RelativePath "scripts/test-skill-workflow-graph.p
 Assert-Exists -Root $RepoRoot -RelativePath "contracts/host-skill-capabilities.json" -Label "Host skill deployment contract"
 Assert-Exists -Root $RepoRoot -RelativePath "contracts/role-personas.json" -Label "Role personas contract"
 Assert-Exists -Root $RepoRoot -RelativePath "contracts/skill-registry.json" -Label "Portable skill registry"
+Assert-Exists -Root $RepoRoot -RelativePath "contracts/skill-provenance.json" -Label "Skill provenance and readiness contract"
 Assert-Exists -Root $RepoRoot -RelativePath "contracts/skill-enforcement.json" -Label "Skill enforcement contract"
 Assert-Exists -Root $RepoRoot -RelativePath "contracts/skill-workflow-graph.json" -Label "Skill workflow graph contract"
 
@@ -378,7 +381,7 @@ if ($manifest.current_version -match '^V7\.') {
     if ($defaultFiles -notcontains $kernelModule) {
         Fail "Default profile '$($manifest.default_profile)' does not include '$kernelModule'."
     }
-    foreach ($jsRel in @("scripts/cmap.js", "scripts/test-cmap.js")) {
+    foreach ($jsRel in @("scripts/cmap.js", "scripts/test-cmap.js", "scripts/skill-radar.js", "scripts/test-skill-radar.js")) {
         & node --check ([IO.Path]::Combine($RepoRoot, ($jsRel -replace '/', [IO.Path]::DirectorySeparatorChar)))
         if ($LASTEXITCODE -ne 0) {
             Fail "V7.1 JS script failed 'node --check': $jsRel"

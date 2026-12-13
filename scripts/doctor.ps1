@@ -118,3 +118,7 @@ Write-Host "------------------------"
 Write-Host ("powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\skills-governance.ps1 -TargetHost {0}" -f $recommendedHost)
 Write-Host "Run this inventory on fresh installs and host-local logic updates; use -Apply only after reviewing archive moves."
 Write-Host "This pass governs the host-local skill zone only; it does not define portable repository truth."
+Write-Host ""
+Write-Host "Tool & skill readiness preflight"
+Write-Host "--------------------------------"
+Write-Host "node .\scripts\skill-radar.js preflight --project ."

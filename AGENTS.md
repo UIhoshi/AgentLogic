@@ -2,7 +2,7 @@
 MANDATORY LOGIC GATE
 
 Before making changes here, read `AGENTS.md` and `README.md` first.
-Then follow the repository-declared logic entry chain (`kernel/01_entry_and_gates.cmap`, `kernel/00_version_v7_1_0.cmap`, `dist/kernel/agentlogic.cmap`).
+Then follow the repository-declared logic entry chain (`kernel/01_entry_and_gates.cmap`, `kernel/00_version_v7_1_1.cmap`, `dist/kernel/agentlogic.cmap`).
 
 Before every new coding round, explicitly decide whether the current task extends
 the previous coding round.
@@ -16,13 +16,13 @@ Do not continue deeper reading, modify files, delete files, perform write action
 or begin implementation before the logic-entry loop above has been completed.
 -->
 
-# AGENTS.md (`AgentLogic V7.1.0` — Machine-Native Entry Shell)
+# AGENTS.md (`AgentLogic V7.1.1` — Machine-Native Entry Shell)
 
-`@agentlogic/7.1` prio=highest type=method-layer-infra version=V7.1.0
+`@agentlogic/7.1` prio=highest type=method-layer-infra version=V7.1.1
 
 ## Machine Entry Chain (Read Before Modifying Repo)
 - `entry_gates`: `kernel/01_entry_and_gates.cmap` (Startup Gate, Priority, Task Applicability, Entry Checklist)
-- `version_kernel`: `kernel/00_version_v7_1_0.cmap` (`V7.1.0` mandate + 55 `@ref` sources)
+- `version_kernel`: `kernel/00_version_v7_1_1.cmap` (`V7.1.1` mandate + 55 `@ref` sources)
 - `compiled_kernel`: `dist/kernel/agentlogic.cmap` + `dist/kernel/rules.cmap` + `dist/kernel/skills.cmap`
 - `repo_memory`: `.cmap/root.cmap` (query via `node scripts/cmap.js locate|page|impact`)
 - `fast_dispatch`: `node scripts/cmap.js route "<intent>"` -> `node scripts/cmap.js page <bid>`

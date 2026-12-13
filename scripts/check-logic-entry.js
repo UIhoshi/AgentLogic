@@ -17,7 +17,7 @@ const ROOT = path.resolve(__dirname, '..');
 const REQUIRED_REPO_DOCS = ['AGENTS.md', 'README.md'];
 const REQUIRED_LOGIC_CHAIN_ANCHORS = [
   'kernel/01_entry_and_gates.cmap',
-  'kernel/00_version_v7_1_0.cmap',
+  'kernel/00_version_v7_1_1.cmap',
   'dist/kernel/agentlogic.cmap',
 ];
 
@@ -39,6 +39,8 @@ const OPERATIONAL_ENTRY_FILES = [
   'scripts/validate-skill-workflow-graph.ps1',
   'scripts/validate-role-personas.ps1',
   'scripts/skill-enforcement.ps1',
+  'scripts/skill-radar.js',
+  'scripts/test-skill-radar.js',
   'scripts/skill-catalog.ps1',
   'scripts/deploy-skill-enforcement.ps1',
   'scripts/test-skill-enforcement.ps1',
@@ -64,7 +66,7 @@ const ACTIVE_VERSION_FILES = [
   'AGENTS.md',
   'README.md',
   'CONTRIBUTING.md',
-  'kernel/00_version_v7_1_0.cmap',
+  'kernel/00_version_v7_1_1.cmap',
   'kernel/01_entry_and_gates.cmap',
   'kernel/02_loop_sdd_sra.cmap',
   'kernel/03_tools_safety_verify.cmap',
@@ -147,7 +149,7 @@ function checkActiveVersionAndPathHygiene() {
 
   const expectedVersion = parsed.current_version;
   const staleVersionPattern = /AgentLogic_V6_7_0|V6\.7\.0|AgentLogic_V6_7_1|V6\.7\.1|AgentLogic_V6_8_[0-9]/;
-  const entryCurrentVersionFiles = ['AGENTS.md', 'README.md', 'kernel/00_version_v7_1_0.cmap', 'kernel/01_entry_and_gates.cmap'];
+  const entryCurrentVersionFiles = ['AGENTS.md', 'README.md', 'kernel/00_version_v7_1_1.cmap', 'kernel/01_entry_and_gates.cmap'];
   const mojibakePattern = /[\uFFFD\u9225]|\u00E2\u20AC/;
   const absoluteFileUriPattern = /file:\/\/(?:[A-Za-z]:|Users\/|home\/)/;
 
@@ -400,7 +402,7 @@ function checkProjectKnowledgeSyncContract() {
 function checkCodeMapReadability() {
   const candidates = fs.existsSync(path.join(ROOT, 'CODE_MAP.md'))
     ? ['CODE_MAP.md']
-    : ['.cmap/root.cmap', 'kernel/00_version_v7_1_0.cmap'];
+    : ['.cmap/root.cmap', 'kernel/00_version_v7_1_1.cmap'];
 
   for (const relPath of candidates) {
     const fullPath = path.join(ROOT, relPath);

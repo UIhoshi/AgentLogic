@@ -1,5 +1,17 @@
 # Changelog
 
+## V7.1.1 — 2026-12-13
+
+### Added
+- **Mandatory 4-State Tool & Skill Readiness Preflight (`scripts/skill-radar.js`, `contracts/skill-provenance.json`, `scripts/test-skill-radar.js`)**:
+  - Embedded a mandatory Tool & Skill Readiness Preflight policy into `@startup_seq` (`kernel/01_entry_and_gates.cmap`) and Gate 3 (`kernel/04_skills_and_roles.cmap`), checking 4 states before domain work: `broken` (missing `SKILL.md`/frontmatter, broken relative links, unsafe patterns), `missing` (project stack fingerprinting minus AgentLogic coverage + dual read-only `github_api` & `skills.sh/api/search` discovery filtered by 4 precision dimensions and capped at Top 1–3 `@consent_bundle` cards), `outdated` (GitHub Tree-SHA `folder_tree_sha` freshness check with 7-day TTL cache and `mirrored` vs `adapted` controlled-merge protection), and `superseded` (obsolete/archived `host-local` skill replacement proposing `replace-and-uninstall` with automatic backup).
+  - Registered `vercel-labs/skills` as external reference `@ref` #56 in `kernel/00_version_v7_1_1.cmap` and `README.md`.
+
+### Changed
+- **Gate 2, `.cmap/` Filtering & Cross-Host Readiness Sync**:
+  - Bound Gate 2 UI mockup approvals to brief revisions with reopen invalidation and 2-path delta confirmation (`scripts/skill-enforcement.ps1`, `scripts/test-skill-enforcement.ps1`, `kernel/05_frontend_visual_3d.cmap`), and updated `.cmap/` scanning to skip framework build caches, lockfiles, and minified assets (`scripts/cmap.js`).
+  - Synchronized `V7.1.1` hooks, bundles, and `skill-radar` enforcement payloads across `antigravity`, `claude`, `codex`, and `generic` (`scripts/install-hook.ps1`, `scripts/install.js`, `scripts/build-profile.ps1`, `scripts/deploy-skill-enforcement.ps1`, `adapters/antigravity/session-start-hook.js`), refreshed README live runtime visuals, and updated `scripts/check-logic-entry.js`, `scripts/validate-package.ps1`, `scripts/maintainer-check.ps1`, and `scripts/doctor.ps1`.
+
 ## V7.1.0 — 2026-12-11
 
 ### Changed

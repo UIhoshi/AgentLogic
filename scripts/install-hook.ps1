@@ -30,6 +30,7 @@ function ConvertTo-FileUriPath {
 $repoRootUri = ConvertTo-FileUriPath -Path $RepoRoot
 $bundlePathUri = ConvertTo-FileUriPath -Path $BundlePath
 $enforcementScriptUri = ConvertTo-FileUriPath -Path ([IO.Path]::Combine($EnforcementRoot, 'scripts', 'skill-enforcement.ps1'))
+$radarScriptUri = ConvertTo-FileUriPath -Path ([IO.Path]::Combine($EnforcementRoot, 'scripts', 'skill-radar.js'))
 $cmapScriptUri = ConvertTo-FileUriPath -Path ([IO.Path]::Combine($EnforcementRoot, 'scripts', 'cmap.js'))
 $kernelUri = ConvertTo-FileUriPath -Path ([IO.Path]::Combine($EnforcementRoot, 'dist', 'kernel', 'agentlogic.cmap'))
 $rolePersonasUri = ConvertTo-FileUriPath -Path ([IO.Path]::Combine($EnforcementRoot, 'contracts', 'role-personas.json'))
@@ -72,6 +73,7 @@ $hookTemplate = @'
   4. Real-World Ref & Design QA: existing real-world objects/motion require downloaded photo + GIF/video inspected via `read_file` first; close with side-by-side Design QA (`P0`/`P1`/`P2`, `?t=` for anim).
 
 ## Gate 3: Skill-First Reflex & Paged Dispatch (Zero Manual Selection)
+- **Readiness Preflight (Mandatory)**: Run 4-state Tool & Skill Readiness check (`broken` | `missing` | `outdated` | `superseded`) via [skill-radar.js](file:///__RADAR_SCRIPT_URI__) (`node <enforcement>/scripts/skill-radar.js preflight --project . --intent "<intent>" --online`), honoring `@consent_bundle` for gap installs, Tree-SHA updates, and replace-and-uninstall of obsolete skills.
 - 3s Scenario->Skill scan (`cmap.js route`) before acting; on match read `SKILL.md` (or `cmap.js page <bid>`), announce `[Skill Activated: <name>]`, run closure:
   1. Bin/Bytecode/Obfuscated->[decompile-reconstruction](file:///__SKILLS_ROOT_URI__/decompile-reconstruction/SKILL.md)
   2. Refactor/Polish->[code-simplifier](file:///__SKILLS_ROOT_URI__/code-simplifier/SKILL.md)
@@ -100,6 +102,7 @@ $hookContent = $hookTemplate.
     Replace('__BUNDLE_PATH_URI__', $bundlePathUri).
     Replace('__ROLE_PERSONAS_URI__', $rolePersonasUri).
     Replace('__ENFORCEMENT_SCRIPT_URI__', $enforcementScriptUri).
+    Replace('__RADAR_SCRIPT_URI__', $radarScriptUri).
     Replace('__CMAP_SCRIPT_URI__', $cmapScriptUri).
     Replace('__KERNEL_URI__', $kernelUri).
     Replace('__SKILLS_ROOT_URI__', $skillsRootUri).

@@ -1,12 +1,12 @@
-@cmap/1 kind=version-kernel ver=V7.1.0 entry=kernel/01_entry_and_gates.cmap profile=core-enhanced op=>next,!inv
-@V V7.1.0|prev=V7.0.0|status=active|hosts=antigravity,claude,codex,generic|main=kernel/00_version_v7_1_0.cmap
-@mandate V7.1.0 eliminates redundant human-prose Markdown from active rule/map/bundle layers while preserving 100% of AgentLogic governance logic (Gates 1-4, M01-M55, 12 Lead Roles, Dual-Axis Subagent Squads, 27 auto-routes, 18 first-party / 165 registered portable skills, SDD, Red-Team Gate, SRA, Self-Refute First, Taste/Mockup/Real-World-Ref/Design-QA, Verification & Tool-Risk Matrices, and 55 external reference attributions).
+@cmap/1 kind=version-kernel ver=V7.1.1 entry=kernel/01_entry_and_gates.cmap profile=core-enhanced op=>next,!inv
+@V V7.1.1|prev=V7.1.0|status=active|hosts=antigravity,claude,codex,generic|main=kernel/00_version_v7_1_1.cmap
+@mandate V7.1.1 enforces mandatory 4-state Tool & Skill Readiness Preflight (`skill-radar.js`, `contracts/skill-provenance.json`) alongside V7.1 machine-native `@cmap/1` rule/map/bundle layers while preserving 100% of AgentLogic governance logic (Gates 1-4, M01-M55, 12 Lead Roles, Dual-Axis Subagent Squads, 27 auto-routes, 18 first-party / 165 registered portable skills, SDD, Red-Team Gate, SRA, Self-Refute First, Taste/Mockup/Real-World-Ref/Design-QA, Verification & Tool-Risk Matrices, and 56 external reference attributions).
 @arch src=kernel/*.cmap+contracts/*.json+skills/**/SKILL.md -> compile=dist/kernel/{agentlogic,skills,rules}.cmap -> repo-mem=.cmap/{root.cmap,shards/*.cmap,overlay.jsonl,caps.jsonl} -> human-view=on-demand `node scripts/cmap.js render-md --kernel`
 
 @parity hosts=antigravity(.gemini/GEMINI.md+AGENTS_BUNDLE.md),claude(.claude/CLAUDE.md+AgentLogic/CLAUDE.md),codex(.codex/agentlogic/model_instructions.md+AGENTLOGIC_BUNDLE.md),generic(dist/generic/AGENTLOGIC.md)
 @parity_rules Turn1=Gate1(context-reset+12-role-menu+dual-axis-subagents) Gate2=grilling>ui-ux-pro-max>text2img-mockup>approval>real-world-ref>design-qa Gate3=3s-scan>read-skill>announce>closure(18-first-party) Gate4=.cmap-paged-memory+render-md-on-demand
 
-@refs count=55
+@refs count=56
 @ref zhaoxuya520/reverse-skill|https://github.com/zhaoxuya520/reverse-skill|skills/reverse-skill/,kernel/04_skills_and_roles.cmap
 @ref github/spec-kit|https://github.com/github/spec-kit|spec-kit/,kernel/02_loop_sdd_sra.cmap
 @ref Leonxlnx/taste-skill|https://github.com/Leonxlnx/taste-skill|skills/taste-skill/,kernel/05_frontend_visual_3d.cmap
@@ -62,3 +62,4 @@
 @ref srbhr/Resume-Matcher|https://github.com/srbhr/Resume-Matcher|skills/productivity/career-job-search/SKILL.md
 @ref speedyapply/JobSpy|https://github.com/speedyapply/JobSpy|skills/productivity/career-job-search/references/platform-and-resume-playbooks.md
 @ref MiniMax-AI/MFlashKV|https://github.com/MiniMax-AI/MFlashKV|kernel/06_memory_and_maps.cmap,scripts/cmap.js
+@ref vercel-labs/skills|https://github.com/vercel-labs/skills|kernel/04_skills_and_roles.cmap,contracts/skill-provenance.json,scripts/skill-radar.js
