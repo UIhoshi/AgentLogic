@@ -6,6 +6,10 @@
 - **Mandatory 4-State Tool & Skill Readiness Preflight (`scripts/skill-radar.js`, `contracts/skill-provenance.json`, `scripts/test-skill-radar.js`)**:
   - Embedded a mandatory Tool & Skill Readiness Preflight policy into `@startup_seq` (`kernel/01_entry_and_gates.cmap`) and Gate 3 (`kernel/04_skills_and_roles.cmap`), checking 4 states before domain work: `broken` (missing `SKILL.md`/frontmatter, broken relative links, unsafe patterns), `missing` (project stack fingerprinting minus AgentLogic coverage + dual read-only `github_api` & `skills.sh/api/search` discovery filtered by 4 precision dimensions and capped at Top 1–3 `@consent_bundle` cards), `outdated` (GitHub Tree-SHA `folder_tree_sha` freshness check with 7-day TTL cache and `mirrored` vs `adapted` controlled-merge protection), and `superseded` (obsolete/archived `host-local` skill replacement proposing `replace-and-uninstall` with automatic backup).
   - Registered `vercel-labs/skills` as external reference `@ref` #56 in `kernel/00_version_v7_1_1.cmap` and `README.md`.
+- **Antigravity CLI `statusLine` Indicator & `SessionStart` Inline Banner (`adapters/antigravity/status-line.js`, `adapters/antigravity/session-start-hook.js`, `adapters/antigravity/install.ps1`, `scripts/install.js`)**:
+  - Added a non-destructive Antigravity CLI `statusLine` indicator (`stack_with_default: true` in `~/.gemini/antigravity-cli/settings.json`) and inline `user_markdown` banner on `SessionStart` (`~/.gemini/config/hooks.json`), covered by `scripts/validate-package.ps1` and `scripts/check-logic-entry.js`.
+- **Multi-Preset History Cleanup & Design-Artifact Rescue (`scripts/history-hygiene.js`, `scripts/test-history-hygiene.js`, `adapters/antigravity/session-start-hook.js`, `install.ps1`, `scripts/install.js`, `scripts/doctor.ps1`)**:
+  - Added `scripts/history-hygiene.js` with `7d / 15d / 30d / 90d / custom` retention presets and automatic rescue of old design artifacts into `mockups/` before cleanup, surfaced across first-time installs, upgrades, `SessionStart`, and `scripts/doctor.ps1`.
 
 ### Changed
 - **Gate 2, `.cmap/` Filtering & Cross-Host Readiness Sync**:
