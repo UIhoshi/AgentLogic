@@ -1,11 +1,11 @@
 @cmap/1 id=b36 span=dec(line+len) f=E:exp,W:write,N:net,A:auth,T:test,H:hot,X:big,U:untested op=>calls,~>contract,!>overlay,!inv
-@meta files=3000 blocks=16086 shards=14 cacheHits=2999 tinySkip=false
+@meta files=3001 blocks=16095 shards=14 cacheHits=2999 tinySkip=false
 @C 01=.agentlogic|blocks=3|hot=3|shard=shards/01.cmap
 @C 02=.learnings|blocks=13|hot=13|shard=shards/02.cmap
 @C 03=adapters|blocks=17|hot=12|shard=shards/03.cmap
 @C 09=root|blocks=49|hot=48|shard=shards/09.cmap
 @C 04=contracts|blocks=147|hot=140|shard=shards/04.cmap
-@C 05=docs|blocks=10|hot=0|shard=shards/05.cmap
+@C 05=docs|blocks=19|hot=0|shard=shards/05.cmap
 @C 06=documentation|blocks=34|hot=34|shard=shards/06.cmap
 @C 07=kernel|blocks=25|hot=9|shard=shards/07.cmap
 @C 08=profiles|blocks=1|hot=0|shard=shards/08.cmap

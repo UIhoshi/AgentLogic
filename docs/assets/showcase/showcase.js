@@ -107,6 +107,8 @@
     en: {
       docTitle: 'AgentLogic Design QA Proof — Side-by-Side Check on toolsguides.fyi',
       brandSub: 'Gate 2 Design QA Proof',
+      navProof: 'Design QA Proof',
+      navHow: 'How It Works',
       navLive: 'Live Site ↗',
       heroTitle: 'Side-by-Side Design QA on a Real Production Homepage',
       heroLead: 'From toolsguides.fyi: what the approved 3D ceramic mockup looked like, what the first WebGL build broke, and what shipped after QA.',
@@ -180,6 +182,7 @@
       footerTitle: 'Verify the live production result yourself',
       footerDesc: 'Everything on this page comes from real artifacts in toolsguides.fyi and AgentLogic V7.1.',
       ctaLive: 'Open Live Site (toolsguides.fyi) →',
+      ctaHow: 'See How the 4 Gates Work →',
       ctaGithub: 'View AgentLogic on GitHub →',
       lbPrev: '← Prev',
       lbNext: 'Next →',
@@ -193,6 +196,8 @@
     zh: {
       docTitle: 'AgentLogic Design QA 实证 — toolsguides.fyi 主页全演进与抓包对照',
       brandSub: 'Gate 2 Design QA 实证',
+      navProof: '真实案例实证',
+      navHow: '逻辑交互演示',
       navLive: '访问线上站 ↗',
       heroTitle: '真实生产主页的 Side-by-Side Design QA 对照',
       heroLead: '基于真实上线站点 toolsguides.fyi：从批准的 3D 陶瓷设计稿，到初版 WebGL 被 QA 抓包的真实缺陷，再到如今线上终版的全过程。',
@@ -266,6 +271,7 @@
       footerTitle: '欢迎打开线上真实页面亲自核验',
       footerDesc: '本展示页全部素材与修复记录均来自 toolsguides.fyi 与 AgentLogic V7.1 真实工程沉淀。',
       ctaLive: '访问线上真实站点 (toolsguides.fyi) →',
+      ctaHow: '体验 4 道门禁逻辑演示 →',
       ctaGithub: '查看 AgentLogic GitHub 仓库 →',
       lbPrev: '← 上一张',
       lbNext: '下一张 →',
@@ -334,6 +340,7 @@
 
   function applyLang(nextLang) {
     lang = nextLang === 'zh' ? 'zh' : 'en';
+    try { sessionStorage.setItem('agentlogic_lang', lang); } catch {}
     const dict = I18N[lang];
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
     document.title = dict.docTitle;
@@ -480,6 +487,11 @@
       lightbox.close();
     });
   }
+
+  const queryLang = new URLSearchParams(location.search).get('lang');
+  let storedLang = null;
+  try { storedLang = sessionStorage.getItem('agentlogic_lang'); } catch {}
+  if (queryLang === 'zh' || storedLang === 'zh') applyLang('zh');
 
   applyPair('l1-qa-vs-live');
   setSplit(50);
