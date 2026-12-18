@@ -381,6 +381,27 @@ try {
     Expect-Failure { & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $badBriefPath -RouteId requirements-grilling -Evidence single_question_dialogue,approved_requirements_brief,brief_validator_result -Artifact "requirements_brief=$zeroByteFile" } 'closure must reject 0-byte artifact'
     Expect-Failure { & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $badBriefPath -RouteId requirements-grilling -Evidence single_question_dialogue,approved_requirements_brief,brief_validator_result -Artifact "requirements_brief=$badBriefFile" } 'closure must reject unapproved/invalid requirements brief'
 
+    # Hardening negative check: reject mockup_or_opt_out_record stored inside host conversation/brain history
+    $badLocPath = Join-Path $root 'bad-mockup-loc.json'
+    $badLocBrief = New-BriefArtifact 'bad-loc-brief'
+    $badLocDir = New-Artifact 'bad-loc-dir'
+    $brainMockup = [IO.Path]::Combine($root, '.gemini', 'antigravity-cli', 'brain', '11111111-2222-3333-4444-555555555555', 'bad-mockup.png')
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $brainMockup) | Out-Null
+    Set-Content -LiteralPath $brainMockup -Value 'fake-png-in-brain-history' -Encoding utf8
+    $localMockup = [IO.Path]::Combine($root, '.specify', 'mockups', 'good-mockup.png')
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $localMockup) | Out-Null
+    Set-Content -LiteralPath $localMockup -Value 'fake-png-in-project-mockups' -Encoding utf8
+    & $gate -Mode initialize -RepoRoot $RepoRoot -TaskStatePath $badLocPath -TaskId bad-mockup-loc -TaskClass feature -ChangeScope isolated -UiScope net_new -ExternalEffect none
+    & $gate -Mode preflight -RepoRoot $RepoRoot -TaskStatePath $badLocPath -AvailableSkill product-requirements-grilling,ui-ux-pro-max,imagegen,senior-frontend,tdd-guide,playwright,screenshot,code-reviewer
+    & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $badLocPath -RouteId requirements-grilling -Evidence skill_file_read
+    & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $badLocPath -RouteId requirements-grilling -Evidence single_question_dialogue,approved_requirements_brief,brief_validator_result -Artifact "requirements_brief=$badLocBrief"
+    & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $badLocPath -RouteId design-direction -Evidence ui_ux_pro_max_run
+    & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $badLocPath -RouteId design-direction -Evidence selected_or_user_confirmed_design_direction -Artifact "design_direction_record=$badLocDir"
+    & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $badLocPath -RouteId ui-design -Evidence imagegen_run
+    Expect-Failure { & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $badLocPath -RouteId ui-design -Evidence approved_requirements_brief,mockup_requested_or_explicit_opt_out,approved_mockup_or_explicit_opt_out,visual_verification_plan -Artifact "mockup_or_opt_out_record=$brainMockup" } 'ui-design closure must reject mockup stored in host conversation/brain history'
+    & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $badLocPath -RouteId ui-design -Evidence approved_requirements_brief,mockup_requested_or_explicit_opt_out,approved_mockup_or_explicit_opt_out,visual_verification_plan -Artifact "mockup_or_opt_out_record=$localMockup"
+    & $gate -Mode validate -RepoRoot $RepoRoot -TaskStatePath $badLocPath -AllowIncomplete
+
     Write-Host 'Skill enforcement tests passed.'
 }
 finally {

@@ -233,6 +233,13 @@ function Add-UniqueEvidence([object]$RouteRecord, [string]$Property, [string[]]$
     foreach ($value in $Values) { if ($existing -notcontains $value) { $existing += $value } }
     $RouteRecord | Add-Member -Force -NotePropertyName $Property -NotePropertyValue @($existing)
 }
+function Assert-ProjectLocalMockupPath([string]$Kind, [string]$ResolvedPath) {
+    if ($Kind -ne 'mockup_or_opt_out_record') { return }
+    $norm = $ResolvedPath.Replace('\', '/')
+    if ($norm -match '(?i)/(?:\.gemini/(?:antigravity-cli|antigravity)/brain|\.claude/projects|\.codex/sessions)/') {
+        throw "Artifact '$Kind' must be stored inside the target project folder (e.g. .specify/mockups/), not in host conversation history: $ResolvedPath"
+    }
+}
 function Add-ArtifactEvidence([object]$RouteRecord, [string[]]$Specs) {
     $records = @($RouteRecord.artifacts | Where-Object { $null -ne $_ -and -not [string]::IsNullOrWhiteSpace([string]$_.kind) })
     foreach ($spec in @($Specs)) {
@@ -242,6 +249,7 @@ function Add-ArtifactEvidence([object]$RouteRecord, [string[]]$Specs) {
         $path = $parts[1].Trim()
         if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "Artifact '$kind' does not exist as a file: $path" }
         $resolved = (Resolve-Path -LiteralPath $path).Path
+        Assert-ProjectLocalMockupPath -Kind $kind -ResolvedPath $resolved
         if ((Get-Item -LiteralPath $resolved).Length -le 0) { throw "Artifact '$kind' cannot be empty (0 bytes): $resolved" }
         $hash = (Get-FileHash -LiteralPath $resolved -Algorithm SHA256).Hash
         $records = @($records | Where-Object { $_.kind -ne $kind }) + @([pscustomobject]@{kind=$kind;path=$resolved;sha256=$hash})
@@ -253,6 +261,7 @@ function Assert-ArtifactIntegrity([object]$RouteRecord, [object]$Route) {
         $artifact = @($RouteRecord.artifacts | Where-Object kind -eq $kind)
         if ($artifact.Count -ne 1) { throw "Route '$($Route.id)' requires exactly one '$kind' artifact record." }
         if (-not (Test-Path -LiteralPath $artifact[0].path -PathType Leaf)) { throw "Route '$($Route.id)' artifact '$kind' no longer exists: $($artifact[0].path)" }
+        Assert-ProjectLocalMockupPath -Kind $kind -ResolvedPath ([string]$artifact[0].path)
         if ((Get-Item -LiteralPath $artifact[0].path).Length -le 0) { throw "Route '$($Route.id)' artifact '$kind' is empty (0 bytes): $($artifact[0].path)" }
         $currentHash = (Get-FileHash -LiteralPath $artifact[0].path -Algorithm SHA256).Hash
         if ($currentHash -ne $artifact[0].sha256) { throw "Route '$($Route.id)' artifact '$kind' changed after it was recorded." }

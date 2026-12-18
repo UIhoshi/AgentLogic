@@ -26,9 +26,9 @@
 @F 05=kernel/05_frontend_visual_3d.cmap
 @B rk:00j=05:1+3|preamble|R|tok=23
 @B rk:00k=05:4+6|1. Taste Frontend Design & Anti-Slop Craft (M39)|R|tok=805#hdr=1. Taste Frontend Design & Anti-Slop Craft (M39)
-@B rk:00l=05:10+5|2. Gate 2: Requirements -> Pure UI Spec -> Mandatory Text-to-Image Mockup (M39)|R|tok=433#hdr=2. Gate 2: Requirements -> Pure UI Spec -> Mandatory Text-to-Image Mockup (M39)
-@B rk:00m=05:15+6|3. Real-World Visual & Motion Reference Grounding + Design QA (M39)|R|tok=301#hdr=3. Real-World Visual & Motion Reference Grounding + Design QA (M39)
-@B rk:00n=05:21+10|4. Reference-to-Interface Workflow (M47 — Source: https://github.com/MengTo/Skills)+1|R|tok=395#hdr=4. Reference-to-Interface Workflow (M47 — Source: https://github.com/MengTo/Skills)
+@B rk:00l=05:10+6|2. Gate 2: Requirements -> Pure UI Spec -> Mandatory Text-to-Image Mockup (M39)|R|tok=624#hdr=2. Gate 2: Requirements -> Pure UI Spec -> Mandatory Text-to-Image Mockup (M39)
+@B rk:00m=05:16+6|3. Real-World Visual & Motion Reference Grounding + Design QA (M39)|R|tok=301#hdr=3. Real-World Visual & Motion Reference Grounding + Design QA (M39)
+@B rk:00n=05:22+10|4. Reference-to-Interface Workflow (M47 — Source: https://github.com/MengTo/Skills)+1|R|tok=395#hdr=4. Reference-to-Interface Workflow (M47 — Source: https://github.com/MengTo/Skills)
 @F 06=kernel/06_memory_and_maps.cmap
 @B rk:00o=06:1+3|preamble|R|tok=29
 @B rk:00p=06:4+7|1. Cross-Directory & 4-Layer System Architecture (M07,M08,M11,M26,M40)|R|tok=241#hdr=1. Cross-Directory & 4-Layer System Architecture (M07,M08,M11,M26,M40)

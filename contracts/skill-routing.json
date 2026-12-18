@@ -97,7 +97,7 @@
                                                               "image-generator",
                                                               "nano-banana-pro"
                                                           ],
-                       "selection_rule":  "Combine the pure design specification from ui-ux-pro-max (with multimodal-media-director prompt direction when helpful) with imagegen (or Antigravity\u0027s built-in image-generator subagent or nano-banana-pro) to generate the visual UI mockup before any UI code is written. Do not use a frontend implementation or text-only skill as mockup evidence.",
+                       "selection_rule":  "Combine the pure design specification from ui-ux-pro-max (with multimodal-media-director prompt direction when helpful) with imagegen (or Antigravity\u0027s built-in image-generator subagent or nano-banana-pro) to generate the visual UI mockup before any UI code is written. Do not use a frontend implementation or text-only skill as mockup evidence. Generated UI mockup images MUST be stored inside the target project folder (.specify/mockups/) and NEVER left in host conversation/brain history directories; if an image tool outputs to a session directory by default, move it into .specify/mockups/ (verify hash and delete the session copy) before presenting or recording approval.",
                        "order":  20,
                        "requires_routes":  [
                                                "requirements-grilling",

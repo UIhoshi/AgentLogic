@@ -25,7 +25,7 @@ Before invoking any image generator, expand the user's brief into a structured v
 ### A.2 Execution Backend Routing
 1. **Host Native Image Subagent / Tool**: Invoke Antigravity's `image-generator` subagent (`invoke_subagent` with `TypeName: "image-generator"`), `imagegen`, or `nano-banana-pro`.
 2. **External Multimodal MCP / CLI (if configured)**: Route to `mcp-genmedia` (Imagen 3), `MiniMax-MCP`, or `claude-image-gen`.
-3. **Deliverable**: Save generated image(s) to the project workspace (e.g., `.specify/mockups/` or `assets/generated/`), verify file existence, and present the exact path and preview to the user.
+3. **Deliverable (Project-Local Storage Mandatory)**: Save generated image(s) ONLY inside the target project workspace (`.specify/mockups/` for UI mockups; `assets/generated/` for project media) and NEVER leave them in host conversation/brain history directories. If the native image backend writes to a conversation/temp directory by default, immediately move the file into the target project folder (verify SHA-256 and delete the conversation-directory copy) before presenting the exact project-local path and preview to the user.
 
 ---
 
