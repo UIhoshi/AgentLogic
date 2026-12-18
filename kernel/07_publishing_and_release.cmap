@@ -15,7 +15,7 @@
   4=ban `$host`/`$PSHOME`/`$PID` local/loop variable names (use `$targetHost`/`$hostName`/`$psSmokeHome`)
   5=single-quoted `@'...'@` + `.Replace(...)` for templates containing Markdown backticks (prevents `` `f `` -> `\x0C`)
 @host_redlines
-  - Antigravity `~/.gemini/GEMINI.md` 24 KB cap: inline compact `@agentlogic/7.1` Gates 1-4 hook, verify exact byte parity between `scripts/install-hook.ps1` and `scripts/install.js`, register resolved `~/.gemini/skills` in `config/skills.json` and `session-start.js` in `config/hooks.json`
+  - Antigravity `~/.gemini/GEMINI.md` 24 KB cap: inline compact `@agentlogic/7.1` Gates 1-4 hook, verify exact byte parity between `scripts/install-hook.ps1` and `scripts/install.js`, register resolved `~/.gemini/skills` in `config/skills.json` and `adapters/antigravity/session-start-hook.js` (deployed as `session-start.js`) in `config/hooks.json`
   - Every `skills/**/SKILL.md` MUST declare YAML front-matter `name:` + register in `contracts/skill-registry.json`; security playbooks MUST defang raw `<script>`/`onerror=` to prevent Windows Defender quarantine
   - `scripts/release-version.ps1` MUST NOT scan `skills/` blindly; update only `manifest.json`, `kernel/*.cmap`, and active root files
 @release_verify run `node scripts/cmap.js compile-agentlogic` > `node scripts/cmap.js build --root . --out .cmap` > `scripts/maintainer-check.ps1` > `install.ps1` across `antigravity`/`claude`/`codex` > align git tag on final verified commit

@@ -23,13 +23,37 @@ function Get-SectionBody([string]$Heading) {
 foreach ($heading in $required) {
     $body = Get-SectionBody $heading
     if ([string]::IsNullOrWhiteSpace($body)) { throw "Brief section has no recorded content: ## $heading" }
+    if ($body -match '^(?i)(TBD|TODO|N/A|None|\.\.\.|-)\.?$') { throw "Brief section contains placeholder-only content: ## $heading" }
 }
-if ($content -notmatch '(?im)^- User approval:\s*approved\s*$') { throw 'Brief is not user-approved.' }
+$approvalMatches = [regex]::Matches($content, '(?im)^- User approval:\s*(.+?)\s*$')
+if ($approvalMatches.Count -eq 0) { throw 'Brief is not user-approved.' }
+foreach ($m in $approvalMatches) {
+    if ($m.Groups[1].Value.Trim() -ne 'approved') {
+        throw "Brief contains non-approved user approval state: $($m.Groups[1].Value.Trim())"
+    }
+}
 if ($Mode -eq 'existing_layout_change') {
     $existing = Get-SectionBody 'Existing-layout change brief'
     foreach ($field in @('Current screenshot path', 'User dissatisfaction and requested changes')) {
         if ($existing -notmatch ('(?im)^- ' + [regex]::Escape($field) + '.*?:\s*\S.+$')) { throw "Existing-layout brief is missing a value for: $field" }
     }
+    $ssMatch = [regex]::Match($existing, '(?im)^- Current screenshot path.*?:\s*(.+?)\s*$')
+    if ($ssMatch.Success) {
+        $rawShot = $ssMatch.Groups[1].Value.Trim().Trim('`', '"', "'")
+        $briefDir = Split-Path -Parent $BriefPath
+        $candRel = if ($briefDir) { Join-Path $briefDir $rawShot } else { $rawShot }
+        if (-not (Test-Path -LiteralPath $rawShot -PathType Leaf) -and -not (Test-Path -LiteralPath $candRel -PathType Leaf)) {
+            throw "Existing-layout brief screenshot path does not exist: $rawShot"
+        }
+    }
 }
-if ($RequireMockupDecision -and $content -notmatch '(?im)^- Mockup decision:\s*(requested|explicitly opted out)\s*$') { throw 'Brief has no recorded mockup decision.' }
+if ($RequireMockupDecision) {
+    $decMatches = [regex]::Matches($content, '(?im)^- Mockup decision:\s*(.+?)\s*$')
+    if ($decMatches.Count -eq 0) { throw 'Brief has no recorded mockup decision.' }
+    foreach ($dm in $decMatches) {
+        if ($dm.Groups[1].Value.Trim() -notmatch '^(?i)(requested|explicitly opted out)$') {
+            throw "Brief has invalid mockup decision: $($dm.Groups[1].Value.Trim())"
+        }
+    }
+}
 Write-Host "Requirements brief validation passed: $BriefPath"

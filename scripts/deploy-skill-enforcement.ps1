@@ -13,21 +13,15 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$payload = @(
-    'scripts/skill-enforcement.ps1',
-    'scripts/skill-radar.js',
-    'scripts/cmap.js',
-    'scripts/history-hygiene.js',
-    'contracts/skill-enforcement.json',
-    'contracts/skill-provenance.json',
-    'contracts/skill-routing.json',
-    'contracts/skill-registry.json',
-    'contracts/skill-workflow-graph.json',
-    'contracts/role-personas.json',
-    'dist/kernel/agentlogic.cmap',
-    'dist/kernel/skills.cmap',
-    'dist/kernel/rules.cmap'
-)
+$hostCapsPath = [IO.Path]::Combine($RepoRoot, 'contracts', 'host-skill-capabilities.json')
+if (-not (Test-Path -LiteralPath $hostCapsPath)) {
+    throw "Missing host skill capabilities contract: $hostCapsPath"
+}
+$hostCaps = Get-Content -Raw -Encoding UTF8 -LiteralPath $hostCapsPath | ConvertFrom-Json
+$payload = @($hostCaps.enforcement_payload.files)
+if ($payload.Count -eq 0) {
+    throw "host-skill-capabilities.json enforcement_payload.files is empty."
+}
 foreach ($relative in $payload) {
     $segments = $relative.Split('/')
     $source = $RepoRoot

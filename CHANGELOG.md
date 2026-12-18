@@ -1,5 +1,18 @@
 # Changelog
 
+## V7.1.3 — 2026-12-18
+
+### Added
+- **Project Causal Ledger & Legacy Onboarding (`scripts/causal-ledger.js`, `scripts/test-causal-ledger.js`, `adapters/antigravity/session-start-hook.js`)**:
+  - Introduced append-only project causality tracking (`.cmap/causal.jsonl`) with `detect | init | record | prune | supersede | trace | tree | check`, 3-state onboarding (`non_agentlogic` / `legacy_agentlogic` / `current_logic`), and `CAUSAL_TREE.md` projection in `cmap.js render-md`.
+- **Default-ON Whole-UI Interactive & Atmospheric Living UI + `@skill_freeze` (`kernel/04_skills_and_roles.cmap`, `kernel/05_frontend_visual_3d.cmap`, `skills/design/ui-ux-pro-max/`)**:
+  - Froze prompt skill proliferation by default (`@skill_freeze`) in favor of reusable local code kits (`../living-ui/catalog.json` / `$LIVING_UI_ROOT`).
+  - Split Track A static editorial/brochure motion bans from Track B interactive apps/tools/dashboards/weather/media/extension UIs, reframed Gate 2 mockups as resting-state visual anchors, and wired dynamic Whole-UI Living UI pointers directly into cross-host hooks (`scripts/install-hook.ps1`, `scripts/install.js`).
+
+### Security & Reliability Hardening
+- **Full Audit Remediation Across Kernel, Contracts, Validators, and CI**:
+  - Unified the 24-file enforcement payload across `contracts/host-skill-capabilities.json`, `scripts/deploy-skill-enforcement.ps1`, and `scripts/install.js`; closed security/parsing gaps in `scripts/skill-radar.js` (fail-closed scan, owner/subpath guards, Tree-SHA & superseded safety), `scripts/causal-ledger.js` (forward-only root/orphan validation), `scripts/skill-enforcement.ps1` & `scripts/validate-requirements-brief.ps1`, `scripts/cmap.js` (bilingual routing & `@O` multi-candidate preservation), cross-host installers, and CI workflows.
+
 ## V7.1.1 — 2026-12-13
 
 ### Added

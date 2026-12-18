@@ -28,6 +28,14 @@ jobs:
         run: |
           ./scripts/maintainer-check.ps1
 
+      - name: Verify no stale committed dist/ or .cmap/ artifacts
+        shell: pwsh
+        run: |
+          git diff --exit-code -- dist .cmap
+          if ($LASTEXITCODE -ne 0) {
+            throw "Committed dist/ or .cmap/ artifacts are stale. Run ./scripts/maintainer-check.ps1 and commit regenerated outputs."
+          }
+
       - name: Smoke-test Node.js cross-platform installer (all 4 hosts)
         shell: pwsh
         run: |

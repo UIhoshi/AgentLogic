@@ -1,6 +1,6 @@
 @cmap/1 kind=agentlogic-kernel id=b36 life=M:mandatory,C:conditional,U:manual,A:archived,D:deprecated op=>dag
-@V V7.1.1|entry=kernel/01_entry_and_gates.cmap|main=kernel/00_version_v7_1_1.cmap|profile=core-enhanced
-@G 1=context-reset+12-role-gate 2=grill>ui-spec>mockup-approve>ref-media>qa 3=3s-scan>read-skill>announce>closure 4=cmap-kernel+render-md-on-demand
+@V V7.1.3|entry=kernel/01_entry_and_gates.cmap|main=kernel/00_version_v7_1_3.cmap|profile=core-enhanced
+@G 1=context-reset+12-role-gate 2=grill>ui-spec>mockup-approve>mockup-revision>ref-media>qa 3=readiness-preflight+3s-scan>read-skill>announce>closure 4=cmap-kernel+causal-ledger+render-md-on-demand
 @FP product-requirements-grilling,role-persona-router,ui-ux-pro-max,multimodal-media-director,office-pro-suite,novel-story-architect,diagram-flowchart-architect,code-simplifier,decompile-reconstruction,modern-web-guidance,chrome-extensions,appsec-review,web-data-visualization,gh-pr-ci-triage,skill-evaluator,web-game-studio,screenplay-manga-director,career-job-search
 @L 1=systems-architect-lead|product-requirements-grilling,ponytail,tdd-guide,code-simplifier
 @L 2=ui-ux-creative-director|product-requirements-grilling,ui-ux-pro-max,taste-skill,modern-web-guidance,chrome-extensions,multimodal-media-director
@@ -59,6 +59,9 @@
 @P skill-evaluation-delivery=skill_evaluation|skill-evaluation
 @P screenplay-manga-video-delivery=screenplay_manga_video|screenplay-manga-video
 @P career-job-search-delivery=career_job_search|career-job-search
+@P security-review-delivery=security_review,security_sensitive_change|security-review
+@P extension-security-audit=untrusted_extension|extension-security-review
+@P package-and-release-delivery=install,package,release,remote_release|package-release
 @S 00=agentcore|U|manual|skills/agent-browser/skill-data/agentcore/SKILL.md|explicit_user_request,dynamic_browser_or_session_task,permission_and_scope_confirmed
 @S 01=core|U|manual|skills/agent-browser/skill-data/core/SKILL.md|explicit_user_request,dynamic_browser_or_session_task,permission_and_scope_confirmed
 @S 02=derive-client|U|manual|skills/agent-browser/skill-data/derive-client/SKILL.md|explicit_user_request,dynamic_browser_or_session_task,permission_and_scope_confirmed
@@ -97,7 +100,7 @@
 @S 0z=wayfinder|U|guided_candidate|skills/engineering/wayfinder/SKILL.md|explicit_user_request,task_specific_domain_match,permission_and_scope_confirmed
 @S 10=wizard|U|manual|skills/engineering/wizard/SKILL.md|explicit_user_request,task_specific_domain_match,permission_and_scope_confirmed
 @S 11=nano-banana-pro|C|route_candidate|skills/nano-banana-pro/SKILL.md|net_new_ui,substantial_ui_refactor|r=ui-design
-@S 12=ponytail|C|route_candidate|skills/ponytail/SKILL.md|behavior_change,coverage_gap,test_design|r=test-design
+@S 12=ponytail|C|route_candidate|skills/ponytail/SKILL.md|code_refinement|r=code-refinement
 @S 13=ponytail-audit|U|manual|skills/ponytail-audit/SKILL.md|explicit_user_request,task_specific_domain_match,permission_and_scope_confirmed
 @S 14=ponytail-debt|U|manual|skills/ponytail-debt/SKILL.md|explicit_user_request,task_specific_domain_match,permission_and_scope_confirmed
 @S 15=ponytail-gain|U|manual|skills/ponytail-gain/SKILL.md|explicit_user_request,task_specific_domain_match,permission_and_scope_confirmed

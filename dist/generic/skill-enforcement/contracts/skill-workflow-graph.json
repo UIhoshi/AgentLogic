@@ -35,7 +35,10 @@
                             "gh_pr_ci_request",
                             "skill_evaluation_request",
                             "screenplay_manga_video_request",
-                            "career_job_search_request"
+                            "career_job_search_request",
+                            "security_review_request",
+                            "untrusted_extension_target",
+                            "package_or_release_target"
                         ],
     "default_pipelines":  [
                               {
@@ -204,6 +207,40 @@
                                   "user_skill_selection_required":  false,
                                   "nodes":  [
                                                 "career-job-search"
+                                            ]
+                              },
+                              {
+                                  "id":  "security-review-delivery",
+                                  "triggers":  [
+                                                   "security_review",
+                                                   "security_sensitive_change"
+                                               ],
+                                  "user_skill_selection_required":  false,
+                                  "nodes":  [
+                                                "security-review"
+                                            ]
+                              },
+                              {
+                                  "id":  "extension-security-audit",
+                                  "triggers":  [
+                                                   "untrusted_extension"
+                                               ],
+                                  "user_skill_selection_required":  false,
+                                  "nodes":  [
+                                                "extension-security-review"
+                                            ]
+                              },
+                              {
+                                  "id":  "package-and-release-delivery",
+                                  "triggers":  [
+                                                   "install",
+                                                   "package",
+                                                   "release",
+                                                   "remote_release"
+                                               ],
+                                  "user_skill_selection_required":  false,
+                                  "nodes":  [
+                                                "package-release"
                                             ]
                               }
                           ],
@@ -782,6 +819,81 @@
                                        ],
                       "route_ids":  [
                                         "career-job-search"
+                                    ]
+                  },
+                  {
+                      "id":  "security-review",
+                      "posture":  "route",
+                      "user_skill_selection_required":  false,
+                      "requires":  [
+
+                                   ],
+                      "consumes":  [
+                                       "security_review_request"
+                                   ],
+                      "produces":  [
+                                       "verified_security_review_verdict"
+                                   ],
+                      "blocks":  [
+                                     "verified_review",
+                                     "install"
+                                 ],
+                      "verification":  [
+                                           "self_refuted_findings",
+                                           "trust_decision"
+                                       ],
+                      "route_ids":  [
+                                        "security-review"
+                                    ]
+                  },
+                  {
+                      "id":  "extension-security-review",
+                      "posture":  "route",
+                      "user_skill_selection_required":  false,
+                      "requires":  [
+
+                                   ],
+                      "consumes":  [
+                                       "untrusted_extension_target"
+                                   ],
+                      "produces":  [
+                                       "verified_extension_trust_verdict"
+                                   ],
+                      "blocks":  [
+                                     "verified_review",
+                                     "install"
+                                 ],
+                      "verification":  [
+                                           "self_refuted_findings",
+                                           "trust_decision",
+                                           "dependency_or_behavior_audit"
+                                       ],
+                      "route_ids":  [
+                                        "extension-security-review"
+                                    ]
+                  },
+                  {
+                      "id":  "package-release",
+                      "posture":  "route",
+                      "user_skill_selection_required":  false,
+                      "requires":  [
+
+                                   ],
+                      "consumes":  [
+                                       "package_or_release_target"
+                                   ],
+                      "produces":  [
+                                       "verified_package_or_release_artifact"
+                                   ],
+                      "blocks":  [
+                                     "package_or_release_completion"
+                                 ],
+                      "verification":  [
+                                           "artifact_validation",
+                                           "post_result_inspection"
+                                       ],
+                      "route_ids":  [
+                                        "package-release"
                                     ]
                   }
               ]

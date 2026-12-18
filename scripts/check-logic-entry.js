@@ -17,67 +17,43 @@ const ROOT = path.resolve(__dirname, '..');
 const REQUIRED_REPO_DOCS = ['AGENTS.md', 'README.md'];
 const REQUIRED_LOGIC_CHAIN_ANCHORS = [
   'kernel/01_entry_and_gates.cmap',
-  'kernel/00_version_v7_1_1.cmap',
+  'kernel/00_version_v7_1_3.cmap',
   'dist/kernel/agentlogic.cmap',
 ];
 
 const ENTRY_FILES = ['AGENTS.md', 'README.md'];
 
-// These files are executable entrypoints, not leaf implementation files. They must carry
-// the same short gate so direct script invocation cannot bypass repository entry rules.
-const OPERATIONAL_ENTRY_FILES = [
-  'install.ps1',
-  'install.sh',
-  'scripts/check-logic-entry.js',
-  'scripts/doctor.ps1',
-  'scripts/validate-package.ps1',
-  'scripts/build-profile.ps1',
-  'scripts/maintainer-check.ps1',
-  'scripts/skills-governance.ps1',
-  'scripts/validate-skill-routing.ps1',
-  'scripts/validate-skill-registry.ps1',
-  'scripts/validate-skill-workflow-graph.ps1',
-  'scripts/validate-role-personas.ps1',
-  'scripts/skill-enforcement.ps1',
-  'scripts/skill-radar.js',
-  'scripts/test-skill-radar.js',
-  'scripts/skill-catalog.ps1',
-  'scripts/deploy-skill-enforcement.ps1',
-  'scripts/test-skill-enforcement.ps1',
-  'scripts/test-skill-workflow-graph.ps1',
-  'scripts/validate-requirements-brief.ps1',
-  'scripts/deploy-first-party-skill.ps1',
-  'scripts/install-hook.ps1',
-  'scripts/install.js',
-  'scripts/audit-skill-duplicates.ps1',
-  'scripts/eval-skills.ps1',
-  'scripts/build-codex-plugin.ps1',
-  'scripts/release-version.ps1',
-  'scripts/cmap.js',
-  'scripts/test-cmap.js',
-  'scripts/history-hygiene.js',
-  'scripts/test-history-hygiene.js',
-  'adapters/codex/install.ps1',
-  'adapters/claude/install.ps1',
-  'adapters/antigravity/install.ps1',
-  'adapters/antigravity/session-start-hook.js',
-  'adapters/antigravity/status-line.js',
-  'adapters/generic/install.ps1',
-];
+function getMainLogicFile() {
+  const raw = readFileSafe('manifest.json');
+  if (raw) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.main_logic_file) return parsed.main_logic_file;
+    } catch {
+      // fall back to default
+    }
+  }
+  return 'kernel/00_version_v7_1_3.cmap';
+}
 
-const ACTIVE_VERSION_FILES = [
-  'AGENTS.md',
-  'README.md',
-  'CONTRIBUTING.md',
-  'kernel/00_version_v7_1_1.cmap',
-  'kernel/01_entry_and_gates.cmap',
-  'kernel/02_loop_sdd_sra.cmap',
-  'kernel/03_tools_safety_verify.cmap',
-  'kernel/04_skills_and_roles.cmap',
-  'kernel/05_frontend_visual_3d.cmap',
-  'kernel/06_memory_and_maps.cmap',
-  'kernel/07_publishing_and_release.cmap',
-];
+function getOperationalEntryFiles() {
+  const results = new Set(['install.ps1', 'install.sh']);
+  const walk = (dirRel) => {
+    const abs = path.join(ROOT, dirRel);
+    if (!fs.existsSync(abs)) return;
+    for (const entry of fs.readdirSync(abs, { withFileTypes: true })) {
+      const childRel = path.posix.join(dirRel.replace(/\\/g, '/'), entry.name);
+      if (entry.isDirectory()) {
+        walk(childRel);
+      } else if (entry.isFile() && (entry.name.endsWith('.ps1') || entry.name.endsWith('.js'))) {
+        results.add(childRel);
+      }
+    }
+  };
+  walk('scripts');
+  walk('adapters');
+  return Array.from(results).sort();
+}
 
 const GATE_ANCHORS = [
   'MANDATORY LOGIC GATE',
@@ -126,7 +102,12 @@ function checkLogicChainInRepoDocs() {
     .filter(Boolean)
     .join('\n\n');
 
-  for (const anchor of REQUIRED_LOGIC_CHAIN_ANCHORS) {
+  const requiredAnchors = [
+    'kernel/01_entry_and_gates.cmap',
+    getMainLogicFile(),
+    'dist/kernel/agentlogic.cmap',
+  ];
+  for (const anchor of requiredAnchors) {
     if (!contents.includes(anchor)) {
       fail(`Repository entry docs do not declare logic-chain anchor: ${anchor}`);
     } else {
@@ -151,12 +132,26 @@ function checkActiveVersionAndPathHygiene() {
   }
 
   const expectedVersion = parsed.current_version;
+  const mainLogicFile = parsed.main_logic_file || getMainLogicFile();
   const staleVersionPattern = /AgentLogic_V6_7_0|V6\.7\.0|AgentLogic_V6_7_1|V6\.7\.1|AgentLogic_V6_8_[0-9]/;
-  const entryCurrentVersionFiles = ['AGENTS.md', 'README.md', 'kernel/00_version_v7_1_1.cmap', 'kernel/01_entry_and_gates.cmap'];
+  const entryCurrentVersionFiles = ['AGENTS.md', 'README.md', mainLogicFile, 'kernel/01_entry_and_gates.cmap'];
+  const activeVersionFiles = [
+    'AGENTS.md',
+    'README.md',
+    'CONTRIBUTING.md',
+    mainLogicFile,
+    'kernel/01_entry_and_gates.cmap',
+    'kernel/02_loop_sdd_sra.cmap',
+    'kernel/03_tools_safety_verify.cmap',
+    'kernel/04_skills_and_roles.cmap',
+    'kernel/05_frontend_visual_3d.cmap',
+    'kernel/06_memory_and_maps.cmap',
+    'kernel/07_publishing_and_release.cmap',
+  ];
   const mojibakePattern = /[\uFFFD\u9225]|\u00E2\u20AC/;
   const absoluteFileUriPattern = /file:\/\/(?:[A-Za-z]:|Users\/|home\/)/;
 
-  for (const relPath of ACTIVE_VERSION_FILES) {
+  for (const relPath of activeVersionFiles) {
     const content = readFileSafe(relPath);
     if (content == null) {
       fail(`Active version file not found: ${relPath}`);
@@ -225,30 +220,24 @@ function checkEntryFileGate(relPath) {
 }
 
 function checkMapLinks() {
-  const mapFiles = ['kernel/06_memory_and_maps.cmap'];
-  for (const relPath of mapFiles) {
-    const content = readFileSafe(relPath);
-    if (!content) continue;
-
-    const regex = /file:\/\/\/REPO_ROOT_PLACEHOLDER\/([^\s\)\>\"\#\`]+)/g;
-    let match;
-    let found = 0;
-    while ((match = regex.exec(content)) !== null) {
-      const linkPath = match[1];
-      if (linkPath.startsWith('src/')) {
-        found++;
-        continue;
-      }
-      const targetFilePath = path.join(ROOT, linkPath);
-      if (!fs.existsSync(targetFilePath)) {
-        fail(`Link in ${relPath} points to non-existent file: ${linkPath}`);
-      } else {
-        found++;
+  const mainLogicFile = getMainLogicFile();
+  const content = readFileSafe(mainLogicFile);
+  if (!content) return;
+  let checked = 0;
+  const refRegex = /^@ref\s+[^|\r\n]+\|https?:\/\/[^|\r\n]+\|([^\r\n]+)$/gm;
+  let match;
+  while ((match = refRegex.exec(content)) !== null) {
+    const targets = match[1].split(',').map((s) => s.trim()).filter(Boolean);
+    for (const rel of targets) {
+      checked += 1;
+      const fullPath = path.join(ROOT, ...rel.split('/'));
+      if (!fs.existsSync(fullPath)) {
+        fail(`@ref target in ${mainLogicFile} does not exist: ${rel}`);
       }
     }
-    if (found > 0) {
-      ok(`Verified ${found} map links in ${relPath} successfully.`);
-    }
+  }
+  if (checked > 0) {
+    ok(`Verified ${checked} @ref local paths in ${mainLogicFile}.`);
   }
 }
 
@@ -405,7 +394,7 @@ function checkProjectKnowledgeSyncContract() {
 function checkCodeMapReadability() {
   const candidates = fs.existsSync(path.join(ROOT, 'CODE_MAP.md'))
     ? ['CODE_MAP.md']
-    : ['.cmap/root.cmap', 'kernel/00_version_v7_1_1.cmap'];
+    : ['.cmap/root.cmap', getMainLogicFile()];
 
   for (const relPath of candidates) {
     const fullPath = path.join(ROOT, relPath);
@@ -501,7 +490,7 @@ function main() {
     checkEntryFileGate(relPath);
   }
 
-  for (const relPath of OPERATIONAL_ENTRY_FILES) {
+  for (const relPath of getOperationalEntryFiles()) {
     checkEntryFileGate(relPath);
   }
 

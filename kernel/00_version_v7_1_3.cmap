@@ -1,10 +1,10 @@
-@cmap/1 kind=version-kernel ver=V7.1.1 entry=kernel/01_entry_and_gates.cmap profile=core-enhanced op=>next,!inv
-@V V7.1.1|prev=V7.1.0|status=active|hosts=antigravity,claude,codex,generic|main=kernel/00_version_v7_1_1.cmap
-@mandate V7.1.1 enforces mandatory 4-state Tool & Skill Readiness Preflight (`skill-radar.js`, `contracts/skill-provenance.json`) alongside V7.1 machine-native `@cmap/1` rule/map/bundle layers while preserving 100% of AgentLogic governance logic (Gates 1-4, M01-M55, 12 Lead Roles, Dual-Axis Subagent Squads, 27 auto-routes, 18 first-party / 165 registered portable skills, SDD, Red-Team Gate, SRA, Self-Refute First, Taste/Mockup/Real-World-Ref/Design-QA, Verification & Tool-Risk Matrices, and 56 external reference attributions).
+@cmap/1 kind=version-kernel ver=V7.1.3 entry=kernel/01_entry_and_gates.cmap profile=core-enhanced op=>next,!inv
+@V V7.1.3|prev=V7.1.1|status=active|hosts=antigravity,claude,codex,generic|main=kernel/00_version_v7_1_3.cmap
+@mandate V7.1.3 hardens governance/security across contracts, `skill-radar.js`, `causal-ledger.js`, `skill-enforcement.ps1`, `cmap.js`, installers, and CI, enforces append-only Project Causal Ledgers with 3-state legacy onboarding, freezes skills by default (`@skill_freeze`), and enables Default-ON Whole-UI Interactive & Atmospheric Living UI alongside V7.1 machine-native `@cmap/1` layers, Gates 1-4, M01-M55, 12 Lead Roles, Dual-Axis Subagent Squads, 27 auto-routes, 18 first-party / 165 registered portable skills, and 56 external reference attributions.
 @arch src=kernel/*.cmap+contracts/*.json+skills/**/SKILL.md -> compile=dist/kernel/{agentlogic,skills,rules}.cmap -> repo-mem=.cmap/{root.cmap,shards/*.cmap,overlay.jsonl,caps.jsonl} -> human-view=on-demand `node scripts/cmap.js render-md --kernel`
 
 @parity hosts=antigravity(.gemini/GEMINI.md+AGENTS_BUNDLE.md),claude(.claude/CLAUDE.md+AgentLogic/CLAUDE.md),codex(.codex/agentlogic/model_instructions.md+AGENTLOGIC_BUNDLE.md),generic(dist/generic/AGENTLOGIC.md)
-@parity_rules Turn1=Gate1(context-reset+12-role-menu+dual-axis-subagents) Gate2=grilling>ui-ux-pro-max>text2img-mockup>approval>real-world-ref>design-qa Gate3=3s-scan>read-skill>announce>closure(18-first-party) Gate4=.cmap-paged-memory+render-md-on-demand
+@parity_rules Turn1=Gate1(context-reset+12-role-menu+dual-axis-subagents) Gate2=grilling>ui-ux-pro-max>text2img-mockup>approval+mockup-revision>real-world-ref>design-qa Gate3=skill-radar-4state+3s-scan>read-skill>announce>closure(18-first-party) Gate4=.cmap-paged-memory+causal-ledger+render-md-on-demand
 
 @refs count=56
 @ref zhaoxuya520/reverse-skill|https://github.com/zhaoxuya520/reverse-skill|skills/reverse-skill/,kernel/04_skills_and_roles.cmap

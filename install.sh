@@ -16,6 +16,7 @@ TARGET_HOST="generic"
 PROFILE_NAME="core-enhanced"
 TARGET_PATH=""
 USER_HOME="${HOME:-}"
+NON_INTERACTIVE="false"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -35,9 +36,13 @@ while [[ $# -gt 0 ]]; do
       USER_HOME="${2:?missing value for --user-home}"
       shift 2
       ;;
+    --non-interactive)
+      NON_INTERACTIVE="true"
+      shift 1
+      ;;
     -h|--help)
       cat <<'EOF'
-Usage: ./install.sh [--host codex|claude|antigravity|generic] [--profile NAME] [--target-path PATH] [--user-home PATH]
+Usage: ./install.sh [--host codex|claude|antigravity|generic] [--profile NAME] [--target-path PATH] [--user-home PATH] [--non-interactive]
 EOF
       exit 0
       ;;
@@ -70,6 +75,9 @@ if [[ -n "$PS_BIN" ]]; then
   if [[ -n "$USER_HOME" ]]; then
     ARGS+=(-UserHome "$USER_HOME")
   fi
+  if [[ "$NON_INTERACTIVE" == "true" ]]; then
+    ARGS+=(-NonInteractive)
+  fi
   exec "$PS_BIN" "${ARGS[@]}"
 elif command -v node >/dev/null 2>&1; then
   NODE_ARGS=(
@@ -82,6 +90,9 @@ elif command -v node >/dev/null 2>&1; then
   fi
   if [[ -n "$USER_HOME" ]]; then
     NODE_ARGS+=(--user-home "$USER_HOME")
+  fi
+  if [[ "$NON_INTERACTIVE" == "true" ]]; then
+    NODE_ARGS+=(--non-interactive)
   fi
   exec node "${NODE_ARGS[@]}"
 else

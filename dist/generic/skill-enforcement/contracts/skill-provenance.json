@@ -365,7 +365,7 @@
         "license": "MIT",
         "deprecated_upstream": false
       },
-      "supersedes": ["taste-skill", "gpt-tasteskill", "minimalist-skill", "brutalist-skill", "soft-skill"]
+      "supersedes": ["gpt-tasteskill", "minimalist-skill", "brutalist-skill", "soft-skill"]
     },
     {
       "id": "modern-web-guidance",

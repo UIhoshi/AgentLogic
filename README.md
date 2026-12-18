@@ -3,7 +3,7 @@ MANDATORY LOGIC GATE
 
 Before making changes here, read `AGENTS.md` and `README.md` first.
 Then follow the repository-declared logic entry chain, including `kernel/01_entry_and_gates.cmap`,
-`kernel/00_version_v7_1_1.cmap`, and `dist/kernel/agentlogic.cmap` when applicable.
+`kernel/00_version_v7_1_3.cmap`, and `dist/kernel/agentlogic.cmap` when applicable.
 
 Before every new coding round, explicitly decide whether the current task extends
 the previous coding round.
@@ -17,11 +17,11 @@ Do not continue deeper reading, modify files, delete files, perform write action
 or begin implementation before the logic-entry loop above has been completed.
 -->
 
-# 🌌 AgentLogic (`V7.1.1`)
+# 🌌 AgentLogic (`V7.1.3`)
 
 **Stop AI coding agents from blindly dumping UI code before sign-off — AgentLogic enforces mockup-before-code approval gates, Turn-1 role routing, and machine-native `@cmap/1` governance across Claude Code, OpenAI Codex & Antigravity.**
 
-[![Version](https://img.shields.io/badge/Version-V7.1.1_Machine_Native-emerald?style=flat-square)](./kernel/00_version_v7_1_1.cmap)
+[![Version](https://img.shields.io/badge/Version-V7.1.3_Machine_Native-emerald?style=flat-square)](./kernel/00_version_v7_1_3.cmap)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](./LICENSE)
 [![UI Gate](https://img.shields.io/badge/UI_Gate-Mockup_Before_Code-indigo?style=flat-square)](#what-changes-the-moment-you-install-it)
 [![Roles](https://img.shields.io/badge/Roles-12_Lead_%2B_Dual--Axis_Subagents-blueviolet?style=flat-square)](./contracts/role-personas.json)
@@ -30,20 +30,20 @@ or begin implementation before the logic-entry loop above has been completed.
 
 [Agent Entry (`AGENTS.md`)](./AGENTS.md) · [Rule Kernel (`kernel/`)](./kernel/01_entry_and_gates.cmap) · [Changelog](./CHANGELOG.md) · [Security Policy](./SECURITY.md)
 
-![AgentLogic V7.1.1 Architecture & Workflow Overview](./assets/agentlogic-hero.png)
+![AgentLogic V7.1.3 Architecture & Workflow Overview](./assets/agentlogic-hero.png)
 
 ### What Changes the Moment You Install It
 1. **Stops Blind UI Code-Dumping & Costly Redos (Mockup-Before-Code Gate)**: Net-new UI and major refactors are **hard-blocked** until your agent finishes 1-question-at-a-time requirements grilling $\rightarrow$ derives an explicit palette/typography/grid spec (`ui-ux-pro-max`) $\rightarrow$ generates a **visual text-to-image mockup** for explicit sign-off (backed by SHA-256 artifact integrity checks) $\rightarrow$ grounds real-world visuals/motion in real references and verifies via **side-by-side Design QA (`P0`/`P1`/`P2`)**. Built for solo builders, teams, and small agencies who want visual sign-off before a single line of frontend code is written.
 2. **One Single Source of Truth Across Claude Code, OpenAI Codex & Antigravity**: Compiles into **Claude Code**, **OpenAI Codex** (plus native `.codex-plugin`), **Antigravity** (respecting its 24 KB rule limit with a ~6.4 KB hook), and **Generic**, while indexing business repos with sharded `.cmap/` page tables, symbol-anchored invariants (`@pin`), and rewrite-safe `@cap` capability anchors (with [`role-persona-router`](./skills/productivity/role-persona-router/SKILL.md) cross-session inheritance).
-3. **Machine-Native `@cmap/1` Kernel & Zero Prose Bloat (`92.7%` Smaller)**: Replaces 56 redundant `modules/*.md` files and 11 process/template `.md` files with 8 compact lossless `@cmap/1` rule kernels (`41.9 KB`, [`kernel/`](./kernel/01_entry_and_gates.cmap)), a `36.8 KB` compiled routing kernel ([`dist/kernel/agentlogic.cmap`](./dist/kernel/agentlogic.cmap), `92.7%` reduction from `515 KB` contracts), `3.3 KB` [`dist/kernel/rules.cmap`](./dist/kernel/rules.cmap) (`22` rule pages), and `~103.6 KB` 4-host runtime bundles (`< 150 KB`)—retaining 100% of `M01`–`M55`, Gates 1–4, 12 roles, 27 deterministic routes, 18 core auto-skills, and 56 external `@ref` sources. Generate a full human Markdown doc library anytime on demand via `node scripts/cmap.js render-md --kernel --out docs-md`.
+3. **Machine-Native `@cmap/1` Kernel & Zero Prose Bloat (`93.1%` Smaller)**: Replaces 56 redundant `modules/*.md` files and 11 process/template `.md` files with 8 compact lossless `@cmap/1` rule kernels (`41.9 KB`, [`kernel/`](./kernel/01_entry_and_gates.cmap)), a `36.9 KB` compiled routing kernel ([`dist/kernel/agentlogic.cmap`](./dist/kernel/agentlogic.cmap), `93.1%` reduction from `537 KB` contracts), `4.3 KB` [`dist/kernel/rules.cmap`](./dist/kernel/rules.cmap) (`30` rule pages), and `~113.5 KB` 4-host runtime bundles (`< 150 KB`)—retaining 100% of `M01`–`M55`, Gates 1–4, 12 roles, 27 deterministic routes, 18 core auto-skills, and 56 external `@ref` sources. Generate a full human Markdown doc library anytime on demand via `node scripts/cmap.js render-md --kernel --out docs-md`.
 4. **Stops Skipped Skills & Random Prompting**: Every task runs a Turn-1 **12-Role + Dual-Axis Subagent Squad** gate and a **3-second Skill-First Reflex scan** across **27 deterministic auto-routes** and **18 auto-deployed core skills** (backed by an optional catalog of 165 registered portable skills).
 
-| V7.1.1 Artifact | Role | Measured Footprint |
+| V7.1.3 Artifact | Role | Measured Footprint |
 | :--- | :--- | :--- |
 | [`kernel/*.cmap`](./kernel/01_entry_and_gates.cmap) (8 shards) | Lossless machine-native rule kernels (`M01`–`M55`) | `41.9 KB` |
-| [`dist/kernel/agentlogic.cmap`](./dist/kernel/agentlogic.cmap) · [`skills.cmap`](./dist/kernel/skills.cmap) · [`rules.cmap`](./dist/kernel/rules.cmap) | Compiled routing (`92.7%` smaller), skill (`1,682` pages) & rule (`22` pages) kernels | `36.8 KB` · `230.9 KB` · `3.3 KB` |
-| [`.cmap/root.cmap`](./.cmap/root.cmap) + `shards/` | Project working-set index (`2,999` files, `16,315` blocks, `14` shards, `0` orphans) | `1.4 KB` root |
-| `dist/` 4-Host Bundles | `antigravity`, `claude`, `codex`, `generic` (`core-enhanced` < `150 KB` cap) | `~103.6 KB` each |
+| [`dist/kernel/agentlogic.cmap`](./dist/kernel/agentlogic.cmap) · [`skills.cmap`](./dist/kernel/skills.cmap) · [`rules.cmap`](./dist/kernel/rules.cmap) | Compiled routing (`93.1%` smaller), skill (`1,788` pages) & rule (`30` pages) kernels | `36.9 KB` · `238.1 KB` · `4.3 KB` |
+| [`.cmap/root.cmap`](./.cmap/root.cmap) + `shards/` | Project working-set index (`3,001` files, `16,122` blocks, `14` shards, `0` orphans) | `1.4 KB` root |
+| `dist/` 4-Host Bundles | `antigravity`, `claude`, `codex`, `generic` (`core-enhanced` < `150 KB` cap) | `~113.5 KB` each |
 | [`node scripts/cmap.js render-md --kernel --out docs-md`](./scripts/cmap.js) | On-demand unidirectional 6-doc human Markdown generator | `0 KB` tracked |
 
 ---
@@ -91,7 +91,7 @@ node ./scripts/install.js --host claude
 
 ---
 
-## 📸 Live Runtime Visuals (V7.1.1)
+## 📸 Live Runtime Visuals (V7.1.3)
 
 ![Turn-1 12-Role Intercept and Mockup-Before-Code Gate](./assets/agentlogic-blocking-gates.png)
 *Hard-blocking Turn-1 role routing and the mockup-before-code approval gate before any frontend code is written.*
@@ -104,7 +104,7 @@ node ./scripts/install.js --host claude
 
 ## ⚡ Why AgentLogic? (vs. Vanilla AI & Ad-hoc Skills)
 
-| Dimension | Vanilla AI (Raw Prompting) | Ad-hoc Skill Users | AgentLogic (`V7.1.1`) |
+| Dimension | Vanilla AI (Raw Prompting) | Ad-hoc Skill Users | AgentLogic (`V7.1.3`) |
 | :--- | :--- | :--- | :--- |
 | **Skill Dispatch** | Relies on ad-hoc prompting; resets every new session | Requires remembering & manually invoking skills | **Skill-First Reflex Habit**: Turn 1 **12-role + Subagent squad router** + **27 deterministic auto-routes** & **18 auto-deployed first-party skills** |
 | **Blocking Gates** | AI often skips planning and dumps boilerplate code | Soft suggestions only; skills can be bypassed | **Hard Blocking Gates**: 1-question requirements brief $\rightarrow$ `ui-ux-pro-max` spec $\rightarrow$ text-to-image mockup approval before UI code |
@@ -128,7 +128,7 @@ Every installed host receives all **18 first-party skills** automatically—no m
 
 ---
 
-## 🏛️ 4-Layer Architecture & V7.1.1 Autonomous Execution Flow
+## 🏛️ 4-Layer Architecture & V7.1.3 Autonomous Execution Flow
 
 Rules, blocking gates, and auto-triggered capabilities are organized into a **4-layer progressive abstraction model** so every host executes the same deterministic workflow:
 
@@ -262,7 +262,7 @@ flowchart TD
 
 | Abstraction Layer | Primary Core Responsibility | Included Files / Directories |
 | :--- | :--- | :--- |
-| **L1: Strategy & Entry** | Defines entrypoints, Turn 1 context-reset confirmation, autonomous `#1` 12-role recommendation & dual-axis Subagent squads (`role-persona-router`), and project-native knowledge sync. | - [AGENTS.md](./AGENTS.md) (Machine-Native Agent Entry Shell)<br>- [01_entry_and_gates.cmap](./kernel/01_entry_and_gates.cmap) (Master Gates, Startup, Checklist & Boundaries)<br>- [00_version_v7_1_1.cmap](./kernel/00_version_v7_1_1.cmap) (`V7.1.1` Version Kernel & 56 `@ref` Sources)<br>- [06_memory_and_maps.cmap](./kernel/06_memory_and_maps.cmap) (`@cmap/1` Paged Memory & Knowledge Sync)<br>- [role-personas.json](./contracts/role-personas.json) (12-Role + Subagent Contract) |
+| **L1: Strategy & Entry** | Defines entrypoints, Turn 1 context-reset confirmation, autonomous `#1` 12-role recommendation & dual-axis Subagent squads (`role-persona-router`), and project-native knowledge sync. | - [AGENTS.md](./AGENTS.md) (Machine-Native Agent Entry Shell)<br>- [01_entry_and_gates.cmap](./kernel/01_entry_and_gates.cmap) (Master Gates, Startup, Checklist & Boundaries)<br>- [00_version_v7_1_3.cmap](./kernel/00_version_v7_1_3.cmap) (`V7.1.3` Version Kernel & 56 `@ref` Sources)<br>- [06_memory_and_maps.cmap](./kernel/06_memory_and_maps.cmap) (`@cmap/1` Paged Memory & Knowledge Sync)<br>- [role-personas.json](./contracts/role-personas.json) (12-Role + Subagent Contract) |
 | **L2: Session & Loop** | Manages the single-turn execution cycle, single-question requirements grilling, SDD lifecycle, and 27-route Skill-First Reflex zero-manual-selection dispatch. | - [02_loop_sdd_sra.cmap](./kernel/02_loop_sdd_sra.cmap) (Agentic Loop, SDD, Red-Team, SRA & Ponytail)<br>- [04_skills_and_roles.cmap](./kernel/04_skills_and_roles.cmap) (Skill Routing, Enforcement & 12-Role Dispatch)<br>- [agentlogic.cmap](./dist/kernel/agentlogic.cmap) (37 KB Compiled Routing & Skill Kernel) |
 | **L3: Control & Auditing** | Establishes pure UI/UX design-first + mandatory text-to-image mockup gating, side-by-side Design QA, post-implementation code simplification, `skill-evaluator` / `scripts/eval-skills.ps1` auditing, and verification matrices. | - [03_tools_safety_verify.cmap](./kernel/03_tools_safety_verify.cmap) (Permissions, Verification, Question-Boundary & GrokBuild)<br>- [05_frontend_visual_3d.cmap](./kernel/05_frontend_visual_3d.cmap) (Taste UI, Mockup Gate, Real-World Refs & Design QA)<br>- [07_publishing_and_release.cmap](./kernel/07_publishing_and_release.cmap) (Publishing & Release Redlines) |
 | **L4: Base & Drivers** | 18 first-party auto-deployed domain skills across all hosts (`~/.gemini/skills`, `~/.claude/skills`, `~/.codex/skills`), 165 portable skills, 12 role personas (`contracts/role-personas.json`), Codex plugin bundle, and original UI templates. | - `skills/` (18 First-Party Auto-Triggered Skills + 165 Registered Portable Skills)<br>  * [role-persona-router](./skills/productivity/role-persona-router/) (Turn 1 12-Role Recommendation & Dual-Axis Subagent Squads)<br>  * [product-requirements-grilling](./skills/productivity/product-requirements-grilling/) (Single-Question Requirements Brief)<br>  * [ui-ux-pro-max](./skills/design/ui-ux-pro-max/) (Pure UI/UX Design Spec + Mandatory Text-to-Image Coupling)<br>  * [modern-web-guidance](./skills/frontend/modern-web-guidance/) (Modern Web Platform APIs, Baseline Compatibility, CWV & `legacy-scan`)<br>  * [chrome-extensions](./skills/frontend/chrome-extensions/) (Manifest V3 Browser Extensions & Chrome Web Store Publishing)<br>  * [web-data-visualization](./skills/frontend/web-data-visualization/) (Truthful Charts, Dashboards, Maps, D3/Vega/Canvas2D & Dual-Viewport QA)<br>  * [web-game-studio](./skills/frontend/web-game-studio/) (2D Phaser/Canvas2D & 3D Three.js/R3F Browser Games & Playtest)<br>  * [multimodal-media-director](./skills/creative/multimodal-media-director/) (Text-to-Image / Video Storyboard / Remotion & HyperFrames / Music Production)<br>  * [office-pro-suite](./skills/productivity/office-pro-suite/) (Executive Word `.docx`, Excel `.xlsx` + Tie-Out, PowerPoint `.pptx` & PDF `.pdf` Visual QA)<br>  * [career-job-search](./skills/productivity/career-job-search/) (Multi-Region Japan/Global/China JD Screening, Truthfulness-Locked Resume Tailoring & Interview Prep)<br>  * [novel-story-architect](./skills/creative/novel-story-architect/) (`.story-bible/` Continuity & Anti-AI-Cliché Fiction Engine)<br>  * [screenplay-manga-director](./skills/creative/screenplay-manga-director/) (Manga/Webtoon Panels, 0–3s Hook Short-Video Tables & Film/Animation Screenplays)<br>  * [diagram-flowchart-architect](./skills/engineering/diagram-flowchart-architect/) (`.drawio` XML, `.excalidraw` JSON & Themed Mermaid)<br>  * [appsec-review](./skills/engineering/appsec-review/) (Diff-Scoped AppSec Review, Tri-State Verdicts, STRIDE & Ownership Map)<br>  * [gh-pr-ci-triage](./skills/engineering/gh-pr-ci-triage/) (GitHub Actions CI Failure Logs & PR Review Resolution via `gh` CLI)<br>  * [skill-evaluator](./skills/engineering/skill-evaluator/) (Skill Quality, Trigger Precision, Link & Token-Budget Evaluation)<br>  * [code-simplifier](./skills/engineering/code-simplifier/) (Auto Post-Implementation Code Refinement & AST Rewrite)<br>  * [decompile-reconstruction](./skills/engineering/decompile-reconstruction/) (Auto Decompilation & Clean-Room Source Reconstruction)<br>- [`templates/frontend/`](./templates/frontend/) (Original, unbranded UI starting points) |
@@ -290,7 +290,7 @@ flowchart LR
 
 ## 📚 External References & Integrated Sources
 
-During its evolutionary cycles, AgentLogic has integrated concepts and structures from **58** open-source references (**56** registered & CI-verified in [kernel/00_version_v7_1_1.cmap](./kernel/00_version_v7_1_1.cmap) plus 2 foundational architectural inspirations):
+During its evolutionary cycles, AgentLogic has integrated concepts and structures from **58** open-source references (**56** registered & CI-verified in [kernel/00_version_v7_1_3.cmap](./kernel/00_version_v7_1_3.cmap) plus 2 foundational architectural inspirations):
 
 | Project Source | GitHub Repository | Primary Concept Integrated |
 | :--- | :--- | :--- |
@@ -376,9 +376,9 @@ Whenever promoting a version or updating core rules/skills, verify all items bel
 
 </details>
 
-### V7.1.1 Machine-Native Kernel & Cross-Host Governance
+### V7.1.3 Machine-Native Kernel & Cross-Host Governance
 
-The default `core-enhanced` profile assembles compact `@cmap/1` rule kernels ([`kernel/00_version_v7_1_1.cmap`](./kernel/00_version_v7_1_1.cmap) through [`kernel/06_memory_and_maps.cmap`](./kernel/06_memory_and_maps.cmap)) alongside [`dist/kernel/agentlogic.cmap`](./dist/kernel/agentlogic.cmap) (`kernel/07_publishing_and_release.cmap` available in `github-publishing` / `governance-reference`):
+The default `core-enhanced` profile assembles compact `@cmap/1` rule kernels ([`kernel/00_version_v7_1_3.cmap`](./kernel/00_version_v7_1_3.cmap) through [`kernel/06_memory_and_maps.cmap`](./kernel/06_memory_and_maps.cmap)) alongside [`dist/kernel/agentlogic.cmap`](./dist/kernel/agentlogic.cmap) (`kernel/07_publishing_and_release.cmap` available in `github-publishing` / `governance-reference`):
 
 - **Gate 1 (Turn 1 Context & 12-Role + Subagent Squad Gate)**: Every new project or non-continuation task triggers context-reset confirmation and [`role-persona-router`](./skills/productivity/role-persona-router/SKILL.md) (`contracts/role-personas.json`) to recommend the `#1` best-fit Lead Role (+ optional Subagent Squad for complex tasks) & present the 12-role selection menu.
 - **Gate 2 (Pure UI Design + Mandatory Text-to-Image Coupling)**: Every net-new or substantially refactored UI runs [`product-requirements-grilling`](./skills/productivity/product-requirements-grilling/SKILL.md) $\rightarrow$ [`ui-ux-pro-max`](./skills/design/ui-ux-pro-max/SKILL.md) $\rightarrow$ [`multimodal-media-director`](./skills/creative/multimodal-media-director/SKILL.md) (`image-generator` / `nano-banana-pro`) and pauses for user approval before writing frontend code.

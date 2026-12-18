@@ -53,7 +53,16 @@ function toFileUriPath(p) {
     .replace(/^\/+/, '')
     .replace(/%/g, '%25')
     .replace(/ /g, '%20')
-    .replace(/#/g, '%23');
+    .replace(/#/g, '%23')
+    .replace(/\?/g, '%3F')
+    .replace(/\(/g, '%28')
+    .replace(/\)/g, '%29')
+    .replace(/\[/g, '%5B')
+    .replace(/\]/g, '%5D');
+}
+
+function escapePosixSingleQuoted(arg) {
+  return `'${String(arg).replace(/'/g, `'\\''`)}'`;
 }
 
 function sha256(filePath) {
@@ -94,6 +103,15 @@ function timestampSlug() {
   return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
 }
 
+function loadRoleMenuLines(prefix) {
+  const rp = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'contracts', 'role-personas.json'), 'utf8'));
+  return (rp.lead_roles || [])
+    .slice()
+    .sort((a, b) => Number(a.number) - Number(b.number))
+    .map((r) => `${prefix}- [${r.number}] ${r.title}`)
+    .join('\n');
+}
+
 function buildBundleContent(manifest, profileName, targetHost) {
   const profile = manifest.profiles?.[profileName];
   if (!profile || !Array.isArray(profile.files) || profile.files.length === 0) {
@@ -101,6 +119,7 @@ function buildBundleContent(manifest, profileName, targetHost) {
   }
   const emDash = '\u2014';
   const zhStartup = '\u5f53\u524d\u4efb\u52a1\u662f\u5426\u5c5e\u4e8e\u4e0a\u4e00\u8f6e coding \u7684\u5ef6\u7eed\uff1f\u82e5\u4e0d\u662f\uff0c\u8bf7\u786e\u8ba4\u662f\u5426\u9700\u8981 forget/compress context\u3002';
+  const roleMenuBundleLines = loadRoleMenuLines('>    ');
   const lines = [
     `# MANDATORY AGENT EXECUTIVE PROTOCOL (AgentLogic ${manifest.current_version})`,
     '',
@@ -113,30 +132,19 @@ function buildBundleContent(manifest, profileName, targetHost) {
     '> **CROSS-HOST MANDATORY BLOCKING GATES (Antigravity / Claude Code / OpenAI Codex / Generic)**:',
     '>',
     `> **Gate 1 ${emDash} Startup Context-Reset & Autonomous Role Recommendation Gate (Turn 1 Mandatory ${emDash} No Orchestrator Bypass)**:`,
-    `> Do NOT merely read, recite, or summarize AgentLogic rules as passive background text. On Turn 1 of every new session in any workspace, you MUST interactively execute BOTH steps below (for pure read-only Turn 1 inspections, answer concisely and include both Gate 1 steps in the same reply rather than skipping). User rules outrank host Orchestrator/plan-execute small-followup shortcuts: if Gate 1 is not yet confirmed in this session, execute Gate 1 before any edit, mutating command, or exit_plan_mode:`,
+    `> Do NOT merely read, recite, or summarize AgentLogic rules as passive background text. On Turn 1 of every new session in any workspace, you MUST interactively execute BOTH steps below (read-only Turn-1 entry/detect probes allowed; for pure read-only Turn 1 inspections, answer concisely and include both Gate 1 steps in the same reply rather than skipping). User rules outrank host Orchestrator/plan-execute small-followup shortcuts: if Gate 1 is not yet confirmed in this session, execute Gate 1 before any edit, mutating command, or exit_plan_mode:`,
     '> 1. **Context-Reset Confirmation**: Ask whether the current task extends the previous coding round, and if not, whether to `forget/compress context` (in the user\'s active language):',
     `>    - Chinese: '${zhStartup}'`,
     ">    - English: 'Does the current task extend the previous coding round? If not, please confirm whether to forget/compress context.'",
     '> 2. **Autonomous Role Recommendation & Dual-Axis Subagent Squads (`role-persona-router` / `contracts/role-personas.json`)**: Analyze the project domain, recommend the #1 best-fit Lead Role (with a 1-sentence rationale; plus a 1-line Supporting Subagent Squad for complex cross-domain tasks), and present the 12-role menu as a clean 1-per-line list (never a single wrapped/pipe-joined line or backtick wall):',
-    '>    - [1] Principal Systems Architect & Full-Stack Lead',
-    '>    - [2] UI/UX Creative Design Director & Frontend Craftsman',
-    '>    - [3] Reverse Engineering & Clean-Room Reconstruction Specialist',
-    '>    - [4] Management Consultant & Financial/Office Architect',
-    '>    - [5] Multimodal Creative Director (Image / Video / Code Video / Music)',
-    '>    - [6] Chief Showrunner & Long-Form Novel Architect',
-    '>    - [7] Enterprise Architecture & Flowchart Cartographer',
-    '>    - [8] AppSec & DevSecOps Security Guardian',
-    '>    - [9] Data Analytics & Visualization Architect',
-    '>    - [10] Interactive Game & Creative Graphics Lead',
-    '>    - [11] Screenwriter, Manga-Script & Short-Video Showrunner',
-    '>    - [12] Career Strategist & Job-Search Operator',
+    roleMenuBundleLines,
     '>    When spawning subagents, assign BOTH execution posture (`explore|plan|implement|review|verify`) and specialist sub-role (`[1]-[12]`, `codebase-explorer`, or `independent-verifier`), propagate `Bound Skills`, enforce disjoint write ownership, and keep `max_depth = 1`.',
     '>',
     `> **Gate 2 ${emDash} Pure UI Design (\`ui-ux-pro-max\`) + Mandatory Text-to-Image Preview Gate (Blocking Before UI Code)**:`,
-    '> Before writing or modifying production frontend/UI code for any new UI or substantial redesign (unless the user explicitly opts out): (a) run `product-requirements-grilling` one question at a time -> (b) run `ui-ux-pro-max` (`skills/design/ui-ux-pro-max/SKILL.md`) to derive a pure UI/UX design specification (industry color palette, font pairing, grid anatomy) -> (c) combine that specification with `imagegen` / `image-generator` / `multimodal-media-director` / `nano-banana-pro` to generate a visual UI mockup image -> (d) obtain user approval before writing UI code; (e) enforce real-world media download + `read_file` visual inspection for real-world SVGs/Canvas/animations and side-by-side Design QA (`P0`/`P1`/`P2` blocking loop) after implementation.',
+    '> Before writing or modifying production frontend/UI code for any new UI or substantial redesign (unless the user explicitly opts out): (a) run `product-requirements-grilling` one question at a time -> (b) run `ui-ux-pro-max` (`skills/design/ui-ux-pro-max/SKILL.md`) to derive a pure UI/UX design specification (industry color palette, font pairing, grid anatomy) -> (c) combine that specification with `imagegen` / `image-generator` / `multimodal-media-director` / `nano-banana-pro` to generate a visual UI mockup image -> (d) obtain user approval before writing UI code (if requirements change after mockup approval, reopen via `skill-enforcement.ps1` and re-approve mockup or recorded delta-confirmation); (e) enforce real-world media download + `read_file` visual inspection for real-world SVGs/Canvas/animations and side-by-side Design QA (`P0`/`P1`/`P2` blocking loop) after implementation.',
     '>',
     `> **Gate 3 ${emDash} Skill-First Reflex & Auto-Use Domain Capabilities (Zero Manual Skill Selection)**:`,
-    '> **TOOL & SKILL READINESS PREFLIGHT (Mandatory Execution Strategy)**: Before acting on unfamiliar or domain tasks, run `node scripts/skill-radar.js preflight --project <dir> --intent "<intent>" --online` to inspect 4 states (`broken` | `missing` | `outdated` | `superseded`) across dual read-only sources (GitHub API + `skills.sh`), filter via core-stack fit + `@dedup_test` + trust/license/security gates, check Tree-SHA freshness, and propose `@consent_bundle` installs, controlled updates, or replace-and-uninstall of obsolete skills.',
+    '> **TOOL & SKILL READINESS PREFLIGHT (Mandatory Execution Strategy)**: Before acting on unfamiliar or domain tasks, run `node <enforcement>/scripts/skill-radar.js preflight --project <dir> --intent "<intent>" --online` (repo fallback: `scripts/skill-radar.js`) to inspect 4 states (`broken` | `missing` | `outdated` | `superseded`) across dual read-only sources (GitHub API + `skills.sh`), filter via core-stack fit + `@dedup_test` + trust/license/security gates, check Tree-SHA freshness, and propose `@consent_bundle` installs, controlled updates, or replace-and-uninstall of obsolete skills.',
     '> **SKILL-FIRST REFLEX HABIT**: Never wait for the user to name a skill. Before writing code, designing UI/charts, reviewing security/PRs, creating Office/PDF/media/games, or auditing skills, ALWAYS run a 3-second Scenario -> Skill scan; on any match, immediately read its `SKILL.md`, announce `[Skill Activated: <name>]`, and execute it by default (chaining multiple skills across multi-domain tasks):',
     '> - **Binaries / Bytecode / Obfuscated Bundles** -> `decompile-reconstruction` (`GhidraMCP` / `ida-reverse` / `jadx` / `ilspycmd` / `pycdc` / `webcrack`)',
     '> - **Post-Implementation Polish / Code Refactoring** -> `code-simplifier` (`ast-grep` structural rewrite + guard clauses + zero behavior regression)',
@@ -153,6 +161,9 @@ function buildBundleContent(manifest, profileName, targetHost) {
     '> - **Skill & Plugin Quality / Token-Budget Evaluation** -> `skill-evaluator` (`At a Glance` / `Fix First` report, frontmatter/links/token budget)',
     '> - **Manga/Webtoon Scripts, Short-Video/Micro-Drama Scripts, & Screenplays** -> `screenplay-manga-director` (panel breakdown, 0-3s hook multi-track table, `INT./EXT.` format, `.story-bible/` & media handoff)',
     '> - **Job Search, JD Screening, Resume Tailoring & Interview Prep** -> `career-job-search` (Japan/Global/China playbooks, 1-5 fit score, truthfulness-locked resume, human-in-the-loop submit gate)',
+    '>',
+    `> **Gate 4 ${emDash} Machine-Native \`@cmap/1\` Memory, Sync & Project Causal Ledger**:`,
+    '> Before business coding: run `git fetch --prune`, inspect `.cmap/` paged index (`node <enforcement>/scripts/cmap.js build|locate|page`), and run `node <enforcement>/scripts/causal-ledger.js detect --project . --json` (repo fallback: `scripts/causal-ledger.js`). On `non_agentlogic`/`legacy_agentlogic`, ask whether to (A) upgrade to latest AgentLogic + record `legacy_baseline` migration, (B) mount lightweight `.cmap/causal.jsonl`, or (C) skip. Record append-only causality (`init|record|prune|supersede|trace|check`) in `.cmap/causal.jsonl` before closing mutations.',
     '',
     'This is a generated primary-logic bundle. Regenerate it from scripts/build-profile.ps1 instead of editing it by hand.',
     '',
@@ -180,9 +191,17 @@ function renderHook({ bundlePath, skillsRoot, enforcementRoot }) {
   const enfScriptUri = toFileUriPath(path.join(enforcementRoot, 'scripts', 'skill-enforcement.ps1'));
   const radarScriptUri = toFileUriPath(path.join(enforcementRoot, 'scripts', 'skill-radar.js'));
   const cmapScriptUri = toFileUriPath(path.join(enforcementRoot, 'scripts', 'cmap.js'));
+  const causalScriptUri = toFileUriPath(path.join(enforcementRoot, 'scripts', 'causal-ledger.js'));
   const kernelUri = toFileUriPath(path.join(enforcementRoot, 'dist', 'kernel', 'agentlogic.cmap'));
   const rolePersonasUri = toFileUriPath(path.join(enforcementRoot, 'contracts', 'role-personas.json'));
   const skillsUri = toFileUriPath(skillsRoot);
+  const livingUiCatalog = process.env.LIVING_UI_ROOT
+    ? path.join(process.env.LIVING_UI_ROOT, 'catalog.json')
+    : path.join(path.dirname(REPO_ROOT), 'living-ui', 'catalog.json');
+  const livingUiRef = fs.existsSync(livingUiCatalog)
+    ? `[living-ui](file:///${toFileUriPath(livingUiCatalog)})`
+    : '`../living-ui/catalog.json` / `$LIVING_UI_ROOT`';
+  const roleMenuHookLines = loadRoleMenuLines('     ');
 
   return `${BEGIN_MARKER}
 # Local AgentLogic Precedence Rule
@@ -190,29 +209,19 @@ function renderHook({ bundlePath, skillsRoot, enforcementRoot }) {
 - Fast dispatch & paged reads (avoid full-file dumps): \`node <enforcement>/scripts/cmap.js route "<intent>"\` -> \`page <bid> --prefetch 1\` (reads \`skills\` / \`rules\` & project \`@cmap/1\` shards).
 
 ## Gate 1: Turn-1 Context-Reset & 12-Role Gate (BLOCKING ${emDash} No Orchestrator Bypass)
-- EXECUTE interactively on Turn 1 of every session before any file edit, mutating cmd, or \`exit_plan_mode\` (overrides host \`plan_execute_protocol\`/\`small follow-up\`; for pure read-only Turn 1 Q&A, answer concisely + append Gate 1 in the same reply):
+- EXECUTE interactively on Turn 1 of every session before any file edit, mutating cmd, or \`exit_plan_mode\` (read-only Turn-1 entry/detect probes allowed; overrides host \`plan_execute_protocol\`/\`small follow-up\`; for pure read-only Turn 1 Q&A, answer concisely + append Gate 1 in the same reply):
   1. **Context-Reset**: zh="${zhStartup}" | en="Does the current task extend the previous coding round? If not, please confirm whether to forget/compress context."
   2. **Role Gate ([role-persona-router](file:///${skillsUri}/role-persona-router/SKILL.md))**: Recommend \`#1\` Lead Role + 1-sentence rationale (+ 1-line Supporting Subagent Squad only if cross-domain/multi-module), then render the 12-role menu as a clean 1-per-line list (NEVER one pipe-joined line or backtick wall):
-     - [1] Principal Systems Architect & Full-Stack Lead
-     - [2] UI/UX Creative Design Director & Frontend Craftsman
-     - [3] Reverse Engineering & Clean-Room Reconstruction Specialist
-     - [4] Management Consultant & Financial/Office Architect
-     - [5] Multimodal Creative Director (Image / Video / Code Video / Music)
-     - [6] Chief Showrunner & Long-Form Novel Architect
-     - [7] Enterprise Architecture & Flowchart Cartographer
-     - [8] AppSec & DevSecOps Security Guardian
-     - [9] Data Analytics & Visualization Architect
-     - [10] Interactive Game & Creative Graphics Lead
-     - [11] Screenwriter, Manga-Script & Short-Video Showrunner
-     - [12] Career Strategist & Job-Search Operator
+${roleMenuHookLines}
      Subagents MUST get Axis A (\`explore|plan|implement|review|verify\`) + Axis B (\`[1]\`-\`[12]\` | \`codebase-explorer\` | \`independent-verifier\`), \`Bound Skills\`, disjoint writes, \`max_depth=1\`.
 
 ## Gate 2: Pure UI Design (\`ui-ux-pro-max\`) + Mockup Gate (BLOCKING Before UI Code)
 - Trigger: new UI project, net-new screen/component, or substantial UI refactor (unless user explicitly says "${zhSkipMockup}" / "skip mockup"):
   1. [product-requirements-grilling](file:///${skillsUri}/product-requirements-grilling/SKILL.md) (1 question/turn -> \`.specify/<task>/requirements-brief.md\` + approve).
   2. [ui-ux-pro-max](file:///${skillsUri}/ui-ux-pro-max/SKILL.md) (derive palette, typography, grid spec BEFORE mockup/code).
-  3. Text-to-Image Mockup (\`image-generator\` / [multimodal-media-director](file:///${skillsUri}/multimodal-media-director/SKILL.md) / \`nano-banana-pro\`) -> save \`.specify/mockups/\` -> user approval BEFORE UI code; log via [skill-enforcement.ps1](file:///${enfScriptUri}).
+  3. Text-to-Image Mockup (\`image-generator\` / [multimodal-media-director](file:///${skillsUri}/multimodal-media-director/SKILL.md) / \`nano-banana-pro\`) -> save \`.specify/mockups/\` -> user approval BEFORE UI code; log via [skill-enforcement.ps1](file:///${enfScriptUri}). If requirements change after mockup approval, reopen via \`skill-enforcement.ps1\` and re-approve mockup or recorded delta-confirmation.
   4. Real-World Ref & Design QA: existing real-world objects/motion require downloaded photo + GIF/video inspected via \`read_file\` first; close with side-by-side Design QA (\`P0\`/\`P1\`/\`P2\`, \`?t=\` for anim).
+- **Default-ON Living UI (Whole-UI Interactive & Atmospheric)**: On interactive apps/tools/dashboards/weather/media/extension UIs, automatically apply ${livingUiRef} across the whole UI (Auto-FLIP reflow, View Transitions, origin morph, RK4 click/drag springs, magnetic pull, specular/micro-tilt surfaces, data pulses, scroll choreography, and dynamic domain backgrounds like animated weather skies) by default${emDash}even when skipping mockup (mockup = resting-state anchor; \`taste-skill\` motion bans apply to static brochure sites only).
 
 ## Gate 3: Skill-First Reflex & Paged Dispatch (Zero Manual Selection)
 - **Readiness Preflight (Mandatory)**: Run 4-state Tool & Skill Readiness check (\`broken\` | \`missing\` | \`outdated\` | \`superseded\`) via [skill-radar.js](file:///${radarScriptUri}) (\`node <enforcement>/scripts/skill-radar.js preflight --project . --intent "<intent>" --online\`), honoring \`@consent_bundle\` for gap installs, Tree-SHA updates, and replace-and-uninstall of obsolete skills.
@@ -235,13 +244,31 @@ function renderHook({ bundlePath, skillsRoot, enforcementRoot }) {
 
 ## Gate 4: Machine-Native \`@cmap/1\` Memory, Sync & Verification
 - Before business coding: run \`git fetch --prune\`; prefer \`.cmap/\` paged kernel (\`cmap.js build\` 0-tok cold/dirty index -> \`locate\` -> \`page\` <=3000 tok + \`pin\` invariants + \`cap\` rewrite anchors; auto-skip tiny repos <20 files & <25 blocks) and read tracked \`AGENTS.md\`/\`PROJECT_MAP.md\`/\`CODE_MAP.md\`/\`.learnings/ERRORS.md\` when present. Compile human Markdown library (\`PROJECT_MAP.md\`/\`CODE_MAP.md\`/\`ERRORS.md\`/\`ARCHITECTURE.md\`) unidirectionally on demand via \`cmap.js render-md\`. Verify UI/container bounds via browser/screenshot before claiming done.
+- Project Causal Ledger & Legacy Onboarding ([causal-ledger.js](file:///${causalScriptUri})): run \`node <enforcement>/scripts/causal-ledger.js detect --project . --json\`; on \`non_agentlogic\`/\`legacy_agentlogic\`, ask user whether to (A) reorganize to latest AgentLogic + record migration from \`legacy_baseline\`, (B) mount lightweight \`.cmap/causal.jsonl\`, or (C) skip. Record append-only project causality (\`init|record|prune|supersede|trace|check\`) in \`.cmap/causal.jsonl\` before closing mutations.
 ${END_MARKER}`;
+}
+
+function writeBoundedHookResult(targetPath, host, text, hookText) {
+  let finalText = text;
+  if (host === 'antigravity') {
+    const hookBytes = Buffer.byteLength(`${hookText}\n`, 'utf8');
+    if (hookBytes > 12288) {
+      throw new Error(`Antigravity bounded hook exceeds 12 KB safety budget (${hookBytes} bytes).`);
+    }
+    const totalBytes = Buffer.byteLength(finalText, 'utf8');
+    if (totalBytes > 24576) {
+      console.warn(`WARNING: Antigravity '${targetPath}' exceeds 24 KB limit (${totalBytes} bytes). Placing AgentLogic hook first so Gates 1-4 are not truncated; please trim older custom rules.`);
+      const stripped = finalText.replace(hookText, '').trim();
+      finalText = stripped ? `${hookText}\n\n${stripped}\n` : `${hookText}\n`;
+    }
+  }
+  fs.writeFileSync(targetPath, finalText, 'utf8');
 }
 
 function upsertBoundedHook(targetPath, host, hookText, userHome) {
   fs.mkdirSync(path.dirname(targetPath), { recursive: true });
   if (!fs.existsSync(targetPath)) {
-    fs.writeFileSync(targetPath, `${hookText}\n`, 'utf8');
+    writeBoundedHookResult(targetPath, host, `${hookText}\n`, hookText);
     return;
   }
   const existing = fs.readFileSync(targetPath, 'utf8');
@@ -254,7 +281,7 @@ function upsertBoundedHook(targetPath, host, hookText, userHome) {
     if (before.trim()) parts.push(before);
     parts.push(hookText);
     if (after.trim()) parts.push(after);
-    fs.writeFileSync(targetPath, `${parts.join('\n\n')}\n`, 'utf8');
+    writeBoundedHookResult(targetPath, host, `${parts.join('\n\n')}\n`, hookText);
     return;
   }
 
@@ -283,7 +310,7 @@ function upsertBoundedHook(targetPath, host, hookText, userHome) {
     const trimmed = existing.trimEnd();
     updated = trimmed ? `${trimmed}\n\n${hookText}\n` : `${hookText}\n`;
   }
-  fs.writeFileSync(targetPath, updated, 'utf8');
+  writeBoundedHookResult(targetPath, host, updated, hookText);
 }
 
 function deployFirstPartySkills(skillsRoot) {
@@ -305,21 +332,12 @@ function deployFirstPartySkills(skillsRoot) {
 }
 
 function deployEnforcementPayload(targetDir) {
-  const payload = [
-    'scripts/skill-enforcement.ps1',
-    'scripts/skill-radar.js',
-    'scripts/cmap.js',
-    'scripts/history-hygiene.js',
-    'contracts/skill-enforcement.json',
-    'contracts/skill-provenance.json',
-    'contracts/skill-routing.json',
-    'contracts/skill-registry.json',
-    'contracts/skill-workflow-graph.json',
-    'contracts/role-personas.json',
-    'dist/kernel/agentlogic.cmap',
-    'dist/kernel/skills.cmap',
-    'dist/kernel/rules.cmap',
-  ];
+  const hostCapsPath = path.join(REPO_ROOT, 'contracts', 'host-skill-capabilities.json');
+  const hostCaps = JSON.parse(fs.readFileSync(hostCapsPath, 'utf8'));
+  const payload = (hostCaps.enforcement_payload && hostCaps.enforcement_payload.files) || [];
+  if (!Array.isArray(payload) || payload.length === 0) {
+    throw new Error('contracts/host-skill-capabilities.json enforcement_payload.files is empty.');
+  }
   for (const rel of payload) {
     const src = path.join(REPO_ROOT, ...rel.split('/'));
     const dst = path.join(targetDir, ...rel.split('/'));
@@ -483,8 +501,10 @@ function main() {
       const resolvedHookPath = path.resolve(hookDst).replace(/\\/g, '/');
       const resolvedNodeExe = process.execPath.replace(/\\/g, '/');
       const hookCommand = process.platform === 'win32'
-        ? `node "${resolvedHookPath}"`
-        : `"${resolvedNodeExe}" "${resolvedHookPath}"`;
+        ? (/[%"\s]/.test(resolvedHookPath)
+            ? `node -e require('${escapeJsSingleQuotedNoSpaces(resolvedHookPath)}')`
+            : `node "${resolvedHookPath}"`)
+        : `${escapePosixSingleQuoted(resolvedNodeExe)} ${escapePosixSingleQuoted(resolvedHookPath)}`;
       const hooksCfgPath = path.join(configDir, 'hooks.json');
       let hooksCfg = {};
       if (fs.existsSync(hooksCfgPath)) {
@@ -533,7 +553,7 @@ function main() {
       const resolvedStatusLinePath = path.resolve(statusLineDst).replace(/\\/g, '/');
       const statusLineCommand = process.platform === 'win32'
         ? `node -e require('${escapeJsSingleQuotedNoSpaces(resolvedStatusLinePath)}')`
-        : `"${resolvedNodeExe}" "${resolvedStatusLinePath}"`;
+        : `${escapePosixSingleQuoted(resolvedNodeExe)} ${escapePosixSingleQuoted(resolvedStatusLinePath)}`;
 
       const settingsPath = path.join(opts.userHome, '.gemini', 'antigravity-cli', 'settings.json');
       fs.mkdirSync(path.dirname(settingsPath), { recursive: true });
@@ -641,6 +661,15 @@ function main() {
     }
     fs.writeFileSync(cfgPath, updatedCfg, 'utf8');
     buildCodexPlugin(manifest, path.join(codexDir, 'codex-plugin'));
+
+    if (!opts.targetPath) {
+      const legacyCodexInstructions = path.join(opts.userHome, '.codex', 'model_instructions.md');
+      if (fs.existsSync(legacyCodexInstructions)) {
+        const bakDir = path.join(opts.userHome, '.agentlogic-backup', timestampSlug());
+        fs.mkdirSync(bakDir, { recursive: true });
+        fs.renameSync(legacyCodexInstructions, path.join(bakDir, 'model_instructions.md'));
+      }
+    }
   } else {
     bundlePath = opts.targetPath || path.join(REPO_ROOT, 'dist', 'generic', 'AGENTLOGIC.md');
     const bundleDir = path.dirname(bundlePath);

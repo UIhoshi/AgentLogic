@@ -21,25 +21,65 @@ function New-Artifact([string]$Name) {
     Set-Content -LiteralPath $path -Value "evidence:$Name" -Encoding utf8
     return $path
 }
+function New-BriefArtifact([string]$Name, [string]$MockupDecision = 'requested') {
+    $path = [IO.Path]::Combine($root, 'artifacts', "$Name.md")
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $path) | Out-Null
+    $lines = @(
+        "# Requirements Brief ($Name)",
+        "",
+        "## Goal and users",
+        "Build a reliable user workflow for $Name.",
+        "",
+        "## Core flow",
+        "User opens screen, completes action, sees feedback.",
+        "",
+        "## Scope and non-goals",
+        "In scope: core flow. Non-goal: billing rewrite.",
+        "",
+        "## Content, brand, and assets",
+        "Clean editorial layout with neutral typography.",
+        "",
+        "## Integrations, data, and permissions",
+        "Standard authenticated session API.",
+        "",
+        "## Responsive, accessibility, and performance constraints",
+        "Desktop and 390px mobile responsive, keyboard accessible.",
+        "",
+        "## Acceptance criteria",
+        "All checks pass and visual QA verifies layout bounds.",
+        "",
+        "## Decision log",
+        "- User approval: approved",
+        "- Mockup decision: $MockupDecision"
+    )
+    [IO.File]::WriteAllText($path, ($lines -join "`n"), [Text.UTF8Encoding]::new($false))
+    return $path
+}
 try {
     & ([IO.Path]::Combine($RepoRoot, 'scripts', 'validate-skill-registry.ps1')) -RepoRoot $RepoRoot
     & ([IO.Path]::Combine($RepoRoot, 'scripts', 'validate-skill-routing.ps1')) -RepoRoot $RepoRoot
 
     $statePath = Join-Path $root 'feature.json'
     $gate = [IO.Path]::Combine($RepoRoot, 'scripts', 'skill-enforcement.ps1')
-    $featureBrief = New-Artifact 'feature-requirements-brief'
+    $featureBrief = New-BriefArtifact 'feature-requirements-brief'
     $featureBehavior = New-Artifact 'feature-behavior-result'
     & $gate -Mode initialize -RepoRoot $RepoRoot -TaskStatePath $statePath -TaskId feature -TaskClass major_feature -ChangeScope multi_file -UiScope none -ExternalEffect none -ClaimType behavior_change
-    & $gate -Mode preflight -RepoRoot $RepoRoot -TaskStatePath $statePath -AvailableSkill product-requirements-grilling,tdd-guide
+    & $gate -Mode preflight -RepoRoot $RepoRoot -TaskStatePath $statePath -AvailableSkill product-requirements-grilling,tdd-guide,code-simplifier
     & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $statePath -RouteId requirements-grilling -Evidence skill_file_read
     & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $statePath -RouteId requirements-grilling -Evidence single_question_dialogue,approved_requirements_brief,brief_validator_result -Artifact "requirements_brief=$featureBrief"
     & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $statePath -RouteId test-design -Evidence test_plan
     & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $statePath -RouteId test-design -Evidence relevant_test_or_explicit_gap,command_result -Artifact "behavior_result=$featureBehavior"
+    & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $statePath -RouteId code-refinement -Evidence code_simplifier_run
+    & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $statePath -RouteId code-refinement -Evidence refinement_or_smell_check,behavior_preserved_verification
+    & $gate -Mode validate -RepoRoot $RepoRoot -TaskStatePath $statePath
 
     $uiPath = Join-Path $root 'ui.json'
-    $uiBrief = New-Artifact 'ui-requirements-brief'; $designDirection = New-Artifact 'ui-design-direction'; $mockup = New-Artifact 'ui-mockup'; $implementation = New-Artifact 'ui-implementation-validation'; $behavior = New-Artifact 'ui-behavior-result'; $browser = New-Artifact 'ui-browser-observation'; $visual = New-Artifact 'ui-visual-capture'; $review = New-Artifact 'ui-review-report'; $handover = New-Artifact 'ui-handover'
+    $uiBrief = New-BriefArtifact 'ui-requirements-brief'
+    $uiBriefOriginal = Get-Content -Raw -Encoding UTF8 -LiteralPath $uiBrief
+    $designDirection = New-Artifact 'ui-design-direction'; $mockup = New-Artifact 'ui-mockup'; $implementation = New-Artifact 'ui-implementation-validation'; $behavior = New-Artifact 'ui-behavior-result'; $browser = New-Artifact 'ui-browser-observation'; $visual = New-Artifact 'ui-visual-capture'; $review = New-Artifact 'ui-review-report'; $handover = New-Artifact 'ui-handover'
+    Set-Content -LiteralPath $mockup -Value 'approved mockup: .specify/mockups/ui.png' -Encoding utf8
     & $gate -Mode initialize -RepoRoot $RepoRoot -TaskStatePath $uiPath -TaskId ui -TaskClass major_feature -ChangeScope multi_file -UiScope substantial_refactor -ExternalEffect none -ClaimType behavior_change
-    & $gate -Mode preflight -RepoRoot $RepoRoot -TaskStatePath $uiPath -AvailableSkill product-requirements-grilling,ui-ux-pro-max,imagegen,senior-frontend,tdd-guide,playwright,screenshot,code-reviewer
+    & $gate -Mode preflight -RepoRoot $RepoRoot -TaskStatePath $uiPath -AvailableSkill product-requirements-grilling,ui-ux-pro-max,imagegen,senior-frontend,tdd-guide,code-simplifier,playwright,screenshot,code-reviewer
     $uiState = Get-Content -Raw -Encoding UTF8 -LiteralPath $uiPath | ConvertFrom-Json
     if (@($uiState.routes | Where-Object route_id -eq 'design-direction')[0].selected_skill -ne 'ui-ux-pro-max') { throw 'Preflight did not select ui-ux-pro-max as the primary design-direction skill.' }
     if (@($uiState.routes | Where-Object route_id -eq 'code-review')[0].selected_skill -ne 'code-reviewer') { throw 'Preflight did not switch code review to an available approved alias.' }
@@ -48,7 +88,7 @@ try {
     & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $uiPath -RouteId requirements-grilling -Evidence single_question_dialogue,approved_requirements_brief,brief_validator_result -Artifact "requirements_brief=$uiBrief"
     Set-Content -LiteralPath $uiBrief -Value 'tampered' -Encoding utf8
     Expect-Failure { & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $uiPath -RouteId design-direction -Evidence native_design_direction_run } 'Design direction after a tampered requirements artifact'
-    Set-Content -LiteralPath $uiBrief -Value 'evidence:ui-requirements-brief' -Encoding utf8
+    [IO.File]::WriteAllText($uiBrief, $uiBriefOriginal, [Text.UTF8Encoding]::new($false))
     & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $uiPath -RouteId design-direction -Evidence ui_ux_pro_max_run
     & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $uiPath -RouteId design-direction -Evidence selected_or_user_confirmed_design_direction -Artifact "design_direction_record=$designDirection"
     & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $uiPath -RouteId ui-design -Evidence imagegen_run
@@ -58,6 +98,8 @@ try {
     Expect-Failure { & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $uiPath -RouteId code-review -Evidence code_review_run } 'Website code review before behavior and browser/visual verification close'
     & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $uiPath -RouteId test-design -Evidence test_plan
     & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $uiPath -RouteId test-design -Evidence relevant_test_or_explicit_gap,command_result -Artifact "behavior_result=$behavior"
+    & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $uiPath -RouteId code-refinement -Evidence code_simplifier_run
+    & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $uiPath -RouteId code-refinement -Evidence refinement_or_smell_check,behavior_preserved_verification
     & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $uiPath -RouteId browser-verification -Evidence playwright_run
     & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $uiPath -RouteId browser-verification -Evidence fresh_browser_observation,captured_artifact -Artifact "browser_observation=$browser"
     & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $uiPath -RouteId visual-verification -Evidence screenshot_run
@@ -232,20 +274,22 @@ try {
     Expect-Failure { & $gate -Mode validate-project-usage -RepoRoot $RepoRoot -ProjectRoot $projectRoot } 'inconsistent CODE_MAP Skill Usage row'
 
     $handoffPath = Join-Path $root 'mockup-handoff.json'
-    $hBriefV1 = New-Artifact 'handoff-brief-v1'
+    $hBriefV1 = New-BriefArtifact 'handoff-brief-v1'
     $hDirV1 = New-Artifact 'handoff-dir-v1'
     $hMockupV1 = New-Artifact 'handoff-mockup-v1'
-    $hBriefV2 = New-Artifact 'handoff-brief-v2'
+    Set-Content -LiteralPath $hMockupV1 -Value 'approved mockup: .specify/mockups/v1.png' -Encoding utf8
+    $hBriefV2 = New-BriefArtifact 'handoff-brief-v2'
     $hDirV2 = New-Artifact 'handoff-dir-v2'
     $hMockupV2 = New-Artifact 'handoff-mockup-v2'
+    Set-Content -LiteralPath $hMockupV2 -Value 'approved mockup: .specify/mockups/v2.png' -Encoding utf8
     $hImplV2 = New-Artifact 'handoff-impl-v2'
-    $hBriefV3 = New-Artifact 'handoff-brief-v3'
+    $hBriefV3 = New-BriefArtifact 'handoff-brief-v3'
     $hDirV3 = New-Artifact 'handoff-dir-v3'
     $hDeltaV3 = New-Artifact 'handoff-delta-v3'
     $hImplV3 = New-Artifact 'handoff-impl-v3'
 
     & $gate -Mode initialize -RepoRoot $RepoRoot -TaskStatePath $handoffPath -TaskId mockup-handoff -TaskClass major_feature -ChangeScope multi_file -UiScope net_new -ExternalEffect none -ClaimType behavior_change
-    & $gate -Mode preflight -RepoRoot $RepoRoot -TaskStatePath $handoffPath -AvailableSkill product-requirements-grilling,ui-ux-pro-max,imagegen,senior-frontend,tdd-guide,playwright,screenshot,code-reviewer
+    & $gate -Mode preflight -RepoRoot $RepoRoot -TaskStatePath $handoffPath -AvailableSkill product-requirements-grilling,ui-ux-pro-max,imagegen,senior-frontend,tdd-guide,code-simplifier,playwright,screenshot,code-reviewer
     & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId requirements-grilling -Evidence skill_file_read
     & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId requirements-grilling -Evidence single_question_dialogue,approved_requirements_brief,brief_validator_result -Artifact "requirements_brief=$hBriefV1"
     & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId design-direction -Evidence ui_ux_pro_max_run
@@ -311,6 +355,31 @@ try {
     & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId ui-implementation -Evidence senior_frontend_run
     & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $handoffPath -RouteId ui-implementation -Evidence approved_requirements_brief,approved_mockup_or_explicit_opt_out,implementation_validation,visual_verification_plan,real_world_reference_grounding_if_applicable -Artifact "implementation_validation_record=$hImplV3"
     & $gate -Mode validate -RepoRoot $RepoRoot -TaskStatePath $handoffPath -AllowIncomplete
+
+    # Hardening negative checks: empty dependency_revisions, tampered workflow_requires, invalid brief, 0-byte artifact
+    $emptyDepPath = Join-Path $root 'empty-dep.json'
+    Copy-Item -LiteralPath $handoffPath -Destination $emptyDepPath -Force
+    $emptyDepObj = Get-Content -Raw -Encoding UTF8 -LiteralPath $emptyDepPath | ConvertFrom-Json
+    @($emptyDepObj.routes | Where-Object route_id -eq 'ui-design')[0].dependency_revisions = @()
+    [IO.File]::WriteAllText($emptyDepPath, ($emptyDepObj | ConvertTo-Json -Depth 30), [Text.UTF8Encoding]::new($false))
+    Expect-Failure { & $gate -Mode validate -RepoRoot $RepoRoot -TaskStatePath $emptyDepPath -AllowIncomplete } 'validate must reject cleared dependency_revisions'
+
+    $tamperReqPath = Join-Path $root 'tamper-wreq.json'
+    Copy-Item -LiteralPath $handoffPath -Destination $tamperReqPath -Force
+    $tamperReqObj = Get-Content -Raw -Encoding UTF8 -LiteralPath $tamperReqPath | ConvertFrom-Json
+    @($tamperReqObj.routes | Where-Object route_id -eq 'ui-implementation')[0].workflow_requires = @()
+    [IO.File]::WriteAllText($tamperReqPath, ($tamperReqObj | ConvertTo-Json -Depth 30), [Text.UTF8Encoding]::new($false))
+    Expect-Failure { & $gate -Mode validate -RepoRoot $RepoRoot -TaskStatePath $tamperReqPath -AllowIncomplete } 'validate must reject tampered workflow_requires'
+
+    $badBriefPath = Join-Path $root 'bad-brief-task.json'
+    $badBriefFile = New-Artifact 'unapproved-brief'
+    $zeroByteFile = Join-Path $root 'artifacts\zero.txt'
+    [IO.File]::WriteAllText($zeroByteFile, '', [Text.UTF8Encoding]::new($false))
+    & $gate -Mode initialize -RepoRoot $RepoRoot -TaskStatePath $badBriefPath -TaskId bad-brief -TaskClass feature -ChangeScope isolated -UiScope net_new -ExternalEffect none
+    & $gate -Mode preflight -RepoRoot $RepoRoot -TaskStatePath $badBriefPath -AvailableSkill product-requirements-grilling,ui-ux-pro-max,imagegen,senior-frontend,tdd-guide,playwright,screenshot,code-reviewer
+    & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $badBriefPath -RouteId requirements-grilling -Evidence skill_file_read
+    Expect-Failure { & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $badBriefPath -RouteId requirements-grilling -Evidence single_question_dialogue,approved_requirements_brief,brief_validator_result -Artifact "requirements_brief=$zeroByteFile" } 'closure must reject 0-byte artifact'
+    Expect-Failure { & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $badBriefPath -RouteId requirements-grilling -Evidence single_question_dialogue,approved_requirements_brief,brief_validator_result -Artifact "requirements_brief=$badBriefFile" } 'closure must reject unapproved/invalid requirements brief'
 
     Write-Host 'Skill enforcement tests passed.'
 }

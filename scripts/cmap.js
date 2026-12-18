@@ -12,6 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { execFileSync } = require('child_process');
+const causalLedger = require('./causal-ledger.js');
 
 const TOKEN_DIVISOR = 3.8;
 const MIN_COALESCE_TOK = 200;
@@ -184,10 +185,11 @@ function detectCodeAnchors(lines, ext) {
   return anchors;
 }
 
-function detectMarkdownAnchors(lines) {
+function detectMarkdownAnchors(lines, isCmap = false) {
   const anchors = [];
   const stack = [];
   let inFence = false;
+  const headingRx = isCmap ? /^(#{2,3})\s+(.+?)\s*$/ : /^(#{1,3})\s+(.+?)\s*$/;
   for (let i = 0; i < lines.length; i++) {
     const raw = lines[i];
     if (/^```/.test(raw.trim())) {
@@ -195,7 +197,7 @@ function detectMarkdownAnchors(lines) {
       continue;
     }
     if (inFence) continue;
-    const m = raw.match(/^(#{1,3})\s+(.+?)\s*$/);
+    const m = raw.match(headingRx);
     if (m) {
       const level = m[1].length;
       const title = m[2].replace(/`/g, '').trim();
@@ -537,13 +539,15 @@ function attachOverlayAndCaps(blocks, overlayPath, capsPath) {
     }
     if (!target && ov.structHash && byStruct.has(ov.structHash)) {
       const cands = byStruct.get(ov.structHash);
-      if (cands.length > 0) target = cands[0];
+      if (cands.length === 1) target = cands[0];
     }
     if (target) {
       if (ov.edge) target.overlayEdges.push(ov.edge);
       if (ov.rule) target.pins.push(ov.rule);
     } else {
-      const cand = ov.structHash && byStruct.has(ov.structHash) ? byStruct.get(ov.structHash)[0].bid : '';
+      const cand = ov.structHash && byStruct.has(ov.structHash)
+        ? byStruct.get(ov.structHash).map((c) => c.bid).join(',')
+        : '';
       orphans.push({ oldAnchor: ov.symAnchor, rule: ov.rule || '', cand });
     }
   }
@@ -630,9 +634,19 @@ function buildRepoIndex({ rootDir, outDir, scope = 'all', noGit = false }) {
       cached.mtimeMs === f.mtimeMs &&
       cached.size === f.size &&
       Array.isArray(cached.blocks) &&
-      noGit === Boolean(prevCache.noGit)
+      noGit === Boolean(prevCache.noGit) &&
+      scope === (prevCache.scope || 'all')
     ) {
-      fileBlocks = cached.blocks.map((b) => ({ ...b, text: f.text.split('\n').slice(b.startLine - 1, b.startLine - 1 + b.len).join('\n') }));
+      const isHot = hotFiles.has(f.relPath);
+      fileBlocks = cached.blocks.map((b) => {
+        const cleanFlags = String(b.flags || '').replace(/H/g, '');
+        const nextFlags = isHot ? `${cleanFlags}H` : cleanFlags;
+        return {
+          ...b,
+          flags: nextFlags,
+          text: f.text.split('\n').slice(b.startLine - 1, b.startLine - 1 + b.len).join('\n'),
+        };
+      });
       cacheHits++;
     } else {
       fileBlocks = chunkFile(f, hotFiles);
@@ -744,6 +758,7 @@ function buildRepoIndex({ rootDir, outDir, scope = 'all', noGit = false }) {
     schema: '@cmap/1',
     generatedAt: new Date().toISOString(),
     noGit,
+    scope,
     stats: { files: files.length, blocks: allBlocks.length, shards: shardGroups.size, orphans: orphans.length, tinySkip },
     files: nextCacheFiles,
     blocks: blockIndex,
@@ -758,7 +773,7 @@ function buildRepoIndex({ rootDir, outDir, scope = 'all', noGit = false }) {
 
 function parseSectionHeadingsForKernel(relPath, text) {
   const lines = text.split('\n');
-  const anchors = detectMarkdownAnchors(lines);
+  const anchors = detectMarkdownAnchors(lines, relPath.endsWith('.cmap'));
   if (anchors.length === 0) {
     return [{ startLine: 1, len: lines.length, sym: path.basename(relPath), tok: estimateTokens(text), hdr: '' }];
   }
@@ -792,7 +807,7 @@ function parseSectionHeadingsForKernel(relPath, text) {
     const prev = coalesced[coalesced.length - 1];
     if (
       prev &&
-      prev.sym !== 'preamble' &&
+      prev.syms[0] !== 'preamble' &&
       (prev.tok < MIN_COALESCE_TOK || sec.tok < MIN_COALESCE_TOK) &&
       prev.tok + sec.tok <= TARGET_COALESCE_TOK
     ) {
@@ -830,6 +845,7 @@ function compileAgentLogicKernel({ repoDir, outDir }) {
     'skill-workflow-graph.json',
     'skill-registry.json',
     'host-skill-capabilities.json',
+    'skill-provenance.json',
   ];
   const contracts = {};
   let rawContractBytes = 0;
@@ -858,7 +874,7 @@ function compileAgentLogicKernel({ repoDir, outDir }) {
   const alLines = [
     '@cmap/1 kind=agentlogic-kernel id=b36 life=M:mandatory,C:conditional,U:manual,A:archived,D:deprecated op=>dag',
     `@V ${manifest.current_version}|entry=${manifest.entry}|main=${manifest.main_logic_file}|profile=${manifest.default_profile}`,
-    '@G 1=context-reset+12-role-gate 2=grill>ui-spec>mockup-approve>ref-media>qa 3=3s-scan>read-skill>announce>closure 4=cmap-kernel+render-md-on-demand',
+    '@G 1=context-reset+12-role-gate 2=grill>ui-spec>mockup-approve>mockup-revision>ref-media>qa 3=readiness-preflight+3s-scan>read-skill>announce>closure 4=cmap-kernel+causal-ledger+render-md-on-demand',
     `@FP ${hostCaps.first_party_skill},${(hostCaps.additional_first_party_skills || []).map((s) => s.id).join(',')}`,
   ];
 
@@ -1030,9 +1046,11 @@ function parseKernelPages(cmapPath) {
 
 function scoreMatch(haystack, terms) {
   const lower = haystack.toLowerCase();
+  const tokens = new Set(lower.split(/[^a-z0-9_.-]+/).filter(Boolean));
   let score = 0;
   for (const t of terms) {
-    if (lower.includes(t)) score += t.length >= 4 ? 3 : 1;
+    if (tokens.has(t)) score += t.length >= 4 ? 6 : 3;
+    else if (lower.includes(t)) score += t.length >= 4 ? 3 : 1;
   }
   return score;
 }
@@ -1044,39 +1062,81 @@ function routeFromKernel(query, kernelDir) {
     throw new Error(`Missing compiled kernel: ${alPath}`);
   }
   const lines = readUtf8(alPath).split('\n');
-  const terms = String(query || '').toLowerCase().split(/[^a-z0-9_.-]+/).filter(Boolean);
+  const rawQuery = String(query || '').toLowerCase();
+  const terms = rawQuery.split(/[^a-z0-9_.-]+/).filter(Boolean);
   const synonymMap = {
-    xlsx: ['office', 'office_document'],
-    docx: ['office', 'office_document'],
-    pptx: ['office', 'office_document'],
-    pdf: ['office', 'office_document'],
-    excel: ['office', 'office_document'],
-    word: ['office', 'office_document'],
+    xlsx: ['office', 'office_document', 'office-pro-suite'],
+    docx: ['office', 'office_document', 'office-pro-suite'],
+    pptx: ['office', 'office_document', 'office-pro-suite'],
+    pdf: ['office', 'office_document', 'office-pro-suite'],
+    excel: ['office', 'office_document', 'office-pro-suite'],
+    word: ['office', 'office_document', 'office-pro-suite'],
     ui: ['net_new_ui', 'design', 'ui-ux-pro-max'],
     net_new_ui: ['ui-ux-creative-director', 'ui-ux-pro-max'],
-    mockup: ['ui-design', 'net_new_ui'],
-    security: ['security_review', 'appsec'],
+    mockup: ['ui-design', 'net_new_ui', 'ui-ux-pro-max'],
+    security: ['security_review', 'appsec', 'appsec-review'],
     appsec: ['security_review', 'appsec-review'],
     stride: ['security_review', 'appsec-review'],
-    japan: ['career_job_search', 'career'],
-    resume: ['career_job_search', 'career'],
-    job: ['career_job_search', 'career'],
-    decompile: ['decompile_reconstruction', 'decompile'],
-    ghidra: ['decompile_reconstruction', 'decompile'],
+    japan: ['career_job_search', 'career', 'career-job-search'],
+    resume: ['career_job_search', 'career', 'career-job-search'],
+    job: ['career_job_search', 'career', 'career-job-search'],
+    career: ['career_job_search', 'career-job-search'],
+    decompile: ['decompile_reconstruction', 'decompile', 'decompile-reconstruction'],
+    ghidra: ['decompile_reconstruction', 'decompile', 'decompile-reconstruction'],
     extension: ['chrome_extension', 'chrome-extensions'],
     chrome: ['chrome_extension', 'chrome-extensions'],
     mv3: ['chrome_extension', 'chrome-extensions'],
     chart: ['data_visualization', 'web-data-visualization'],
+    dashboard: ['data_visualization', 'web-data-visualization'],
     game: ['web_game', 'web-game-studio'],
     manga: ['screenplay_manga_video', 'screenplay-manga-director'],
+    screenplay: ['screenplay_manga_video', 'screenplay-manga-director'],
     novel: ['novel_writing', 'novel-story-architect'],
     diagram: ['diagram_flowchart', 'diagram-flowchart-architect'],
+    flowchart: ['diagram_flowchart', 'diagram-flowchart-architect'],
+    drawio: ['diagram_flowchart', 'diagram-flowchart-architect'],
+    excalidraw: ['diagram_flowchart', 'diagram-flowchart-architect'],
     refactor: ['code_refinement', 'code-simplifier'],
     ci: ['gh_ci_or_pr_triage', 'gh-pr-ci-triage'],
+    video: ['multimodal_media', 'multimodal-media-director'],
+    music: ['multimodal_media', 'multimodal-media-director'],
+    image: ['multimodal_media', 'multimodal-media-director'],
+    storyboard: ['multimodal_media', 'multimodal-media-director'],
+    evaluate: ['skill_evaluation', 'skill-evaluator'],
+    eval: ['skill_evaluation', 'skill-evaluator'],
+    budget: ['skill_evaluation', 'skill-evaluator'],
+    token: ['skill_evaluation', 'skill-evaluator'],
+    role: ['role_selection', 'role-persona-router'],
+    persona: ['role_selection', 'role-persona-router'],
+    audit: ['code_audit', 'security_review', 'skill_evaluation'],
   };
+  const cjkRules = [
+    { rx: /简历|求职|面试|履历|找工作|投递/, terms: ['career_job_search', 'career-job-search', 'career', 'resume', 'job'] },
+    { rx: /仪表盘|图表|数据分析|可视化|统计图|地图/, terms: ['data_visualization', 'web-data-visualization', 'chart', 'dashboard'] },
+    { rx: /视频|音乐|音频|配乐|生图|画图|海报|配音/, terms: ['multimodal_media', 'multimodal-media-director', 'video', 'music', 'image'] },
+    { rx: /漫画|漫剧|短剧|分镜|剧本|微短剧/, terms: ['screenplay_manga_video', 'screenplay-manga-director', 'manga', 'screenplay'] },
+    { rx: /小说|网文|故事|剧情|设定集/, terms: ['novel_writing', 'novel-story-architect', 'novel'] },
+    { rx: /流程图|架构图|时序图|泳道图|脑图|关系图/, terms: ['diagram_flowchart', 'diagram-flowchart-architect', 'diagram', 'flowchart'] },
+    { rx: /安全|漏洞|审计|威胁|权限/, terms: ['security_review', 'appsec-review', 'appsec', 'security'] },
+    { rx: /游戏|关卡|渲染|玩/, terms: ['web_game', 'web-game-studio', 'game'] },
+    { rx: /扩展|浏览器插件/, terms: ['chrome_extension', 'chrome-extensions', 'chrome', 'extension'] },
+    { rx: /重构|简化|清理|去重/, terms: ['code_refinement', 'code-simplifier', 'refactor'] },
+    { rx: /反编译|逆向|脱壳|解密|二进制/, terms: ['decompile_reconstruction', 'decompile-reconstruction', 'decompile'] },
+    { rx: /评估|技能|提示词/, terms: ['skill_evaluation', 'skill-evaluator', 'evaluate'] },
+    { rx: /文档|表格|演示|幻灯片|报告|合同|财报/, terms: ['office_document', 'office-pro-suite', 'office'] },
+    { rx: /前端|界面|网页|样式|设计|弹窗|页面/, terms: ['net_new_ui', 'ui-ux-pro-max', 'modern-web-guidance', 'ui'] },
+    { rx: /角色|人设|子代理|分工/, terms: ['role_selection', 'role-persona-router', 'role', 'persona'] },
+    { rx: /需求|梳理|盘问|澄清/, terms: ['requirements-grilling', 'product-requirements-grilling', 'major_feature'] },
+    { rx: /流水线|构建失败|拉取请求/, terms: ['gh_ci_or_pr_triage', 'gh-pr-ci-triage', 'ci'] },
+  ];
   const expanded = new Set(terms);
   for (const t of terms) {
     for (const syn of synonymMap[t] || []) expanded.add(syn);
+  }
+  for (const rule of cjkRules) {
+    if (rule.rx.test(rawQuery)) {
+      for (const syn of rule.terms) expanded.add(syn);
+    }
   }
   const searchTerms = Array.from(expanded);
 
@@ -1090,22 +1150,69 @@ function routeFromKernel(query, kernelDir) {
   }
 
   const scoredRoutes = routes
-    .map((line) => ({ line, score: scoreMatch(line, searchTerms) }))
+    .map((line) => {
+      const routeId = line.slice(3).split('=')[0].toLowerCase();
+      let s = scoreMatch(line, searchTerms);
+      if (searchTerms.some((t) => t === routeId || t.replace(/_/g, '-') === routeId)) s += 10;
+      return { line, score: s };
+    })
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, 4);
 
+  const topRoutePriSkills = [];
+  if (scoredRoutes.length > 0) {
+    const priMatch = scoredRoutes[0].line.match(/\|pri=([^|]+)/);
+    if (priMatch) {
+      for (const p of priMatch[1].split(',').map((s) => s.trim().toLowerCase()).filter(Boolean)) {
+        topRoutePriSkills.push(p);
+      }
+    }
+  }
+
+  const roleKeywords = {
+    '1': ['architect', 'backend', 'fullstack', 'system', 'api', 'database', 'tdd'],
+    '2': ['ui', 'ux', 'frontend', 'design', 'css', 'html', 'chrome'],
+    '3': ['reverse', 'decompile', 'binary', 'ghidra', 'ida', 'apk'],
+    '4': ['office', 'docx', 'xlsx', 'pptx', 'pdf', 'financial', 'report'],
+    '5': ['multimodal', 'video', 'music', 'image', 'storyboard', 'remotion'],
+    '6': ['novel', 'fiction', 'story', 'worldbuilding'],
+    '7': ['diagram', 'flowchart', 'architecture', 'drawio', 'excalidraw', 'mermaid'],
+    '8': ['appsec', 'security', 'stride', 'audit', 'ci'],
+    '9': ['data', 'visualization', 'chart', 'dashboard', 'map', 'd3'],
+    '10': ['game', 'phaser', 'threejs', 'webgl', 'playtest'],
+    '11': ['screenplay', 'manga', 'webtoon', 'short', 'drama'],
+    '12': ['career', 'job', 'resume', 'interview', 'japan'],
+  };
+
   const scoredRoles = roles
-    .map((line) => ({ line, score: scoreMatch(line, searchTerms) }))
+    .map((line) => {
+      const numMatch = line.match(/^@L\s+(\d+)=([^|]+)\|(.*)$/);
+      const num = numMatch ? numMatch[1] : '';
+      const defSkills = numMatch ? numMatch[3].split(',').map((s) => s.trim().toLowerCase()) : [];
+      const kwList = roleKeywords[num] || [];
+      let s = scoreMatch(`${line} ${kwList.join(' ')}`, searchTerms);
+      if (topRoutePriSkills.length > 0 && defSkills.length > 0) {
+        if (topRoutePriSkills.includes(defSkills[0])) s += 12;
+        else if (defSkills.some((ds) => topRoutePriSkills.includes(ds))) s += 5;
+      }
+      return { line, score: s };
+    })
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, 2);
 
   const scoredSkills = skills
     .map((line) => {
+      const skName = line.slice(3).split('=')[1].split('|')[0].toLowerCase();
       const lifeBonus = /\|M\||\|C\|/.test(line) ? 2 : 0;
-      const s = scoreMatch(line, searchTerms);
-      return { line, score: s > 0 ? s + lifeBonus : 0 };
+      let s = scoreMatch(line, searchTerms);
+      if (s > 0) {
+        s += lifeBonus;
+        if (searchTerms.includes(skName)) s += 10;
+        if (topRoutePriSkills.includes(skName)) s += 12;
+      }
+      return { line, score: s };
     })
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score)
@@ -1113,8 +1220,10 @@ function routeFromKernel(query, kernelDir) {
 
   const skillsPagesPath = path.join(absKernel, 'skills.cmap');
   let skillPages = [];
-  if (fs.existsSync(skillsPagesPath) && scoredSkills.length > 0) {
-    const firstSkillName = scoredSkills[0].line.slice(3).split('=')[1].split('|')[0];
+  if (fs.existsSync(skillsPagesPath) && (scoredSkills.length > 0 || topRoutePriSkills.length > 0)) {
+    const firstSkillName = topRoutePriSkills.length > 0
+      ? topRoutePriSkills[0]
+      : scoredSkills[0].line.slice(3).split('=')[1].split('|')[0];
     const allPages = parseKernelPages(skillsPagesPath).filter((b) => b.relPath.includes(firstSkillName));
     skillPages = allPages
       .map((b) => ({ b, score: scoreMatch(`${b.sym} ${b.hdr} ${b.relPath}`, searchTerms) }))
@@ -1133,7 +1242,7 @@ function routeFromKernel(query, kernelDir) {
 
 function locateBlocks({ query, cmapDir, kernelDir, limit = 8 }) {
   const terms = String(query || '').toLowerCase().split(/[^a-z0-9_.:-]+/).filter(Boolean);
-  const results = [];
+  const scored = [];
 
   if (cmapDir && fs.existsSync(path.join(cmapDir, 'index.json'))) {
     const idx = JSON.parse(readUtf8(path.join(cmapDir, 'index.json')));
@@ -1146,13 +1255,14 @@ function locateBlocks({ query, cmapDir, kernelDir, limit = 8 }) {
         }
       }
     }
-    const ranked = Array.from(scores.entries()).sort((a, b) => b[1] - a[1]).slice(0, limit);
-    for (const [bid] of ranked) {
+    for (const [bid, s] of scores.entries()) {
       const b = idx.blocks[bid];
       if (!b) continue;
-      results.push(`@B ${b.bid}=${b.relPath}:${b.startLine}+${b.len}|${b.sym}|${b.flags || '-'}${b.calls.length ? `>${b.calls.join(',')}` : ''}${b.pins.length ? `!${b.pins.join(';')}` : ''}`);
+      scored.push({
+        s,
+        line: `@B ${b.bid}=${b.relPath}:${b.startLine}+${b.len}|${b.sym}|${b.flags || '-'}${b.calls.length ? `>${b.calls.join(',')}` : ''}${b.pins.length ? `!${b.pins.join(';')}` : ''}`,
+      });
     }
-    return results;
   }
 
   if (kernelDir) {
@@ -1160,13 +1270,13 @@ function locateBlocks({ query, cmapDir, kernelDir, limit = 8 }) {
       const p = path.join(kernelDir, kf);
       if (!fs.existsSync(p)) continue;
       for (const b of parseKernelPages(p)) {
-        const s = scoreMatch(`${b.relPath} ${b.sym} ${b.hdr}`, terms);
-        if (s > 0) results.push({ s, line: `@B ${b.bid}=${b.relPath}:${b.startLine}+${b.len}|${b.sym}|${b.flags}` });
+        const s = scoreMatch(`${b.bid} ${b.relPath} ${b.sym} ${b.hdr}`, terms);
+        if (s > 0) scored.push({ s, line: `@B ${b.bid}=${b.relPath}:${b.startLine}+${b.len}|${b.sym}|${b.flags}` });
       }
     }
-    return results.sort((a, b) => b.s - a.s).slice(0, limit).map((x) => x.line);
   }
-  return results;
+
+  return scored.sort((a, b) => b.s - a.s).slice(0, limit).map((x) => x.line);
 }
 
 function resolveBlockFilePath(absRoot, relPath) {
@@ -1207,7 +1317,8 @@ function pageBlocks({ bids, cmapDir, kernelDir, rootDir, prefetch = 1, maxTok = 
     }
   }
 
-  const queue = [...bids];
+  const uniqueInitialBids = new Set(bids);
+  const queue = [...uniqueInitialBids];
   const visited = new Set();
   const output = [];
   let tokUsed = 0;
@@ -1233,7 +1344,7 @@ function pageBlocks({ bids, cmapDir, kernelDir, rootDir, prefetch = 1, maxTok = 
     if (b.pins && b.pins.length) metaParts.push(`!PIN: ${b.pins.join('; ')}`);
     output.push(`${metaParts.join(' | ')}\n${slice}`);
 
-    if (prefetch > 0 && visited.size <= bids.length) {
+    if (prefetch > 0 && uniqueInitialBids.has(bid)) {
       const neighbors = [...(b.calls || []), ...(b.contracts || []), ...(b.overlayEdges || [])];
       for (const nBid of neighbors.slice(0, prefetch)) {
         if (!visited.has(nBid)) queue.push(nBid);
@@ -1374,13 +1485,42 @@ function renderMarkdownDocs({ cmapDir, outDir, includeKernel = false, repoRoot =
   for (const b of blocks) {
     for (const tgt of b.calls || []) {
       const tBlk = idx.blocks[tgt];
-      if (tBlk) edgeLines.push(`    ${b.bid.replace(':', '_')}["${b.sym}"] --> ${tgt.replace(':', '_')}["${tBlk.sym}"]`);
+      if (tBlk) {
+        const srcSym = String(b.sym || '').replace(/"/g, "'").replace(/[\r\n]+/g, ' ');
+        const tgtSym = String(tBlk.sym || '').replace(/"/g, "'").replace(/[\r\n]+/g, ' ');
+        edgeLines.push(`    ${b.bid.replace(':', '_')}["${srcSym}"] --> ${tgt.replace(':', '_')}["${tgtSym}"]`);
+      }
     }
   }
   arch.push(...edgeLines.slice(0, 60), '```');
   writeUtf8(path.join(absOut, 'ARCHITECTURE.md'), `${arch.join('\n')}\n`);
 
   const generatedFiles = ['PROJECT_MAP.md', 'CODE_MAP.md', 'ERRORS.md', 'ARCHITECTURE.md'];
+
+  if (fs.existsSync(path.join(absCmap, 'causal.jsonl'))) {
+    const causalRoot = path.dirname(absCmap);
+    const loadedCausal = causalLedger.loadLedger(causalRoot);
+    const mermaidTree = causalLedger.renderTree({ projectRoot: causalRoot, format: 'mermaid' });
+    const ct = [
+      `${banner}# Project Causal Tree (Compiled from \`.cmap/causal.jsonl\`)`,
+      '',
+      `- **Nodes**: ${loadedCausal.nodes.length} | **Edges**: ${loadedCausal.edges.length} | **Roots**: ${loadedCausal.roots.join(', ') || '-'}`,
+      '',
+      '## Causal Nodes',
+      '| ID | Role | Status | Summary | Artifacts | Disposition |',
+      '| --- | --- | --- | --- | --- | --- |',
+    ];
+    for (const n of loadedCausal.nodes) {
+      const arts = n.artifacts.length ? n.artifacts.map((a) => `\`${a}\``).join(', ') : '-';
+      const disp = n.dispositions.length
+        ? n.dispositions.map((d) => `${d.rel} by ${d.by}${d.reason ? `: ${sanitizeField(d.reason)}` : ''}`).join('; ')
+        : '-';
+      ct.push(`| \`${n.id}\` | \`${n.role}\` | \`${n.effectiveStatus}\` | ${sanitizeField(n.summary)} | ${arts} | ${disp} |`);
+    }
+    ct.push('', '## Causal DAG', '', '```mermaid', mermaidTree.text, '```');
+    writeUtf8(path.join(absOut, 'CAUSAL_TREE.md'), `${ct.join('\n')}\n`);
+    generatedFiles.push('CAUSAL_TREE.md');
+  }
 
   if (includeKernel) {
     // 5. RULES_REFERENCE.md (compiled from kernel/*.cmap + dist/kernel/agentlogic.cmap)
@@ -1509,8 +1649,10 @@ function main() {
     const cmapDir = flags.dir ? path.resolve(flags.dir) : path.join(rootDir, '.cmap');
     const res = renderMarkdownDocs({ cmapDir, outDir: flags.out, includeKernel: Boolean(flags.kernel), repoRoot: flags.repo || rootDir });
     console.log(JSON.stringify(res, null, 2));
+  } else if (cmd === 'causal') {
+    causalLedger.runCli(process.argv.slice(3));
   } else {
-    console.log('Usage: node scripts/cmap.js <build|compile-agentlogic|route|locate|page|impact|pin|cap|render-md> ...');
+    console.log('Usage: node scripts/cmap.js <build|compile-agentlogic|route|locate|page|impact|pin|cap|render-md|causal> ...');
   }
 }
 

@@ -111,10 +111,30 @@ foreach ($profile in $manifest.profiles.PSObject.Properties.Value) {
         }
     }
 }
+if ($manifest.optional_modules -and ($manifest.optional_modules.PSObject.Properties.Name -contains 'machine_native_kernel')) {
+    $mnk = @($manifest.optional_modules.machine_native_kernel)
+    for ($i = 0; $i -lt $mnk.Count; $i++) {
+        if ($mnk[$i] -eq $oldMainLogicFile) {
+            $mnk[$i] = $newMainLogicFile
+        }
+    }
+    $manifest.optional_modules.machine_native_kernel = $mnk
+}
 
 if ($PSCmdlet.ShouldProcess($manifestPath, "Update manifest current_version and main_logic_file")) {
     $manifestJson = $manifest | ConvertTo-Json -Depth 10
     Write-Utf8File -Path $manifestPath -Content ($manifestJson + "`r`n")
+}
+
+$skillUsagePath = Join-Path $RepoRoot ".agentlogic\skill-usage.json"
+if (Test-Path -LiteralPath $skillUsagePath) {
+    $suObj = Get-Content -Raw -Encoding UTF8 -LiteralPath $skillUsagePath | ConvertFrom-Json
+    if ($suObj.reviewed_commit -eq $oldVersion) {
+        $suObj.reviewed_commit = $NewVersion
+        if ($PSCmdlet.ShouldProcess($skillUsagePath, "Update reviewed_commit to $NewVersion")) {
+            Write-Utf8File -Path $skillUsagePath -Content (($suObj | ConvertTo-Json -Depth 10) + "`n")
+        }
+    }
 }
 
 $gitPrefix = (Join-Path $RepoRoot ".git") + [System.IO.Path]::DirectorySeparatorChar

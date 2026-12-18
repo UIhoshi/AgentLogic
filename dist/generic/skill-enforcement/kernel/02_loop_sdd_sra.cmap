@@ -1,0 +1,38 @@
+@cmap/1 kind=rule-kernel shard=02_loop_sdd_sra op=>next,!inv
+@mod M03,M20,M22,M38,M41,M42,M43
+
+## 1. Agentic Loop, Runtime Modes & Hook Lifecycle (M03,M20,M22)
+@loop user-input(REPL/pipe/headless) > context+perm-collect > model-call > tool-dispatch(read-only-parallel-safe vs side-effect-serial) > structured-tool-result(budgeted/persisted) > next-turn|exit
+@runtime_modes repl|pipe|headless|plan-mode(explore-read-only-before-exit_plan_mode); headless=JSON-envelope(session_id,request_id,stop_reason,turns,usage,errors); transport-ok != correctness-verified
+@hooks pre/post-tool hooks may add `deny`/`ask` restrictions ONLY; hook timeout/absence MUST NEVER weaken host sandbox or permission engine
+
+## 2. Spec-Driven Development (SDD) & Matt Pocock Protocols (M38,M43)
+@sdd_phases 1:Constitution(.specify/constitution.md) > 2:Specify(.specify/spec.md + single-question Grilling + CONTEXT.md) > 3:Plan(.specify/plan.md + docs/adr/NNNN-slug.md) > 4:RedTeamGate(MANDATORY) > 5:Tasks(.specify/tasks.md) > 6:Implement(7-Rung-Ladder + validation + code-simplifier) > 7:Converge(match spec/plan/tasks + sync .cmap/ or maps) > 8:Ship(SRA packet)
+@grilling 1-question-per-turn(never bulk list) + provide-reasoned-Recommended-Answer + explore-codebase-first + human-proposal-only-if-requested(no schemas/configs in business proposal)
+@context_glossary root=`CONTEXT.md`(or `CONTEXT-MAP.md`+local `CONTEXT.md`); pure-jargon-only(no specs/snippets); prohibit synonym drift across domain concepts
+@adr_rule store=`docs/adr/NNNN-slug.md`(Title,Status,Context,Decision,Consequences); Status=`Accepted` => !immutable-on-current-branch(no re-litigation without explicit arch review)
+@red_team_gate identify load-bearing assumptions in plan.md > (a)Steelman > (b)Attack steelman > (c)Write falsifiable "Fails if ___" > Rank by `impact * likelihood * cheapness_to_test` > append Red-Team Results; !block Tasks if top failure mode lacks mitigation/test (skip ONLY on trivial bug fix or docs-only with 0 arch assumptions)
+@sdd_gates !no-prod-code-before-specify+plan(for full-SDD) !every-edit-traces-to-tasks.md; spec-kit commands(`/speckit.*`) are optional shortcuts—execute natively
+
+## 3. Ponytail 7-Rung Lazy Senior Dev Ladder (M42)
+@philosophy "Boring is better than clever"; best code=unwritten; delete>add; reuse>rewrite; no speculative scaffolding
+@ladder stop-at-first-holding-rung:
+  R1=YAGNI(need-to-exist?)
+  R2=CodebaseReuse(existing helper/type/component?)
+  R3=StandardLibrary(built-in stdlib?)
+  R4=NativePlatform(native HTML/CSS/DB constraint?)
+  R5=ExistingDependency(already-installed pkg?)
+  R6=OneLiner(1-line solution?)
+  R7=MinimumViableCode(no single-impl interfaces/factories; tag bounded shortcuts `// shortcut: <limit>, <upgrade_trigger>`)
+@bug_rule !no-shallow-caller-patches; analyze caller hierarchy > fix at root shared function
+@never_yagni Security/Authz(sanitization,CSRF,parameterized-SQL,endpoint-claims) | DataLossPrev(idempotency,tx,confirmations,backups) | A11y(ARIA,semantics,keyboard,contrast) | ErrorHandling(graceful-fallback,logs,user-errors)
+@refine_synergy Tier1=Ponytail(pre-code subtraction) > Tier2=`code-simplifier`+`ast-grep`(`sg`)(post-code green-baseline flatten/guard-clauses/re-verify) > Tier3=`improve-codebase-architecture`
+
+## 4. AI Shipping & Reviewability Audit (SRA) + Self-Refute First (M41)
+@sra_core required-for=app-impl,major-refactor,external-logic-change,version/release-package (exemptions: pure tooling/logic scripts without auth/DB/secrets may consolidate to `review_record.md` or changelog/PR notes)
+@sra_core_docs packet=`documentation/` or `.specify/ship/`: `architecture.md`(root+risks+index) | `flows.md`(actor>precond>outcome+authz+trust-crossings; Anti-PRD: omit trivial non-risk flows) | `permissions.md`(declared RBAC/endpoint rules) | `variables.md`(env/secret registry, zero hardcoded creds) | `tests.md`(derived verification map from arch+flows+perms, NOT inventory)
+@sra_cond_docs emit-ONLY-if-present(else 1-line negative declaration in architecture.md): `cron.md` | `emails.md` | `seo.md` | `agents.md`
+@self_refute_first applies-to=ALL-audit-findings(security,perf,arch,gap-analysis):
+  1=state-finding(code-loc+evidence) > 2=attempt-counter-argument-from-local-code > 3=report-ONLY-survivors(with evidence,counter-arg,residual-uncertainty,status) + log disproven items as "Investigated and cleared"
+@sra_workflows `/document-app`(reconstruct arch/flows/perms) | `/derive-tests`(spec-vs-code gap + tests.md) | `/security-audit-static`(trust boundaries+secrets) | `/performance-audit-static`(N+1,waterfalls,hot-path proof)
+@trust_boundaries browser->server | server->database | server->provider | job->app | user->agent | agent->tool/fs

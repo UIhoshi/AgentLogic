@@ -76,8 +76,25 @@ function Get-DependencyRevisions([object]$State, [object]$Route, [object]$RouteR
     return @($revisions)
 }
 function Assert-DependencyRevisions([object]$State, [object]$RouteRecord) {
-    if ($null -eq $RouteRecord.dependency_revisions) { return }
-    foreach ($rev in @($RouteRecord.dependency_revisions)) {
+    $routeObj = Get-Route -Routing $script:routing -Id $RouteRecord.route_id
+    $expectedPairs = @()
+    foreach ($depId in @(Get-UpstreamDependencyIds -Route $routeObj -RouteRecord $RouteRecord)) {
+        $depRoute = Get-Route -Routing $script:routing -Id $depId
+        foreach ($kind in @($depRoute.artifact_requirements | Sort-Object)) {
+            $expectedPairs += [pscustomobject]@{ route_id = $depId; kind = $kind }
+        }
+    }
+    $actualRevs = @($RouteRecord.dependency_revisions)
+    if ($expectedPairs.Count -gt 0 -and ($null -eq $RouteRecord.dependency_revisions -or $actualRevs.Count -eq 0)) {
+        throw "Route '$($RouteRecord.route_id)' approval is missing required dependency_revisions."
+    }
+    foreach ($exp in $expectedPairs) {
+        $matched = @($actualRevs | Where-Object { $_.route_id -eq $exp.route_id -and $_.kind -eq $exp.kind })
+        if ($matched.Count -ne 1) {
+            throw "Route '$($RouteRecord.route_id)' is missing dependency revision entry for '$($exp.route_id):$($exp.kind)'."
+        }
+    }
+    foreach ($rev in $actualRevs) {
         $upRecord = Get-RouteRecord -State $State -Id $rev.route_id
         if ($upRecord.state -ne 'closed') {
             throw "Route '$($RouteRecord.route_id)' approval is stale: upstream route '$($rev.route_id)' is '$($upRecord.state)', not closed."
@@ -128,14 +145,22 @@ function Reset-RouteRecordForReopen([object]$TargetRecord, [string]$RootRouteId,
     $TargetRecord.blocked_reason = $ReasonText
 }
 function Assert-ClosedDependencies([object]$State, [object]$Route, [object]$RouteRecord, [string]$Transition) {
-    foreach ($dependency in @(Get-UpstreamDependencyIds -Route $Route -RouteRecord $RouteRecord)) {
-        $dependencyRecord = Get-RouteRecord -State $State -Id $dependency
-        if ($dependencyRecord.state -ne 'closed') {
-            throw "Route '$($Route.id)' cannot $Transition before required route '$dependency' closes."
+    $visited = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    $queue = [Collections.Generic.Queue[object]]::new()
+    $queue.Enqueue([pscustomobject]@{ route = $Route; record = $RouteRecord })
+    while ($queue.Count -gt 0) {
+        $cur = $queue.Dequeue()
+        foreach ($dependency in @(Get-UpstreamDependencyIds -Route $cur.route -RouteRecord $cur.record)) {
+            if (-not $visited.Add([string]$dependency)) { continue }
+            $dependencyRecord = Get-RouteRecord -State $State -Id $dependency
+            if ($dependencyRecord.state -ne 'closed') {
+                throw "Route '$($Route.id)' cannot $Transition before required route '$dependency' closes."
+            }
+            $depRoute = Get-Route -Routing $script:routing -Id $dependency
+            Assert-ArtifactIntegrity -RouteRecord $dependencyRecord -Route $depRoute
+            Assert-DependencyRevisions -State $State -RouteRecord $dependencyRecord
+            $queue.Enqueue([pscustomobject]@{ route = $depRoute; record = $dependencyRecord })
         }
-        $depRoute = Get-Route -Routing $script:routing -Id $dependency
-        Assert-ArtifactIntegrity -RouteRecord $dependencyRecord -Route $depRoute
-        Assert-DependencyRevisions -State $State -RouteRecord $dependencyRecord
     }
 }
 function Get-Signals([object]$Classification, [object]$Contract) {
@@ -194,7 +219,14 @@ function Assert-TaskState([object]$State, [object]$Routing, [object]$Contract, [
     if ((@($State.workflow_pipeline_ids) -join '|') -ne ($expectedPipelines -join '|')) { throw "Task state workflow pipelines do not match deterministic classification. Expected '$($expectedPipelines -join ',')'; found '$(@($State.workflow_pipeline_ids) -join ',')'." }
     $actual = @($State.matched_route_ids)
     if (($expected -join '|') -ne ($actual -join '|')) { throw "Task state matched routes do not match deterministic classification. Expected '$($expected -join ',')'; found '$($actual -join ',')'." }
-    foreach ($routeId in $expected) { [void](Get-RouteRecord -State $State -Id $routeId) }
+    foreach ($routeId in $expected) {
+        $rec = Get-RouteRecord -State $State -Id $routeId
+        $expectedWReq = @(Get-WorkflowRequires -RouteId $routeId -Classification $State.classification -Graph $Graph -Contract $Contract | Sort-Object)
+        $actualWReq = @($rec.workflow_requires | Where-Object { $_ } | Sort-Object -Unique)
+        if (($expectedWReq -join '|') -ne ($actualWReq -join '|')) {
+            throw "Task state route '$routeId' workflow_requires tampered or stale. Expected '$($expectedWReq -join ',')'; found '$($actualWReq -join ',')'."
+        }
+    }
 }
 function Add-UniqueEvidence([object]$RouteRecord, [string]$Property, [string[]]$Values) {
     $existing = @($RouteRecord.$Property)
@@ -210,6 +242,7 @@ function Add-ArtifactEvidence([object]$RouteRecord, [string[]]$Specs) {
         $path = $parts[1].Trim()
         if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "Artifact '$kind' does not exist as a file: $path" }
         $resolved = (Resolve-Path -LiteralPath $path).Path
+        if ((Get-Item -LiteralPath $resolved).Length -le 0) { throw "Artifact '$kind' cannot be empty (0 bytes): $resolved" }
         $hash = (Get-FileHash -LiteralPath $resolved -Algorithm SHA256).Hash
         $records = @($records | Where-Object { $_.kind -ne $kind }) + @([pscustomobject]@{kind=$kind;path=$resolved;sha256=$hash})
     }
@@ -220,6 +253,7 @@ function Assert-ArtifactIntegrity([object]$RouteRecord, [object]$Route) {
         $artifact = @($RouteRecord.artifacts | Where-Object kind -eq $kind)
         if ($artifact.Count -ne 1) { throw "Route '$($Route.id)' requires exactly one '$kind' artifact record." }
         if (-not (Test-Path -LiteralPath $artifact[0].path -PathType Leaf)) { throw "Route '$($Route.id)' artifact '$kind' no longer exists: $($artifact[0].path)" }
+        if ((Get-Item -LiteralPath $artifact[0].path).Length -le 0) { throw "Route '$($Route.id)' artifact '$kind' is empty (0 bytes): $($artifact[0].path)" }
         $currentHash = (Get-FileHash -LiteralPath $artifact[0].path -Algorithm SHA256).Hash
         if ($currentHash -ne $artifact[0].sha256) { throw "Route '$($Route.id)' artifact '$kind' changed after it was recorded." }
     }
@@ -265,15 +299,20 @@ if ($Mode -eq 'validate-project-usage') {
     foreach ($field in @($contract.project_skill_usage.required_fields)) { if ($null -eq $usage.$field) { throw "Project skill usage is missing '$field'." } }
     if ($usage.schema_version -ne 1) { throw "Unsupported project skill usage schema version: $($usage.schema_version)" }
     foreach ($skill in @($usage.skills)) { foreach ($field in @($contract.project_skill_usage.required_skill_fields)) { if ($null -eq $skill.$field -or [string]::IsNullOrWhiteSpace([string]$skill.$field)) { throw "Project skill usage record is missing '$field'." } } }
+    if (@($usage.skills).Count -eq 0) { throw 'Project skill usage must contain at least one skill record.' }
     if (-not (Test-Path -LiteralPath $codeMapPath)) {
         $rootCmapPath = [IO.Path]::Combine($ProjectRoot, '.cmap', 'root.cmap')
         if (-not (Test-Path -LiteralPath $rootCmapPath)) { throw "Missing project CODE_MAP.md or .cmap/root.cmap: $codeMapPath" }
-        $rootCmap = Get-Content -Raw -Encoding UTF8 -LiteralPath $rootCmapPath
+        $rootCmapLines = @(Get-Content -Encoding UTF8 -LiteralPath $rootCmapPath | Where-Object { $_ -match '^@skill-usage\b' })
+        if ($rootCmapLines.Count -eq 0) { throw ".cmap/root.cmap is missing a @skill-usage summary line." }
+        $revEsc = [regex]::Escape([string]$usage.reviewed_commit)
+        $matchingLines = @($rootCmapLines | Where-Object { $_ -match ("reviewed=" + $revEsc + "(?:\||$)") })
+        if ($matchingLines.Count -eq 0) { throw ".cmap/root.cmap @skill-usage summary does not match reviewed_commit '$($usage.reviewed_commit)'." }
+        $usageLine = $matchingLines -join "`n"
         foreach ($skill in @($usage.skills)) {
             $skillEsc = [regex]::Escape([string]$skill.skill_id)
-            $revEsc = [regex]::Escape([string]$usage.reviewed_commit)
-            if ($rootCmap -notmatch $skillEsc -or $rootCmap -notmatch $revEsc) {
-                throw ".cmap/root.cmap is missing a matching @skill-usage summary for '$($skill.skill_id)' at reviewed_commit '$($usage.reviewed_commit)'."
+            if ($usageLine -notmatch ("(?:skills=[^\r\n]*\b" + $skillEsc + "\b)")) {
+                throw ".cmap/root.cmap @skill-usage summary for reviewed_commit '$($usage.reviewed_commit)' is missing '$($skill.skill_id)'."
             }
         }
         Write-Host "Project skill usage validation passed via .cmap/root.cmap: $ProjectRoot"
@@ -342,7 +381,11 @@ if ($Mode -eq 'preflight') {
         $record = Get-RouteRecord -State $state -Id $id
         if ($record.state -notin @('pending','preflight_passed','blocked')) { throw "Route '$id' cannot enter preflight from state '$($record.state)'." }
         if (@($AvailableSkill) -notcontains $record.selected_skill) {
-            $approvedAliases = @($route.primary_host_skill_aliases) + @($route.conditional_host_skill_aliases)
+            $approvedAliases = if ($id -eq 'ui-design') {
+                @($route.primary_host_skill_aliases) + @($route.conditional_host_skill_aliases)
+            } else {
+                @($route.primary_host_skill_aliases)
+            }
             $replacement = @($approvedAliases | Where-Object { @($AvailableSkill) -contains $_ })[0]
             if ($replacement) { $record.selected_skill = $replacement }
         }
@@ -412,6 +455,44 @@ if ($Mode -eq 'closure') {
     $missingClosure = @(Get-RequiredClosureEvidence -Route $route -Classification $state.classification | Where-Object { @($record.closure_evidence) -notcontains $_ })
     if ($missingInvocation.Count -gt 0 -or $missingClosure.Count -gt 0) { throw "Route '$RouteId' cannot close. Missing invocation evidence: $($missingInvocation -join ', '); missing closure evidence: $($missingClosure -join ', ')." }
     Assert-ArtifactIntegrity -RouteRecord $record -Route $route
+    if ($RouteId -eq 'requirements-grilling') {
+        $briefArt = @($record.artifacts | Where-Object kind -eq 'requirements_brief')[0]
+        $validatorPath = [IO.Path]::Combine($PSScriptRoot, 'validate-requirements-brief.ps1')
+        if (-not (Test-Path -LiteralPath $validatorPath)) {
+            $validatorPath = [IO.Path]::Combine($RepoRoot, 'scripts', 'validate-requirements-brief.ps1')
+        }
+        if (Test-Path -LiteralPath $validatorPath) {
+            $valArgs = @('-BriefPath', $briefArt.path)
+            if ($state.classification.ui_scope -in @('net_new','substantial_refactor')) {
+                $valArgs += '-RequireMockupDecision'
+            }
+            $psExeVal = if ($PSVersionTable.PSEdition -eq 'Core') { 'pwsh' } else { 'powershell' }
+            & $psExeVal -NoProfile -ExecutionPolicy Bypass -File $validatorPath @valArgs
+            if ($LASTEXITCODE -ne 0) { throw "Requirements brief failed validator during requirements-grilling closure." }
+        }
+    }
+    if ($RouteId -eq 'ui-design') {
+        $mockupArt = @($record.artifacts | Where-Object kind -eq 'mockup_or_opt_out_record')[0]
+        $ext = [IO.Path]::GetExtension($mockupArt.path).ToLowerInvariant()
+        if ($ext -notin @('.png','.jpg','.jpeg','.webp','.svg')) {
+            $mockupText = Get-Content -Raw -Encoding UTF8 -LiteralPath $mockupArt.path
+            $isOptOut = $mockupText -match '(?i)(explicitly opted out|opt[- ]out|skip mockup)'
+            $isMockupOrDelta = $mockupText -match '(?i)(base_mockup|delta|mockup|\.png|\.jpg|\.webp|\.svg|approved)'
+            if (-not $isOptOut -and -not $isMockupOrDelta) {
+                throw "ui-design mockup_or_opt_out_record does not contain a valid image, mockup/delta confirmation, or explicit opt-out record: $($mockupArt.path)"
+            }
+            if ($isOptOut) {
+                $reqRec = Get-RouteRecord -State $state -Id 'requirements-grilling'
+                $reqArt = @($reqRec.artifacts | Where-Object kind -eq 'requirements_brief')[0]
+                if ($reqArt -and (Test-Path -LiteralPath $reqArt.path -PathType Leaf)) {
+                    $briefContent = Get-Content -Raw -Encoding UTF8 -LiteralPath $reqArt.path
+                    if ($briefContent -notmatch '(?im)^- Mockup decision:\s*explicitly opted out\s*$') {
+                        throw "ui-design opt-out record conflicts with bound requirements brief (missing '- Mockup decision: explicitly opted out')."
+                    }
+                }
+            }
+        }
+    }
     $depRevs = @(Get-DependencyRevisions -State $state -Route $route -RouteRecord $record)
     $record | Add-Member -Force -NotePropertyName dependency_revisions -NotePropertyValue @($depRevs)
     $record | Add-Member -Force -NotePropertyName invalidated_by -NotePropertyValue $null

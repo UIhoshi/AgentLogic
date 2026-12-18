@@ -98,8 +98,8 @@
 @B 0e:23=2b5:230+11|6. Future Iteration Reference-Source Rule+1|W
 @B 0e:24=2b5:241+15|8. Programming-Level Skill Enforcement|NA
 @B 0e:25=2b6:1+11|AgentLogic V6.8.7|AH
-@B 0e:26=2b6:12+24|1. The V6.8.7 Mandate#0|AHX>0b:2di,0b:3oj,0b:29q#hdr=AgentLogic V6.8.7 > 1. The V6.8.7 Mandate
-@B 0e:27=2b6:36+25|1. The V6.8.7 Mandate#1|AHX>01:01#hdr=AgentLogic V6.8.7 > 1. The V6.8.7 Mandate
+@B 0e:26=2b6:12+24|1. The V6.8.7 Mandate#0|AXH>0b:2di,0b:3oj,0b:29q#hdr=AgentLogic V6.8.7 > 1. The V6.8.7 Mandate
+@B 0e:27=2b6:36+25|1. The V6.8.7 Mandate#1|AXH>01:01#hdr=AgentLogic V6.8.7 > 1. The V6.8.7 Mandate
 @B 0e:28=2b6:61+43|2. Core Governance Modules+7|AH
 @B 0e:29=2b6:104+34|2.8 Domain Integration Modules+1|AH
 @B 0e:2a=2b6:138+81|4. Reference Source Registration|NAH>0a:03,0b:1ur,0b:1m5
@@ -117,23 +117,23 @@
 @B 0e:2m=2b8:8+16|1. The V6.9.1 Mandate|AH>01:01
 @B 0e:2n=2b8:24+13|2. Core Governance Modules+3|AH
 @B 0e:2o=2b8:37+13|2.4 Domain, Skill Routing & V6.9 Creative/Role Modules+1|AH
-@B 0e:2p=2b8:50+70|4. Reference Source Registration#0|NAHX>0a:03,0b:1ur,0b:1m5#hdr=AgentLogic V6.9.1 > 4. Reference Source Registration
-@B 0e:2q=2b8:120+39|4. Reference Source Registration#1|NHX>0b:1ur#hdr=AgentLogic V6.9.1 > 4. Reference Source Registration
+@B 0e:2p=2b8:50+70|4. Reference Source Registration#0|NAXH>0a:03,0b:1ur,0b:1m5#hdr=AgentLogic V6.9.1 > 4. Reference Source Registration
+@B 0e:2q=2b8:120+39|4. Reference Source Registration#1|NXH>0b:1ur#hdr=AgentLogic V6.9.1 > 4. Reference Source Registration
 @B 0e:2r=2b8:159+7|5. Skill-System Integration & Cross-Host Execution Rule|H>0c:bp,0c:0a
 @B 0e:2s=2b9:1+7|AgentLogic V6.9.2|AH>0b:2gq,0b:2i4
 @B 0e:2t=2b9:8+21|1. The V6.9.2 Mandate+3|AH
 @B 0e:2u=2b9:29+16|2.3 Tool Execution, Risk & Verification+2|AH
-@B 0e:2v=2b9:45+69|4. Reference Source Registration#0|NAHX>0a:03,0b:1ur,0b:1m5,0b:2cr#hdr=AgentLogic V6.9.2 > 4. Reference Source Registration
-@B 0e:2w=2b9:114+49|4. Reference Source Registration#1|NHX>0b:1ur,0b:1m5#hdr=AgentLogic V6.9.2 > 4. Reference Source Registration
-@B 0e:2x=2b9:163+15|4. Reference Source Registration#2|NHX>0b:1ur#hdr=AgentLogic V6.9.2 > 4. Reference Source Registration
+@B 0e:2v=2b9:45+69|4. Reference Source Registration#0|NAXH>0a:03,0b:1ur,0b:1m5,0b:2cr#hdr=AgentLogic V6.9.2 > 4. Reference Source Registration
+@B 0e:2w=2b9:114+49|4. Reference Source Registration#1|NXH>0b:1ur,0b:1m5#hdr=AgentLogic V6.9.2 > 4. Reference Source Registration
+@B 0e:2x=2b9:163+15|4. Reference Source Registration#2|NXH>0b:1ur#hdr=AgentLogic V6.9.2 > 4. Reference Source Registration
 @B 0e:2y=2b9:178+7|5. Skill-System Integration & Cross-Host Execution Rule|H>0c:bp,0c:0a
 @B 0e:2z=2ba:1+7|AgentLogic V6.9.3|AH>0c:ke
 @B 0e:30=2ba:8+23|1. The V6.9.3 Mandate+4|WAH>0b:1jz
 @B 0e:31=2ba:31+13|2.4 Domain, Skill Routing & V6.9 Creative/Role Modules+1|AH
-@B 0e:32=2ba:44+69|4. Reference Source Registration#0|NAHX>0a:03,0b:1ur,0b:1m5,0b:2cr#hdr=AgentLogic V6.9.3 > 4. Reference Source Registration
-@B 0e:33=2ba:113+49|4. Reference Source Registration#1|NHX>0b:1ur,0b:1m5#hdr=AgentLogic V6.9.3 > 4. Reference Source Registration
-@B 0e:34=2ba:162+33|4. Reference Source Registration#2|NAHX>0b:1ur,0b:3o8,0b:1s1#hdr=AgentLogic V6.9.3 > 4. Reference Source Registration
-@B 0e:35=2ba:195+18|4. Reference Source Registration#3|NHX#hdr=AgentLogic V6.9.3 > 4. Reference Source Registration
+@B 0e:32=2ba:44+69|4. Reference Source Registration#0|NAXH>0a:03,0b:1ur,0b:1m5,0b:2cr#hdr=AgentLogic V6.9.3 > 4. Reference Source Registration
+@B 0e:33=2ba:113+49|4. Reference Source Registration#1|NXH>0b:1ur,0b:1m5#hdr=AgentLogic V6.9.3 > 4. Reference Source Registration
+@B 0e:34=2ba:162+33|4. Reference Source Registration#2|NAXH>0b:1ur,0b:3o8,0b:1s1#hdr=AgentLogic V6.9.3 > 4. Reference Source Registration
+@B 0e:35=2ba:195+18|4. Reference Source Registration#3|NXH#hdr=AgentLogic V6.9.3 > 4. Reference Source Registration
 @B 0e:36=2ba:213+7|5. Skill-System Integration & Cross-Host Execution Rule|H>0c:bp,0c:0a
 @B 0e:37=2bb:1+55|AgentLogic V6+8|-
 @B 0e:38=2bb:56+19|3.2.1 V6 与项目事实必须分层+1|-

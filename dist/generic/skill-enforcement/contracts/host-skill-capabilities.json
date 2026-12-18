@@ -1,0 +1,249 @@
+{
+    "schema_version":  2,
+    "purpose":  "Host deployment contract for AgentLogic first-party skills. It does not claim third-party or system skills are installed.",
+    "first_party_skill":  "product-requirements-grilling",
+    "source":  "skills/productivity/product-requirements-grilling",
+    "additional_first_party_skills":  [
+                                          {
+                                              "id":  "role-persona-router",
+                                              "source":  "skills/productivity/role-persona-router"
+                                          },
+                                          {
+                                              "id":  "ui-ux-pro-max",
+                                              "source":  "skills/design/ui-ux-pro-max"
+                                          },
+                                          {
+                                              "id":  "multimodal-media-director",
+                                              "source":  "skills/creative/multimodal-media-director"
+                                          },
+                                          {
+                                              "id":  "office-pro-suite",
+                                              "source":  "skills/productivity/office-pro-suite"
+                                          },
+                                          {
+                                              "id":  "novel-story-architect",
+                                              "source":  "skills/creative/novel-story-architect"
+                                          },
+                                          {
+                                              "id":  "diagram-flowchart-architect",
+                                              "source":  "skills/engineering/diagram-flowchart-architect"
+                                          },
+                                          {
+                                              "id":  "code-simplifier",
+                                              "source":  "skills/engineering/code-simplifier"
+                                          },
+                                          {
+                                              "id":  "decompile-reconstruction",
+                                              "source":  "skills/engineering/decompile-reconstruction"
+                                          },
+                                          {
+                                              "id":  "modern-web-guidance",
+                                              "source":  "skills/frontend/modern-web-guidance"
+                                          },
+                                          {
+                                              "id":  "chrome-extensions",
+                                              "source":  "skills/frontend/chrome-extensions"
+                                          },
+                                          {
+                                              "id":  "appsec-review",
+                                              "source":  "skills/engineering/appsec-review"
+                                          },
+                                          {
+                                              "id":  "web-data-visualization",
+                                              "source":  "skills/frontend/web-data-visualization"
+                                          },
+                                          {
+                                              "id":  "gh-pr-ci-triage",
+                                              "source":  "skills/engineering/gh-pr-ci-triage"
+                                          },
+                                          {
+                                              "id":  "skill-evaluator",
+                                              "source":  "skills/engineering/skill-evaluator"
+                                          },
+                                          {
+                                              "id":  "web-game-studio",
+                                              "source":  "skills/frontend/web-game-studio"
+                                          },
+                                          {
+                                              "id":  "screenplay-manga-director",
+                                              "source":  "skills/creative/screenplay-manga-director"
+                                          },
+                                          {
+                                              "id":  "career-job-search",
+                                              "source":  "skills/productivity/career-job-search"
+                                          }
+                                      ],
+    "hosts":  {
+                  "codex":  {
+                                "target_relative":  ".codex/skills/product-requirements-grilling",
+                                "enforcement":  {
+                                                    "level":  "workflow_enforced",
+                                                    "native_tool_interception":  false,
+                                                    "target_relative":  ".codex/agentlogic/skill-enforcement",
+                                                    "command_relative":  "scripts/skill-enforcement.ps1",
+                                                    "required_files":  [
+                                                                           "scripts/skill-enforcement.ps1",
+                                                                           "scripts/validate-requirements-brief.ps1",
+                                                                           "scripts/skill-radar.js",
+                                                                           "scripts/cmap.js",
+                                                                           "scripts/causal-ledger.js",
+                                                                           "scripts/history-hygiene.js",
+                                                                           "contracts/skill-enforcement.json",
+                                                                           "contracts/skill-provenance.json",
+                                                                           "contracts/skill-routing.json",
+                                                                           "contracts/skill-registry.json",
+                                                                           "contracts/skill-workflow-graph.json",
+                                                                           "contracts/role-personas.json",
+                                                                           "contracts/host-skill-capabilities.json",
+                                                                           "kernel/00_version_v7_1_3.cmap",
+                                                                           "kernel/01_entry_and_gates.cmap",
+                                                                           "kernel/02_loop_sdd_sra.cmap",
+                                                                           "kernel/03_tools_safety_verify.cmap",
+                                                                           "kernel/04_skills_and_roles.cmap",
+                                                                           "kernel/05_frontend_visual_3d.cmap",
+                                                                           "kernel/06_memory_and_maps.cmap",
+                                                                           "kernel/07_publishing_and_release.cmap",
+                                                                           "dist/kernel/agentlogic.cmap",
+                                                                           "dist/kernel/skills.cmap",
+                                                                           "dist/kernel/rules.cmap"
+                                                                       ]
+                                                }
+                            },
+                  "claude":  {
+                                 "target_relative":  ".claude/skills/product-requirements-grilling",
+                                 "enforcement":  {
+                                                     "level":  "workflow_enforced",
+                                                     "native_tool_interception":  false,
+                                                     "target_relative":  ".claude/AgentLogic/skill-enforcement",
+                                                     "command_relative":  "scripts/skill-enforcement.ps1",
+                                                    "required_files":  [
+                                                                            "scripts/skill-enforcement.ps1",
+                                                                            "scripts/validate-requirements-brief.ps1",
+                                                                            "scripts/skill-radar.js",
+                                                                            "scripts/cmap.js",
+                                                                            "scripts/causal-ledger.js",
+                                                                            "scripts/history-hygiene.js",
+                                                                            "contracts/skill-enforcement.json",
+                                                                            "contracts/skill-provenance.json",
+                                                                            "contracts/skill-routing.json",
+                                                                            "contracts/skill-registry.json",
+                                                                            "contracts/skill-workflow-graph.json",
+                                                                            "contracts/role-personas.json",
+                                                                            "contracts/host-skill-capabilities.json",
+                                                                            "kernel/00_version_v7_1_3.cmap",
+                                                                            "kernel/01_entry_and_gates.cmap",
+                                                                            "kernel/02_loop_sdd_sra.cmap",
+                                                                            "kernel/03_tools_safety_verify.cmap",
+                                                                            "kernel/04_skills_and_roles.cmap",
+                                                                            "kernel/05_frontend_visual_3d.cmap",
+                                                                            "kernel/06_memory_and_maps.cmap",
+                                                                            "kernel/07_publishing_and_release.cmap",
+                                                                            "dist/kernel/agentlogic.cmap",
+                                                                            "dist/kernel/skills.cmap",
+                                                                            "dist/kernel/rules.cmap"
+                                                                        ]
+                                                 }
+                             },
+                  "antigravity":  {
+                                      "target_relative":  ".gemini/skills/product-requirements-grilling",
+                                      "enforcement":  {
+                                                          "level":  "workflow_enforced",
+                                                          "native_tool_interception":  false,
+                                                          "target_relative":  ".gemini/antigravity-cli/AgentLogic/skill-enforcement",
+                                                          "command_relative":  "scripts/skill-enforcement.ps1",
+                                                          "required_files":  [
+                                                                                 "scripts/skill-enforcement.ps1",
+                                                                                 "scripts/validate-requirements-brief.ps1",
+                                                                                 "scripts/skill-radar.js",
+                                                                                 "scripts/cmap.js",
+                                                                                 "scripts/causal-ledger.js",
+                                                                                 "scripts/history-hygiene.js",
+                                                                                 "contracts/skill-enforcement.json",
+                                                                                 "contracts/skill-provenance.json",
+                                                                                 "contracts/skill-routing.json",
+                                                                                 "contracts/skill-registry.json",
+                                                                                 "contracts/skill-workflow-graph.json",
+                                                                                 "contracts/role-personas.json",
+                                                                                 "contracts/host-skill-capabilities.json",
+                                                                                 "kernel/00_version_v7_1_3.cmap",
+                                                                                 "kernel/01_entry_and_gates.cmap",
+                                                                                 "kernel/02_loop_sdd_sra.cmap",
+                                                                                 "kernel/03_tools_safety_verify.cmap",
+                                                                                 "kernel/04_skills_and_roles.cmap",
+                                                                                 "kernel/05_frontend_visual_3d.cmap",
+                                                                                 "kernel/06_memory_and_maps.cmap",
+                                                                                 "kernel/07_publishing_and_release.cmap",
+                                                                                 "dist/kernel/agentlogic.cmap",
+                                                                                 "dist/kernel/skills.cmap",
+                                                                                 "dist/kernel/rules.cmap"
+                                                                             ]
+                                                      }
+                                  },
+                  "generic":  {
+                                  "target_relative":  "<bundle-directory>/skills/product-requirements-grilling",
+                                  "enforcement":  {
+                                                      "level":  "workflow_enforced",
+                                                      "native_tool_interception":  false,
+                                                      "target_relative":  "<bundle-directory>/skill-enforcement",
+                                                      "command_relative":  "scripts/skill-enforcement.ps1",
+                                                      "required_files":  [
+                                                                             "scripts/skill-enforcement.ps1",
+                                                                             "scripts/validate-requirements-brief.ps1",
+                                                                             "scripts/skill-radar.js",
+                                                                             "scripts/cmap.js",
+                                                                             "scripts/causal-ledger.js",
+                                                                             "scripts/history-hygiene.js",
+                                                                             "contracts/skill-enforcement.json",
+                                                                             "contracts/skill-provenance.json",
+                                                                             "contracts/skill-routing.json",
+                                                                             "contracts/skill-registry.json",
+                                                                             "contracts/skill-workflow-graph.json",
+                                                                             "contracts/role-personas.json",
+                                                                             "contracts/host-skill-capabilities.json",
+                                                                             "kernel/00_version_v7_1_3.cmap",
+                                                                             "kernel/01_entry_and_gates.cmap",
+                                                                             "kernel/02_loop_sdd_sra.cmap",
+                                                                             "kernel/03_tools_safety_verify.cmap",
+                                                                             "kernel/04_skills_and_roles.cmap",
+                                                                             "kernel/05_frontend_visual_3d.cmap",
+                                                                             "kernel/06_memory_and_maps.cmap",
+                                                                             "kernel/07_publishing_and_release.cmap",
+                                                                             "dist/kernel/agentlogic.cmap",
+                                                                             "dist/kernel/skills.cmap",
+                                                                             "dist/kernel/rules.cmap"
+                                                                         ]
+                                                  }
+                              }
+              },
+    "enforcement_payload":  {
+                                "level":  "workflow_enforced",
+                                "native_tool_interception":  false,
+                                "description":  "A deployable preflight, invocation-record, and closure-validation command. It enforces recorded workflow state and must not be described as host-native tool interception.",
+                                "files":  [
+                                              "scripts/skill-enforcement.ps1",
+                                              "scripts/validate-requirements-brief.ps1",
+                                              "scripts/skill-radar.js",
+                                              "scripts/cmap.js",
+                                              "scripts/causal-ledger.js",
+                                              "scripts/history-hygiene.js",
+                                              "contracts/skill-enforcement.json",
+                                              "contracts/skill-provenance.json",
+                                              "contracts/skill-routing.json",
+                                              "contracts/skill-registry.json",
+                                              "contracts/skill-workflow-graph.json",
+                                              "contracts/role-personas.json",
+                                              "contracts/host-skill-capabilities.json",
+                                              "kernel/00_version_v7_1_3.cmap",
+                                              "kernel/01_entry_and_gates.cmap",
+                                              "kernel/02_loop_sdd_sra.cmap",
+                                              "kernel/03_tools_safety_verify.cmap",
+                                              "kernel/04_skills_and_roles.cmap",
+                                              "kernel/05_frontend_visual_3d.cmap",
+                                              "kernel/06_memory_and_maps.cmap",
+                                              "kernel/07_publishing_and_release.cmap",
+                                              "dist/kernel/agentlogic.cmap",
+                                              "dist/kernel/skills.cmap",
+                                              "dist/kernel/rules.cmap"
+                                          ]
+                            }
+}

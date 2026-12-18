@@ -1110,21 +1110,17 @@
                         "family":  "ponytail",
                         "lifecycle":  "conditional",
                         "route_ids":  [
-                                          "test-design"
+                                          "code-refinement"
                                       ],
-                        "reason":  "Conditional implementation discipline for behavior changes.",
+                        "reason":  "Conditional pre-code and post-code refinement discipline for code simplification and subtraction.",
                         "activation":  {
                                            "mode":  "route_candidate",
                                            "triggers":  [
-                                                            "behavior_change",
-                                                            "coverage_gap",
-                                                            "test_design"
+                                                            "code_refinement"
                                                         ],
                                            "purpose":  "\u003e",
                                            "explicit_signals":  [
-                                                                    "behavior_change",
-                                                                    "coverage_gap",
-                                                                    "test_design"
+                                                                    "code_refinement"
                                                                 ],
                                            "inferred_signals":  [
 

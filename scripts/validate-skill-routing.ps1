@@ -57,14 +57,18 @@ foreach ($route in @($routing.routes)) {
     }
 }
 if (-not $hostCapabilities.enforcement_payload -or $hostCapabilities.enforcement_payload.level -ne 'workflow_enforced' -or $hostCapabilities.enforcement_payload.native_tool_interception -ne $false) { throw 'Host capability contract must honestly declare the workflow enforcement payload.' }
-if (@($hostCapabilities.enforcement_payload.files) -notcontains 'contracts/skill-workflow-graph.json') { throw 'Workflow enforcement payload must include the skill workflow graph contract.' }
+$expectedPayloadFiles = @($hostCapabilities.enforcement_payload.files)
+foreach ($reqFile in @('scripts/skill-enforcement.ps1','scripts/validate-requirements-brief.ps1','scripts/skill-radar.js','scripts/cmap.js','scripts/causal-ledger.js','contracts/skill-workflow-graph.json','contracts/skill-provenance.json','contracts/host-skill-capabilities.json','kernel/01_entry_and_gates.cmap')) {
+    if ($expectedPayloadFiles -notcontains $reqFile) { throw "Workflow enforcement payload must include '$reqFile'." }
+}
+$expectedPayloadJoined = ($expectedPayloadFiles | Sort-Object) -join '|'
 foreach ($hostName in @('codex','claude','antigravity','generic')) {
     $hostEntry = $hostCapabilities.hosts.$hostName
     if (-not $hostEntry.target_relative -or -not $hostEntry.enforcement) { throw "Host deployment contract is missing enforcement data for '$hostName'." }
     foreach ($field in @('level','native_tool_interception','target_relative','command_relative','required_files')) { if ($null -eq $hostEntry.enforcement.$field) { throw "Host '$hostName' enforcement contract is missing $field." } }
     if ($hostEntry.enforcement.level -ne 'workflow_enforced' -or $hostEntry.enforcement.native_tool_interception -ne $false) { throw "Host '$hostName' must not claim unsupported native tool interception." }
     if (@($hostEntry.enforcement.required_files).Count -eq 0) { throw "Host '$hostName' has no required enforcement payload files." }
-    if (@($hostEntry.enforcement.required_files) -notcontains 'contracts/skill-workflow-graph.json') { throw "Host '$hostName' enforcement payload must include the skill workflow graph contract." }
+    if ((@($hostEntry.enforcement.required_files | Sort-Object) -join '|') -ne $expectedPayloadJoined) { throw "Host '$hostName' enforcement required_files drifted from enforcement_payload.files." }
 }
 
 $psExe = if ($PSVersionTable.PSEdition -eq 'Core') { 'pwsh' } else { 'powershell' }

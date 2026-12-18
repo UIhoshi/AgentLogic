@@ -147,14 +147,29 @@ if ($isDefaultGlobalTarget) {
     $hookScriptResolved = ([IO.Path]::GetFullPath($hookScriptTarget)).Replace('\', '/')
     $isWin = ($env:OS -eq 'Windows_NT')
     if ($isWin) {
-        $hookCommand = ('node "{0}"' -f $hookScriptResolved)
+        if ($hookScriptResolved -match '[%"\s]') {
+            $escapedHookSb = [System.Text.StringBuilder]::new()
+            foreach ($ch in $hookScriptResolved.ToCharArray()) {
+                $code = [int]$ch
+                if (($code -ge 48 -and $code -le 57) -or ($code -ge 65 -and $code -le 90) -or ($code -ge 97 -and $code -le 122) -or $ch -eq '_' -or $ch -eq '.' -or $ch -eq '/' -or $ch -eq ':' -or $ch -eq '-') {
+                    [void]$escapedHookSb.Append($ch)
+                } else {
+                    [void]$escapedHookSb.Append(('\u{0:x4}' -f $code))
+                }
+            }
+            $hookCommand = ("node -e require('{0}')" -f $escapedHookSb.ToString())
+        } else {
+            $hookCommand = ('node "{0}"' -f $hookScriptResolved)
+        }
     } else {
+        $hookSq = "'" + $hookScriptResolved.Replace("'", "'\''") + "'"
         $nodeCmd = Get-Command node -ErrorAction SilentlyContinue
         if ($nodeCmd -and $nodeCmd.Source) {
             $resolvedNodeExe = ([IO.Path]::GetFullPath($nodeCmd.Source)).Replace('\', '/')
-            $hookCommand = ('"{0}" "{1}"' -f $resolvedNodeExe, $hookScriptResolved)
+            $nodeSq = "'" + $resolvedNodeExe.Replace("'", "'\''") + "'"
+            $hookCommand = ('{0} {1}' -f $nodeSq, $hookSq)
         } else {
-            $hookCommand = ('node "{0}"' -f $hookScriptResolved)
+            $hookCommand = ('node {0}' -f $hookSq)
         }
     }
 
@@ -222,12 +237,14 @@ if ($isDefaultGlobalTarget) {
         }
         $statusLineCommand = ("node -e require('{0}')" -f $escapedStatusLineSb.ToString())
     } else {
+        $slSq = "'" + $statusLineResolved.Replace("'", "'\''") + "'"
         $nodeCmd = Get-Command node -ErrorAction SilentlyContinue
         if ($nodeCmd -and $nodeCmd.Source) {
             $resolvedNodeExe = ([IO.Path]::GetFullPath($nodeCmd.Source)).Replace('\', '/')
-            $statusLineCommand = ('"{0}" "{1}"' -f $resolvedNodeExe, $statusLineResolved)
+            $nodeSq = "'" + $resolvedNodeExe.Replace("'", "'\''") + "'"
+            $statusLineCommand = ('{0} {1}' -f $nodeSq, $slSq)
         } else {
-            $statusLineCommand = ('node "{0}"' -f $statusLineResolved)
+            $statusLineCommand = ('node {0}' -f $slSq)
         }
     }
 

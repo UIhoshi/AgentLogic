@@ -50,6 +50,9 @@ function runTests() {
     assert(new RegExp(`\\b${tag}\\b`).test(kernelCorpus), `kernel/*.cmap missing module tag ${tag}`);
   }
   const rulesText = fs.readFileSync(path.join(kernelDir, 'rules.cmap'), 'utf8');
+  assert(!rulesText.includes('MANDATORY LOGIC GATE+6'), 'rules.cmap must not parse # comment headers as H1 sections');
+  assert(!rulesText.includes('|preamble+2'), 'rules.cmap preamble must not swallow section headings');
+  assert(rulesText.includes('2. Startup Gate & Logic Entry Checklist'), 'rules.cmap must preserve kernel section headings');
   const firstRkMatch = rulesText.match(/@B\s+(rk:[^\s=]+)=/);
   assert(firstRkMatch, 'rules.cmap missing rk: rule block');
   const pagedRule = cmap.pageBlocks({ bids: [firstRkMatch[1]], kernelDir, rootDir: REPO_ROOT, prefetch: 0 });
@@ -81,6 +84,25 @@ function runTests() {
 
   const rExt = cmap.routeFromKernel('chrome extension', kernelDir);
   assert(rExt.routes.some((l) => l.startsWith('@R chrome-extension-development=')), 'chrome extension must match chrome-extension-development');
+
+  // 2b. Bilingual CJK + disambiguated English routing checks
+  const rZhCareer = cmap.routeFromKernel('\u5e2e\u6211\u5199\u4e00\u4efd\u6c42\u804c\u7b80\u5386', kernelDir);
+  assert(rZhCareer.roles[0].startsWith('@L 12='), `CJK career query must rank role [12] #1, got: ${rZhCareer.roles[0]}`);
+  assert(rZhCareer.skills[0].includes('career-job-search'), 'CJK career query must rank career-job-search #1');
+
+  const rZhViz = cmap.routeFromKernel('\u505a\u4e00\u4e2a\u6570\u636e\u5206\u6790\u4eea\u8868\u76d8', kernelDir);
+  assert(rZhViz.roles[0].startsWith('@L 9='), `CJK viz query must rank role [9] #1, got: ${rZhViz.roles[0]}`);
+  assert(rZhViz.routes[0].startsWith('@R data-visualization='), 'CJK viz query must match data-visualization');
+
+  const rEval = cmap.routeFromKernel('evaluate audit skill token budget', kernelDir);
+  assert(rEval.routes[0].startsWith('@R skill-evaluation='), `skill eval query must rank skill-evaluation #1, got: ${rEval.routes[0]}`);
+  assert(rEval.skills[0].includes('skill-evaluator'), `skill eval query must rank skill-evaluator #1, got: ${rEval.skills[0]}`);
+
+  const rDiagram = cmap.routeFromKernel('flowchart architecture diagram drawio', kernelDir);
+  assert(rDiagram.roles[0].startsWith('@L 7='), `diagram query must rank role [7] #1, got: ${rDiagram.roles[0]}`);
+
+  const rMedia = cmap.routeFromKernel('generate video music image storyboard', kernelDir);
+  assert(rMedia.roles[0].startsWith('@L 5='), `media query must rank role [5] #1, got: ${rMedia.roles[0]}`);
 
   // Measure section page vs full skill file token savings
   const excelPageId = rXlsx.skillPages[0].split('=')[0];
@@ -148,8 +170,10 @@ function runTests() {
     assert(orderBlocks.every((b) => b.flags.includes('X')), 'Oversized sub-pages must carry X flag');
 
     // Locate + page + prefetch + impact
-    const loc = cmap.locateBlocks({ query: 'checkoutOrder', cmapDir: path.join(repoLf, '.cmap') });
+    const loc = cmap.locateBlocks({ query: 'checkoutOrder', cmapDir: path.join(repoLf, '.cmap'), kernelDir });
     assert(loc.length >= 1, 'locate must find checkoutOrder');
+    const locRule = cmap.locateBlocks({ query: 'rk:002', cmapDir: path.join(repoLf, '.cmap'), kernelDir });
+    assert(locRule.some((l) => l.includes('rk:002=')), 'locate must search kernelDir even when .cmap/index.json exists');
     const checkoutBid = loc[0].slice(3).split('=')[0];
     const pagedCode = cmap.pageBlocks({
       bids: [checkoutBid],

@@ -94,6 +94,16 @@
                                                                      ]
                                                      },
                                                      {
+                                                         "field":  "change_scope",
+                                                         "values":  [
+                                                                        "multi_file",
+                                                                        "architectural"
+                                                                    ],
+                                                         "signals":  [
+                                                                         "code_refinement"
+                                                                     ]
+                                                     },
+                                                     {
                                                          "field":  "task_class",
                                                          "values":  [
                                                                         "feature"

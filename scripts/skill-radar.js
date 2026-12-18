@@ -20,7 +20,40 @@ const SKIP_SCAN_DIRS = new Set([
   '.git', 'node_modules', 'dist', '.next', '.nuxt', '.svelte-kit', '.turbo',
   '.vercel', '.cache', 'target', 'build', 'out', 'coverage', '__pycache__',
   '.venv', 'venv', '.cmap', '.specify', '.agentlogic-backup', 'reference',
+  'skills', 'spec-kit', 'templates', 'fixtures', 'testdata', 'examples', 'vendor', 'third_party',
 ]);
+
+const GENERIC_STACK_TOKENS = new Set([
+  'backend', 'service', 'desktop', 'engine', 'orm', 'containers', 'frameworks',
+  'web3', 'baas', 'billing', 'ml', 'iac', 'embedded', 'core', 'app', 'web',
+]);
+
+const SCANNABLE_CODE_EXTS = new Set(['.js', '.mjs', '.cjs', '.ts', '.ps1', '.sh', '.py', '.bash', '.zsh']);
+const MAX_SECURITY_SCAN_BYTES = 512 * 1024;
+
+function resolveDefaultSkillsRoot(repoRoot) {
+  const base = path.resolve(repoRoot || DEFAULT_REPO_ROOT);
+  const candidates = [
+    path.join(base, '..', 'skills'),
+    path.join(base, '..', '..', 'skills'),
+    path.join(base, '..', '..', '..', 'skills'),
+    path.join(os.homedir(), '.gemini', 'skills'),
+    path.join(os.homedir(), '.claude', 'skills'),
+    path.join(os.homedir(), '.codex', 'skills'),
+  ];
+  for (const cand of candidates) {
+    try {
+      if (!fs.existsSync(cand) || !fs.statSync(cand).isDirectory()) continue;
+      const entries = fs.readdirSync(cand, { withFileTypes: true });
+      if (entries.some((e) => e.isDirectory() && fs.existsSync(path.join(cand, e.name, 'SKILL.md')))) {
+        return cand;
+      }
+    } catch {
+      // ignore unreadable candidate
+    }
+  }
+  return '';
+}
 
 function normalizeLf(text) {
   return String(text || '').replace(/\r\n|\r/g, '\n');
@@ -75,10 +108,34 @@ function parseFrontmatter(content) {
   const match = text.match(/^---\s*\n([\s\S]*?)\n---(?:\s*\n|$)/);
   if (!match) return { valid: false, fields: {}, body: text };
   const fields = {};
-  for (const line of match[1].split('\n')) {
+  const lines = match[1].split('\n');
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i];
     const kv = line.match(/^([A-Za-z0-9_-]+)\s*:\s*(.*)$/);
-    if (kv) {
-      fields[kv[1].trim().toLowerCase()] = kv[2].trim().replace(/^['"]|['"]$/g, '');
+    if (!kv) continue;
+    const key = kv[1].trim().toLowerCase();
+    const rawVal = kv[2].trim();
+    if (/^[|>][+-]?$/.test(rawVal)) {
+      const blockLines = [];
+      let baseIndent = -1;
+      while (i + 1 < lines.length) {
+        const nextLine = lines[i + 1];
+        if (!nextLine.trim()) {
+          blockLines.push('');
+          i += 1;
+          continue;
+        }
+        const indentMatch = nextLine.match(/^(\s+)/);
+        if (!indentMatch) break;
+        if (baseIndent < 0) baseIndent = indentMatch[1].length;
+        if (indentMatch[1].length < baseIndent) break;
+        blockLines.push(nextLine.slice(baseIndent));
+        i += 1;
+      }
+      const sep = rawVal.startsWith('>') ? ' ' : '\n';
+      fields[key] = blockLines.join(sep).trim();
+    } else {
+      fields[key] = rawVal.replace(/^['"]|['"]$/g, '');
     }
   }
   return { valid: true, fields, body: text.slice(match[0].length) };
@@ -86,7 +143,11 @@ function parseFrontmatter(content) {
 
 function compileSecurityPatterns(provenance) {
   const raw = (provenance && provenance.policy && provenance.policy.security_block_patterns) || [];
-  return raw.map((p) => {
+  const extraPatterns = [
+    '\\b(?:bash|sh|zsh)\\s*<\\(\\s*(?:curl|wget)\\b',
+    '(?:curl|wget)[\\s\\S]{0,160}\\|\\s*(?:sh|bash|zsh)\\b',
+  ];
+  return [...raw, ...extraPatterns].map((p) => {
     try {
       return new RegExp(p, 'i');
     } catch {
@@ -95,7 +156,7 @@ function compileSecurityPatterns(provenance) {
   }).filter(Boolean);
 }
 
-function checkContentSecurity(text, patterns, license) {
+function checkContentSecurity(text, patterns, license, disallowedLicenses = []) {
   const hits = [];
   const normalized = normalizeLf(text);
   for (const rx of patterns) {
@@ -104,8 +165,51 @@ function checkContentSecurity(text, patterns, license) {
     }
   }
   const lic = String(license || '').trim().toUpperCase();
-  if (lic.startsWith('AGPL')) {
+  const disallowedSet = new Set((disallowedLicenses || []).map((l) => String(l).trim().toUpperCase()));
+  if (lic && (lic.startsWith('AGPL') || disallowedSet.has(lic))) {
     hits.push(`disallowed_license:${license}`);
+  }
+  return { safe: hits.length === 0, flags: hits };
+}
+
+function scanDirectorySecurity(dirPath, patterns, license, disallowedLicenses = []) {
+  const hits = [];
+  if (!dirPath || !fs.existsSync(dirPath)) {
+    return { safe: true, flags: hits };
+  }
+  const stack = [dirPath];
+  while (stack.length > 0) {
+    const cur = stack.pop();
+    let entries = [];
+    try {
+      entries = fs.readdirSync(cur, { withFileTypes: true });
+    } catch {
+      continue;
+    }
+    for (const entry of entries) {
+      if (entry.name.startsWith('.git') || entry.name === 'node_modules') continue;
+      const full = path.join(cur, entry.name);
+      if (entry.isDirectory()) {
+        stack.push(full);
+      } else if (entry.isFile()) {
+        const ext = path.extname(entry.name).toLowerCase();
+        if (entry.name !== 'SKILL.md' && !SCANNABLE_CODE_EXTS.has(ext)) continue;
+        try {
+          const st = fs.statSync(full);
+          if (st.size > MAX_SECURITY_SCAN_BYTES) continue;
+          const text = fs.readFileSync(full, 'utf8');
+          const res = checkContentSecurity(text, patterns, entry.name === 'SKILL.md' ? license : '', disallowedLicenses);
+          if (!res.safe) {
+            const rel = path.relative(dirPath, full).replace(/\\/g, '/');
+            for (const f of res.flags) {
+              hits.push(`${rel}:${f}`);
+            }
+          }
+        } catch {
+          // ignore unreadable file
+        }
+      }
+    }
   }
   return { safe: hits.length === 0, flags: hits };
 }
@@ -147,7 +251,7 @@ function listInstalledSkills(skillsRoot) {
   return results;
 }
 
-function listFirstPartySkills(repoRoot, provenance) {
+function listFirstPartySkills(repoRoot, provenance, skillsRoot = '') {
   const cap = readJsonSafe(path.join(repoRoot, 'contracts', 'host-skill-capabilities.json'), {});
   const items = [];
   if (cap.first_party_skill && cap.source) {
@@ -158,8 +262,16 @@ function listFirstPartySkills(repoRoot, provenance) {
   }
   const provById = new Map(((provenance && provenance.skills) || []).map((s) => [s.id, s]));
   return items.map((item) => {
-    const skillDir = path.join(repoRoot, ...item.source.split('/'));
-    const skillMd = path.join(skillDir, 'SKILL.md');
+    let skillDir = path.join(repoRoot, ...item.source.split('/'));
+    let skillMd = path.join(skillDir, 'SKILL.md');
+    if (!fs.existsSync(skillMd) && skillsRoot) {
+      const deployedDir = path.join(skillsRoot, item.id);
+      const deployedMd = path.join(deployedDir, 'SKILL.md');
+      if (fs.existsSync(deployedMd)) {
+        skillDir = deployedDir;
+        skillMd = deployedMd;
+      }
+    }
     const exists = fs.existsSync(skillMd);
     const raw = exists ? fs.readFileSync(skillMd, 'utf8') : '';
     const fm = exists ? parseFrontmatter(raw) : { valid: false, fields: {}, body: '' };
@@ -180,9 +292,13 @@ function listFirstPartySkills(repoRoot, provenance) {
 
 function inspectSkillHealth({ repoRoot = DEFAULT_REPO_ROOT, skillsRoot = '', provenance = null } = {}) {
   const prov = provenance || loadProvenance(repoRoot);
+  const policy = prov.policy || {};
+  const disallowedLicenses = policy.disallowed_code_import_licenses || [];
   const patterns = compileSecurityPatterns(prov);
-  const firstParty = listFirstPartySkills(repoRoot, prov);
-  const hostLocal = skillsRoot ? listInstalledSkills(skillsRoot) : [];
+  const firstParty = listFirstPartySkills(repoRoot, prov, skillsRoot);
+  const firstPartyIds = new Set(firstParty.map((s) => s.id.toLowerCase()));
+  const hostLocalRaw = skillsRoot ? listInstalledSkills(skillsRoot) : [];
+  const hostLocal = hostLocalRaw.filter((hl) => !firstPartyIds.has(hl.id.toLowerCase()));
   const all = [...firstParty, ...hostLocal];
   const broken = [];
   const mdLinkRegex = /\[[^\]]*\]\(([^)]+)\)/g;
@@ -198,7 +314,7 @@ function inspectSkillHealth({ repoRoot = DEFAULT_REPO_ROOT, skillsRoot = '', pro
         if (!sk.frontmatter.fields.name) issues.push('missing_frontmatter_name');
         if (!sk.frontmatter.fields.description) issues.push('missing_frontmatter_description');
       }
-      const sec = checkContentSecurity(sk.rawContent, patterns, sk.meta && sk.meta.license);
+      const sec = scanDirectorySecurity(sk.dir, patterns, sk.meta && sk.meta.license, disallowedLicenses);
       if (!sec.safe) {
         issues.push(...sec.flags.map((f) => `security_risk:${f}`));
       }
@@ -314,9 +430,14 @@ function isDismissed(stateData, key, projectDir) {
   return false;
 }
 
+function matchesWordBoundary(text, token) {
+  const escaped = String(token || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  if (!escaped) return false;
+  return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:[^a-z0-9]|$)`, 'i').test(text);
+}
+
 function isCapabilityCoveredLocally(stackFp, hostLocalSkills, provenance) {
   const coveredBy = new Set(stackFp.covered_by || []);
-  const installedIds = new Set(hostLocalSkills.map((s) => s.id.toLowerCase()));
   if (coveredBy.size > 0) {
     return {
       covered: true,
@@ -324,15 +445,20 @@ function isCapabilityCoveredLocally(stackFp, hostLocalSkills, provenance) {
       reason: `covered_by_first_party:${[...coveredBy].join(',')}`,
     };
   }
-  const tokens = [
+  const firstPartyIds = new Set(
+    (provenance.capability_coverage_map || []).map((c) => String(c.skill_id || '').toLowerCase())
+  );
+  const rawTokens = [
     stackFp.id.toLowerCase(),
     ...stackFp.id.toLowerCase().split('-'),
     ...((stackFp.intent_keywords || []).map((k) => k.toLowerCase())),
   ];
+  const tokens = [...new Set(rawTokens.filter((t) => t.length >= 3 && !GENERIC_STACK_TOKENS.has(t)))];
   for (const sk of hostLocalSkills) {
+    if (firstPartyIds.has(sk.id.toLowerCase())) continue;
     const name = sk.id.toLowerCase();
     const desc = ((sk.frontmatter && sk.frontmatter.fields && sk.frontmatter.fields.description) || '').toLowerCase();
-    if (tokens.some((t) => t.length >= 3 && (name.includes(t) || desc.includes(t)))) {
+    if (tokens.some((t) => matchesWordBoundary(name, t) || matchesWordBoundary(desc, t))) {
       return {
         covered: true,
         by: [sk.id],
@@ -341,7 +467,6 @@ function isCapabilityCoveredLocally(stackFp, hostLocalSkills, provenance) {
     }
   }
   for (const cov of provenance.capability_coverage_map || []) {
-    if (installedIds.has(cov.skill_id)) continue;
     const hit = (cov.domains || []).some((d) => d === stackFp.id);
     if (hit) {
       return {
@@ -524,8 +649,13 @@ function scoreCandidatePrecision(candidate, gap, provenance, securityResult) {
   const minStars = Number(policy.min_github_stars_community || 100);
   const minInstalls = Number(policy.min_skills_sh_installs || 250);
 
+  const disallowedLicenses = policy.disallowed_code_import_licenses || [];
   if (!securityResult.safe) {
     return { accepted: false, score: 0, reject_reason: `security_gate:${securityResult.flags.join(',')}` };
+  }
+  const licUpper = String(candidate.license || '').trim().toUpperCase();
+  if (licUpper && disallowedLicenses.some((l) => String(l).trim().toUpperCase() === licUpper)) {
+    return { accepted: false, score: 0, reject_reason: `security_gate:disallowed_license:${candidate.license}` };
   }
   if (!isOfficial && !isTrusted && stars < minStars && installs < minInstalls) {
     return { accepted: false, score: 0, reject_reason: `below_trust_threshold(stars=${stars},installs=${installs})` };
@@ -561,7 +691,7 @@ function scoreCandidatePrecision(candidate, gap, provenance, securityResult) {
       core_fit: isOfficial ? Math.max(fitHits, 1) : fitHits,
       dedup_clear: true,
       trust_tier: isOfficial ? 'official_stack_org' : (isTrusted ? 'trusted_org' : 'community_verified'),
-      security_license: candidate.license || 'verified_safe',
+      security_license: candidate.license || 'content_scanned_license_unknown',
     },
   };
 }
@@ -576,6 +706,7 @@ async function discoverGapRecommendations({
 }) {
   const policy = provenance.policy || {};
   const maxRecs = Number(policy.max_recommendations || 3);
+  const disallowedLicenses = policy.disallowed_code_import_licenses || [];
   const patterns = compileSecurityPatterns(provenance);
   const installedIds = new Set(hostLocalSkills.map((s) => s.id.toLowerCase()));
   const recommendations = [];
@@ -593,10 +724,12 @@ async function discoverGapRecommendations({
 
     // Source 1: Official GitHub orgs / repos via GitHub API
     for (const org of gap.official_orgs || []) {
-      const q = encodeURIComponent(`org:${org} SKILL.md`);
-      const res = await net.githubApi(`search/repositories?q=${encodeURIComponent(`${org} ${gap.search_queries[0] || gap.label}`)}&per_page=3`).catch(() => null);
+      const ghQuery = encodeURIComponent(`org:${org} ${gap.search_queries[0] || gap.label} skill`);
+      const res = await net.githubApi(`search/repositories?q=${ghQuery}&per_page=3`).catch(() => null);
       if (res && Array.isArray(res.items)) {
         for (const repo of res.items) {
+          const repoOwner = ((repo.owner && repo.owner.login) || '').toLowerCase();
+          if (repoOwner && repoOwner !== org.toLowerCase()) continue;
           rawCandidates.push({
             origin: 'github_api',
             name: repo.name,
@@ -613,7 +746,6 @@ async function discoverGapRecommendations({
           });
         }
       }
-      void q;
       const shOfficial = await net.skillsShSearch(gap.search_queries[0] || gap.id, org).catch(() => []);
       for (const s of shOfficial) {
         rawCandidates.push({
@@ -671,7 +803,16 @@ async function discoverGapRecommendations({
       if (!rawBody && cand.repo) {
         rawBody = await net.fetchRawSkill(cand.repo, cand.ref, cand.subpath).catch(() => '');
       }
-      const sec = checkContentSecurity(`${cand.description || ''}\n${rawBody}`, patterns, cand.license);
+      if (!rawBody || !rawBody.trim()) {
+        filteredOut.push({ name: cand.name, source: cand.source, reason: 'skill_md_unverified' });
+        continue;
+      }
+      const parsedSkill = parseFrontmatter(rawBody);
+      if (!parsedSkill.valid || !parsedSkill.fields.name) {
+        filteredOut.push({ name: cand.name, source: cand.source, reason: 'invalid_skill_md' });
+        continue;
+      }
+      const sec = checkContentSecurity(`${cand.description || ''}\n${rawBody}`, patterns, cand.license, disallowedLicenses);
       const verdict = scoreCandidatePrecision(cand, gap, provenance, sec);
       if (!verdict.accepted) {
         filteredOut.push({ name: cand.name, source: cand.source, reason: verdict.reject_reason });
@@ -778,8 +919,35 @@ async function checkSkillFreshness({
       deferred.push({ id: target.id, reason: 'offline_mode' });
       continue;
     }
+    if (up.deprecated_upstream === true && !force) {
+      deferred.push({ id: target.id, reason: 'deprecated_upstream' });
+      continue;
+    }
     if (withinTtl && !force) {
-      deferred.push({ id: target.id, reason: 'within_ttl', checked_at: prevCheck.checked_at });
+      const cachedBaseline = prevCheck.folder_tree_sha || up.folder_tree_sha || '';
+      const cachedRemote = prevCheck.latest_remote_tree_sha || '';
+      if (cachedBaseline && cachedRemote && cachedBaseline !== cachedRemote) {
+        const updateStrategy = target.ownership === 'adapted'
+          ? 'controlled_merge_preserve_gates'
+          : 'direct_sync_after_consent';
+        outdated.push({
+          id: target.id,
+          ownership: target.ownership,
+          upstream_repo: up.repo,
+          subpath: up.subpath || '',
+          local_commit: prevCheck.pinned_commit || up.pinned_commit || 'unknown',
+          remote_commit: prevCheck.latest_remote_commit || 'unknown',
+          local_tree_sha: cachedBaseline,
+          remote_tree_sha: cachedRemote,
+          commit_message: '',
+          compare_url: `https://github.com/${up.repo}/commits/${up.ref || 'main'}/${up.subpath || ''}`.replace(/\/+$/, ''),
+          update_strategy: updateStrategy,
+          cached_within_ttl: true,
+          consent_required: true,
+        });
+      } else {
+        deferred.push({ id: target.id, reason: 'within_ttl', checked_at: prevCheck.checked_at });
+      }
       continue;
     }
 
@@ -794,8 +962,15 @@ async function checkSkillFreshness({
     let remoteTreeSha = (commitData.commit && commitData.commit.tree && commitData.commit.tree.sha) || '';
     if (up.subpath) {
       const treeData = await net.githubApi(`repos/${up.repo}/git/trees/${remoteCommit}?recursive=1`).catch(() => null);
-      const subSha = getTreeShaForSubpath(treeData && treeData.tree, up.subpath);
-      if (subSha) remoteTreeSha = subSha;
+      const subSha = (!treeData || treeData.truncated) ? '' : getTreeShaForSubpath(treeData.tree, up.subpath);
+      if (!subSha) {
+        deferred.push({
+          id: target.id,
+          reason: treeData && treeData.truncated ? 'subpath_tree_truncated' : 'subpath_tree_unresolved',
+        });
+        continue;
+      }
+      remoteTreeSha = subSha;
     }
 
     const baselineTreeSha = prevCheck.folder_tree_sha || up.folder_tree_sha || '';
@@ -809,7 +984,17 @@ async function checkSkillFreshness({
       latest_remote_tree_sha: remoteTreeSha,
     };
 
-    const treeChanged = Boolean(baselineTreeSha && remoteTreeSha && baselineTreeSha !== remoteTreeSha);
+    if (!baselineTreeSha) {
+      deferred.push({
+        id: target.id,
+        reason: 'baseline_initialized_unpinned',
+        remote_commit: remoteCommit,
+        tree_sha: remoteTreeSha,
+      });
+      continue;
+    }
+
+    const treeChanged = Boolean(remoteTreeSha && baselineTreeSha !== remoteTreeSha);
     if (treeChanged) {
       const updateStrategy = target.ownership === 'adapted'
         ? 'controlled_merge_preserve_gates'
@@ -894,6 +1079,9 @@ async function detectSupersededSkills({
   // (b) & (c) Archived / stale upstream or decisive quality gap for host-local skills with metadata
   if (online) {
     const net = createDefaultClients(clients || {});
+    const patterns = compileSecurityPatterns(prov);
+    const disallowedLicenses = policy.disallowed_code_import_licenses || [];
+    const installedIds = new Set(hostLocal.map((s) => s.id.toLowerCase()));
     for (const hl of hostLocal) {
       if (seenOld.has(hl.dir)) continue;
       if (!hl.meta || !hl.meta.upstream_repo) continue;
@@ -907,14 +1095,27 @@ async function detectSupersededSkills({
 
       const replacementQuery = hl.meta.capability || hl.id.replace(/-/g, ' ');
       const candidates = await net.skillsShSearch(replacementQuery).catch(() => []);
-      const best = candidates.find((c) => {
-        if (!c || !c.name) return false;
+      let best = null;
+      for (const c of candidates) {
+        if (!c || !c.name) continue;
         const owner = String((c.source || '').split('/')[0] || '').toLowerCase();
         const trusted = (policy.trusted_github_orgs || []).some((o) => o.toLowerCase() === owner);
         const oldScore = Number(hl.meta.quality_score || 40);
         const newScore = trusted ? 90 : (Number(c.installs || 0) >= 1000 ? 80 : 60);
-        return c.name.toLowerCase() !== hl.id && (newScore - oldScore) >= scoreDeltaMin;
-      });
+        if (c.name.toLowerCase() === hl.id || (newScore - oldScore) < scoreDeltaMin) continue;
+        const dedup = isCoveredByAgentLogicMap(c, prov, installedIds);
+        if (dedup.overlap) continue;
+        const repRepo = c.source || '';
+        const repSubpath = c.name ? `skills/${c.name}` : '';
+        const rawBody = repRepo ? await net.fetchRawSkill(repRepo, 'main', repSubpath).catch(() => '') : '';
+        if (!rawBody || !rawBody.trim()) continue;
+        const fm = parseFrontmatter(rawBody);
+        if (!fm.valid || !fm.fields.name) continue;
+        const sec = checkContentSecurity(rawBody, patterns, '', disallowedLicenses);
+        if (!sec.safe) continue;
+        best = c;
+        break;
+      }
       if (best) {
         seenOld.add(hl.dir);
         superseded.push({
@@ -1037,6 +1238,13 @@ function timestampSlug(now = new Date()) {
   return `${now.getFullYear()}${p(now.getMonth() + 1)}${p(now.getDate())}-${p(now.getHours())}${p(now.getMinutes())}${p(now.getSeconds())}`;
 }
 
+function isStrictSubpath(parentDir, childPath) {
+  const parent = path.resolve(parentDir);
+  const child = path.resolve(childPath);
+  const rel = path.relative(parent, child);
+  return rel !== '' && !rel.startsWith('..') && !path.isAbsolute(rel);
+}
+
 function applyPlan({
   action,
   oldSkill = '',
@@ -1045,6 +1253,8 @@ function applyPlan({
   ownership = 'mirrored',
   confirm = false,
   backupRoot = '',
+  repoRoot = DEFAULT_REPO_ROOT,
+  provenance = null,
 } = {}) {
   if (!['install', 'update', 'replace-and-uninstall'].includes(action)) {
     throw new Error(`Unsupported action '${action}'. Expected install, update, or replace-and-uninstall.`);
@@ -1052,6 +1262,17 @@ function applyPlan({
   if (action === 'update' && ownership === 'adapted') {
     throw new Error('Refusing blind overwrite on adapted skill: controlled merge preserving AgentLogic gates is required.');
   }
+
+  let prov = provenance;
+  if (!prov) {
+    try {
+      prov = loadProvenance(repoRoot);
+    } catch {
+      prov = { policy: { security_block_patterns: [], disallowed_code_import_licenses: [] }, skills: [] };
+    }
+  }
+  const patterns = compileSecurityPatterns(prov);
+  const disallowedLicenses = (prov.policy && prov.policy.disallowed_code_import_licenses) || [];
 
   const resolvedBackupRoot = backupRoot || getDefaultBackupRoot();
   const plan = {
@@ -1070,13 +1291,48 @@ function applyPlan({
     return { ...plan, status: 'dry_run' };
   }
 
+  // Validate newSource BEFORE removing any existing skill directory
+  let validatedInstall = null;
+  if (newSource) {
+    if (!skillsRoot) throw new Error('Installing new source requires --skills-root');
+    const srcPath = path.resolve(newSource);
+    const srcSkillMd = path.join(srcPath, 'SKILL.md');
+    if (!fs.existsSync(srcSkillMd)) {
+      throw new Error(`New skill source missing SKILL.md: ${srcPath}`);
+    }
+    const fm = parseFrontmatter(fs.readFileSync(srcSkillMd, 'utf8'));
+    if (!fm.valid || !fm.fields.name) {
+      throw new Error(`New skill source SKILL.md lacks valid YAML frontmatter name: ${srcSkillMd}`);
+    }
+    const srcMeta = readJsonSafe(path.join(srcPath, '.skill-meta.json'), null);
+    const sec = scanDirectorySecurity(srcPath, patterns, srcMeta && srcMeta.license, disallowedLicenses);
+    if (!sec.safe) {
+      throw new Error(`New skill source failed security gate: ${sec.flags.join(', ')}`);
+    }
+    const skillDirName = fm.fields.name.replace(/[^a-zA-Z0-9_-]/g, '-');
+    const knownProv = (prov.skills || []).find((s) => s.id.toLowerCase() === skillDirName.toLowerCase());
+    if (knownProv && (knownProv.ownership === 'adapted' || knownProv.ownership === 'first-party')) {
+      throw new Error(`Refusing blind overwrite on ${knownProv.ownership} skill '${knownProv.id}': controlled merge preserving AgentLogic gates is required.`);
+    }
+    const destPath = path.join(path.resolve(skillsRoot), skillDirName);
+    validatedInstall = { srcPath, destPath };
+  }
+
   if (action === 'replace-and-uninstall') {
     if (!oldSkill) throw new Error('replace-and-uninstall requires --old-skill');
-    const oldPath = path.isAbsolute(oldSkill) || fs.existsSync(oldSkill)
+    if (!skillsRoot) throw new Error('replace-and-uninstall requires --skills-root');
+    const resolvedSkillsRoot = path.resolve(skillsRoot);
+    const oldPath = path.isAbsolute(oldSkill)
       ? path.resolve(oldSkill)
-      : path.join(skillsRoot, oldSkill);
+      : path.resolve(resolvedSkillsRoot, oldSkill);
+    if (!isStrictSubpath(resolvedSkillsRoot, oldPath)) {
+      throw new Error(`Refusing to uninstall path outside skills root (${resolvedSkillsRoot}): ${oldPath}`);
+    }
     if (!fs.existsSync(oldPath)) {
       throw new Error(`Old skill path does not exist: ${oldPath}`);
+    }
+    if (!fs.existsSync(path.join(oldPath, 'SKILL.md')) && !fs.existsSync(path.join(oldPath, '.skill-meta.json'))) {
+      throw new Error(`Refusing to delete directory without SKILL.md or .skill-meta.json: ${oldPath}`);
     }
     const backupDir = path.join(resolvedBackupRoot, `skill-radar-${timestampSlug()}`, path.basename(oldPath));
     fs.mkdirSync(path.dirname(backupDir), { recursive: true });
@@ -1086,21 +1342,13 @@ function applyPlan({
     plan.removed_path = oldPath;
   }
 
-  if (newSource) {
-    if (!skillsRoot) throw new Error('Installing new source requires --skills-root');
-    const srcPath = path.resolve(newSource);
-    if (!fs.existsSync(path.join(srcPath, 'SKILL.md'))) {
-      throw new Error(`New skill source missing SKILL.md: ${srcPath}`);
+  if (validatedInstall) {
+    if (fs.existsSync(validatedInstall.destPath)) {
+      fs.rmSync(validatedInstall.destPath, { recursive: true, force: true });
     }
-    const fm = parseFrontmatter(fs.readFileSync(path.join(srcPath, 'SKILL.md'), 'utf8'));
-    const skillDirName = (fm.fields.name || path.basename(srcPath)).replace(/[^a-zA-Z0-9_-]/g, '-');
-    const destPath = path.join(skillsRoot, skillDirName);
-    if (fs.existsSync(destPath)) {
-      fs.rmSync(destPath, { recursive: true, force: true });
-    }
-    fs.mkdirSync(destPath, { recursive: true });
-    fs.cpSync(srcPath, destPath, { recursive: true });
-    plan.installed_path = destPath;
+    fs.mkdirSync(validatedInstall.destPath, { recursive: true });
+    fs.cpSync(validatedInstall.srcPath, validatedInstall.destPath, { recursive: true });
+    plan.installed_path = validatedInstall.destPath;
   }
 
   return { ...plan, status: 'applied' };
@@ -1139,7 +1387,7 @@ async function main() {
   const { cmd, flags } = parseCliArgs(process.argv.slice(2));
   const repoRoot = flags.repo ? path.resolve(String(flags.repo)) : DEFAULT_REPO_ROOT;
   const projectDir = flags.project ? path.resolve(String(flags.project)) : process.cwd();
-  const skillsRoot = flags['skills-root'] ? path.resolve(String(flags['skills-root'])) : '';
+  const skillsRoot = flags['skills-root'] ? path.resolve(String(flags['skills-root'])) : resolveDefaultSkillsRoot(repoRoot);
   const statePath = flags.state ? path.resolve(String(flags.state)) : '';
   const asJson = Boolean(flags.json);
 
@@ -1204,6 +1452,7 @@ async function main() {
       ownership: flags.ownership === 'adapted' ? 'adapted' : 'mirrored',
       confirm: Boolean(flags.confirm) && !Boolean(flags['dry-run']),
       backupRoot: typeof flags['backup-root'] === 'string' ? flags['backup-root'] : '',
+      repoRoot,
     });
     printSummary(res, asJson);
     return;
@@ -1220,10 +1469,12 @@ if (require.main === module) {
 }
 
 module.exports = {
+  resolveDefaultSkillsRoot,
   loadProvenance,
   loadState,
   parseFrontmatter,
   checkContentSecurity,
+  scanDirectorySecurity,
   inspectSkillHealth,
   collectProjectSignals,
   fingerprintProject,

@@ -39,7 +39,8 @@ if ($LASTEXITCODE -ne 0) { throw "build-profile.ps1 failed with exit code $LASTE
 
 # Install a compact (~11 KB) bounded executive hook into ~/.claude/CLAUDE.md non-destructively (pointing to ~/.claude/AgentLogic/CLAUDE.md on disk)
 $rootClaudeMd = [IO.Path]::Combine($UserHome, '.claude', 'CLAUDE.md')
-if ($TargetPath -eq ([IO.Path]::Combine($UserHome, '.claude', 'AgentLogic', 'CLAUDE.md'))) {
+$defaultBundlePath = [IO.Path]::Combine($UserHome, '.claude', 'AgentLogic', 'CLAUDE.md')
+if ([string]::Equals([IO.Path]::GetFullPath($TargetPath), [IO.Path]::GetFullPath($defaultBundlePath), [System.StringComparison]::OrdinalIgnoreCase)) {
     & $psExe -NoProfile -ExecutionPolicy Bypass -File $hookScript -TargetHost claude -TargetPath $rootClaudeMd -RepoRoot $repoRoot -BundlePath $TargetPath -SkillsRoot $skillsRoot -EnforcementRoot $enforcementTarget -UserHome $UserHome
     if ($LASTEXITCODE -ne 0) { throw "install-hook.ps1 failed for '$rootClaudeMd' with exit code $LASTEXITCODE." }
 }

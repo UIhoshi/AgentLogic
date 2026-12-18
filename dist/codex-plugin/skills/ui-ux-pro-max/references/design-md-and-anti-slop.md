@@ -58,10 +58,25 @@ spacing:
   unit: 8px
   section: 64px
 motion:
-  interactive:
-    duration: 180ms
-    delay: 0ms
-    timingFunction: cubic-bezier(0.22, 1, 0.36, 1)
+  track: interactive-living
+  preset: app
+  spring:
+    stiffness: 360
+    damping: 30
+  spatial_continuity:
+    view_transitions: true
+    auto_flip_lists: true
+    origin_morph_dialogs: true
+  direct_manipulation:
+    drag_spring: true
+    magnetic_cta: "2-6px"
+  atmosphere:
+    specular_rim: true
+    tactile_tilt_max_deg: 4
+    scroll_progress: true
+    data_pulse: true
+    reactive_background: "Domain-responsive dynamic atmosphere (e.g. weather sky, ambient light) with >=4.5:1 foreground contrast"
+  reduced_motion: "Collapse springs/particles/tilt cleanly while keeping state indicators clear"
 components:
   button-primary:
     background: "{colors.primary}"
@@ -114,7 +129,7 @@ Whenever a project `DESIGN.md` exists, read it first and inject a structured **`
 - **No eyebrow kickers or non-interactive chips/badges**: Start sections directly with `<h1>`/`<h2>`—omit `.eyebrow`/`.kicker` labels and decorative non-interactive badges, pills, or category tags (rounded or square) above headings, over images, or inside cards (use plain typographic hierarchy; reserve pill/bordered shapes for interactive controls or real table status cells).
 - **No button walls or nested card cages**: At most one primary CTA button per marketing/content section; use segmented toggles, tabs, radios, switches, or `<select>` instead of clusters of bordered mode buttons; group with whitespace, `1px` hairlines, or surface tint rather than card-inside-card borders.
 - **No fake numbering or synthetic telemetry**: Omit decorative `01`/`02`/Roman heading prefixes unless genuinely sequential, and omit synthetic `"LIVE"` dots or `"SCROLL"` cues.
-- **Direct copy & calibrated transitions**: Lead headings with user benefits rather than raw specs, keep headlines whole (no `<br><em>` italic splits), cut AI filler (`"seamless"`, `"elevate"`, `"reimagined"`) and em-dash clutter in generated copy. Use explicit transition properties (`140ms–240ms` smooth ease-out such as `cubic-bezier(0.22, 1, 0.36, 1)`—never `transition: all`), render headlines visible at rest (`opacity` never stuck at `0`), and honor `@media (prefers-reduced-motion: reduce)`.
+- **Direct copy & living choreography**: Lead headings with user benefits rather than raw specs, keep headlines whole (no `<br><em>` italic splits), cut AI filler (`"seamless"`, `"elevate"`, `"reimagined"`) and em-dash clutter in generated copy. Differentiate Track A static brochure pages (restrained `140ms–240ms` ease-out) from Track B interactive apps & atmospheric utilities (Whole-UI Living Motion via `living-ui`: critically damped RK4 springs, Auto-FLIP layout reflow, View Transitions, pointer specular rim light, and dynamic domain backgrounds such as interactive weather skies—never `transition: all`). Render headlines visible at rest (`opacity` never stuck at `0`), preserve `>=4.5:1` contrast over dynamic backgrounds, and honor `@media (prefers-reduced-motion: reduce)`.
 
-### 5. Full-Page Multi-Viewport Critique
-Before closing delivery, visually inspect **three** captures in a real browser: (1) desktop opening viewport, (2) scrolled below-the-fold sections through the footer, and (3) `390x844` mobile layout—checking single-line desktop nav, scrolled header separation, zero text/visual collisions, sustained 3-size hierarchy, and zero horizontal overflow.
+### 5. Full-Page Multi-Viewport & Dynamic State Critique
+Before closing delivery, inspect **desktop opening viewport, scrolled below-the-fold sections through the footer, AND `390x844` mobile layout** PLUS **interactive/atmospheric state transitions** (tab switches, Auto-FLIP filter/reorder, drawer/modal open, and dynamic sky/theme/state switches) in a real browser—checking single-line desktop nav, scrolled header separation, zero text/visual collisions, contrast legibility across all dynamic states, and zero horizontal overflow.

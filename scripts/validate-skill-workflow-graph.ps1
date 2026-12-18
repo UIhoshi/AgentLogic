@@ -85,7 +85,11 @@ foreach ($node in $nodes) {
     }
 }
 
-$requiredNodes = @('role-selection','requirements-grilling','design-direction-selection','image-mockup','frontend-implementation','code-refinement','decompile-reconstruction','multimodal-media','office-document','novel-writing','screenplay-manga-video','career-job-search','diagram-flowchart','web-data-visualization','web-game-development','gh-pr-ci-triage','skill-evaluation','behavior-verification','browser-and-visual-verification','code-review','handover')
+$mappedRouteIds = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+foreach ($node in $nodes) { foreach ($rid in @($node.route_ids)) { [void]$mappedRouteIds.Add([string]$rid) } }
+foreach ($rid in $routeIds) { if (-not $mappedRouteIds.Contains([string]$rid)) { throw "Skill workflow graph does not map route '$rid' from skill-routing.json." } }
+
+$requiredNodes = @('role-selection','requirements-grilling','design-direction-selection','image-mockup','frontend-implementation','code-refinement','decompile-reconstruction','multimodal-media','office-document','novel-writing','screenplay-manga-video','career-job-search','diagram-flowchart','web-data-visualization','web-game-development','gh-pr-ci-triage','skill-evaluation','behavior-verification','browser-and-visual-verification','code-review','handover','security-review','extension-security-review','package-release')
 foreach ($id in $requiredNodes) { if (-not $byId.ContainsKey($id)) { throw "Skill workflow graph is missing required node '$id'." } }
 $websitePipelines = @($graph.default_pipelines | Where-Object id -eq 'website-delivery')
 if ($websitePipelines.Count -ne 1) { throw 'Skill workflow graph requires exactly one website-delivery default pipeline.' }

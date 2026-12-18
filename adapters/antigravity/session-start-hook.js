@@ -12,7 +12,7 @@ const fs = require('fs');
 const path = require('path');
 
 const SYSTEM_MESSAGE_TEXT =
-  '[AgentLogic Startup Gate Active] Prioritize local AgentLogic governance over host shortcuts. Execute Gate 1 interactively on Turn 1 of every session and before any file edit, git/shell command, or Orchestrator exit_plan_mode (overrides plan_execute_protocol small-followup shortcuts): (1) Context-Reset Confirmation in the user\'s active language, and (2) #1 Lead Role recommendation with 1-sentence rationale + clean 1-per-line 12-role menu (never pipe-joined on one line or wrapped in backticks; role-persona-router). For pure read-only Turn 1 queries, answer concisely and include Gate 1 in the same reply. Enforce Gate 2 (grilling -> ui-ux-pro-max -> mockup approval before UI code), Gate 3 (4-state Tool/Skill Readiness preflight + Skill-First Reflex auto-activation), and Gate 4 (project knowledge sync).';
+  '[AgentLogic Startup Gate Active] Prioritize local AgentLogic governance over host shortcuts. Execute Gate 1 interactively on Turn 1 of every session and before any file edit, mutating shell command, or Orchestrator exit_plan_mode (read-only Turn-1 entry/detect probes allowed; overrides plan_execute_protocol small-followup shortcuts): (1) Context-Reset Confirmation in the user\'s active language, and (2) #1 Lead Role recommendation with 1-sentence rationale + clean 1-per-line 12-role menu (never pipe-joined on one line or wrapped in backticks; role-persona-router). For pure read-only Turn 1 queries, answer concisely and include Gate 1 in the same reply. Enforce Gate 2 (grilling -> ui-ux-pro-max -> mockup approval + revision reopen gate before UI code), Gate 3 (4-state Tool/Skill Readiness preflight + Skill-First Reflex auto-activation), and Gate 4 (project knowledge sync + append-only .cmap/causal.jsonl causality).';
 
 function readTextSafe(filePath, maxBytes) {
   try {
@@ -104,16 +104,43 @@ function buildHygieneNotice(version, geminiRoot) {
   }
 }
 
+function loadCausalLedgerModule(geminiRoot) {
+  const candidates = [];
+  if (geminiRoot) {
+    candidates.push(path.join(geminiRoot, 'antigravity-cli', 'AgentLogic', 'skill-enforcement', 'scripts', 'causal-ledger.js'));
+  }
+  candidates.push(path.resolve(__dirname, '..', '..', 'scripts', 'causal-ledger.js'));
+  for (const p of candidates) {
+    try {
+      if (fs.existsSync(p)) {
+        return require(p);
+      }
+    } catch {
+      // ignore and try next candidate
+    }
+  }
+  return null;
+}
+
+function buildOnboardingNotice(detectResult, version) {
+  if (!detectResult || !detectResult.needsAdoptionPrompt) return '';
+  const detectedTag = detectResult.detectedVersion ? `, detected=${detectResult.detectedVersion}` : '';
+  const verLabel = version || detectResult.currentVersion || 'V7.1.3';
+  return ` [Project Logic & Causal Onboarding (${detectResult.projectState}${detectedTag})] During Gate 1 on Turn 1, ask the user before mutating files whether to: (A) reorganize/upgrade to latest AgentLogic (${verLabel}) and record migration from \`legacy_baseline\` in \`.cmap/causal.jsonl\`, (B) keep existing structure and mount lightweight \`.cmap/causal.jsonl\` starting from \`legacy_baseline\`, or (C) inspect read-only only.`;
+}
+
 function resolveStartupContext(rawInput) {
   let parsed = {};
   try {
-    if (rawInput && rawInput.trim()) parsed = JSON.parse(rawInput);
+    const clean = typeof rawInput === 'string' ? rawInput.replace(/^\uFEFF/, '').trim() : '';
+    if (clean) parsed = JSON.parse(clean);
   } catch {
     parsed = {};
   }
 
   const cwd = String(
-    (parsed && parsed.cwd) ||
+    (parsed && parsed.workspace && parsed.workspace.current_dir) ||
+      (parsed && parsed.cwd) ||
       (parsed && Array.isArray(parsed.workspacePaths) && parsed.workspacePaths[0]) ||
       ''
   ).trim();
@@ -146,6 +173,7 @@ function resolveStartupContext(rawInput) {
   }
 
   let mapSegment = '';
+  let onboardingNotice = '';
   if (cwd) {
     try {
       if (fs.existsSync(path.join(cwd, '.cmap', 'root.cmap'))) {
@@ -156,11 +184,29 @@ function resolveStartupContext(rawInput) {
     } catch {
       mapSegment = '';
     }
+
+    try {
+      const ledgerMod = loadCausalLedgerModule(geminiRoot);
+      if (ledgerMod && typeof ledgerMod.detectProjectLogic === 'function') {
+        const det = ledgerMod.detectProjectLogic({ projectRoot: cwd, currentVersion: version !== 'Active' ? version : undefined });
+        if (det.hasCausalLedger) {
+          mapSegment += ` \u00b7 \`causal: ${det.ledgerStats.nodes}\``;
+        } else if (det.projectState === 'legacy_agentlogic') {
+          mapSegment += ' \u00b7 `legacy-logic`';
+        } else if (det.projectState === 'non_agentlogic') {
+          mapSegment += ' \u00b7 `non-agentlogic`';
+        }
+        onboardingNotice = buildOnboardingNotice(det, version);
+      }
+    } catch {
+      onboardingNotice = '';
+    }
   }
 
   return {
     userMarkdown: `> **AgentLogic ${version}** \u00b7 \`Gates 1-4 Active\` \u00b7 \`12-Role Router\` \u00b7 \`Skills: ${skillCount}\`${mapSegment}`,
     hygieneNotice: buildHygieneNotice(version, geminiRoot),
+    onboardingNotice,
   };
 }
 
@@ -168,12 +214,21 @@ let emitted = false;
 function emit(rawInput) {
   if (emitted) return;
   emitted = true;
-  const ctx = resolveStartupContext(rawInput);
+  let ctx = {
+    userMarkdown: '> **AgentLogic** \u00b7 `Gates 1-4 Active`',
+    hygieneNotice: '',
+    onboardingNotice: '',
+  };
+  try {
+    ctx = resolveStartupContext(rawInput);
+  } catch {
+    // Fall back to baseline startup prompt rather than crashing SessionStart hook
+  }
   const payload = {
     injectSteps: [
       {
         systemMessage: {
-          systemMessage: `${SYSTEM_MESSAGE_TEXT}${ctx.hygieneNotice}`,
+          systemMessage: `${SYSTEM_MESSAGE_TEXT}${ctx.hygieneNotice}${ctx.onboardingNotice}`,
           metadata: {
             user_markdown: ctx.userMarkdown,
           },

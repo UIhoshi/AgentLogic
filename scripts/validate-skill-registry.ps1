@@ -52,10 +52,17 @@ foreach ($record in @($registry.records)) {
     foreach ($field in @('explicit_signals','inferred_signals')) { if (@($record.activation.$field | Where-Object { [string]::IsNullOrWhiteSpace([string]$_) }).Count -gt 0) { throw "Skill registry record '$($record.id)' has empty activation $field." } }
     if ($routable) {
         if ($record.activation.mode -ne 'route_candidate') { throw "Routable skill '$($record.id)' must use route_candidate activation." }
+        $skillDirName = ''
+        if ($record.entrypoint -match '/([^/]+)/SKILL\.md$') { $skillDirName = $Matches[1] }
         $expectedTriggers = @()
         foreach ($routeId in @($record.route_ids)) {
             if (-not $routeById.ContainsKey([string]$routeId)) { throw "Routable skill '$($record.id)' references unknown route '$routeId'." }
-            $expectedTriggers += @($routeById[[string]$routeId].triggers)
+            $routeObj = $routeById[[string]$routeId]
+            $routeAliases = @($routeObj.primary_host_skill_aliases) + @($routeObj.conditional_host_skill_aliases)
+            if (($routeAliases -notcontains [string]$record.id) -and (-not $skillDirName -or ($routeAliases -notcontains $skillDirName))) {
+                throw "Routable skill '$($record.id)' ($skillDirName) declares route '$routeId' which does not reference it in primary_host_skill_aliases or conditional_host_skill_aliases."
+            }
+            $expectedTriggers += @($routeObj.triggers)
         }
         $expectedTriggers = @($expectedTriggers | Sort-Object -Unique)
         if ((@($activationTriggers | Sort-Object) -join '|') -ne ($expectedTriggers -join '|')) { throw "Routable skill '$($record.id)' activation triggers must match its routed triggers." }

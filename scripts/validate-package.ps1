@@ -37,7 +37,8 @@ Assert-Exists -Root $RepoRoot -RelativePath "manifest.json" -Label "Manifest"
 Assert-Exists -Root $RepoRoot -RelativePath "manifest.schema.json" -Label "Manifest schema"
 Assert-Exists -Root $RepoRoot -RelativePath "AGENTS.md" -Label "Agent discovery shell"
 Assert-Exists -Root $RepoRoot -RelativePath "README.md" -Label "Repository human guide"
-Assert-Exists -Root $RepoRoot -RelativePath "kernel/00_version_v7_1_1.cmap" -Label "Version kernel"
+$manifestEarly = Get-Content -Raw -Encoding UTF8 -Path $manifestPath | ConvertFrom-Json
+Assert-Exists -Root $RepoRoot -RelativePath $manifestEarly.main_logic_file -Label "Version kernel"
 Assert-Exists -Root $RepoRoot -RelativePath "kernel/01_entry_and_gates.cmap" -Label "Entry gates kernel"
 Assert-Exists -Root $RepoRoot -RelativePath "kernel/02_loop_sdd_sra.cmap" -Label "Loop SDD/SRA kernel"
 Assert-Exists -Root $RepoRoot -RelativePath "kernel/03_tools_safety_verify.cmap" -Label "Tools/safety/verify kernel"
@@ -332,7 +333,7 @@ if ($LASTEXITCODE -ne 0) { Fail "Generic skill-enforcement payload verification 
 & $psExe -NoProfile -ExecutionPolicy Bypass -File ([IO.Path]::Combine($RepoRoot, 'scripts', 'skill-enforcement.ps1')) -Mode validate-project-usage -RepoRoot $RepoRoot -ProjectRoot $RepoRoot
 if ($LASTEXITCODE -ne 0) { Fail "Repository .agentlogic/skill-usage.json and .cmap/root.cmap (or CODE_MAP.md) validation failed." }
 
-if ($manifest.current_version -match '^V7\.1') {
+if ($manifest.current_version -match '^V(7\.[1-9]|[8-9]\.|\d{2,}\.)') {
     $versionFileTokenLower = ($manifest.current_version.ToLowerInvariant() -replace '\.', '_')
     $expectedMainLogic = "kernel/00_version_{0}.cmap" -f $versionFileTokenLower
 } else {
@@ -353,6 +354,21 @@ if ($readme -notmatch [regex]::Escape($manifest.entry)) {
     Fail "README.md does not reference the stable entry defined by manifest.entry."
 }
 
+$provPath = [IO.Path]::Combine($RepoRoot, 'contracts', 'skill-provenance.json')
+try {
+    $provJson = Get-Content -Raw -Encoding UTF8 -LiteralPath $provPath | ConvertFrom-Json
+} catch {
+    Fail "Invalid contracts/skill-provenance.json: $($_.Exception.Message)"
+}
+if ($provJson.schema_version -ne 1 -or @($provJson.skills).Count -eq 0) {
+    Fail "contracts/skill-provenance.json must declare schema_version=1 and non-empty skills."
+}
+foreach ($psk in @($provJson.skills)) {
+    if (-not $psk.entrypoint -or -not (Test-Path -LiteralPath (Join-Path $RepoRoot ($psk.entrypoint -replace '/', [IO.Path]::DirectorySeparatorChar)))) {
+        Fail "contracts/skill-provenance.json skill '$($psk.id)' has missing entrypoint: $($psk.entrypoint)"
+    }
+}
+
 $nodeCmd = Get-Command node -ErrorAction SilentlyContinue
 if (-not $nodeCmd) {
     Fail "node is required to validate Antigravity SessionStart hook and PS/Node hook parity."
@@ -362,9 +378,27 @@ if ($manifest.current_version -match '^V7\.') {
     Assert-Exists -Root $RepoRoot -RelativePath $kernelModule -Label "V7.1 machine-native kernel module"
     Assert-Exists -Root $RepoRoot -RelativePath "scripts/cmap.js" -Label "V7.1 cmap engine"
     Assert-Exists -Root $RepoRoot -RelativePath "scripts/test-cmap.js" -Label "V7.1 cmap test suite"
+    Assert-Exists -Root $RepoRoot -RelativePath "scripts/causal-ledger.js" -Label "Project causal ledger engine"
+    Assert-Exists -Root $RepoRoot -RelativePath "scripts/test-causal-ledger.js" -Label "Project causal ledger test suite"
     Assert-Exists -Root $RepoRoot -RelativePath ".cmap/root.cmap" -Label "Repository .cmap root map"
     foreach ($kernelFile in @("dist/kernel/agentlogic.cmap", "dist/kernel/skills.cmap", "dist/kernel/rules.cmap")) {
         Assert-Exists -Root $RepoRoot -RelativePath $kernelFile -Label "Compiled V7.1 kernel artifact"
+    }
+    $kernelVerifyTemp = Join-Path ([IO.Path]::GetTempPath()) ("agentlogic-kernel-verify-" + [guid]::NewGuid().ToString('N'))
+    try {
+        & node ([IO.Path]::Combine($RepoRoot, 'scripts', 'cmap.js')) compile-agentlogic --repo $RepoRoot --out $kernelVerifyTemp | Out-Null
+        if ($LASTEXITCODE -ne 0) { Fail "cmap.js compile-agentlogic verification run failed." }
+        foreach ($kf in @('agentlogic.cmap', 'skills.cmap', 'rules.cmap')) {
+            $committedKf = [IO.Path]::Combine($RepoRoot, 'dist', 'kernel', $kf)
+            $freshKf = Join-Path $kernelVerifyTemp $kf
+            if ((Get-FileHash -Algorithm SHA256 -LiteralPath $committedKf).Hash -ne (Get-FileHash -Algorithm SHA256 -LiteralPath $freshKf).Hash) {
+                Fail "Committed dist/kernel/$kf is stale. Re-run 'node scripts/cmap.js compile-agentlogic'."
+            }
+        }
+    } finally {
+        if (Test-Path -LiteralPath $kernelVerifyTemp) {
+            Remove-Item -LiteralPath $kernelVerifyTemp -Recurse -Force -ErrorAction SilentlyContinue
+        }
     }
     $modulesDir = Join-Path $RepoRoot "modules"
     if (Test-Path -LiteralPath $modulesDir) {
@@ -384,7 +418,7 @@ if ($manifest.current_version -match '^V7\.') {
     if ($defaultFiles -notcontains $kernelModule) {
         Fail "Default profile '$($manifest.default_profile)' does not include '$kernelModule'."
     }
-    foreach ($jsRel in @("scripts/cmap.js", "scripts/test-cmap.js", "scripts/skill-radar.js", "scripts/test-skill-radar.js")) {
+    foreach ($jsRel in @("scripts/cmap.js", "scripts/test-cmap.js", "scripts/causal-ledger.js", "scripts/test-causal-ledger.js", "scripts/skill-radar.js", "scripts/test-skill-radar.js")) {
         & node --check ([IO.Path]::Combine($RepoRoot, ($jsRel -replace '/', [IO.Path]::DirectorySeparatorChar)))
         if ($LASTEXITCODE -ne 0) {
             Fail "V7.1 JS script failed 'node --check': $jsRel"
@@ -454,6 +488,39 @@ try {
     $nodeHookText = ([System.IO.File]::ReadAllText($nodeTarget, $utf8NoBom)).Replace("`r`n", "`n")
     if (-not [string]::Equals($psHookText, $nodeHookText, [System.StringComparison]::Ordinal)) {
         Fail "PowerShell install-hook.ps1 and Node.js install.js produced divergent hook content."
+    }
+    $nodeHookBytes = $utf8NoBom.GetByteCount($nodeHookText)
+    if ($nodeHookBytes -gt 24576) {
+        Fail "Antigravity GEMINI.md hook exceeds 24 KB limit ($nodeHookBytes bytes)."
+    }
+
+    # Verify PS build-profile.ps1 and Node install.js executive header parity
+    $genericOutPath = Join-Path $parityTemp 'node-generic-AGENTLOGIC.md'
+    & node ([IO.Path]::Combine($RepoRoot, 'scripts', 'install.js')) --host generic --target-path $genericOutPath --non-interactive | Out-Null
+    if ($LASTEXITCODE -ne 0) { Fail "install.js --host generic parity check failed." }
+    $psGenericHeader = (([System.IO.File]::ReadAllText((Join-Path $RepoRoot 'dist\generic\AGENTLOGIC.md'), $utf8NoBom)).Replace("`r`n", "`n") -split "`n---`n")[0].Trim()
+    $nodeGenericHeader = (([System.IO.File]::ReadAllText($genericOutPath, $utf8NoBom)).Replace("`r`n", "`n") -split "`n---`n")[0].Trim()
+    if (-not [string]::Equals($psGenericHeader, $nodeGenericHeader, [System.StringComparison]::Ordinal)) {
+        Fail "PowerShell build-profile.ps1 and Node.js install.js produced divergent executive bundle headers."
+    }
+
+    # Verify deployed enforcement scripts work from an external working directory
+    Push-Location $parityTemp
+    try {
+        $deployedHealthRaw = & node ([IO.Path]::Combine($enfDummy, 'scripts', 'skill-radar.js')) health
+        if ($LASTEXITCODE -ne 0) { Fail "Deployed skill-radar.js health failed from external directory." }
+        $deployedHealth = ($deployedHealthRaw -join "`n") | ConvertFrom-Json
+        if ([int]$deployedHealth.first_party_count -lt 18 -or [int]$deployedHealth.broken.Count -ne 0) {
+            Fail "Deployed skill-radar.js health failed: first_party_count=$($deployedHealth.first_party_count), broken=$($deployedHealth.broken.Count)"
+        }
+        $deployedRulePage = & node ([IO.Path]::Combine($enfDummy, 'scripts', 'cmap.js')) page rk:002
+        if ($LASTEXITCODE -ne 0) { Fail "Deployed cmap.js page rk:002 failed from external directory." }
+        $deployedRulePageText = ($deployedRulePage -join "`n")
+        if ($deployedRulePageText -notmatch '@PAGE rk:002') {
+            Fail "Deployed cmap.js page rk:002 returned empty or missing @PAGE rk:002 from external directory."
+        }
+    } finally {
+        Pop-Location
     }
 
     $nodeStatusLinePath = [IO.Path]::Combine($nodeHome, '.gemini', 'antigravity-cli', 'AgentLogic', 'hooks', 'status-line.js')

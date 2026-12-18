@@ -45,6 +45,17 @@ if (Test-Path -LiteralPath $registryPath) {
     }
 }
 
+$supersededSkills = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+$provenancePath = [IO.Path]::Combine($RepoRoot, 'contracts', 'skill-provenance.json')
+if (Test-Path -LiteralPath $provenancePath) {
+    $provData = Get-Content -Raw -Encoding UTF8 -LiteralPath $provenancePath | ConvertFrom-Json
+    foreach ($sk in @($provData.skills)) {
+        foreach ($sup in @($sk.supersedes)) {
+            if (-not [string]::IsNullOrWhiteSpace([string]$sup)) { [void]$supersededSkills.Add([string]$sup) }
+        }
+    }
+}
+
 if ($contract.schema_version -ne 1) {
     throw "Unsupported role personas schema_version: $($contract.schema_version)"
 }
@@ -78,6 +89,9 @@ foreach ($role in $leadRoles) {
         foreach ($ds in @($role.default_skills)) {
             if (-not $knownSkills.Contains([string]$ds)) {
                 throw "Lead role '$($role.id)' references unknown default_skill '$ds' (missing from contracts/skill-routing.json and contracts/skill-registry.json)."
+            }
+            if ($supersededSkills.Contains([string]$ds)) {
+                throw "Lead role '$($role.id)' references superseded default_skill '$ds' (marked superseded in contracts/skill-provenance.json)."
             }
         }
     }
