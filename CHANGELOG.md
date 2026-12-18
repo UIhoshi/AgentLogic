@@ -12,6 +12,12 @@
 ### Security & Reliability Hardening
 - **Full Audit Remediation Across Kernel, Contracts, Validators, and CI**:
   - Unified the 24-file enforcement payload across `contracts/host-skill-capabilities.json`, `scripts/deploy-skill-enforcement.ps1`, and `scripts/install.js`; closed security/parsing gaps in `scripts/skill-radar.js` (fail-closed scan, owner/subpath guards, Tree-SHA & superseded safety), `scripts/causal-ledger.js` (forward-only root/orphan validation), `scripts/skill-enforcement.ps1` & `scripts/validate-requirements-brief.ps1`, `scripts/cmap.js` (bilingual routing & `@O` multi-candidate preservation), cross-host installers, and CI workflows.
+- **Project-Local Mockup Storage Rule & Runtime Enforcement (`kernel/05_frontend_visual_3d.cmap`, `skills/design/ui-ux-pro-max/SKILL.md`, `skills/creative/multimodal-media-director/SKILL.md`, `contracts/skill-routing.json`, `scripts/install-hook.ps1`, `scripts/build-profile.ps1`, `scripts/install.js`, `scripts/skill-enforcement.ps1`, `scripts/test-skill-enforcement.ps1`)**:
+  - Mandated storing UI mockups strictly inside project-local `.specify/mockups/` (never leaving them in host conversation/brain history) and added runtime rejection (`Assert-ProjectLocalMockupPath`) blocking `mockup_or_opt_out_record` paths inside host conversation/brain history directories.
+- **Cross-Platform Deterministic Builds & Node 24 CI (`scripts/cmap.js`, `scripts/build-profile.ps1`, `scripts/build-codex-plugin.ps1`, `scripts/maintainer-check.ps1`, `scripts/test-cmap.js`, `.github/workflows/validate-package.yml`)**:
+  - Eliminated Windows PowerShell 5.1 vs Ubuntu `pwsh` drift across `dist/` and `.cmap/` and upgraded GitHub Actions to Node 24.
+- **Repository & Storefront Sync**:
+  - Removed showcase pages migrated to standalone `agentlogic-page` (`docs/index.html`, `docs/how-it-works.html`, `docs/assets/showcase/*`, `.specify/design-qa-showcase/*`) and aligned `README.md` metrics and capabilities with `V7.1.3`.
 
 ## V7.1.1 — 2026-12-13
 
