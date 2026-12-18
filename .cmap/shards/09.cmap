@@ -5,10 +5,10 @@
 @F 04=CONTRIBUTING.md
 @F 05=README.md
 @F 06=SECURITY.md
-@F 0r=install.ps1
-@F 0s=install.sh
-@F 11=manifest.json
-@F 12=manifest.schema.json
+@F 0p=install.ps1
+@F 0q=install.sh
+@F 0z=manifest.json
+@F 10=manifest.schema.json
 @B 09:00=02:1+22|AGENTS.md (AgentLogic V7.1.3 — Machine-Native Entry Shell)+1|W>0b:6b6
 @B 09:01=02:23+15|Machine Entry Chain (Read Before Modifying Repo)+1|A
 @B 09:02=03:1+17|Changelog+4|A>0b:6kc,0b:4jd,0b:1k5
@@ -47,15 +47,15 @@
 @B 09:0z=05:379+11|V7.1.3 Machine-Native Kernel & Cross-Host Governance|NA>07:00,07:0m,0b:3fc,0b:3f9,0b:2e2,0b:2dl,0b:2f8,0b:2ey,0b:2kh,0b:2io,0b:3f5,0b:3eq,0b:2dp,0b:2dt,0b:2fj,0b:2eg,0b:3dy,0b:3e1,0b:2fw,0b:2hf,09:02~>07:00,07:0m,0b:3fc,0b:3f9,0b:2e2,0b:2dl,0b:2f8,0b:2ey,0b:2kh,0b:2io,0b:3f5,0b:3eq,0b:2dp,0b:2dt,0b:2fj,0b:2eg,0b:3dy,0b:3e1,0b:2fw,0b:2hf,09:02
 @B 09:10=05:390+6|🛡️ Security, Clean-Room & Third-Party Attribution Disclaimer|A>0b:1k3,0b:29r
 @B 09:11=06:1+25|Security Policy+3|A>01:01
-@B 09:12=0r:1+96|install.ps1#0|EX#hdr=# MANDATORY LOGIC GATE
-@B 09:13=0r:97+73|install.ps1#1|X#hdr=# MANDATORY LOGIC GATE
-@B 09:14=0s:1+102|install.sh|-
-@B 09:15=11:1+8|name+7|-
-@B 09:16=11:9+48|profiles#0|X#hdr="profiles"
-@B 09:17=11:57+28|profiles#1|X#hdr="profiles"
-@B 09:18=11:85+47|optional_modules|-
-@B 09:19=11:132+19|host_outputs+2|W
-@B 09:1a=11:151+38|install|-
-@B 09:1b=12:1+114|$schema+17|N
-@B 09:1c=12:115+127|adapters+2|-
-@B 09:1d=12:242+27|$defs+1|-
+@B 09:12=0p:1+96|install.ps1#0|EX#hdr=# MANDATORY LOGIC GATE
+@B 09:13=0p:97+73|install.ps1#1|X#hdr=# MANDATORY LOGIC GATE
+@B 09:14=0q:1+102|install.sh|-
+@B 09:15=0z:1+8|name+7|-
+@B 09:16=0z:9+48|profiles#0|X#hdr="profiles"
+@B 09:17=0z:57+28|profiles#1|X#hdr="profiles"
+@B 09:18=0z:85+47|optional_modules|-
+@B 09:19=0z:132+19|host_outputs+2|W
+@B 09:1a=0z:151+38|install|-
+@B 09:1b=10:1+114|$schema+17|N
+@B 09:1c=10:115+127|adapters+2|-
+@B 09:1d=10:242+27|$defs+1|-
