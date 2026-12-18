@@ -153,10 +153,19 @@ function runTests() {
     const resLf = cmap.buildRepoIndex({ rootDir: repoLf, outDir: path.join(repoLf, '.cmap'), noGit: true });
     const resCrlf = cmap.buildRepoIndex({ rootDir: repoCrlf, outDir: path.join(repoCrlf, '.cmap'), noGit: true });
 
+    const rootCold = fs.readFileSync(path.join(repoLf, '.cmap', 'root.cmap'), 'utf8');
     const shardLf = fs.readFileSync(path.join(repoLf, '.cmap', 'shards', '00.cmap'), 'utf8');
     const shardCrlf = fs.readFileSync(path.join(repoCrlf, '.cmap', 'shards', '00.cmap'), 'utf8');
     assert.strictEqual(shardLf, shardCrlf, 'CRLF and LF repos must produce identical deterministic shard page tables');
+    assert(!rootCold.includes('cacheHits='), 'Tracked root.cmap must not emit volatile cacheHits=');
     assert(resLf.stats.blocks >= 4, 'Expected coalesced helpers + sub-paged order + checkout + README');
+
+    // Cold vs warm cached rebuild determinism
+    cmap.buildRepoIndex({ rootDir: repoLf, outDir: path.join(repoLf, '.cmap'), noGit: true });
+    const rootWarm = fs.readFileSync(path.join(repoLf, '.cmap', 'root.cmap'), 'utf8');
+    const shardWarm = fs.readFileSync(path.join(repoLf, '.cmap', 'shards', '00.cmap'), 'utf8');
+    assert.strictEqual(rootWarm, rootCold, 'Cold and warm cached builds must produce identical root.cmap');
+    assert.strictEqual(shardWarm, shardLf, 'Cold and warm cached builds must produce identical shard page tables');
 
     // Verify <200 tok coalescing happened for smallHelpers (3 functions -> 1 coalesced block)
     const idxLf = JSON.parse(fs.readFileSync(path.join(repoLf, '.cmap', 'index.json'), 'utf8'));

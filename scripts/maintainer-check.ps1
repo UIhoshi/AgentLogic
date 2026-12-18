@@ -37,7 +37,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 Write-Host "Building AgentLogic repository .cmap/ paged index..."
-& node $cmapScript build --root $RepoRoot --out ([IO.Path]::Combine($RepoRoot, '.cmap'))
+& node $cmapScript build --root $RepoRoot --out ([IO.Path]::Combine($RepoRoot, '.cmap')) --no-git
 if ($LASTEXITCODE -ne 0) {
     throw "cmap.js build failed with exit code $LASTEXITCODE."
 }

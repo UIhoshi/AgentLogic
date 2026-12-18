@@ -103,12 +103,67 @@ $marketplaceManifest = [ordered]@{
     )
 }
 
+function Format-CanonicalJson {
+    param(
+        $Value,
+        [int]$Indent = 0
+    )
+
+    if ($null -eq $Value) {
+        return 'null'
+    }
+    if ($Value -is [bool]) {
+        return $(if ($Value) { 'true' } else { 'false' })
+    }
+    if ($Value -is [string]) {
+        $serialized = ConvertTo-Json -InputObject ([string]$Value) -Compress
+        return $serialized.Replace('\u0027', "'").Replace('\u003c', '<').Replace('\u003e', '>').Replace('\u0026', '&')
+    }
+    if ($Value -is [byte] -or $Value -is [int16] -or $Value -is [int32] -or $Value -is [int64] -or
+        $Value -is [uint16] -or $Value -is [uint32] -or $Value -is [uint64] -or
+        $Value -is [single] -or $Value -is [double] -or $Value -is [decimal]) {
+        return [Convert]::ToString($Value, [System.Globalization.CultureInfo]::InvariantCulture)
+    }
+
+    $pad = ' ' * ($Indent * 2)
+    $childPad = ' ' * (($Indent + 1) * 2)
+
+    if ($Value -is [System.Collections.IDictionary]) {
+        if ($Value.Count -eq 0) {
+            return '{}'
+        }
+        $items = New-Object System.Collections.Generic.List[string]
+        foreach ($key in $Value.Keys) {
+            $kJson = Format-CanonicalJson -Value ([string]$key) -Indent 0
+            $vJson = Format-CanonicalJson -Value $Value[$key] -Indent ($Indent + 1)
+            $items.Add("$childPad${kJson}: $vJson")
+        }
+        return "{`n" + ($items -join ",`n") + "`n$pad}"
+    }
+
+    if ($Value -is [System.Collections.IEnumerable]) {
+        $arr = @($Value)
+        if ($arr.Count -eq 0) {
+            return '[]'
+        }
+        $items = New-Object System.Collections.Generic.List[string]
+        foreach ($el in $arr) {
+            $elJson = Format-CanonicalJson -Value $el -Indent ($Indent + 1)
+            $items.Add("$childPad$elJson")
+        }
+        return "[`n" + ($items -join ",`n") + "`n$pad]"
+    }
+
+    $fallback = ConvertTo-Json -InputObject $Value -Depth 10 -Compress
+    return $fallback.Replace('\u0027', "'").Replace('\u003c', '<').Replace('\u003e', '>').Replace('\u0026', '&')
+}
+
 $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
 $pluginJsonPath = Join-Path $pluginMetaDir 'plugin.json'
 $marketplaceJsonPath = Join-Path $marketplaceDir 'marketplace.json'
 
-[System.IO.File]::WriteAllText($pluginJsonPath, (($pluginManifest | ConvertTo-Json -Depth 10) + "`n"), $utf8NoBom)
-[System.IO.File]::WriteAllText($marketplaceJsonPath, (($marketplaceManifest | ConvertTo-Json -Depth 10) + "`n"), $utf8NoBom)
+[System.IO.File]::WriteAllText($pluginJsonPath, ((Format-CanonicalJson -Value $pluginManifest) + "`n"), $utf8NoBom)
+[System.IO.File]::WriteAllText($marketplaceJsonPath, ((Format-CanonicalJson -Value $marketplaceManifest) + "`n"), $utf8NoBom)
 
 Write-Host "Built standard Codex plugin bundle -> $OutputDir"
 Write-Host "Plugin manifest : $pluginJsonPath"

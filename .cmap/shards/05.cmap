@@ -1,8 +1,26 @@
 @cmap/1 id=b36 span=dec(line+len) f=E:exp,W:write,N:net,A:auth,T:test,H:hot,X:big,U:untested op=>calls,~>contract,!>overlay,!inv
 @shard 05=docs
-@F 0j=docs/adr/0001-portable-bundles-and-conditional-gates.md
-@F 0k=docs/adr/0002-project-native-knowledge-sync.md
-@F 0l=docs/adr/0003-mandatory-textual-code-map.md
-@B 05:00=0j:1+32|ADR-0001: Portable Bundles and Conditional Governance Gates+3|A
-@B 05:01=0k:1+35|ADR-0002: Project-Native Knowledge Sync+3|A
-@B 05:02=0l:1+32|ADR-0003: Mandatory Textual Project Code Map+3|N
+@F 0l=docs/adr/0001-portable-bundles-and-conditional-gates.md
+@F 0m=docs/adr/0002-project-native-knowledge-sync.md
+@F 0n=docs/adr/0003-mandatory-textual-code-map.md
+@F 0o=docs/assets/showcase/how-it-works.js
+@F 0p=docs/assets/showcase/showcase.js
+@B 05:00=0l:1+32|ADR-0001: Portable Bundles and Conditional Governance Gates+3|A
+@B 05:01=0m:1+35|ADR-0002: Project-Native Knowledge Sync+3|A
+@B 05:02=0n:1+32|ADR-0003: Mandatory Textual Project Code Map+3|N
+@B 05:03=0o:1+72|how-it-works.js#0|NAX>0b:1q6,0b:5ja,0b:6l1#hdr=(() => {
+@B 05:04=0o:73+69|how-it-works.js#1|AX#hdr=(() => {
+@B 05:05=0o:142+84|how-it-works.js#2|AX>0b:1xl#hdr=(() => {
+@B 05:06=0o:226+85|how-it-works.js#3|AX#hdr=(() => {
+@B 05:07=0o:311+92|how-it-works.js#4|AX>0b:22o#hdr=(() => {
+@B 05:08=0o:403+105|how-it-works.js#5|NX#hdr=(() => {
+@B 05:09=0o:508+113|how-it-works.js#6|WX>0c:qp#hdr=(() => {
+@B 05:0a=0o:621+116|how-it-works.js#7|X>0b:13o,0b:1z7,0b:5e1#hdr=(() => {
+@B 05:0b=0o:737+15|how-it-works.js#8|X#hdr=(() => {
+@B 05:0c=0p:1+83|showcase.js#0|X>0a:04#hdr=(() => {
+@B 05:0d=0p:84+61|showcase.js#1|X>0a:04#hdr=(() => {
+@B 05:0e=0p:145+48|showcase.js#2|X>0a:04,0b:5wc#hdr=(() => {
+@B 05:0f=0p:193+49|showcase.js#3|X#hdr=(() => {
+@B 05:0g=0p:242+57|showcase.js#4|X>0a:04#hdr=(() => {
+@B 05:0h=0p:299+102|showcase.js#5|WX>0b:17r#hdr=(() => {
+@B 05:0i=0p:401+99|showcase.js#6|WX>0b:3on#hdr=(() => {

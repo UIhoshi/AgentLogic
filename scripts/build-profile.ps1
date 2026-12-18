@@ -131,8 +131,18 @@ function Build-Bundle {
 
         $content = Get-Content -Raw -Encoding UTF8 -Path $fullPath
         if ($relativePath.EndsWith('.json', [System.StringComparison]::OrdinalIgnoreCase)) {
-            $parsedJson = $content | ConvertFrom-Json
-            $content = $parsedJson | ConvertTo-Json -Depth 30 -Compress
+            $nodeCmd = Get-Command node -ErrorAction SilentlyContinue
+            if ($nodeCmd) {
+                $nodeOut = & $nodeCmd.Source -e "const fs=require('fs');process.stdout.write(JSON.stringify(JSON.parse(fs.readFileSync(process.argv[1],'utf8'))));" $fullPath
+                if ($LASTEXITCODE -ne 0) {
+                    throw "Node JSON canonicalization failed for '$relativePath'."
+                }
+                $content = ($nodeOut -join "`n")
+            } else {
+                $parsedJson = $content | ConvertFrom-Json
+                $content = $parsedJson | ConvertTo-Json -Depth 30 -Compress
+                $content = $content.Replace('\u0027', "'").Replace('\u003c', '<').Replace('\u003e', '>').Replace('\u0026', '&')
+            }
         }
         [void]$builder.AppendLine("---")
         [void]$builder.AppendLine()

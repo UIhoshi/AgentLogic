@@ -115,7 +115,7 @@ function walkRepoFiles(rootDir, scope = 'all') {
   const results = [];
   const walk = (absDir, relPrefix) => {
     const entries = fs.readdirSync(absDir, { withFileTypes: true })
-      .sort((a, b) => a.name.localeCompare(b.name));
+      .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
     for (const entry of entries) {
       if (entry.isDirectory()) {
         if (SKIP_DIRS.has(entry.name) || entry.name.startsWith('.git')) continue;
@@ -261,6 +261,13 @@ function splitLargeSegment(lines, startLine, endLine, sym, hdr, flagsBase) {
   return subSegments;
 }
 
+const FLAG_ORDER = ['E', 'W', 'N', 'A', 'T', 'H', 'X', 'U'];
+
+function canonicalizeFlags(flagStr) {
+  const set = new Set(String(flagStr || '').split(''));
+  return FLAG_ORDER.filter((ch) => set.has(ch)).join('');
+}
+
 function inferFlags(relPath, text, tok, oversized, hotFiles) {
   const flags = [];
   if (/\bexport\b|module\.exports|Param\s*\(/i.test(text)) flags.push('E');
@@ -270,7 +277,7 @@ function inferFlags(relPath, text, tok, oversized, hotFiles) {
   if (/(^|\/)(test|tests|__tests__|spec)\b|test-|\.test\.|\.spec\./i.test(relPath)) flags.push('T');
   if (hotFiles.has(relPath)) flags.push('H');
   if (oversized || tok > MAX_SPLIT_TOK) flags.push('X');
-  return Array.from(new Set(flags)).join('');
+  return canonicalizeFlags(flags.join(''));
 }
 
 function chunkFile(fileObj, hotFiles) {
@@ -398,7 +405,7 @@ function collectGitHotspots(rootDir) {
       if (!rel) continue;
       counts.set(rel, (counts.get(rel) || 0) + 1);
     }
-    const sorted = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
+    const sorted = Array.from(counts.entries()).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
     const topN = Math.max(3, Math.ceil(sorted.length * 0.1));
     for (const [rel] of sorted.slice(0, topN)) hot.add(rel);
   } catch {
@@ -492,6 +499,7 @@ function extractEdgesForBlocks(blocks, filesByRel) {
     }
 
     // Untested hint if code export has no matching test reference
+    b.flags = canonicalizeFlags(String(b.flags || '').replace(/U/g, ''));
     if (b.flags.includes('E') && !b.flags.includes('T')) {
       const stem = path.posix.basename(b.relPath, path.posix.extname(b.relPath)).toLowerCase();
       let hasTest = false;
@@ -501,7 +509,7 @@ function extractEdgesForBlocks(blocks, filesByRel) {
           break;
         }
       }
-      if (!hasTest) b.flags += 'U';
+      if (!hasTest) b.flags = canonicalizeFlags(`${b.flags}U`);
     }
   }
 }
@@ -639,8 +647,8 @@ function buildRepoIndex({ rootDir, outDir, scope = 'all', noGit = false }) {
     ) {
       const isHot = hotFiles.has(f.relPath);
       fileBlocks = cached.blocks.map((b) => {
-        const cleanFlags = String(b.flags || '').replace(/H/g, '');
-        const nextFlags = isHot ? `${cleanFlags}H` : cleanFlags;
+        const cleanFlags = String(b.flags || '').replace(/[HU]/g, '');
+        const nextFlags = canonicalizeFlags(isHot ? `${cleanFlags}H` : cleanFlags);
         return {
           ...b,
           flags: nextFlags,
@@ -681,11 +689,12 @@ function buildRepoIndex({ rootDir, outDir, scope = 'all', noGit = false }) {
   const totalLines = files.reduce((acc, f) => acc + f.text.split('\n').length, 0);
   const tinySkip = files.length < 20 && (totalLines < 200 || allBlocks.length < 25);
 
+  const sortedShards = Array.from(shardGroups.entries()).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
   const rootLines = [
     header,
-    `@meta files=${files.length} blocks=${allBlocks.length} shards=${shardGroups.size} cacheHits=${cacheHits} tinySkip=${tinySkip}`,
+    `@meta files=${files.length} blocks=${allBlocks.length} shards=${shardGroups.size} tinySkip=${tinySkip}`,
   ];
-  for (const [sid, list] of shardGroups.entries()) {
+  for (const [sid, list] of sortedShards) {
     const domain = shardNames.get(sid) || 'root';
     const hotCount = list.filter((b) => b.flags.includes('H')).length;
     rootLines.push(`@C ${sid}=${domain}|blocks=${list.length}|hot=${hotCount}|shard=shards/${sid}.cmap`);
@@ -708,7 +717,7 @@ function buildRepoIndex({ rootDir, outDir, scope = 'all', noGit = false }) {
   }
   writeUtf8(path.join(absOut, 'root.cmap'), `${rootLines.join('\n')}\n`);
 
-  for (const [sid, list] of shardGroups.entries()) {
+  for (const [sid, list] of sortedShards) {
     const shardLines = [header, `@shard ${sid}=${shardNames.get(sid) || 'root'}`];
     const usedFids = Array.from(new Set(list.map((b) => b.relPath))).sort();
     for (const rel of usedFids) {
