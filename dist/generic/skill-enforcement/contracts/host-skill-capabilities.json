@@ -95,7 +95,7 @@
                                                                            "contracts/skill-workflow-graph.json",
                                                                            "contracts/role-personas.json",
                                                                            "contracts/host-skill-capabilities.json",
-                                                                           "kernel/00_version_v7_1_3.cmap",
+                                                                           "kernel/00_version_v7_1_4.cmap",
                                                                            "kernel/01_entry_and_gates.cmap",
                                                                            "kernel/02_loop_sdd_sra.cmap",
                                                                            "kernel/03_tools_safety_verify.cmap",
@@ -105,7 +105,18 @@
                                                                            "kernel/07_publishing_and_release.cmap",
                                                                            "dist/kernel/agentlogic.cmap",
                                                                            "dist/kernel/skills.cmap",
-                                                                           "dist/kernel/rules.cmap"
+                                                                           "dist/kernel/rules.cmap",
+                                                                           "scripts/error-ledger.js",
+                                                                           "scripts/exp-manager.js",
+                                                                           "scripts/tool-runtime.js",
+                                                                           "contracts/tool-registry.json",
+                                                                           "exp/builtin/backend-db-migrations.cmap",
+                                                                           "exp/builtin/backend-concurrency-idempotency.cmap",
+                                                                           "exp/builtin/backend-auth-boundaries.cmap",
+                                                                           "exp/builtin/backend-reliability-testing.cmap",
+                                              "exp/builtin/appsec-review-core.cmap",
+                                              "exp/builtin/gh-pr-ci-sop.cmap",
+                                              "exp/builtin/code-refinement-core.cmap"
                                                                        ]
                                                 }
                             },
@@ -130,7 +141,7 @@
                                                                             "contracts/skill-workflow-graph.json",
                                                                             "contracts/role-personas.json",
                                                                             "contracts/host-skill-capabilities.json",
-                                                                            "kernel/00_version_v7_1_3.cmap",
+                                                                            "kernel/00_version_v7_1_4.cmap",
                                                                             "kernel/01_entry_and_gates.cmap",
                                                                             "kernel/02_loop_sdd_sra.cmap",
                                                                             "kernel/03_tools_safety_verify.cmap",
@@ -140,7 +151,18 @@
                                                                             "kernel/07_publishing_and_release.cmap",
                                                                             "dist/kernel/agentlogic.cmap",
                                                                             "dist/kernel/skills.cmap",
-                                                                            "dist/kernel/rules.cmap"
+                                                                            "dist/kernel/rules.cmap",
+                                                                            "scripts/error-ledger.js",
+                                                                            "scripts/exp-manager.js",
+                                                                            "scripts/tool-runtime.js",
+                                                                            "contracts/tool-registry.json",
+                                                                            "exp/builtin/backend-db-migrations.cmap",
+                                                                            "exp/builtin/backend-concurrency-idempotency.cmap",
+                                                                            "exp/builtin/backend-auth-boundaries.cmap",
+                                                                            "exp/builtin/backend-reliability-testing.cmap",
+                                              "exp/builtin/appsec-review-core.cmap",
+                                              "exp/builtin/gh-pr-ci-sop.cmap",
+                                              "exp/builtin/code-refinement-core.cmap"
                                                                         ]
                                                  }
                              },
@@ -165,7 +187,7 @@
                                                                                  "contracts/skill-workflow-graph.json",
                                                                                  "contracts/role-personas.json",
                                                                                  "contracts/host-skill-capabilities.json",
-                                                                                 "kernel/00_version_v7_1_3.cmap",
+                                                                                 "kernel/00_version_v7_1_4.cmap",
                                                                                  "kernel/01_entry_and_gates.cmap",
                                                                                  "kernel/02_loop_sdd_sra.cmap",
                                                                                  "kernel/03_tools_safety_verify.cmap",
@@ -175,7 +197,18 @@
                                                                                  "kernel/07_publishing_and_release.cmap",
                                                                                  "dist/kernel/agentlogic.cmap",
                                                                                  "dist/kernel/skills.cmap",
-                                                                                 "dist/kernel/rules.cmap"
+                                                                                 "dist/kernel/rules.cmap",
+                                                                                 "scripts/error-ledger.js",
+                                                                                 "scripts/exp-manager.js",
+                                                                                 "scripts/tool-runtime.js",
+                                                                                 "contracts/tool-registry.json",
+                                                                                 "exp/builtin/backend-db-migrations.cmap",
+                                                                                 "exp/builtin/backend-concurrency-idempotency.cmap",
+                                                                                 "exp/builtin/backend-auth-boundaries.cmap",
+                                                                                 "exp/builtin/backend-reliability-testing.cmap",
+                                              "exp/builtin/appsec-review-core.cmap",
+                                              "exp/builtin/gh-pr-ci-sop.cmap",
+                                              "exp/builtin/code-refinement-core.cmap"
                                                                              ]
                                                       }
                                   },
@@ -200,7 +233,7 @@
                                                                              "contracts/skill-workflow-graph.json",
                                                                              "contracts/role-personas.json",
                                                                              "contracts/host-skill-capabilities.json",
-                                                                             "kernel/00_version_v7_1_3.cmap",
+                                                                             "kernel/00_version_v7_1_4.cmap",
                                                                              "kernel/01_entry_and_gates.cmap",
                                                                              "kernel/02_loop_sdd_sra.cmap",
                                                                              "kernel/03_tools_safety_verify.cmap",
@@ -210,7 +243,18 @@
                                                                              "kernel/07_publishing_and_release.cmap",
                                                                              "dist/kernel/agentlogic.cmap",
                                                                              "dist/kernel/skills.cmap",
-                                                                             "dist/kernel/rules.cmap"
+                                                                             "dist/kernel/rules.cmap",
+                                                                             "scripts/error-ledger.js",
+                                                                             "scripts/exp-manager.js",
+                                                                             "scripts/tool-runtime.js",
+                                                                             "contracts/tool-registry.json",
+                                                                             "exp/builtin/backend-db-migrations.cmap",
+                                                                             "exp/builtin/backend-concurrency-idempotency.cmap",
+                                                                             "exp/builtin/backend-auth-boundaries.cmap",
+                                                                             "exp/builtin/backend-reliability-testing.cmap",
+                                              "exp/builtin/appsec-review-core.cmap",
+                                              "exp/builtin/gh-pr-ci-sop.cmap",
+                                              "exp/builtin/code-refinement-core.cmap"
                                                                          ]
                                                   }
                               }
@@ -233,7 +277,7 @@
                                               "contracts/skill-workflow-graph.json",
                                               "contracts/role-personas.json",
                                               "contracts/host-skill-capabilities.json",
-                                              "kernel/00_version_v7_1_3.cmap",
+                                              "kernel/00_version_v7_1_4.cmap",
                                               "kernel/01_entry_and_gates.cmap",
                                               "kernel/02_loop_sdd_sra.cmap",
                                               "kernel/03_tools_safety_verify.cmap",
@@ -243,7 +287,18 @@
                                               "kernel/07_publishing_and_release.cmap",
                                               "dist/kernel/agentlogic.cmap",
                                               "dist/kernel/skills.cmap",
-                                              "dist/kernel/rules.cmap"
+                                              "dist/kernel/rules.cmap",
+                                              "scripts/error-ledger.js",
+                                              "scripts/exp-manager.js",
+                                              "scripts/tool-runtime.js",
+                                              "contracts/tool-registry.json",
+                                              "exp/builtin/backend-db-migrations.cmap",
+                                              "exp/builtin/backend-concurrency-idempotency.cmap",
+                                              "exp/builtin/backend-auth-boundaries.cmap",
+                                              "exp/builtin/backend-reliability-testing.cmap",
+                                              "exp/builtin/appsec-review-core.cmap",
+                                              "exp/builtin/gh-pr-ci-sop.cmap",
+                                              "exp/builtin/code-refinement-core.cmap"
                                           ]
                             }
 }

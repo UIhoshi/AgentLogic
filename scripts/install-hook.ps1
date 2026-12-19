@@ -33,6 +33,9 @@ $enforcementScriptUri = ConvertTo-FileUriPath -Path ([IO.Path]::Combine($Enforce
 $radarScriptUri = ConvertTo-FileUriPath -Path ([IO.Path]::Combine($EnforcementRoot, 'scripts', 'skill-radar.js'))
 $cmapScriptUri = ConvertTo-FileUriPath -Path ([IO.Path]::Combine($EnforcementRoot, 'scripts', 'cmap.js'))
 $causalScriptUri = ConvertTo-FileUriPath -Path ([IO.Path]::Combine($EnforcementRoot, 'scripts', 'causal-ledger.js'))
+$expScriptUri = ConvertTo-FileUriPath -Path ([IO.Path]::Combine($EnforcementRoot, 'scripts', 'exp-manager.js'))
+$errorLedgerScriptUri = ConvertTo-FileUriPath -Path ([IO.Path]::Combine($EnforcementRoot, 'scripts', 'error-ledger.js'))
+$toolRuntimeScriptUri = ConvertTo-FileUriPath -Path ([IO.Path]::Combine($EnforcementRoot, 'scripts', 'tool-runtime.js'))
 $kernelUri = ConvertTo-FileUriPath -Path ([IO.Path]::Combine($EnforcementRoot, 'dist', 'kernel', 'agentlogic.cmap'))
 $rolePersonasPath = [IO.Path]::Combine($RepoRoot, 'contracts', 'role-personas.json')
 $rolePersonasData = Get-Content -Raw -Encoding UTF8 -LiteralPath $rolePersonasPath | ConvertFrom-Json
@@ -70,6 +73,7 @@ __ROLE_MENU_LINES__
 
 ## Gate 3: Skill-First Reflex & Paged Dispatch (Zero Manual Selection)
 - **Readiness Preflight (Mandatory)**: Run 4-state Tool & Skill Readiness check (`broken` | `missing` | `outdated` | `superseded`) via [skill-radar.js](file:///__RADAR_SCRIPT_URI__) (`node <enforcement>/scripts/skill-radar.js preflight --project . --intent "<intent>" --online`), honoring `@consent_bundle` for gap installs, Tree-SHA updates, and replace-and-uninstall of obsolete skills.
+- **Experience Packs & CLI Tool Runtime**: Route domain/backend tasks via [exp-manager.js](file:///__EXP_SCRIPT_URI__) (`route "<intent>" --role <n>` -> `page <id>`; 3-layer overlay `builtin < ~/.agentlogic/exp/ < .cmap/exp/`) and probe CLI needs via [tool-runtime.js](file:///__TOOL_RUNTIME_SCRIPT_URI__) (`detect --role <n>` / `card <id>`; ask-first `install --approve`).
 - 3s Scenario->Skill scan (`cmap.js route`) before acting; on match read `SKILL.md` (or `cmap.js page <bid>`), announce `[Skill Activated: <name>]`, run closure:
   1. Bin/Bytecode/Obfuscated->[decompile-reconstruction](file:///__SKILLS_ROOT_URI__/decompile-reconstruction/SKILL.md)
   2. Refactor/Polish->[code-simplifier](file:///__SKILLS_ROOT_URI__/code-simplifier/SKILL.md)
@@ -90,6 +94,7 @@ __ROLE_MENU_LINES__
 ## Gate 4: Machine-Native `@cmap/1` Memory, Sync & Verification
 - Before business coding: run `git fetch --prune`; prefer `.cmap/` paged kernel (`cmap.js build` 0-tok cold/dirty index -> `locate` -> `page` <=3000 tok + `pin` invariants + `cap` rewrite anchors; auto-skip tiny repos <20 files & <25 blocks) and read tracked `AGENTS.md`/`PROJECT_MAP.md`/`CODE_MAP.md`/`.learnings/ERRORS.md` when present. Compile human Markdown library (`PROJECT_MAP.md`/`CODE_MAP.md`/`ERRORS.md`/`ARCHITECTURE.md`) unidirectionally on demand via `cmap.js render-md`. Verify UI/container bounds via browser/screenshot before claiming done.
 - Project Causal Ledger & Legacy Onboarding ([causal-ledger.js](file:///__CAUSAL_SCRIPT_URI__)): run `node <enforcement>/scripts/causal-ledger.js detect --project . --json`; on `non_agentlogic`/`legacy_agentlogic`, ask user whether to (A) reorganize to latest AgentLogic + record migration from `legacy_baseline`, (B) mount lightweight `.cmap/causal.jsonl`, or (C) skip. Record append-only project causality (`init|record|prune|supersede|trace|check`) in `.cmap/causal.jsonl` before closing mutations.
+- **Machine-Native Error Ledger** ([error-ledger.js](file:///__ERROR_LEDGER_SCRIPT_URI__)): match historical failures via `match` before retrying, record/resolve root causes in `.cmap/errors.jsonl`, and `promote` recurring sanitized lessons into experience packs (`cmap.js render-md` compiles `ERRORS.md` on demand).
 <!-- END AGENTLOGIC HOOK -->
 '@
 
@@ -102,6 +107,9 @@ $hookContent = $hookTemplate.
     Replace('__RADAR_SCRIPT_URI__', $radarScriptUri).
     Replace('__CMAP_SCRIPT_URI__', $cmapScriptUri).
     Replace('__CAUSAL_SCRIPT_URI__', $causalScriptUri).
+    Replace('__EXP_SCRIPT_URI__', $expScriptUri).
+    Replace('__ERROR_LEDGER_SCRIPT_URI__', $errorLedgerScriptUri).
+    Replace('__TOOL_RUNTIME_SCRIPT_URI__', $toolRuntimeScriptUri).
     Replace('__KERNEL_URI__', $kernelUri).
     Replace('__SKILLS_ROOT_URI__', $skillsRootUri).
     Replace('__LIVING_UI_REF__', $livingUiRef).

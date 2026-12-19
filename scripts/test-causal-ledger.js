@@ -160,11 +160,12 @@ function runTests() {
     assert.strictEqual(detV70.detectedVersion, 'V7.0.0');
     assert.strictEqual(detV70.needsAdoptionPrompt, true);
 
-    const currentRepo = path.join(tmpBase, 'current-v713');
-    writeLf(path.join(currentRepo, 'AGENTS.md'), '# AGENTS.md (AgentLogic V7.1.3)\n');
+    const currentManifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'manifest.json'), 'utf8'));
+    const currentRepo = path.join(tmpBase, 'current-version');
+    writeLf(path.join(currentRepo, 'AGENTS.md'), `# AGENTS.md (AgentLogic ${currentManifest.current_version})\n`);
     const detCurr = causalLedger.detectProjectLogic({ projectRoot: currentRepo });
     assert.strictEqual(detCurr.projectState, 'current_logic');
-    assert.strictEqual(detCurr.detectedVersion, 'V7.1.3');
+    assert.strictEqual(detCurr.detectedVersion, currentManifest.current_version);
     assert.strictEqual(detCurr.needsAdoptionPrompt, false);
 
     // 4. legacy-migrate and legacy-lightweight initialization
@@ -289,7 +290,7 @@ function runTests() {
     const hookMinorRepo = path.join(tmpBase, 'hook-minor-71');
     writeLf(path.join(hookMinorRepo, 'AGENTS.md'), '<!-- BEGIN AGENTLOGIC HOOK -->\n@agentlogic/7.1 prio=highest\n');
     const detMinor = causalLedger.detectProjectLogic({ projectRoot: hookMinorRepo });
-    assert.strictEqual(detMinor.projectState, 'current_logic', '@agentlogic/7.1 hook must detect as current_logic under V7.1.3');
+    assert.strictEqual(detMinor.projectState, 'current_logic', `@agentlogic/7.1 hook must detect as current_logic under ${currentManifest.current_version}`);
 
     const spoofLegacyRepo = path.join(tmpBase, 'spoof-v69');
     writeLf(path.join(spoofLegacyRepo, 'AGENTS.md'), '# Project Docs\nRuntime: Node V22.0\nAgentLogic V6.9.0\n');

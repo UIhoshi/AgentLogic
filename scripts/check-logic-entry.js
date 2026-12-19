@@ -17,7 +17,7 @@ const ROOT = path.resolve(__dirname, '..');
 const REQUIRED_REPO_DOCS = ['AGENTS.md', 'README.md'];
 const REQUIRED_LOGIC_CHAIN_ANCHORS = [
   'kernel/01_entry_and_gates.cmap',
-  'kernel/00_version_v7_1_3.cmap',
+  'kernel/00_version_v7_1_4.cmap',
   'dist/kernel/agentlogic.cmap',
 ];
 
@@ -33,7 +33,7 @@ function getMainLogicFile() {
       // fall back to default
     }
   }
-  return 'kernel/00_version_v7_1_3.cmap';
+  return 'kernel/00_version_v7_1_4.cmap';
 }
 
 function getOperationalEntryFiles() {

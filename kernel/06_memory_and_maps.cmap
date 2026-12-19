@@ -3,7 +3,7 @@
 
 ## 1. Cross-Directory & 4-Layer System Architecture (M07,M08,M11,M26,M40)
 @layers
-  L1(Strategy/Entry): `AGENTS.md`, `README.md`, `kernel/01_entry_and_gates.cmap`, `kernel/00_version_v7_1_3.cmap`, `manifest.json`
+  L1(Strategy/Entry): `AGENTS.md`, `README.md`, `kernel/01_entry_and_gates.cmap`, `kernel/00_version_v7_1_4.cmap`, `manifest.json`
   L2(Loop/Lifecycle/Contracts): `kernel/02_loop_sdd_sra.cmap`, `kernel/04_skills_and_roles.cmap`, `kernel/05_frontend_visual_3d.cmap`, `kernel/06_memory_and_maps.cmap`, `dist/kernel/agentlogic.cmap`, `contracts/*.json`, `spec-kit/`, `.specify/`
   L3(Control/Safety/Verify): `kernel/03_tools_safety_verify.cmap`, `kernel/07_publishing_and_release.cmap`, `scripts/{check-logic-entry.js,validate-package.ps1,maintainer-check.ps1,eval-skills.ps1,skill-enforcement.ps1,test-cmap.js,doctor.ps1}`
   L4(Drivers/Engines/Outputs): `skills/`(18 first-party auto + 165 registered), `scripts/cmap.js`, `dist/`, `dist/kernel/{agentlogic,skills,rules}.cmap`, `dist/codex-plugin/`, `templates/frontend/`, `adapters/`
@@ -35,3 +35,7 @@
 
 ## 4. Project Causal Ledger & Traceability
 @project_causal_ledger causality-anchored-to=project(.cmap/causal.jsonl),never-ephemeral-chat-session; model=1-node(origin_design|outcome|legacy_baseline|migration_design|refactor_design|cleanup_design)+4-directed-edges(PRODUCES|TRIGGERS|PRUNES|SUPERSEDES); invariant=append-only-DAG,non-root-requires-upstream-from,unwanted-effects-deleted-or-replaced-retain-pruned/superseded-nodes-with-reason; gate=record|prune|supersede|check before closing project mutations; context-budget=0-tok-default,use `causal-ledger.js trace|tree` on-demand + `cmap.js render-md` -> `CAUSAL_TREE.md`; legacy-onboarding=record-migration-from-legacy_baseline
+
+## 5. Machine-Native Error Ledger & Hybrid Experience Packs
+@error_ledger ssot=`.cmap/errors.jsonl` (append-only events: `error|recur|resolve|promote`, folded `recur` count); cli=`node <enforcement>/scripts/error-ledger.js <record|resolve|match|candidates|promote|check|render>`; recall-first=`match` stderr/scope/env before blind retries; human-view=`ERRORS.md` compiled on demand via `cmap.js render-md`; promote=sanitize paths/secrets then append reusable rule into `user`/`project` experience pack
+@exp_packs layers=`builtin`(`exp/builtin/`) < `user`(`~/.agentlogic/exp/`) < `project`(`.cmap/exp/`); hybrid-tiers=L1(verbatim `.raw.md` + section-indexed `@S` spans for nuanced prose) | L2(distilled `@rule`/`@heuristic`/`@anchor` BAD/GOOD/WHY pairs); cli=`node <enforcement>/scripts/exp-manager.js <list|route|page|import|append-entry|check|render-md>`; import-gate=security-pattern scan blocks prompt-injection and pipe-to-shell before writing; human-view=`EXPERIENCE_CATALOG.md` via `render-md --kernel`

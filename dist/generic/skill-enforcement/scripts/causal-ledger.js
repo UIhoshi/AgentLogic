@@ -126,7 +126,7 @@ function resolveCurrentAgentLogicVersion(explicitVersion) {
     const m = bundleHead.match(/^- Version:\s*(V[0-9A-Za-z._-]+)/m);
     if (m) return m[1];
   }
-  return 'V7.1.3';
+  return 'V7.1.4';
 }
 
 function parseSemverTuple(ver) {

@@ -125,7 +125,7 @@ function loadCausalLedgerModule(geminiRoot) {
 function buildOnboardingNotice(detectResult, version) {
   if (!detectResult || !detectResult.needsAdoptionPrompt) return '';
   const detectedTag = detectResult.detectedVersion ? `, detected=${detectResult.detectedVersion}` : '';
-  const verLabel = version || detectResult.currentVersion || 'V7.1.3';
+  const verLabel = version || detectResult.currentVersion || 'V7.1.4';
   return ` [Project Logic & Causal Onboarding (${detectResult.projectState}${detectedTag})] During Gate 1 on Turn 1, ask the user before mutating files whether to: (A) reorganize/upgrade to latest AgentLogic (${verLabel}) and record migration from \`legacy_baseline\` in \`.cmap/causal.jsonl\`, (B) keep existing structure and mount lightweight \`.cmap/causal.jsonl\` starting from \`legacy_baseline\`, or (C) inspect read-only only.`;
 }
 

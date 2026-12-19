@@ -12,7 +12,19 @@
                                                   "ponytail",
                                                   "tdd-guide",
                                                   "code-simplifier"
-                                              ]
+                                              ],
+                           "default_protocols":  [
+                                                     "@proto backend",
+                                                     "@proto refine"
+                                                 ],
+                           "default_experience_packs":  [
+                                                            "backend-db-migrations",
+                                                            "backend-concurrency-idempotency",
+                                                            "backend-auth-boundaries",
+                                                            "backend-reliability-testing",
+                                                            "code-refinement-core",
+                                                            "gh-pr-ci-sop"
+                                                        ]
                        },
                        {
                            "number":  2,
@@ -86,7 +98,15 @@
                                                   "appsec-review",
                                                   "gh-pr-ci-triage",
                                                   "code-review"
-                                              ]
+                                              ],
+                           "default_protocols":  [
+                                                     "@proto appsec"
+                                                 ],
+                           "default_experience_packs":  [
+                                                            "appsec-review-core",
+                                                            "backend-auth-boundaries",
+                                                            "gh-pr-ci-sop"
+                                                        ]
                        },
                        {
                            "number":  9,

@@ -46,3 +46,17 @@
 ## 4. Affordance-First Tool Use (M21,M24,M25,M51)
 @affordance_loop intent -> evidence/artifact-needed -> closest-native-tool-family -> optional-specialist(only when adding real capability, never ceremony) -> verify-result
 @friction_rule map-before-search; confirm-before-high-risk(destructive,creds,egress,remote-state,install,release,trust); prefer-smallest-sufficient-tool
+
+## 5. Declarative CLI Tool Runtime (`tool-runtime.js`)
+@tool_runtime registry=`contracts/tool-registry.json` policy=`~/.agentlogic/tool-policy.json` (default=ask-first, argv-only, ZERO pipe-to-shell)
+  1=detect: run `node <enforcement>/scripts/tool-runtime.js detect --role <n>` (repo fallback: `scripts/tool-runtime.js`) when a task needs specialist CLI tooling
+  2=card: read `tool-runtime.js card <id>` before invoking to apply exact JSON flags, Windows PowerShell quoting rules, and exit-code semantics
+  3=install_gate: request explicit user approval (`--approve`) or honor `tool-policy.json` allowlist before running `install`; otherwise stay in `needs_approval` (never silent-install)
+  4=fallback: when a tool is missing/offline/declined, disclose the gap and execute the registry-declared `fallback`
+
+## 6. AppSec Review Core Protocol (`@proto appsec` — pilot extracted from `appsec-review`)
+@proto_appsec triggers=security,appsec,stride,audit,auth,crypto,secrets,injection,ssrf
+  1=boundaries_first: inventory trust crossings (browser->server, server->db, server->provider, user->agent, agent->fs/exec) before scanning
+  2=ground_pack: page `exp/builtin/appsec-review-core.cmap` (and `backend-auth-boundaries.cmap` for API/DB auth)
+  3=scan_diff: prioritize git diff + callers; invoke `gitleaks --redact` / `semgrep` when installed (else declared manual fallback)
+  4=self_refute: attempt counter-argument from local code and emit tri-state verdict (`confirmed|not_actionable|needs_review`); log cleared items separately

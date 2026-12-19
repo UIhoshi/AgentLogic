@@ -133,3 +133,36 @@ if ((Test-Path -LiteralPath $hygieneScript) -and (Get-Command node -ErrorAction 
     Write-Host "Rescue design mockups: node .\scripts\history-hygiene.js rescue-artifacts --days 30 --apply"
     Write-Host "Apply cleanup: node .\scripts\history-hygiene.js prune --days 30 --apply"
 }
+
+if (Get-Command node -ErrorAction SilentlyContinue) {
+    Write-Host ""
+    Write-Host "Additive Modules (Experience / Error Ledger / CLI Tools)"
+    Write-Host "----------------------------------------------------------"
+    $expScript = Join-Path $RepoRoot "scripts\exp-manager.js"
+    if (Test-Path -LiteralPath $expScript) {
+        $expJson = (& node $expScript list --project $RepoRoot --json) -join "`n"
+        if ($LASTEXITCODE -eq 0 -and $expJson) {
+            $expData = $expJson | ConvertFrom-Json
+            $expIds = @($expData.packs | ForEach-Object { $_.id }) -join ", "
+            Write-Host ("Experience packs: {0} ({1})" -f $expData.count, $expIds)
+        }
+    }
+    $errScript = Join-Path $RepoRoot "scripts\error-ledger.js"
+    if (Test-Path -LiteralPath $errScript) {
+        $errJson = (& node $errScript check --project $RepoRoot --json) -join "`n"
+        if ($LASTEXITCODE -eq 0 -and $errJson) {
+            $errData = $errJson | ConvertFrom-Json
+            Write-Host ("Error ledger: ok={0}, unique={1}, open={2}, promoted={3}" -f $errData.ok, $errData.stats.uniqueErrors, $errData.stats.open, $errData.stats.promoted)
+        }
+    }
+    $toolScript = Join-Path $RepoRoot "scripts\tool-runtime.js"
+    if (Test-Path -LiteralPath $toolScript) {
+        $toolJson = (& node $toolScript detect --role 1 --json) -join "`n"
+        if ($LASTEXITCODE -eq 0 -and $toolJson) {
+            $toolData = $toolJson | ConvertFrom-Json
+            $mgrs = @($toolData.available_managers) -join ", "
+            Write-Host ("CLI tools (Role 1): missing={0}/{1}, managers=[{2}]" -f $toolData.missing_count, @($toolData.tools).Count, $mgrs)
+            Write-Host "Inspect tools: node .\scripts\tool-runtime.js detect --role 1"
+        }
+    }
+}

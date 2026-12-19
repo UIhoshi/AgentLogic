@@ -13,6 +13,9 @@ const path = require('path');
 const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 const causalLedger = require('./causal-ledger.js');
+const errorLedger = require('./error-ledger.js');
+const expManager = require('./exp-manager.js');
+const { spawnSync } = require('child_process');
 
 const TOKEN_DIVISOR = 3.8;
 const MIN_COALESCE_TOK = 200;
@@ -907,6 +910,19 @@ function compileAgentLogicKernel({ repoDir, outDir }) {
     alLines.push(`@P ${pipe.id}=${(pipe.triggers || []).join(',')}|${(pipe.nodes || []).join('>')}`);
   }
 
+  const expBuiltinDir = path.join(absRepo, 'exp', 'builtin');
+  if (fs.existsSync(expBuiltinDir)) {
+    const expFiles = fs.readdirSync(expBuiltinDir)
+      .filter((f) => f.endsWith('.cmap'))
+      .sort((a, b) => a.localeCompare(b));
+    for (const ef of expFiles) {
+      const relPath = `exp/builtin/${ef}`;
+      const pack = expManager.parseExpPackFile(path.join(expBuiltinDir, ef), 'builtin');
+      if (!pack.validHeader) continue;
+      alLines.push(`@E ${pack.id}=${pack.tier}|r=${pack.roles.join(',')}|t=${pack.tags.join(',')}|tools=${pack.tools.join(',')}|${relPath}`);
+    }
+  }
+
   (skillRegistry.records || []).forEach((rec, idx) => {
     const sid = toB36(idx, 2);
     const lCode = lifecycleMap[rec.lifecycle] || 'U';
@@ -1118,6 +1134,27 @@ function routeFromKernel(query, kernelDir) {
     role: ['role_selection', 'role-persona-router'],
     persona: ['role_selection', 'role-persona-router'],
     audit: ['code_audit', 'security_review', 'skill_evaluation'],
+    backend: ['backend', 'api', 'database', 'sql', 'migrations', 'concurrency', 'auth'],
+    postgres: ['postgres', 'sql', 'migrations', 'indexing', 'backend'],
+    mysql: ['mysql', 'sql', 'migrations', 'indexing', 'backend'],
+    sql: ['sql', 'postgres', 'migrations', 'indexing', 'backend'],
+    migration: ['migrations', 'sql', 'postgres', 'schema', 'backend'],
+    migrations: ['migrations', 'sql', 'postgres', 'schema', 'backend'],
+    index: ['indexing', 'sql', 'postgres', 'schema', 'backend'],
+    idempotency: ['idempotency', 'concurrency', 'transactions', 'payments', 'backend'],
+    concurrency: ['concurrency', 'transactions', 'idempotency', 'queues', 'backend'],
+    transaction: ['transactions', 'concurrency', 'idempotency', 'backend'],
+    outbox: ['queues', 'distributed', 'transactions', 'concurrency', 'backend'],
+    payment: ['payments', 'idempotency', 'transactions', 'concurrency', 'backend'],
+    multitenant: ['multitenant', 'auth', 'rbac', 'backend', 'security'],
+    idor: ['multitenant', 'auth', 'rbac', 'security', 'backend'],
+    jwt: ['auth', 'security', 'validation', 'backend'],
+    webhook: ['auth', 'security', 'idempotency', 'backend'],
+    testing: ['testing', 'observability', 'backend'],
+    observability: ['observability', 'logging', 'performance', 'backend'],
+    shutdown: ['shutdown', 'reliability', 'backend'],
+    pr: ['pr', 'github', 'ci', 'gh_ci_or_pr_triage', 'gh-pr-ci-triage'],
+    actions: ['actions', 'ci', 'github', 'gh_ci_or_pr_triage', 'gh-pr-ci-triage'],
   };
   const cjkRules = [
     { rx: /简历|求职|面试|履历|找工作|投递/, terms: ['career_job_search', 'career-job-search', 'career', 'resume', 'job'] },
@@ -1136,7 +1173,8 @@ function routeFromKernel(query, kernelDir) {
     { rx: /前端|界面|网页|样式|设计|弹窗|页面/, terms: ['net_new_ui', 'ui-ux-pro-max', 'modern-web-guidance', 'ui'] },
     { rx: /角色|人设|子代理|分工/, terms: ['role_selection', 'role-persona-router', 'role', 'persona'] },
     { rx: /需求|梳理|盘问|澄清/, terms: ['requirements-grilling', 'product-requirements-grilling', 'major_feature'] },
-    { rx: /流水线|构建失败|拉取请求/, terms: ['gh_ci_or_pr_triage', 'gh-pr-ci-triage', 'ci'] },
+    { rx: /流水线|构建失败|拉取请求/, terms: ['gh_ci_or_pr_triage', 'gh-pr-ci-triage', 'ci', 'github', 'pr'] },
+    { rx: /后端|数据库|迁移|索引|分页|并发|幂等|事务|队列|多租户|越权|鉴权|超时|重试|可观测|集成测试|锁超时|支付/, terms: ['backend', 'sql', 'postgres', 'migrations', 'indexing', 'concurrency', 'idempotency', 'transactions', 'queues', 'multitenant', 'auth', 'testing', 'observability'] },
   ];
   const expanded = new Set(terms);
   for (const t of terms) {
@@ -1152,10 +1190,12 @@ function routeFromKernel(query, kernelDir) {
   const roles = [];
   const routes = [];
   const skills = [];
+  const expEntries = [];
   for (const l of lines) {
     if (l.startsWith('@L ')) roles.push(l);
     else if (l.startsWith('@R ')) routes.push(l);
     else if (l.startsWith('@S ')) skills.push(l);
+    else if (l.startsWith('@E ')) expEntries.push(l);
   }
 
   const scoredRoutes = routes
@@ -1241,10 +1281,33 @@ function routeFromKernel(query, kernelDir) {
       .map((x) => `${x.b.bid}=${x.b.relPath}:${x.b.startLine}+${x.b.len}|${x.b.sym}`);
   }
 
+  const scoredExp = expEntries
+    .map((line) => {
+      const m = line.match(/^@E\s+([^=]+)=([^|]+)\|r=([^|]*)\|t=([^|]*)\|tools=([^|]*)\|(.+)$/);
+      if (!m) return null;
+      const [, id, tier, rolesStr, tagsStr, toolsStr, relPath] = m;
+      const s = scoreMatch(`${id} ${tagsStr.replace(/,/g, ' ')} ${toolsStr.replace(/,/g, ' ')}`, searchTerms);
+      if (s <= 0) return null;
+      return {
+        id: id.trim(),
+        tier: tier.trim(),
+        roles: rolesStr ? rolesStr.split(',').filter(Boolean) : [],
+        tags: tagsStr ? tagsStr.split(',').filter(Boolean) : [],
+        tools: toolsStr ? toolsStr.split(',').filter(Boolean) : [],
+        path: relPath.trim(),
+        next: `node scripts/exp-manager.js page ${id.trim()}`,
+        score: s,
+      };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id))
+    .slice(0, 4);
+
   return {
     roles: scoredRoles.map((x) => x.line),
     routes: scoredRoutes.map((x) => x.line),
     skills: scoredSkills.map((x) => x.line),
+    experience_packs: scoredExp,
     skillPages,
   };
 }
@@ -1483,9 +1546,12 @@ function renderMarkdownDocs({ cmapDir, outDir, includeKernel = false, repoRoot =
   writeUtf8(path.join(absOut, 'CODE_MAP.md'), `${cm.join('\n')}\n`);
 
   // 3. ERRORS.md
-  const em = [`${banner}# Invariants & Lessons (Compiled from \`.cmap/overlay.jsonl\`)`, ''];
+  const em = [`${banner}# Invariants & Lessons (Compiled from \`.cmap/overlay.jsonl\` & \`.cmap/errors.jsonl\`)`, ''];
   if (overlays.length === 0) em.push('- No overlay invariants recorded.');
   else for (const o of overlays) em.push(`- **\`${o.symAnchor}\`**: ${o.rule}${o.edge ? ` (edge: \`${o.edge}\`)` : ''}`);
+  if (fs.existsSync(path.join(absCmap, 'errors.jsonl'))) {
+    em.push('', errorLedger.renderLedgerMarkdown(path.dirname(absCmap)).trimEnd());
+  }
   writeUtf8(path.join(absOut, 'ERRORS.md'), `${em.join('\n')}\n`);
 
   // 4. ARCHITECTURE.md
@@ -1565,7 +1631,8 @@ function renderMarkdownDocs({ cmapDir, outDir, includeKernel = false, repoRoot =
       '- `node scripts/cmap.js render-md --kernel --out <dir>`',
     ];
     writeUtf8(path.join(absOut, 'INSTALL_GUIDE.md'), `${ig.join('\n')}\n`);
-    generatedFiles.push('RULES_REFERENCE.md', 'INSTALL_GUIDE.md');
+    writeUtf8(path.join(absOut, 'EXPERIENCE_CATALOG.md'), `${banner}${expManager.renderCatalogMarkdown({ repoRoot: absRepo, projectRoot: path.dirname(absCmap) })}`);
+    generatedFiles.push('RULES_REFERENCE.md', 'INSTALL_GUIDE.md', 'EXPERIENCE_CATALOG.md');
   }
 
   return { outDir: absOut, files: generatedFiles };
@@ -1660,8 +1727,16 @@ function main() {
     console.log(JSON.stringify(res, null, 2));
   } else if (cmd === 'causal') {
     causalLedger.runCli(process.argv.slice(3));
+  } else if (cmd === 'errors' || cmd === 'exp' || cmd === 'tools') {
+    const scriptMap = {
+      errors: 'error-ledger.js',
+      exp: 'exp-manager.js',
+      tools: 'tool-runtime.js',
+    };
+    const r = spawnSync(process.execPath, [path.join(__dirname, scriptMap[cmd]), ...process.argv.slice(3)], { stdio: 'inherit' });
+    if (typeof r.status === 'number') process.exitCode = r.status;
   } else {
-    console.log('Usage: node scripts/cmap.js <build|compile-agentlogic|route|locate|page|impact|pin|cap|render-md|causal> ...');
+    console.log('Usage: node scripts/cmap.js <build|compile-agentlogic|route|locate|page|impact|pin|cap|render-md|causal|errors|exp|tools> ...');
   }
 }
 

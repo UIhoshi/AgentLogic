@@ -36,3 +36,19 @@
   1=state-finding(code-loc+evidence) > 2=attempt-counter-argument-from-local-code > 3=report-ONLY-survivors(with evidence,counter-arg,residual-uncertainty,status) + log disproven items as "Investigated and cleared"
 @sra_workflows `/document-app`(reconstruct arch/flows/perms) | `/derive-tests`(spec-vs-code gap + tests.md) | `/security-audit-static`(trust boundaries+secrets) | `/performance-audit-static`(N+1,waterfalls,hot-path proof)
 @trust_boundaries browser->server | server->database | server->provider | job->app | user->agent | agent->tool/fs
+
+## 5. Backend Engineering Core Protocol (`@proto backend`)
+@proto_backend triggers=backend,api,database,sql,migration,queue,worker,webhook,auth,payment,multitenant
+  1=exp_ground: run `exp-manager.js route "<intent>" --role 1` -> `page` relevant `exp/builtin/backend-*.cmap` + user/project overlay before design/coding
+  2=db_safety: expand-contract zero-downtime migrations; `CREATE INDEX CONCURRENTLY` outside tx + `lock_timeout`/`statement_timeout`; batched cursor backfills; Equality-Sort-Range composite indexes + keyset pagination; eliminate N+1; verify hot queries with `EXPLAIN (ANALYZE, BUFFERS)`
+  3=concurrency_resilience: `Idempotency-Key` with unique DB constraint + payload hash; atomic conditional `UPDATE` / row lock / CAS (no app-RAM read-modify-write); Transactional Outbox for events/webhooks; explicit timeouts on every outbound call; bounded jittered retry on transient/idempotent ops only
+  4=auth_boundary: default-deny authz in service/data layer; server-derived `tenant_id` (never client body/query); strict allowlist DTOs; pinned JWT alg/iss/aud/exp; constant-time HMAC + replay window; redacted structured error envelopes
+  5=real_verify: test migrations, unique constraints, transactions, and races against real DB (never mocked-repo correctness claims); graceful `SIGTERM` drain; streaming bounds; correlation IDs + PII redaction; RED p95/p99 metrics
+  6=error_loop: check `error-ledger.js match` before retrying failures; record resolved/recurring root causes in `.cmap/errors.jsonl`
+
+## 6. Code Refinement Core Protocol (`@proto refine` — pilot extracted from `code-simplifier`)
+@proto_refine triggers=refactor,simplify,cleanup,polish,maintainability
+  1=green_baseline: run targeted tests BEFORE refactoring; never mix new features into cleanup diffs
+  2=subtract_first: apply Ponytail 7-Rung ladder and page `exp/builtin/code-refinement-core.cmap`
+  3=structural_cleanup: flatten nesting with guard clauses; prefer `sg` (ast-grep) over fragile bulk regex rewrites
+  4=reverify: re-run exact baseline tests and inspect diff to confirm zero behavior drift

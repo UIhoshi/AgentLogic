@@ -82,10 +82,20 @@ foreach ($role in $leadRoles) {
         throw "Duplicate lead role id '$($role.id)'."
     }
     $seenIds[[string]$role.id] = $true
-    if ($null -eq $role.default_skills -or @($role.default_skills).Count -eq 0) {
-        throw "Lead role '$($role.id)' must declare at least one default skill."
+    $hasSkills = ($null -ne $role.default_skills -and @($role.default_skills).Count -gt 0)
+    $hasExpPacks = ($null -ne $role.default_experience_packs -and @($role.default_experience_packs).Count -gt 0)
+    if (-not $hasSkills -and -not $hasExpPacks) {
+        throw "Lead role '$($role.id)' must declare at least one default_skills or default_experience_packs entry."
     }
-    if ($knownSkills.Count -gt 0) {
+    if ($hasExpPacks) {
+        foreach ($ep in @($role.default_experience_packs)) {
+            $epPath = [IO.Path]::Combine($RepoRoot, 'exp', 'builtin', ("{0}.cmap" -f [string]$ep))
+            if (-not (Test-Path -LiteralPath $epPath)) {
+                throw "Lead role '$($role.id)' references missing built-in experience pack '$ep' ($epPath)."
+            }
+        }
+    }
+    if ($hasSkills -and $knownSkills.Count -gt 0) {
         foreach ($ds in @($role.default_skills)) {
             if (-not $knownSkills.Contains([string]$ds)) {
                 throw "Lead role '$($role.id)' references unknown default_skill '$ds' (missing from contracts/skill-routing.json and contracts/skill-registry.json)."

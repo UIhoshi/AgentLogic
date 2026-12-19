@@ -1,5 +1,21 @@
 # Changelog
 
+## V7.1.4 — 2026-12-20
+
+### Added
+- **Machine-Native Error Ledger (`scripts/error-ledger.js`, `scripts/test-error-ledger.js`, `kernel/06_memory_and_maps.cmap`)**:
+  - Added append-only `.cmap/errors.jsonl` (`error | recur | resolve | promote`) with automatic `sig` deduplication/folding, fingerprint/scope/env `match`, promotion candidate listing, and sanitized rule promotion directly into experience packs. `cmap.js render-md` compiles `ERRORS.md` on demand.
+- **3-Layer Hybrid Experience Pack Engine & Production Backend Packs (`scripts/exp-manager.js`, `scripts/test-exp-manager.js`, `exp/builtin/`)**:
+  - Implemented `builtin < ~/.agentlogic/exp/ < .cmap/exp/` overlay precedence supporting both L2 distilled packs (`@rule`/`@heuristic`/`@anchor`) and L1 verbatim section-indexed packs (`.raw.md` + `@S` spans), plus security-gated local and controlled HTTPS/`gh:` remote read-only import.
+  - Added 4 built-in production backend packs for Role `[1]` (`backend-db-migrations`, `backend-concurrency-idempotency`, `backend-auth-boundaries`, `backend-reliability-testing`) and `@proto backend` in `kernel/02_loop_sdd_sra.cmap`.
+- **Declarative CLI Tool Runtime (`contracts/tool-registry.json`, `scripts/tool-runtime.js`, `scripts/test-tool-runtime.js`, `kernel/03_tools_safety_verify.cmap`)**:
+  - Added 10 curated official-source CLI tools (`rg`, `sg`, `gh`, `gitleaks`, `jq`, `sqlfluff`, `playwright`, `semgrep`, `ffmpeg`, `pdftoppm`) with argv-only cross-platform install recipes, ask-first approval (`~/.agentlogic/tool-policy.json`), Tool Cards, and explicit fallbacks.
+- **De-Skillification Transition: 3 Dual-Track Pilots & `ADR-0001` (`docs/adr/0001-de-skillification-kernel-exp-tools.md`)**:
+  - Added 3 dual-track pilot packs (`code-refinement-core`, `appsec-review-core`, `gh-pr-ci-sop`) plus `@proto refine` and `@proto appsec` while preserving all 18 first-party `SKILL.md` entrypoints for backward compatibility.
+  - Decoupled `scripts/validate-role-personas.ps1` (supports `default_protocols` + `default_experience_packs`) and `scripts/validate-package.ps1` (dynamic first-party count & external-CWD checks for `exp-manager.js`/`tool-runtime.js`/`error-ledger.js`).
+- **Last-Mile Wiring & Cross-Platform LF Lock (`.gitattributes`, `scripts/cmap.js`, `scripts/install-hook.ps1`, `scripts/install.js`, `scripts/doctor.ps1`)**:
+  - Locked `*.cmap`, `*.jsonl`, and `*.sh` to LF in `.gitattributes`, wired `@E` experience pack routing and backend EN/CJK synonyms into `cmap.js route`, exposed `exp-manager.js` / `error-ledger.js` / `tool-runtime.js` in the cross-host bounded hook with exact PS/Node parity, and added additive module summaries to `scripts/doctor.ps1`.
+
 ## V7.1.3 — 2026-12-18
 
 ### Added

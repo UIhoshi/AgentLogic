@@ -192,6 +192,9 @@ function renderHook({ bundlePath, skillsRoot, enforcementRoot }) {
   const radarScriptUri = toFileUriPath(path.join(enforcementRoot, 'scripts', 'skill-radar.js'));
   const cmapScriptUri = toFileUriPath(path.join(enforcementRoot, 'scripts', 'cmap.js'));
   const causalScriptUri = toFileUriPath(path.join(enforcementRoot, 'scripts', 'causal-ledger.js'));
+  const expScriptUri = toFileUriPath(path.join(enforcementRoot, 'scripts', 'exp-manager.js'));
+  const errorLedgerScriptUri = toFileUriPath(path.join(enforcementRoot, 'scripts', 'error-ledger.js'));
+  const toolRuntimeScriptUri = toFileUriPath(path.join(enforcementRoot, 'scripts', 'tool-runtime.js'));
   const kernelUri = toFileUriPath(path.join(enforcementRoot, 'dist', 'kernel', 'agentlogic.cmap'));
   const rolePersonasUri = toFileUriPath(path.join(enforcementRoot, 'contracts', 'role-personas.json'));
   const skillsUri = toFileUriPath(skillsRoot);
@@ -225,6 +228,7 @@ ${roleMenuHookLines}
 
 ## Gate 3: Skill-First Reflex & Paged Dispatch (Zero Manual Selection)
 - **Readiness Preflight (Mandatory)**: Run 4-state Tool & Skill Readiness check (\`broken\` | \`missing\` | \`outdated\` | \`superseded\`) via [skill-radar.js](file:///${radarScriptUri}) (\`node <enforcement>/scripts/skill-radar.js preflight --project . --intent "<intent>" --online\`), honoring \`@consent_bundle\` for gap installs, Tree-SHA updates, and replace-and-uninstall of obsolete skills.
+- **Experience Packs & CLI Tool Runtime**: Route domain/backend tasks via [exp-manager.js](file:///${expScriptUri}) (\`route "<intent>" --role <n>\` -> \`page <id>\`; 3-layer overlay \`builtin < ~/.agentlogic/exp/ < .cmap/exp/\`) and probe CLI needs via [tool-runtime.js](file:///${toolRuntimeScriptUri}) (\`detect --role <n>\` / \`card <id>\`; ask-first \`install --approve\`).
 - 3s Scenario->Skill scan (\`cmap.js route\`) before acting; on match read \`SKILL.md\` (or \`cmap.js page <bid>\`), announce \`[Skill Activated: <name>]\`, run closure:
   1. Bin/Bytecode/Obfuscated->[decompile-reconstruction](file:///${skillsUri}/decompile-reconstruction/SKILL.md)
   2. Refactor/Polish->[code-simplifier](file:///${skillsUri}/code-simplifier/SKILL.md)
@@ -245,6 +249,7 @@ ${roleMenuHookLines}
 ## Gate 4: Machine-Native \`@cmap/1\` Memory, Sync & Verification
 - Before business coding: run \`git fetch --prune\`; prefer \`.cmap/\` paged kernel (\`cmap.js build\` 0-tok cold/dirty index -> \`locate\` -> \`page\` <=3000 tok + \`pin\` invariants + \`cap\` rewrite anchors; auto-skip tiny repos <20 files & <25 blocks) and read tracked \`AGENTS.md\`/\`PROJECT_MAP.md\`/\`CODE_MAP.md\`/\`.learnings/ERRORS.md\` when present. Compile human Markdown library (\`PROJECT_MAP.md\`/\`CODE_MAP.md\`/\`ERRORS.md\`/\`ARCHITECTURE.md\`) unidirectionally on demand via \`cmap.js render-md\`. Verify UI/container bounds via browser/screenshot before claiming done.
 - Project Causal Ledger & Legacy Onboarding ([causal-ledger.js](file:///${causalScriptUri})): run \`node <enforcement>/scripts/causal-ledger.js detect --project . --json\`; on \`non_agentlogic\`/\`legacy_agentlogic\`, ask user whether to (A) reorganize to latest AgentLogic + record migration from \`legacy_baseline\`, (B) mount lightweight \`.cmap/causal.jsonl\`, or (C) skip. Record append-only project causality (\`init|record|prune|supersede|trace|check\`) in \`.cmap/causal.jsonl\` before closing mutations.
+- **Machine-Native Error Ledger** ([error-ledger.js](file:///${errorLedgerScriptUri})): match historical failures via \`match\` before retrying, record/resolve root causes in \`.cmap/errors.jsonl\`, and \`promote\` recurring sanitized lessons into experience packs (\`cmap.js render-md\` compiles \`ERRORS.md\` on demand).
 ${END_MARKER}`;
 }
 

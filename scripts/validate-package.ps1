@@ -418,11 +418,26 @@ if ($manifest.current_version -match '^V7\.') {
     if ($defaultFiles -notcontains $kernelModule) {
         Fail "Default profile '$($manifest.default_profile)' does not include '$kernelModule'."
     }
-    foreach ($jsRel in @("scripts/cmap.js", "scripts/test-cmap.js", "scripts/causal-ledger.js", "scripts/test-causal-ledger.js", "scripts/skill-radar.js", "scripts/test-skill-radar.js")) {
+    foreach ($jsRel in @("scripts/cmap.js", "scripts/test-cmap.js", "scripts/causal-ledger.js", "scripts/test-causal-ledger.js", "scripts/skill-radar.js", "scripts/test-skill-radar.js", "scripts/error-ledger.js", "scripts/test-error-ledger.js", "scripts/exp-manager.js", "scripts/test-exp-manager.js", "scripts/tool-runtime.js", "scripts/test-tool-runtime.js")) {
+        Assert-Exists -Root $RepoRoot -RelativePath $jsRel -Label "V7/V8 JS module"
         & node --check ([IO.Path]::Combine($RepoRoot, ($jsRel -replace '/', [IO.Path]::DirectorySeparatorChar)))
         if ($LASTEXITCODE -ne 0) {
             Fail "V7.1 JS script failed 'node --check': $jsRel"
         }
+    }
+    Assert-Exists -Root $RepoRoot -RelativePath "contracts/tool-registry.json" -Label "CLI tool registry contract"
+    Assert-Exists -Root $RepoRoot -RelativePath ".gitattributes" -Label "Git LF line-ending contract"
+    Assert-Exists -Root $RepoRoot -RelativePath "docs/adr/0001-de-skillification-kernel-exp-tools.md" -Label "V8 de-skillification ADR"
+    foreach ($expFile in @("exp/builtin/backend-db-migrations.cmap", "exp/builtin/backend-concurrency-idempotency.cmap", "exp/builtin/backend-auth-boundaries.cmap", "exp/builtin/backend-reliability-testing.cmap", "exp/builtin/appsec-review-core.cmap", "exp/builtin/gh-pr-ci-sop.cmap", "exp/builtin/code-refinement-core.cmap")) {
+        Assert-Exists -Root $RepoRoot -RelativePath $expFile -Label "Built-in experience pack"
+    }
+    & node ([IO.Path]::Combine($RepoRoot, 'scripts', 'exp-manager.js')) check --repo $RepoRoot | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+        Fail "exp-manager.js check failed for repository experience packs."
+    }
+    & node ([IO.Path]::Combine($RepoRoot, 'scripts', 'tool-runtime.js')) check --repo $RepoRoot | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+        Fail "tool-runtime.js check failed for contracts/tool-registry.json."
     }
 }
 $hookJsPath = [IO.Path]::Combine($RepoRoot, 'adapters', 'antigravity', 'session-start-hook.js')
@@ -510,8 +525,9 @@ try {
         $deployedHealthRaw = & node ([IO.Path]::Combine($enfDummy, 'scripts', 'skill-radar.js')) health
         if ($LASTEXITCODE -ne 0) { Fail "Deployed skill-radar.js health failed from external directory." }
         $deployedHealth = ($deployedHealthRaw -join "`n") | ConvertFrom-Json
-        if ([int]$deployedHealth.first_party_count -lt 18 -or [int]$deployedHealth.broken.Count -ne 0) {
-            Fail "Deployed skill-radar.js health failed: first_party_count=$($deployedHealth.first_party_count), broken=$($deployedHealth.broken.Count)"
+        $expectedFirstPartyCount = 1 + @($hostCap.additional_first_party_skills).Count
+        if ([int]$deployedHealth.first_party_count -lt $expectedFirstPartyCount -or [int]$deployedHealth.broken.Count -ne 0) {
+            Fail "Deployed skill-radar.js health failed: first_party_count=$($deployedHealth.first_party_count), expected>=$expectedFirstPartyCount, broken=$($deployedHealth.broken.Count)"
         }
         $deployedRulePage = & node ([IO.Path]::Combine($enfDummy, 'scripts', 'cmap.js')) page rk:002
         if ($LASTEXITCODE -ne 0) { Fail "Deployed cmap.js page rk:002 failed from external directory." }
@@ -519,6 +535,12 @@ try {
         if ($deployedRulePageText -notmatch '@PAGE rk:002') {
             Fail "Deployed cmap.js page rk:002 returned empty or missing @PAGE rk:002 from external directory."
         }
+        & node ([IO.Path]::Combine($enfDummy, 'scripts', 'exp-manager.js')) check --repo $enfDummy | Out-Null
+        if ($LASTEXITCODE -ne 0) { Fail "Deployed exp-manager.js check failed from external directory." }
+        & node ([IO.Path]::Combine($enfDummy, 'scripts', 'tool-runtime.js')) check --repo $enfDummy | Out-Null
+        if ($LASTEXITCODE -ne 0) { Fail "Deployed tool-runtime.js check failed from external directory." }
+        & node ([IO.Path]::Combine($enfDummy, 'scripts', 'error-ledger.js')) check --project $parityTemp | Out-Null
+        if ($LASTEXITCODE -ne 0) { Fail "Deployed error-ledger.js check failed from external directory." }
     } finally {
         Pop-Location
     }

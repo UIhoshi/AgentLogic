@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "purpose": "Declarative registry of curated official-source CLI tools, cross-platform argv-only install descriptors, fallback guidance, and compact Tool Cards.",
+  "policy_defaults": {
+    "mode": "ask",
+    "allow_shell_pipes": false
+  },
+  "tools": [
+    {
+      "id": "rg",
+      "name": "ripgrep",
+      "binary": "rg",
+      "capabilities": ["fast-search", "code-search"],
+      "roles": [1, 2, 3, 8, 9, 10],
+      "trust_tier": "official-pkg-manager",
+      "detect": { "cmd": "rg", "args": ["--version"] },
+      "install": {
+        "win32": [
+          { "manager": "winget", "cmd": "winget", "args": ["install", "--id", "BurntSushi.ripgrep.MSVC", "-e", "--source", "winget"] },
+          { "manager": "scoop", "cmd": "scoop", "args": ["install", "ripgrep"] }
+        ],
+        "darwin": [
+          { "manager": "brew", "cmd": "brew", "args": ["install", "ripgrep"] }
+        ],
+        "linux": [
+          { "manager": "apt-get", "cmd": "apt-get", "args": ["install", "-y", "ripgrep"] },
+          { "manager": "cargo", "cmd": "cargo", "args": ["install", "ripgrep"] }
+        ]
+      },
+      "fallback": "Use built-in workspace search tool or PowerShell Select-String / git grep.",
+      "card": {
+        "purpose": "Fast gitignore-aware recursive text and regex search.",
+        "json_flag": "--json",
+        "examples": [
+          "rg -n \"pattern\" src/",
+          "rg --files -g \"*.ts\"",
+          "rg -F \"literal\" --json"
+        ],
+        "win_ps_gotchas": [
+          "Quote patterns containing $, |, or braces with single quotes in PowerShell."
+        ],
+        "exit_codes": "0=matches found, 1=no match, 2=error"
+      }
+    },
+    {
+      "id": "sg",
+      "name": "ast-grep",
+      "binary": "sg",
+      "capabilities": ["ast-search", "ast-refactor"],
+      "roles": [1, 2, 3, 8],
+      "trust_tier": "official-pkg-manager",
+      "detect": { "cmd": "sg", "args": ["--version"] },
+      "install": {
+        "win32": [
+          { "manager": "winget", "cmd": "winget", "args": ["install", "--id", "ast-grep.ast-grep", "-e", "--source", "winget"] },
+          { "manager": "npm", "cmd": "npm", "args": ["install", "-g", "@ast-grep/cli"] }
+        ],
+        "darwin": [
+          { "manager": "brew", "cmd": "brew", "args": ["install", "ast-grep"] },
+          { "manager": "npm", "cmd": "npm", "args": ["install", "-g", "@ast-grep/cli"] }
+        ],
+        "linux": [
+          { "manager": "npm", "cmd": "npm", "args": ["install", "-g", "@ast-grep/cli"] },
+          { "manager": "cargo", "cmd": "cargo", "args": ["install", "ast-grep"] }
+        ]
+      },
+      "fallback": "Use targeted regex search plus direct file reads and unit tests before refactoring.",
+      "card": {
+        "purpose": "Structural AST code search and safe rewrite across TS/JS/Py/Go/Rust.",
+        "json_flag": "--json=stream",
+        "examples": [
+          "sg run -l ts -p \"db.findById($ID)\" src/",
+          "sg run -l js -p \"oldFn($$$ARGS)\" -r \"newFn($$$ARGS)\" --json=stream"
+        ],
+        "win_ps_gotchas": [
+          "Always single-quote $META patterns so PowerShell does not expand $ID as an empty variable.",
+          "On Linux sg may alias /usr/bin/sg (setgid); prefer invoking ast-grep binary if present."
+        ],
+        "exit_codes": "0=ok, non-zero=parse/IO error"
+      }
+    },
+    {
+      "id": "gh",
+      "name": "GitHub CLI",
+      "binary": "gh",
+      "capabilities": ["github-pr", "github-ci", "github-api"],
+      "roles": [1, 8],
+      "trust_tier": "official-pkg-manager",
+      "detect": { "cmd": "gh", "args": ["--version"] },
+      "install": {
+        "win32": [
+          { "manager": "winget", "cmd": "winget", "args": ["install", "--id", "GitHub.cli", "-e", "--source", "winget"] },
+          { "manager": "scoop", "cmd": "scoop", "args": ["install", "gh"] }
+        ],
+        "darwin": [
+          { "manager": "brew", "cmd": "brew", "args": ["install", "gh"] }
+        ],
+        "linux": [
+          { "manager": "apt-get", "cmd": "apt-get", "args": ["install", "-y", "gh"] }
+        ]
+      },
+      "fallback": "Use git CLI plus read-only GitHub REST API via Invoke-RestMethod / fetch where authorized.",
+      "card": {
+        "purpose": "Inspect GitHub PRs, Actions logs, review threads, and release metadata.",
+        "json_flag": "--json field1,field2",
+        "examples": [
+          "gh auth status",
+          "gh pr checks --json name,state,link",
+          "gh run view <id> --log-failed"
+        ],
+        "win_ps_gotchas": [
+          "Avoid shell-interpolated double quotes inside --jq expressions; wrap jq filter in single quotes."
+        ],
+        "exit_codes": "0=ok, 1=error, 4=auth required"
+      }
+    },
+    {
+      "id": "gitleaks",
+      "name": "Gitleaks",
+      "binary": "gitleaks",
+      "capabilities": ["secret-scan", "security-scan"],
+      "roles": [1, 8],
+      "trust_tier": "official-pkg-manager",
+      "detect": { "cmd": "gitleaks", "args": ["version"] },
+      "install": {
+        "win32": [
+          { "manager": "winget", "cmd": "winget", "args": ["install", "--id", "Gitleaks.Gitleaks", "-e", "--source", "winget"] },
+          { "manager": "scoop", "cmd": "scoop", "args": ["install", "gitleaks"] }
+        ],
+        "darwin": [
+          { "manager": "brew", "cmd": "brew", "args": ["install", "gitleaks"] }
+        ],
+        "linux": [
+          { "manager": "apt-get", "cmd": "apt-get", "args": ["install", "-y", "gitleaks"] }
+        ]
+      },
+      "fallback": "Run targeted regex secret scan over git diff and check .gitignore coverage for .env files.",
+      "card": {
+        "purpose": "Detect hardcoded API keys, tokens, and credentials in files or git history.",
+        "json_flag": "--report-format json --report-path <file>",
+        "examples": [
+          "gitleaks detect --source . --no-git --redact",
+          "gitleaks protect --staged --redact"
+        ],
+        "win_ps_gotchas": [
+          "Always pass --redact so detected secrets are not echoed back into agent logs."
+        ],
+        "exit_codes": "0=no leaks, 1=leaks found"
+      }
+    },
+    {
+      "id": "jq",
+      "name": "jq",
+      "binary": "jq",
+      "capabilities": ["json-query", "structured-data"],
+      "roles": [1, 4, 8, 9],
+      "trust_tier": "official-pkg-manager",
+      "detect": { "cmd": "jq", "args": ["--version"] },
+      "install": {
+        "win32": [
+          { "manager": "winget", "cmd": "winget", "args": ["install", "--id", "jqlang.jq", "-e", "--source", "winget"] },
+          { "manager": "scoop", "cmd": "scoop", "args": ["install", "jq"] }
+        ],
+        "darwin": [
+          { "manager": "brew", "cmd": "brew", "args": ["install", "jq"] }
+        ],
+        "linux": [
+          { "manager": "apt-get", "cmd": "apt-get", "args": ["install", "-y", "jq"] }
+        ]
+      },
+      "fallback": "Use node -e JSON.parse(...) or PowerShell ConvertFrom-Json.",
+      "card": {
+        "purpose": "Filter and transform JSON/JSONL streams deterministically.",
+        "json_flag": "-c (compact JSON)",
+        "examples": [
+          "jq -r \".items[].id\" data.json",
+          "jq -c \"select(.status==\\\"open\\\")\" .cmap/errors.jsonl"
+        ],
+        "win_ps_gotchas": [
+          "PowerShell 5.1 strips inner double quotes when passing strings to native binaries; prefer node -e for complex filters."
+        ],
+        "exit_codes": "0=ok, 5=parse error"
+      }
+    },
+    {
+      "id": "sqlfluff",
+      "name": "SQLFluff",
+      "binary": "sqlfluff",
+      "capabilities": ["sql-lint", "db-lint"],
+      "roles": [1, 9],
+      "trust_tier": "official-pkg-manager",
+      "detect": { "cmd": "sqlfluff", "args": ["--version"] },
+      "install": {
+        "win32": [
+          { "manager": "uv", "cmd": "uv", "args": ["tool", "install", "sqlfluff"] },
+          { "manager": "pipx", "cmd": "pipx", "args": ["install", "sqlfluff"] }
+        ],
+        "darwin": [
+          { "manager": "uv", "cmd": "uv", "args": ["tool", "install", "sqlfluff"] },
+          { "manager": "brew", "cmd": "brew", "args": ["install", "sqlfluff"] }
+        ],
+        "linux": [
+          { "manager": "uv", "cmd": "uv", "args": ["tool", "install", "sqlfluff"] },
+          { "manager": "pipx", "cmd": "pipx", "args": ["install", "sqlfluff"] }
+        ]
+      },
+      "fallback": "Manually inspect SQL migration files against exp/builtin/backend-db-migrations.cmap rules.",
+      "card": {
+        "purpose": "Dialect-aware SQL linter and formatter for migrations and queries.",
+        "json_flag": "--format json",
+        "examples": [
+          "sqlfluff lint migrations/ --dialect postgres --format json",
+          "sqlfluff fix query.sql --dialect postgres"
+        ],
+        "win_ps_gotchas": [
+          "Always specify --dialect explicitly when no .sqlfluff config exists in repo root."
+        ],
+        "exit_codes": "0=clean, 1=lint violations"
+      }
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright CLI",
+      "binary": "playwright",
+      "capabilities": ["browser-qa", "web-e2e", "screenshot"],
+      "roles": [2, 9, 10],
+      "trust_tier": "official-pkg-manager",
+      "detect": { "cmd": "playwright", "args": ["--version"] },
+      "install": {
+        "win32": [
+          { "manager": "npm", "cmd": "npm", "args": ["install", "-g", "playwright"] }
+        ],
+        "darwin": [
+          { "manager": "npm", "cmd": "npm", "args": ["install", "-g", "playwright"] }
+        ],
+        "linux": [
+          { "manager": "npm", "cmd": "npm", "args": ["install", "-g", "playwright"] }
+        ]
+      },
+      "fallback": "Check local node_modules/.bin/playwright or invoke npx playwright when approved.",
+      "card": {
+        "purpose": "Headless browser verification, ?t= multi-frame captures, and E2E tests.",
+        "json_flag": "--reporter=json",
+        "examples": [
+          "npx playwright test --reporter=list",
+          "npx playwright screenshot http://127.0.0.1:3000 shot.png"
+        ],
+        "win_ps_gotchas": [
+          "On Windows PowerShell use npx.cmd or node ./node_modules/@playwright/test/cli.js if execution policy blocks ps1 shims."
+        ],
+        "exit_codes": "0=pass, 1=test failures"
+      }
+    },
+    {
+      "id": "semgrep",
+      "name": "Semgrep",
+      "binary": "semgrep",
+      "capabilities": ["sast", "security-scan"],
+      "roles": [1, 8],
+      "trust_tier": "official-pkg-manager",
+      "detect": { "cmd": "semgrep", "args": ["--version"] },
+      "install": {
+        "win32": [
+          { "manager": "uv", "cmd": "uv", "args": ["tool", "install", "semgrep"] },
+          { "manager": "pipx", "cmd": "pipx", "args": ["install", "semgrep"] }
+        ],
+        "darwin": [
+          { "manager": "brew", "cmd": "brew", "args": ["install", "semgrep"] },
+          { "manager": "uv", "cmd": "uv", "args": ["tool", "install", "semgrep"] }
+        ],
+        "linux": [
+          { "manager": "uv", "cmd": "uv", "args": ["tool", "install", "semgrep"] },
+          { "manager": "pipx", "cmd": "pipx", "args": ["install", "semgrep"] }
+        ]
+      },
+      "fallback": "Perform diff-scoped manual security review using exp/builtin/backend-auth-boundaries.cmap.",
+      "card": {
+        "purpose": "Lightweight static security analysis (SAST) with JSON findings output.",
+        "json_flag": "--json",
+        "examples": [
+          "semgrep scan --config auto --json --quiet src/",
+          "semgrep scan --error --config p/owasp-top-ten src/"
+        ],
+        "win_ps_gotchas": [
+          "Set PYTHONUTF8=1 when scanning files with Unicode on Windows consoles."
+        ],
+        "exit_codes": "0=clean, 1=findings (with --error)"
+      }
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "binary": "ffmpeg",
+      "capabilities": ["media-inspect", "video-encode", "audio-process"],
+      "roles": [5, 10, 11],
+      "trust_tier": "official-pkg-manager",
+      "detect": { "cmd": "ffmpeg", "args": ["-version"] },
+      "install": {
+        "win32": [
+          { "manager": "winget", "cmd": "winget", "args": ["install", "--id", "Gyan.FFmpeg", "-e", "--source", "winget"] },
+          { "manager": "scoop", "cmd": "scoop", "args": ["install", "ffmpeg"] }
+        ],
+        "darwin": [
+          { "manager": "brew", "cmd": "brew", "args": ["install", "ffmpeg"] }
+        ],
+        "linux": [
+          { "manager": "apt-get", "cmd": "apt-get", "args": ["install", "-y", "ffmpeg"] }
+        ]
+      },
+      "fallback": "Disclose missing media encoder and skip frame extraction / transcoding verification.",
+      "card": {
+        "purpose": "Extract keyframes, transcode video/audio, and verify media outputs.",
+        "json_flag": "ffprobe -of json",
+        "examples": [
+          "ffmpeg -y -i in.mp4 -vf fps=1 frames/f_%02d.png",
+          "ffprobe -v error -show_format -show_streams -of json in.mp4"
+        ],
+        "win_ps_gotchas": [
+          "Quote filtergraphs containing commas or brackets with single quotes."
+        ],
+        "exit_codes": "0=ok, non-zero=codec/IO error"
+      }
+    },
+    {
+      "id": "pdftoppm",
+      "name": "Poppler pdftoppm",
+      "binary": "pdftoppm",
+      "capabilities": ["pdf-render", "pdf-qa"],
+      "roles": [4, 12],
+      "trust_tier": "official-pkg-manager",
+      "detect": { "cmd": "pdftoppm", "args": ["-v"] },
+      "install": {
+        "win32": [
+          { "manager": "winget", "cmd": "winget", "args": ["install", "--id", "oschwartz10612.Poppler", "-e", "--source", "winget"] },
+          { "manager": "scoop", "cmd": "scoop", "args": ["install", "poppler"] }
+        ],
+        "darwin": [
+          { "manager": "brew", "cmd": "brew", "args": ["install", "poppler"] }
+        ],
+        "linux": [
+          { "manager": "apt-get", "cmd": "apt-get", "args": ["install", "-y", "poppler-utils"] }
+        ]
+      },
+      "fallback": "Use Python pymupdf (fitz) or browser PDF preview screenshot for visual page QA.",
+      "card": {
+        "purpose": "Render PDF pages to PNG images for visual layout and overflow QA.",
+        "json_flag": "none (outputs PNG files)",
+        "examples": [
+          "pdftoppm -png -r 150 document.pdf page"
+        ],
+        "win_ps_gotchas": [
+          "pdftoppm -v prints version to stderr; do not treat stderr output as failure when exit code is 0."
+        ],
+        "exit_codes": "0=ok, non-zero=PDF error"
+      }
+    }
+  ]
+}

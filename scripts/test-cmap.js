@@ -250,8 +250,8 @@ function runTests() {
       includeKernel: true,
       repoRoot: REPO_ROOT,
     });
-    assert.strictEqual(renderedKernel.files.length, 6, 'Expected 6 Markdown docs with includeKernel=true');
-    for (const f of ['PROJECT_MAP.md', 'CODE_MAP.md', 'ERRORS.md', 'ARCHITECTURE.md', 'RULES_REFERENCE.md', 'INSTALL_GUIDE.md']) {
+    assert.strictEqual(renderedKernel.files.length, 7, 'Expected 7 Markdown docs with includeKernel=true');
+    for (const f of ['PROJECT_MAP.md', 'CODE_MAP.md', 'ERRORS.md', 'ARCHITECTURE.md', 'RULES_REFERENCE.md', 'INSTALL_GUIDE.md', 'EXPERIENCE_CATALOG.md']) {
       const p = path.join(renderedKernel.outDir, f);
       assert(fs.existsSync(p), `Missing kernel rendered markdown: ${f}`);
       const content = fs.readFileSync(p, 'utf8');
@@ -259,6 +259,9 @@ function runTests() {
     }
     const rulesRef = fs.readFileSync(path.join(renderedKernel.outDir, 'RULES_REFERENCE.md'), 'utf8');
     assert(rulesRef.includes('@cmap/1'), 'RULES_REFERENCE.md must include @cmap/1 kernel source');
+    const backendRoute = cmap.routeFromKernel('postgres migration idempotency', path.join(REPO_ROOT, 'dist', 'kernel'));
+    assert(Array.isArray(backendRoute.experience_packs) && backendRoute.experience_packs.some((e) => e.id === 'backend-db-migrations'), 'routeFromKernel must return backend-db-migrations in experience_packs');
+    assert(backendRoute.experience_packs.some((e) => e.id === 'backend-concurrency-idempotency'), 'routeFromKernel must return backend-concurrency-idempotency in experience_packs');
 
     // 6. Report measured A/B benchmarks
     console.log('cmap.js regression & A/B benchmark passed:');

@@ -29,7 +29,7 @@ if ($LASTEXITCODE -ne 0) {
     throw "check-logic-entry.js failed with exit code $LASTEXITCODE."
 }
 
-Write-Host "Compiling AgentLogic V7.1.3 machine-native kernel..."
+Write-Host "Compiling AgentLogic V7.1.4 machine-native kernel..."
 $cmapScript = [IO.Path]::Combine($RepoRoot, 'scripts', 'cmap.js')
 & node $cmapScript compile-agentlogic --repo $RepoRoot
 if ($LASTEXITCODE -ne 0) {
@@ -113,6 +113,24 @@ Write-Host "Running regression test: test-history-hygiene.js..."
 & node ([IO.Path]::Combine($RepoRoot, 'scripts', 'test-history-hygiene.js'))
 if ($LASTEXITCODE -ne 0) {
     throw "test-history-hygiene.js failed with exit code $LASTEXITCODE."
+}
+
+Write-Host "Running regression test: test-exp-manager.js..."
+& node ([IO.Path]::Combine($RepoRoot, 'scripts', 'test-exp-manager.js'))
+if ($LASTEXITCODE -ne 0) {
+    throw "test-exp-manager.js failed with exit code $LASTEXITCODE."
+}
+
+Write-Host "Running regression test: test-error-ledger.js..."
+& node ([IO.Path]::Combine($RepoRoot, 'scripts', 'test-error-ledger.js'))
+if ($LASTEXITCODE -ne 0) {
+    throw "test-error-ledger.js failed with exit code $LASTEXITCODE."
+}
+
+Write-Host "Running regression test: test-tool-runtime.js..."
+& node ([IO.Path]::Combine($RepoRoot, 'scripts', 'test-tool-runtime.js'))
+if ($LASTEXITCODE -ne 0) {
+    throw "test-tool-runtime.js failed with exit code $LASTEXITCODE."
 }
 
 Write-Host "Maintainer check passed."

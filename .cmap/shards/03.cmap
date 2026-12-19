@@ -9,20 +9,20 @@
 @F 0d=adapters/generic/install.ps1
 @B 03:00=07:1+35|Host Adapters|W
 @B 03:01=08:1+68|install.ps1#0|EX#hdr=# MANDATORY LOGIC GATE
-@B 03:02=08:69+68|install.ps1#1|WX>0a:2y#hdr=# MANDATORY LOGIC GATE
-@B 03:03=08:137+72|install.ps1#2|WX>0a:2y#hdr=# MANDATORY LOGIC GATE
-@B 03:04=08:209+67|install.ps1#3|WX>0a:2y#hdr=# MANDATORY LOGIC GATE
-@B 03:05=08:276+78|install.ps1#4|WX>0a:2y#hdr=# MANDATORY LOGIC GATE
+@B 03:02=08:69+68|install.ps1#1|WX>0b:3q#hdr=# MANDATORY LOGIC GATE
+@B 03:03=08:137+72|install.ps1#2|WX>0b:3q#hdr=# MANDATORY LOGIC GATE
+@B 03:04=08:209+67|install.ps1#3|WX>0b:3q#hdr=# MANDATORY LOGIC GATE
+@B 03:05=08:276+78|install.ps1#4|WX>0b:3q#hdr=# MANDATORY LOGIC GATE
 @B 03:06=08:354+7|install.ps1#5|X#hdr=# MANDATORY LOGIC GATE
-@B 03:07=09:1+72|readTextSafe+4|->0b:12x
-@B 03:08=09:73+52|buildHygieneNotice+1|->03:07,0b:12x,0b:1hy,0c:4u8
+@B 03:07=09:1+72|readTextSafe+4|->0c:12x
+@B 03:08=09:73+52|buildHygieneNotice+1|->03:07,0c:12x,0c:1hy,0d:4u8
 @B 03:09=09:125+7|buildOnboardingNotice|-
-@B 03:0a=09:132+82|resolveStartupContext|->0b:12x,0b:1hy,03:07,03:08
-@B 03:0b=09:214+43|emit|->03:0a,0b:62l
-@B 03:0c=0a:1+56|readTextSafe+3|->03:07,0b:12x
-@B 03:0d=0a:57+54|resolveState|->0b:1hy,03:07
+@B 03:0a=09:132+82|resolveStartupContext|->0c:12x,0c:1hy,03:07,03:08
+@B 03:0b=09:214+43|emit|->03:0a,0c:62l
+@B 03:0c=0a:1+56|readTextSafe+3|->03:07,0c:12x
+@B 03:0d=0a:57+54|resolveState|->0c:1hy,03:07
 @B 03:0e=0a:111+33|formatLine|->03:0d
-@B 03:0f=0a:144+36|emit|->03:0b,0b:12x,03:0e,0b:62l
+@B 03:0f=0a:144+36|emit|->03:0b,0c:12x,03:0e,0c:62l
 @B 03:0g=0b:1+61|install.ps1|E
-@B 03:0h=0c:1+91|install.ps1|EW>0a:2y
+@B 03:0h=0c:1+91|install.ps1|EW>0b:3q
 @B 03:0i=0d:1+49|install.ps1|E
