@@ -236,7 +236,7 @@ function Add-UniqueEvidence([object]$RouteRecord, [string]$Property, [string[]]$
 function Assert-ProjectLocalMockupPath([string]$Kind, [string]$ResolvedPath) {
     if ($Kind -ne 'mockup_or_opt_out_record') { return }
     $norm = $ResolvedPath.Replace('\', '/')
-    if ($norm -match '(?i)/(?:\.gemini/(?:antigravity-cli|antigravity)/brain|\.claude/projects|\.codex/sessions)/') {
+    if ($norm -match '(?i)/(?:\.gemini/(?:antigravity-cli|antigravity)/brain|\.codex/sessions)/') {
         throw "Artifact '$Kind' must be stored inside the target project folder (e.g. .specify/mockups/), not in host conversation history: $ResolvedPath"
     }
 }

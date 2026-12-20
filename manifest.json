@@ -131,13 +131,11 @@
                          },
     "host_outputs":  {
                          "codex":  "dist/codex/model_instructions.md",
-                         "claude":  "dist/claude/CLAUDE.md",
                          "antigravity":  "dist/antigravity/AGENTS.md",
                          "generic":  "dist/generic/AGENTLOGIC.md"
                      },
     "adapters":  {
                      "codex":  "adapters/codex/install.ps1",
-                     "claude":  "adapters/claude/install.ps1",
                      "antigravity":  "adapters/antigravity/install.ps1",
                      "generic":  "adapters/generic/install.ps1"
                  },
@@ -163,11 +161,6 @@
                                                 "adapter":  "adapters/codex/install.ps1",
                                                 "output":  "dist/codex/model_instructions.md"
                                             },
-                                  "claude":  {
-                                                 "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File .\\install.ps1 -TargetHost claude",
-                                                 "adapter":  "adapters/claude/install.ps1",
-                                                 "output":  "dist/claude/CLAUDE.md"
-                                             },
                                   "antigravity":  {
                                                       "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File .\\install.ps1 -TargetHost antigravity",
                                                       "adapter":  "adapters/antigravity/install.ps1",

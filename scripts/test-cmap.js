@@ -52,7 +52,11 @@ function runTests() {
   const rulesText = fs.readFileSync(path.join(kernelDir, 'rules.cmap'), 'utf8');
   assert(!rulesText.includes('MANDATORY LOGIC GATE+6'), 'rules.cmap must not parse # comment headers as H1 sections');
   assert(!rulesText.includes('|preamble+2'), 'rules.cmap preamble must not swallow section headings');
-  assert(rulesText.includes('2. Startup Gate & Logic Entry Checklist'), 'rules.cmap must preserve kernel section headings');
+  assert(rulesText.includes('1. Master Architecture & Precedence'), 'rules.cmap must preserve kernel section headings');
+  const rk2Match = rulesText.match(/@B\s+(rk:[^\s=]+)=01:12\+/);
+  assert(rk2Match, 'rules.cmap missing 01:12+ Startup Gate block');
+  const pagedStartup = cmap.pageBlocks({ bids: [rk2Match[1]], kernelDir, rootDir: REPO_ROOT, prefetch: 0 });
+  assert(pagedStartup.text.includes('2. Startup Gate & Logic Entry Checklist'), 'paged 01:12+ block must contain Startup Gate checklist');
   const firstRkMatch = rulesText.match(/@B\s+(rk:[^\s=]+)=/);
   assert(firstRkMatch, 'rules.cmap missing rk: rule block');
   const pagedRule = cmap.pageBlocks({ bids: [firstRkMatch[1]], kernelDir, rootDir: REPO_ROOT, prefetch: 0 });

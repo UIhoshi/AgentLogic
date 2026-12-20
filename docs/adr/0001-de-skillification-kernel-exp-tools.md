@@ -61,7 +61,7 @@ Before removing any legacy first-party `SKILL.md` directory in `V8.0`, all five 
 2. **Validator Decoupling Complete**: `install.ps1`, `build-codex-plugin.ps1`, `eval-skills.ps1`, `validate-role-personas.ps1`, and `validate-package.ps1` no longer assume `product-requirements-grilling/SKILL.md` or 18 `SKILL.md` directories must exist inside host `skills/`.
 3. **Behavioral Parity Checks**: Prompt-to-route regression tests confirm equal or better activation precision on English and CJK queries across all 18 legacy domains plus Role `[1]` backend queries.
 4. **Safety & Provenance Parity**: Security-block scanning covers 100% of `exp/` imports and `tool-registry.json` recipes, with zero silent installs and zero unredacted secrets in promoted lessons.
-5. **Cross-Host Smoke Verification**: `antigravity`, `claude`, and `codex` install cleanly from an external working directory and pass `doctor.ps1`.
+5. **Cross-Host Smoke Verification**: `antigravity` and `codex` install cleanly from an external working directory and pass `doctor.ps1`.
 
 ## Consequences & Rollback
 

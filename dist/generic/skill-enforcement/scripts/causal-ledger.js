@@ -948,7 +948,7 @@ function detectProjectLogic({ projectRoot, currentVersion }) {
     traceMarkers.push('manifest.json');
   }
 
-  for (const rel of ['AGENTS.md', 'CLAUDE.md', 'GEMINI.md', 'AGENTLOGIC.md', '.cmap/root.cmap']) {
+  for (const rel of ['AGENTS.md', 'GEMINI.md', 'AGENTLOGIC.md', '.cmap/root.cmap']) {
     const head = readTextHeadSafe(path.join(absRoot, ...rel.split('/')), 8192);
     if (!head) continue;
     const mentionsAgentLogic = /AgentLogic|@agentlogic\/|MANDATORY LOGIC GATE|@cmap\/1/i.test(head);

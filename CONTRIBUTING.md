@@ -111,7 +111,7 @@ Before committing any version bump or core rule update, verify every item below 
    - Keep raw `<script>` / `onerror=` payloads defanged in security reference docs so Windows Defender never blocks reads or quarantines files.
 4. **Build, Local Sync & Git Tag Alignment**:
    - Run `.\scripts\maintainer-check.ps1` and `.\scripts\audit-skill-duplicates.ps1 -FailOnCandidates`.
-   - Run `.\install.ps1` for `antigravity`, `claude`, and `codex` to keep local host installations in sync.
+   - Run `.\install.ps1` for `antigravity` and `codex` to keep local host installations in sync.
    - Align the Git release tag (e.g., `v6.9.0`) with the final commit on `main`.
 
 ## Change Policy

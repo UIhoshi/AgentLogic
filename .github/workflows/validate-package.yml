@@ -42,7 +42,7 @@ jobs:
           $tmpOut = [IO.Path]::Combine($env:RUNNER_TEMP, 'agentlogic-node-smoke', 'AGENTLOGIC.md')
           $tmpHome = [IO.Path]::Combine($env:RUNNER_TEMP, 'agentlogic-node-smoke-home')
           node ./scripts/install.js --host generic --target-path $tmpOut
-          foreach ($h in @('antigravity', 'claude', 'codex')) {
+          foreach ($h in @('antigravity', 'codex')) {
             node ./scripts/install.js --host $h --user-home $tmpHome
           }
           $skillsJson = Get-Content -Raw -Encoding UTF8 -Path ([IO.Path]::Combine($tmpHome, '.gemini', 'config', 'skills.json'))
@@ -51,11 +51,11 @@ jobs:
           if (-not $hooksJson.'agentlogic-startup'.enabled) { throw "Antigravity hooks.json missing enabled agentlogic-startup hook." }
           if (-not (Test-Path -LiteralPath ([IO.Path]::Combine($tmpHome, '.gemini', 'antigravity-cli', 'AgentLogic', 'hooks', 'session-start.js')))) { throw "Missing deployed Antigravity session-start.js." }
 
-      - name: Smoke-test PowerShell installer (antigravity, claude, codex)
+      - name: Smoke-test PowerShell installer (antigravity, codex)
         shell: pwsh
         run: |
           $psSmokeHome = [IO.Path]::Combine($env:RUNNER_TEMP, 'agentlogic-ps-smoke-home')
-          foreach ($h in @('antigravity', 'claude', 'codex')) {
+          foreach ($h in @('antigravity', 'codex')) {
             ./install.ps1 -TargetHost $h -UserHome $psSmokeHome
           }
 

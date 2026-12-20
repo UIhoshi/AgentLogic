@@ -7,7 +7,7 @@
 # This is a blocking gate; do not begin implementation before it is complete.
 
 param(
-    [ValidateSet("codex", "claude", "antigravity", "generic")]
+    [ValidateSet("codex", "antigravity", "generic")]
     [string]$TargetHost = "generic",
     [string]$UserHome = $(if ($env:USERPROFILE) { $env:USERPROFILE } else { $HOME }),
     [switch]$Apply
@@ -157,7 +157,6 @@ function Get-SkillsRoot {
 
     switch ($TargetName) {
         "codex" { return [IO.Path]::Combine($UserRoot, '.codex', 'skills') }
-        "claude" { return [IO.Path]::Combine($UserRoot, '.claude', 'skills') }
         "gemini" { return [IO.Path]::Combine($UserRoot, '.gemini', 'skills') }
         "antigravity" { return [IO.Path]::Combine($UserRoot, '.gemini', 'skills') }
         default { return $null }

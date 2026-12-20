@@ -19,9 +19,6 @@ Current adapters:
 - `codex/`
   - writes a built bundle to the Codex instructions path
   - updates `~/.codex/config.toml` to point at the built bundle
-- `claude/`
-  - writes a host-ready `CLAUDE.md` bundle
-  - supports explicit `-TargetPath` for the user's preferred Claude entrypoint
 - `antigravity/`
   - writes a host-ready `AGENTS.md` bundle and configures the Gemini/Antigravity delegation hooks
   - supports explicit `-TargetPath` for the user's preferred Antigravity entrypoint

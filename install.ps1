@@ -7,7 +7,7 @@
 # This is a blocking gate; do not begin implementation before it is complete.
 
 param(
-    [ValidateSet("codex", "claude", "antigravity", "generic")]
+    [ValidateSet("codex", "antigravity", "generic")]
     [string]$TargetHost = "generic",
     [string]$ProfileName = "core-enhanced",
     [string]$TargetPath,
@@ -56,10 +56,6 @@ switch ($TargetHost) {
     "codex" {
         if ($UserHome) { $arguments += @("-UserHome", $UserHome) }
     }
-    "claude" {
-        if ($TargetPath) { $arguments += @("-TargetPath", $TargetPath) }
-        if ($UserHome) { $arguments += @("-UserHome", $UserHome) }
-    }
     "antigravity" {
         if ($TargetPath) { $arguments += @("-TargetPath", $TargetPath) }
         if ($UserHome) { $arguments += @("-UserHome", $UserHome) }
@@ -82,10 +78,6 @@ switch ($TargetHost) {
         $installedTargets += [IO.Path]::Combine($UserHome, '.codex', 'agentlogic', 'model_instructions.md')
         $installedTargets += [IO.Path]::Combine($UserHome, '.codex', 'agentlogic', 'AGENTLOGIC_BUNDLE.md')
     }
-    "claude" {
-        $installedTargets += if ($TargetPath) { $TargetPath } else { [IO.Path]::Combine($UserHome, '.claude', 'AgentLogic', 'CLAUDE.md') }
-        if (-not $TargetPath) { $installedTargets += [IO.Path]::Combine($UserHome, '.claude', 'CLAUDE.md') }
-    }
     "antigravity" {
         $installedTargets += if ($TargetPath) { $TargetPath } else { [IO.Path]::Combine($UserHome, '.gemini', 'GEMINI.md') }
         $installedTargets += [IO.Path]::Combine($UserHome, '.gemini', 'antigravity-cli', 'AgentLogic', 'AGENTS_BUNDLE.md')
@@ -102,7 +94,6 @@ foreach ($installedTarget in $installedTargets) {
 
 $installedSkillPath = switch ($TargetHost) {
     "codex" { [IO.Path]::Combine($UserHome, '.codex', 'skills', 'product-requirements-grilling', 'SKILL.md') }
-    "claude" { [IO.Path]::Combine($UserHome, '.claude', 'skills', 'product-requirements-grilling', 'SKILL.md') }
     "antigravity" { [IO.Path]::Combine($UserHome, '.gemini', 'skills', 'product-requirements-grilling', 'SKILL.md') }
     "generic" {
         $genericBundle = if ($TargetPath) { $TargetPath } else { [IO.Path]::Combine($repoRoot, 'dist', 'generic', 'AGENTLOGIC.md') }
@@ -115,7 +106,6 @@ if (-not (Test-Path $installedSkillPath)) {
 
 $enforcementPayloadRoot = switch ($TargetHost) {
     "codex" { [IO.Path]::Combine($UserHome, '.codex', 'agentlogic', 'skill-enforcement') }
-    "claude" { [IO.Path]::Combine($UserHome, '.claude', 'AgentLogic', 'skill-enforcement') }
     "antigravity" { [IO.Path]::Combine($UserHome, '.gemini', 'antigravity-cli', 'AgentLogic', 'skill-enforcement') }
     "generic" {
         $genericBundle = if ($TargetPath) { $TargetPath } else { [IO.Path]::Combine($repoRoot, 'dist', 'generic', 'AGENTLOGIC.md') }
@@ -135,8 +125,6 @@ if (-not $TargetPath) {
     if ($TargetHost -eq "antigravity") {
         $legacyFiles += [IO.Path]::Combine($UserHome, '.gemini', 'AgentLogic', 'GEMINI.md')
         $legacyFiles += [IO.Path]::Combine($UserHome, '.gemini', 'GEMINI.md')
-    } elseif ($TargetHost -eq "claude") {
-        $legacyFiles += [IO.Path]::Combine($UserHome, '.claude', 'CLAUDE.md')
     } elseif ($TargetHost -eq "codex") {
         $legacyFiles += [IO.Path]::Combine($UserHome, '.codex', 'model_instructions.md')
     }

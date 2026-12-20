@@ -42,7 +42,7 @@ if ($LASTEXITCODE -ne 0) {
     throw "cmap.js build failed with exit code $LASTEXITCODE."
 }
 
-$targets = @("codex", "claude", "antigravity", "generic")
+$targets = @("codex", "antigravity", "generic")
 foreach ($target in $targets) {
     Write-Host "Building default $target bundle..."
     & $psExe -NoProfile -ExecutionPolicy Bypass -File $buildScript -ProfileName core-enhanced -TargetHost $target

@@ -8,7 +8,7 @@
 
 param(
     [string]$ProfileName = "core-enhanced",
-    [ValidateSet("codex", "claude", "antigravity", "generic")]
+    [ValidateSet("codex", "antigravity", "generic")]
     [string]$TargetHost = "generic",
     [string]$OutputPath,
     [switch]$Verify
@@ -79,7 +79,7 @@ function Build-Bundle {
     [void]$builder.AppendLine("- Version: $($Manifest.current_version)")
     [void]$builder.AppendLine()
     [void]$builder.AppendLine("> [!CRITICAL]")
-    [void]$builder.AppendLine("> **CROSS-HOST MANDATORY BLOCKING GATES (Antigravity / Claude Code / OpenAI Codex / Generic)**:")
+    [void]$builder.AppendLine("> **CROSS-HOST MANDATORY BLOCKING GATES (Antigravity / OpenAI Codex / Generic)**:")
     [void]$builder.AppendLine(">")
     [void]$builder.AppendLine("> **Gate 1 $emDash Startup Context-Reset & Autonomous Role Recommendation Gate (Turn 1 Mandatory $emDash No Orchestrator Bypass)**:")
     [void]$builder.AppendLine("> Do NOT merely read, recite, or summarize AgentLogic rules as passive background text. On Turn 1 of every new session in any workspace, you MUST interactively execute BOTH steps below (read-only Turn-1 entry/detect probes allowed; for pure read-only Turn 1 inspections, answer concisely and include both Gate 1 steps in the same reply rather than skipping). User rules outrank host Orchestrator/plan-execute small-followup shortcuts: if Gate 1 is not yet confirmed in this session, execute Gate 1 before any edit, mutating command, or exit_plan_mode:")

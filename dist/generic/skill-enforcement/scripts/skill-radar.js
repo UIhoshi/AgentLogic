@@ -38,7 +38,6 @@ function resolveDefaultSkillsRoot(repoRoot) {
     path.join(base, '..', '..', 'skills'),
     path.join(base, '..', '..', '..', 'skills'),
     path.join(os.homedir(), '.gemini', 'skills'),
-    path.join(os.homedir(), '.claude', 'skills'),
     path.join(os.homedir(), '.codex', 'skills'),
   ];
   for (const cand of candidates) {

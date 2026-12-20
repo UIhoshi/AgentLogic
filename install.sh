@@ -42,7 +42,7 @@ while [[ $# -gt 0 ]]; do
       ;;
     -h|--help)
       cat <<'EOF'
-Usage: ./install.sh [--host codex|claude|antigravity|generic] [--profile NAME] [--target-path PATH] [--user-home PATH] [--non-interactive]
+Usage: ./install.sh [--host codex|antigravity|generic] [--profile NAME] [--target-path PATH] [--user-home PATH] [--non-interactive]
 EOF
       exit 0
       ;;

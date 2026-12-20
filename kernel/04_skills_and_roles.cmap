@@ -2,7 +2,7 @@
 @mod M06,M09,M35,M36,M37,M48,M49,M50,M53,M54
 
 ## 1. Skill Governance, Zone Separation & Deduplication (M35,M36)
-@zones host-local(~/.codex/skills,~/.claude/skills,~/.gemini/skills — machine/host specific) != logic-carried(AgentLogic `skills/` — repo-governed portable truth)
+@zones host-local(~/.codex/skills,~/.gemini/skills — machine/host specific) != logic-carried(AgentLogic `skills/` — repo-governed portable truth)
 @dedup_test full-duplicate ONLY if ALL 4 hold: (1)no unique workflow beyond core logic (2)no unique scripts/templates/wrappers (3)no unique domain ref layer (4)behavior 100% replaced by core modules; partial-overlap skills are KEPT (`scripts/audit-skill-duplicates.ps1`)
 @skill_freeze skills are frozen by default — only add/update a skill for a proven capability gap or defect; prefer local reusable code kits (e.g. sibling `../living-ui`) over adding redundant prompt skills
 

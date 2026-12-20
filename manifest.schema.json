@@ -89,16 +89,11 @@
       "additionalProperties": false,
       "required": [
         "codex",
-        "claude",
         "antigravity",
         "generic"
       ],
       "properties": {
         "codex": {
-          "type": "string",
-          "minLength": 1
-        },
-        "claude": {
           "type": "string",
           "minLength": 1
         },
@@ -117,16 +112,11 @@
       "additionalProperties": false,
       "required": [
         "codex",
-        "claude",
         "antigravity",
         "generic"
       ],
       "properties": {
         "codex": {
-          "type": "string",
-          "pattern": "^adapters/.+/install\\.ps1$"
-        },
-        "claude": {
           "type": "string",
           "pattern": "^adapters/.+/install\\.ps1$"
         },
@@ -192,15 +182,11 @@
           "additionalProperties": false,
           "required": [
             "codex",
-            "claude",
         "antigravity",
             "generic"
           ],
           "properties": {
             "codex": {
-              "$ref": "#/$defs/installHost"
-            },
-            "claude": {
               "$ref": "#/$defs/installHost"
             },
         "antigravity": {

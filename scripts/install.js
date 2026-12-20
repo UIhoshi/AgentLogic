@@ -34,14 +34,14 @@ function parseArgs(argv) {
     else if (a === '--user-home') opts.userHome = argv[++i] || opts.userHome;
     else if (a === '--non-interactive') opts.nonInteractive = true;
     else if (a === '-h' || a === '--help') {
-      console.log('Usage: node scripts/install.js [--host codex|claude|antigravity|generic] [--profile NAME] [--target-path PATH] [--user-home PATH] [--non-interactive]');
+      console.log('Usage: node scripts/install.js [--host codex|antigravity|generic] [--profile NAME] [--target-path PATH] [--user-home PATH] [--non-interactive]');
       process.exit(0);
     } else {
       throw new Error(`Unknown argument: ${a}`);
     }
   }
-  if (!['codex', 'claude', 'antigravity', 'generic'].includes(opts.host)) {
-    throw new Error(`Unsupported host '${opts.host}'. Expected codex, claude, antigravity, or generic.`);
+  if (!['codex', 'antigravity', 'generic'].includes(opts.host)) {
+    throw new Error(`Unsupported host '${opts.host}'. Expected codex, antigravity, or generic.`);
   }
   return opts;
 }
@@ -129,7 +129,7 @@ function buildBundleContent(manifest, profileName, targetHost) {
     `- Version: ${manifest.current_version}`,
     '',
     '> [!CRITICAL]',
-    '> **CROSS-HOST MANDATORY BLOCKING GATES (Antigravity / Claude Code / OpenAI Codex / Generic)**:',
+    '> **CROSS-HOST MANDATORY BLOCKING GATES (Antigravity / OpenAI Codex / Generic)**:',
     '>',
     `> **Gate 1 ${emDash} Startup Context-Reset & Autonomous Role Recommendation Gate (Turn 1 Mandatory ${emDash} No Orchestrator Bypass)**:`,
     `> Do NOT merely read, recite, or summarize AgentLogic rules as passive background text. On Turn 1 of every new session in any workspace, you MUST interactively execute BOTH steps below (read-only Turn-1 entry/detect probes allowed; for pure read-only Turn 1 inspections, answer concisely and include both Gate 1 steps in the same reply rather than skipping). User rules outrank host Orchestrator/plan-execute small-followup shortcuts: if Gate 1 is not yet confirmed in this session, execute Gate 1 before any edit, mutating command, or exit_plan_mode:`,
@@ -616,19 +616,6 @@ function main() {
         fs.writeFileSync(settingsPath, `${JSON.stringify(settingsCfg, null, 2)}\n`, 'utf8');
         installedTargets.push(settingsPath);
       }
-    }
-  } else if (opts.host === 'claude') {
-    bundlePath = opts.targetPath || path.join(opts.userHome, '.claude', 'AgentLogic', 'CLAUDE.md');
-    skillsRoot = path.join(opts.userHome, '.claude', 'skills');
-    enforcementRoot = path.join(opts.userHome, '.claude', 'AgentLogic', 'skill-enforcement');
-
-    fs.mkdirSync(path.dirname(bundlePath), { recursive: true });
-    fs.writeFileSync(bundlePath, bundleText, 'utf8');
-    installedTargets.push(bundlePath);
-    if (!opts.targetPath) {
-      const rootClaudeMd = path.join(opts.userHome, '.claude', 'CLAUDE.md');
-      upsertBoundedHook(rootClaudeMd, 'claude', renderHook({ bundlePath, skillsRoot, enforcementRoot }), opts.userHome);
-      installedTargets.push(rootClaudeMd);
     }
   } else if (opts.host === 'codex') {
     const codexDir = path.join(opts.userHome, '.codex', 'agentlogic');

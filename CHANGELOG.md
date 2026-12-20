@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- **License (`LICENSE`, `README.md`)**: Relicensed AgentLogic under **`MITNC-1.0`** (`MIT + NO CLAUDE License`, `SPDX-License-Identifier: LicenseRef-MITNC-1.0`, `Copyright (c) 2026 UIhoshi`) while keeping third-party upstream notices intact.
+- **Removed Claude Code Host Support**: Removed `adapters/claude/`, `dist/claude/`, and `claude` host wiring from `manifest.json`, `manifest.schema.json`, `contracts/host-skill-capabilities.json`, `install.ps1`, `install.sh`, `scripts/install.js`, `scripts/install-hook.ps1`, `scripts/build-profile.ps1`, `scripts/doctor.ps1`, `scripts/maintainer-check.ps1`, `scripts/skills-governance.ps1`, `scripts/skill-enforcement.ps1`, `scripts/skill-radar.js`, `scripts/causal-ledger.js`, `scripts/validate-skill-routing.ps1`, `scripts/release-version.ps1`, `scripts/cmap.js`, `.github/workflows/validate-package.yml`, `kernel/*.cmap`, and documentation. Supported hosts are now `antigravity`, `codex`, and `generic`.
+
 ## V7.1.4 — 2026-12-20
 
 ### Added

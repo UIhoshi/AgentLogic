@@ -7,7 +7,7 @@
 # This is a blocking gate; do not begin implementation before it is complete.
 
 param(
-    [Parameter(Mandatory)][ValidateSet('antigravity', 'claude', 'codex')][string]$TargetHost,
+    [Parameter(Mandatory)][ValidateSet('antigravity', 'codex')][string]$TargetHost,
     [Parameter(Mandatory)][string]$TargetPath,
     [Parameter(Mandatory)][string]$RepoRoot,
     [Parameter(Mandatory)][string]$BundlePath,

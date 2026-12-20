@@ -62,7 +62,7 @@ foreach ($reqFile in @('scripts/skill-enforcement.ps1','scripts/validate-require
     if ($expectedPayloadFiles -notcontains $reqFile) { throw "Workflow enforcement payload must include '$reqFile'." }
 }
 $expectedPayloadJoined = ($expectedPayloadFiles | Sort-Object) -join '|'
-foreach ($hostName in @('codex','claude','antigravity','generic')) {
+foreach ($hostName in @('codex','antigravity','generic')) {
     $hostEntry = $hostCapabilities.hosts.$hostName
     if (-not $hostEntry.target_relative -or -not $hostEntry.enforcement) { throw "Host deployment contract is missing enforcement data for '$hostName'." }
     foreach ($field in @('level','native_tool_interception','target_relative','command_relative','required_files')) { if ($null -eq $hostEntry.enforcement.$field) { throw "Host '$hostName' enforcement contract is missing $field." } }
