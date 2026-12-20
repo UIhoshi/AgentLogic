@@ -189,12 +189,15 @@ function parseExpPackFile(filePath, layer) {
     kind: header.kind || '',
     tier: header.tier || 'L2',
     roles: parseCsvList(header.role).map((r) => String(r).trim()),
+    subrole: header.subrole ? String(header.subrole).trim() : '',
     tags: parseCsvList(header.tags).map((t) => t.toLowerCase()),
     tools: parseCsvList(header.tools),
     layer: layer || 'builtin',
     filePath,
     rawFilePath: null,
     meta: {},
+    hard: [],
+    catalyst: [],
     rules: [],
     heuristics: [],
     anchors: [],
@@ -225,6 +228,18 @@ function parseExpPackFile(filePath, layer) {
         guard: kv.guard || '',
         raw: line,
       });
+    } else if (line.startsWith('@hard ')) {
+      const rest = line.slice(6).trim();
+      const firstPipe = rest.indexOf('|');
+      const id = (firstPipe >= 0 ? rest.slice(0, firstPipe) : `HARD${pack.hard.length + 1}`).trim();
+      const text = (firstPipe >= 0 ? rest.slice(firstPipe + 1) : rest).trim();
+      pack.hard.push({ id, text, raw: line });
+    } else if (line.startsWith('@catalyst ')) {
+      const rest = line.slice(10).trim();
+      const firstPipe = rest.indexOf('|');
+      const id = (firstPipe >= 0 ? rest.slice(0, firstPipe) : `CAT${pack.catalyst.length + 1}`).trim();
+      const text = (firstPipe >= 0 ? rest.slice(firstPipe + 1) : rest).trim();
+      pack.catalyst.push({ id, text, raw: line });
     } else if (line.startsWith('@heuristic ')) {
       const rest = line.slice(11).trim();
       const firstPipe = rest.indexOf('|');
@@ -297,14 +312,16 @@ function tokenizeQuery(text) {
   )];
 }
 
-function routePacks({ intent, role, stack, top = 5, repoRoot, projectRoot, userHome } = {}) {
+function routePacks({ intent, role, subrole, stack, top = 5, repoRoot, projectRoot, userHome } = {}) {
   const { effective } = discoverPacks({ repoRoot, projectRoot, userHome });
   const qTokens = tokenizeQuery(intent);
   const stackTokens = parseCsvList(stack).map((s) => s.toLowerCase());
   const roleStr = role !== undefined && role !== null && String(role).trim() !== '' ? String(role).trim() : '';
+  const subroleFilter = subrole ? String(subrole).trim().toLowerCase() : '';
 
   const scored = [];
   for (const pack of effective) {
+    if (subroleFilter && pack.subrole.toLowerCase() !== subroleFilter) continue;
     let score = 0;
     const reasons = [];
     const matchedEntries = [];
@@ -312,6 +329,10 @@ function routePacks({ intent, role, stack, top = 5, repoRoot, projectRoot, userH
     if (roleStr && pack.roles.includes(roleStr)) {
       score += 4;
       reasons.push(`role:${roleStr}`);
+    }
+    if (subroleFilter && pack.subrole.toLowerCase() === subroleFilter) {
+      score += 6;
+      reasons.push(`subrole:${pack.subrole}`);
     }
 
     for (const st of stackTokens) {
@@ -322,16 +343,44 @@ function routePacks({ intent, role, stack, top = 5, repoRoot, projectRoot, userH
     }
 
     const idLower = pack.id.toLowerCase();
+    const srLower = pack.subrole.toLowerCase();
     const summaryLower = String(pack.meta.summary || '').toLowerCase();
     for (const qt of qTokens) {
       if (pack.tags.includes(qt)) {
         score += 4;
         reasons.push(`tag:${qt}`);
+      } else if (srLower && srLower.includes(qt)) {
+        score += 4;
+        reasons.push(`subrole:${pack.subrole}`);
       } else if (idLower.includes(qt)) {
         score += 3;
         reasons.push(`id:${qt}`);
       } else if (summaryLower.includes(qt)) {
         score += 1;
+      }
+    }
+
+    for (const hr of pack.hard) {
+      const hay = `${hr.id} ${hr.text}`.toLowerCase();
+      let hits = 0;
+      for (const qt of qTokens) {
+        if (hay.includes(qt)) hits += 1;
+      }
+      if (hits > 0) {
+        score += Math.min(hits * 2, 4);
+        matchedEntries.push({ id: hr.id, kind: 'hard', hits });
+      }
+    }
+
+    for (const ct of pack.catalyst) {
+      const hay = `${ct.id} ${ct.text}`.toLowerCase();
+      let hits = 0;
+      for (const qt of qTokens) {
+        if (hay.includes(qt)) hits += 1;
+      }
+      if (hits > 0) {
+        score += Math.min(hits, 3);
+        matchedEntries.push({ id: ct.id, kind: 'catalyst', hits });
       }
     }
 
@@ -378,6 +427,7 @@ function routePacks({ intent, role, stack, top = 5, repoRoot, projectRoot, userH
         layer: pack.layer,
         tier: pack.tier,
         roles: pack.roles,
+        subrole: pack.subrole || null,
         tags: pack.tags,
         tools: pack.tools,
         summary: pack.meta.summary || '',
@@ -392,6 +442,7 @@ function routePacks({ intent, role, stack, top = 5, repoRoot, projectRoot, userH
   return {
     intent: intent || '',
     role: roleStr || null,
+    subrole: subroleFilter || null,
     stack: stackTokens,
     matches: scored.slice(0, Math.max(1, Number(top) || 5)),
   };
@@ -450,6 +501,8 @@ function pagePack({ target, maxTok = DEFAULT_MAX_TOK, repoRoot, projectRoot, use
   if (entryId) {
     const needle = entryId.toLowerCase();
     const hit =
+      pack.hard.find((x) => x.id.toLowerCase() === needle) ||
+      pack.catalyst.find((x) => x.id.toLowerCase() === needle) ||
       pack.rules.find((r) => r.id.toLowerCase() === needle) ||
       pack.heuristics.find((h) => h.id.toLowerCase() === needle) ||
       pack.anchors.find((a) => a.id.toLowerCase() === needle);
@@ -906,8 +959,8 @@ function checkPacks({ repoRoot, projectRoot, userHome } = {}) {
       }
       if (pack.roles.length === 0) errors.push(`${layer}/${f}: missing role= attribute`);
       if (pack.tags.length === 0) errors.push(`${layer}/${f}: missing tags= attribute`);
-      if (pack.tier === 'L2' && pack.rules.length === 0 && pack.heuristics.length === 0) {
-        errors.push(`${layer}/${f}: L2 pack must contain at least one @rule or @heuristic`);
+      if (pack.tier === 'L2' && pack.rules.length === 0 && pack.heuristics.length === 0 && pack.hard.length === 0 && pack.catalyst.length === 0) {
+        errors.push(`${layer}/${f}: L2 pack must contain at least one @rule, @heuristic, @hard, or @catalyst`);
       }
       if (pack.tier === 'L1') {
         if (pack.sections.length === 0) {
@@ -951,14 +1004,14 @@ function renderCatalogMarkdown({ repoRoot, projectRoot, userHome } = {}) {
     '<!-- GENERATED BY scripts/exp-manager.js render-md. DO NOT EDIT DIRECTLY. -->',
     '# Experience Pack Catalog',
     '',
-    '| Pack ID | Layer | Tier | Roles | Tags | Tools | Entries | Summary |',
-    '| --- | --- | --- | --- | --- | --- | --- | --- |',
+    '| Pack ID | Layer | Tier | Roles | Subrole | Tags | Tools | Entries | Summary |',
+    '| --- | --- | --- | --- | --- | --- | --- | --- | --- |',
   ];
   for (const p of effective) {
     const countLabel = p.tier === 'L1'
       ? `${p.sections.length} sections`
-      : `${p.rules.length}R/${p.heuristics.length}H/${p.anchors.length}A`;
-    lines.push(`| \`${p.id}\` | \`${p.layer}\` | \`${p.tier}\` | \`${p.roles.join(',')}\` | \`${p.tags.join(',')}\` | \`${p.tools.join(',') || '-'}\` | ${countLabel} | ${String(p.meta.summary || '-').replace(/\|/g, '/')} |`);
+      : `${p.rules.length}R/${p.heuristics.length}H/${p.anchors.length}A/${p.hard.length}Hard/${p.catalyst.length}Cat`;
+    lines.push(`| \`${p.id}\` | \`${p.layer}\` | \`${p.tier}\` | \`${p.roles.join(',')}\` | \`${p.subrole || '-'}\` | \`${p.tags.join(',')}\` | \`${p.tools.join(',') || '-'}\` | ${countLabel} | ${String(p.meta.summary || '-').replace(/\|/g, '/')} |`);
   }
   lines.push('');
   return `${lines.join('\n')}\n`;
@@ -996,9 +1049,11 @@ function main() {
     if (cmd === 'list') {
       const { effective } = discoverPacks({ repoRoot, projectRoot, userHome, layerFilter: flags.layer });
       const roleFilter = flags.role ? String(flags.role).trim() : '';
+      const subroleFilter = flags.subrole ? String(flags.subrole).trim().toLowerCase() : '';
       const tagFilter = flags.tag ? String(flags.tag).trim().toLowerCase() : '';
       const filtered = effective.filter((p) => {
         if (roleFilter && !p.roles.includes(roleFilter)) return false;
+        if (subroleFilter && p.subrole.toLowerCase() !== subroleFilter) return false;
         if (tagFilter && !p.tags.includes(tagFilter)) return false;
         return true;
       }).map((p) => ({
@@ -1006,10 +1061,13 @@ function main() {
         layer: p.layer,
         tier: p.tier,
         roles: p.roles,
+        subrole: p.subrole || null,
         tags: p.tags,
         tools: p.tools,
         summary: p.meta.summary || '',
         counts: {
+          hard: p.hard.length,
+          catalyst: p.catalyst.length,
           rules: p.rules.length,
           heuristics: p.heuristics.length,
           anchors: p.anchors.length,
@@ -1021,7 +1079,7 @@ function main() {
         console.log(JSON.stringify({ count: filtered.length, packs: filtered }, null, 2));
       } else {
         for (const p of filtered) {
-          console.log(`${p.id} [${p.layer}/${p.tier}] role=${p.roles.join(',')} tags=${p.tags.join(',')} tools=${p.tools.join(',') || '-'} -- ${p.summary}`);
+          console.log(`${p.id} [${p.layer}/${p.tier}] role=${p.roles.join(',')}${p.subrole ? `/${p.subrole}` : ''} tags=${p.tags.join(',')} tools=${p.tools.join(',') || '-'} -- ${p.summary}`);
         }
       }
       return;
@@ -1032,6 +1090,7 @@ function main() {
       const res = routePacks({
         intent,
         role: flags.role,
+        subrole: flags.subrole,
         stack: flags.stack,
         top: flags.top,
         repoRoot,

@@ -1,14 +1,18 @@
 # Changelog
 
-## Unreleased
-
-### Changed
-- **License (`LICENSE`, `README.md`)**: Relicensed AgentLogic under **`MITNC-1.0`** (`MIT + NO CLAUDE License`, `SPDX-License-Identifier: LicenseRef-MITNC-1.0`, `Copyright (c) 2026 UIhoshi`) while keeping third-party upstream notices intact.
-- **Removed Claude Code Host Support**: Removed `adapters/claude/`, `dist/claude/`, and `claude` host wiring from `manifest.json`, `manifest.schema.json`, `contracts/host-skill-capabilities.json`, `install.ps1`, `install.sh`, `scripts/install.js`, `scripts/install-hook.ps1`, `scripts/build-profile.ps1`, `scripts/doctor.ps1`, `scripts/maintainer-check.ps1`, `scripts/skills-governance.ps1`, `scripts/skill-enforcement.ps1`, `scripts/skill-radar.js`, `scripts/causal-ledger.js`, `scripts/validate-skill-routing.ps1`, `scripts/release-version.ps1`, `scripts/cmap.js`, `.github/workflows/validate-package.yml`, `kernel/*.cmap`, and documentation. Supported hosts are now `antigravity`, `codex`, and `generic`.
-
 ## V7.1.4 — 2026-12-20
 
 ### Added
+- **Sub-Role Hierarchical Experience Packs & `@hard`/`@catalyst` Governance Split (`scripts/exp-manager.js`, `scripts/cmap.js`, `contracts/role-personas.json`, `exp/builtin/`)**:
+  - Extended `@cmap/1` experience packs with `subrole=` taxonomy plus distinct `@hard` (mandatory engineering/safety/continuity/scope guardrails) and `@catalyst` (unshackled creative/aesthetic/motion/gameplay/narrative inspiration) directives, `--subrole` filtering across `list`/`route`, and `sr=` indexing in `dist/kernel/agentlogic.cmap`.
+  - Upgraded all 7 existing built-in packs with `subrole=` + `@hard`/`@catalyst` and added 4 new packs (`backend-devops-deploy`, `ui-visual-concept`, `game-gameplay-feel`, `novel-story-craft`) for **11 built-in sub-role packs** total.
+  - Added `sub_roles` across all 12 Lead Roles in `contracts/role-personas.json` with validator support in `scripts/validate-role-personas.ps1`.
+- **Bidirectional Subagent Coordination Protocol (`kernel/04_skills_and_roles.cmap`, `contracts/role-personas.json`, `scripts/install-hook.ps1`, `scripts/install.js`)**:
+  - Added 5-line downward Dispatch Packet (`Identity`, `WriteScope`, `HardRules` with `SkipTurn1UserGate=true`, `ContextPack`, `DoneContract`), 3 upward feedback channels (`[BLOCKER]`, `[PROPOSAL]`, `[RISK]`), and 2-tier Lead arbitration.
+- **Default `MITNC-1.0` License Standard (`LICENSE`, `kernel/07_publishing_and_release.cmap`, `README.md`)**:
+  - Relicensed AgentLogic under **`MITNC-1.0`** (`MIT + NO CLAUDE License`, `SPDX-License-Identifier: LicenseRef-MITNC-1.0`, `Copyright (c) 2026 UIhoshi`) and recorded `MITNC-1.0` as the default license for new/published repositories (tracking upstream updates without stripping third-party notices).
+- **Removed Claude Code Host Support**:
+  - Removed `adapters/claude/`, `dist/claude/`, and `claude` host wiring across manifests, contracts, installers, validators, CI, kernel shards, and docs. Supported hosts are now `antigravity`, `codex`, and `generic`.
 - **Machine-Native Error Ledger (`scripts/error-ledger.js`, `scripts/test-error-ledger.js`, `kernel/06_memory_and_maps.cmap`)**:
   - Added append-only `.cmap/errors.jsonl` (`error | recur | resolve | promote`) with automatic `sig` deduplication/folding, fingerprint/scope/env `match`, promotion candidate listing, and sanitized rule promotion directly into experience packs. `cmap.js render-md` compiles `ERRORS.md` on demand.
 - **3-Layer Hybrid Experience Pack Engine & Production Backend Packs (`scripts/exp-manager.js`, `scripts/test-exp-manager.js`, `exp/builtin/`)**:

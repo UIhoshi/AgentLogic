@@ -4,6 +4,7 @@
 ## 1. GitHub Storefront & Human Doc Compilation (M16,M17,M18,M19)
 @readme_contract keep `README.md` concise & evergreen for GitHub visitors: value prop, quick-install (`install.ps1` / `install.sh` / `scripts/install.js`), 4-layer `@cmap/1` architecture, 18 first-party auto-skills summary, `cmap.js render-md --kernel` human-doc compilation command, all 56 external source attribution links, and clean-room security disclaimer
 @no_prose_bloat do NOT duplicate module prose or generated `dist/` contents into `README.md`; all deep operational/module docs generate on demand via `node scripts/cmap.js render-md --kernel --out <dir>`
+@default_license standard=MITNC-1.0(`https://github.com/the-shop/mitnc`, SPDX=`LicenseRef-MITNC-1.0`, `Copyright (c) <year> <owner>`) for all new or published public/private repositories unless explicitly overridden by user; track upstream MITNC updates when available; NEVER strip third-party upstream MIT/Apache/BSD/GPL notices
 
 ## 2. V7.1+ Lockstep Release & Pitfall Checklist (Self-Update Gate)
 @sync_surfaces whenever promoting AgentLogic version or modifying kernel/skills/contracts, synchronize in lockstep:

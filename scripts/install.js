@@ -216,7 +216,7 @@ function renderHook({ bundlePath, skillsRoot, enforcementRoot }) {
   1. **Context-Reset**: zh="${zhStartup}" | en="Does the current task extend the previous coding round? If not, please confirm whether to forget/compress context."
   2. **Role Gate ([role-persona-router](file:///${skillsUri}/role-persona-router/SKILL.md))**: Recommend \`#1\` Lead Role + 1-sentence rationale (+ 1-line Supporting Subagent Squad only if cross-domain/multi-module), then render the 12-role menu as a clean 1-per-line list (NEVER one pipe-joined line or backtick wall):
 ${roleMenuHookLines}
-     Subagents MUST get Axis A (\`explore|plan|implement|review|verify\`) + Axis B (\`[1]\`-\`[12]\` | \`codebase-explorer\` | \`independent-verifier\`), \`Bound Skills\`, disjoint writes, \`max_depth=1\`.
+     Subagents MUST get Axis A (\`explore|plan|implement|review|verify\`) + Axis B (\`[1]\`-\`[12]/[subrole]\` | \`codebase-explorer\` | \`independent-verifier\`), \`WriteScope\`, \`SkipTurn1UserGate=true\`, \`@hard\`/\`@catalyst\` pack, \`Bound Skills\`, \`max_depth=1\`, and upward \`[BLOCKER]\`/\`[PROPOSAL]\`/\`[RISK]\` feedback channels.
 
 ## Gate 2: Pure UI Design (\`ui-ux-pro-max\`) + Mockup Gate (BLOCKING Before UI Code)
 - Trigger: new UI project, net-new screen/component, or substantial UI refactor (unless user explicitly says "${zhSkipMockup}" / "skip mockup"):
@@ -228,7 +228,7 @@ ${roleMenuHookLines}
 
 ## Gate 3: Skill-First Reflex & Paged Dispatch (Zero Manual Selection)
 - **Readiness Preflight (Mandatory)**: Run 4-state Tool & Skill Readiness check (\`broken\` | \`missing\` | \`outdated\` | \`superseded\`) via [skill-radar.js](file:///${radarScriptUri}) (\`node <enforcement>/scripts/skill-radar.js preflight --project . --intent "<intent>" --online\`), honoring \`@consent_bundle\` for gap installs, Tree-SHA updates, and replace-and-uninstall of obsolete skills.
-- **Experience Packs & CLI Tool Runtime**: Route domain/backend tasks via [exp-manager.js](file:///${expScriptUri}) (\`route "<intent>" --role <n>\` -> \`page <id>\`; 3-layer overlay \`builtin < ~/.agentlogic/exp/ < .cmap/exp/\`) and probe CLI needs via [tool-runtime.js](file:///${toolRuntimeScriptUri}) (\`detect --role <n>\` / \`card <id>\`; ask-first \`install --approve\`).
+- **Experience Packs & CLI Tool Runtime**: Route domain/backend tasks via [exp-manager.js](file:///${expScriptUri}) (\`route "<intent>" --role <n> [--subrole <sr>]\` -> \`page <id>\`; 3-layer overlay \`builtin < ~/.agentlogic/exp/ < .cmap/exp/\`; \`@hard\`=safety/scope/truth guardrails, \`@catalyst\`=unshackled creative/mockup ideation) and probe CLI needs via [tool-runtime.js](file:///${toolRuntimeScriptUri}) (\`detect --role <n>\` / \`card <id>\`; ask-first \`install --approve\`).
 - 3s Scenario->Skill scan (\`cmap.js route\`) before acting; on match read \`SKILL.md\` (or \`cmap.js page <bid>\`), announce \`[Skill Activated: <name>]\`, run closure:
   1. Bin/Bytecode/Obfuscated->[decompile-reconstruction](file:///${skillsUri}/decompile-reconstruction/SKILL.md)
   2. Refactor/Polish->[code-simplifier](file:///${skillsUri}/code-simplifier/SKILL.md)

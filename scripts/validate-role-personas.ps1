@@ -95,6 +95,19 @@ foreach ($role in $leadRoles) {
             }
         }
     }
+    if ($null -ne $role.sub_roles) {
+        $seenSr = @{}
+        foreach ($sr in @($role.sub_roles)) {
+            $srKey = [string]$sr
+            if ([string]::IsNullOrWhiteSpace($srKey)) {
+                throw "Lead role '$($role.id)' has empty sub_roles entry."
+            }
+            if ($seenSr.ContainsKey($srKey)) {
+                throw "Lead role '$($role.id)' has duplicate sub_roles entry '$srKey'."
+            }
+            $seenSr[$srKey] = $true
+        }
+    }
     if ($hasSkills -and $knownSkills.Count -gt 0) {
         foreach ($ds in @($role.default_skills)) {
             if (-not $knownSkills.Contains([string]$ds)) {
@@ -135,6 +148,12 @@ if ($null -eq $dispatch) {
 $expectedPostures = @('explore', 'implement', 'plan', 'review', 'verify')
 if ((@($dispatch.execution_postures | Sort-Object) -join '|') -ne ($expectedPostures -join '|')) {
     throw "subagent_dispatch_contract.execution_postures must match explore|implement|plan|review|verify."
+}
+if ($null -ne $dispatch.upward_feedback_channels) {
+    $expectedChannels = @('BLOCKER', 'PROPOSAL', 'RISK')
+    if ((@($dispatch.upward_feedback_channels | Sort-Object) -join '|') -ne ($expectedChannels -join '|')) {
+        throw "subagent_dispatch_contract.upward_feedback_channels must match BLOCKER|PROPOSAL|RISK."
+    }
 }
 if ($null -eq $dispatch.guardrails -or $dispatch.guardrails.max_depth -ne 1 -or $dispatch.guardrails.disjoint_write_ownership -ne $true -or $dispatch.guardrails.propagate_bound_skills -ne $true -or $dispatch.guardrails.lead_synthesizes_and_updates_maps -ne $true) {
     throw "subagent_dispatch_contract.guardrails must enforce max_depth=1, disjoint_write_ownership=true, propagate_bound_skills=true, and lead_synthesizes_and_updates_maps=true."

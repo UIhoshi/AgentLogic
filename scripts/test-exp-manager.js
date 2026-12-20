@@ -26,10 +26,10 @@ try {
   fs.mkdirSync(fakeHome, { recursive: true });
   fs.mkdirSync(fakeProject, { recursive: true });
 
-  // 1. Check built-in backend packs
+  // 1. Check built-in packs
   const chk = exp.checkPacks({ repoRoot, projectRoot: fakeProject, userHome: fakeHome });
   assert.strictEqual(chk.ok, true, `exp check failed: ${JSON.stringify(chk.errors)}`);
-  assert.ok(chk.checkedCount >= 4, `Expected >=4 builtin packs, got ${chk.checkedCount}`);
+  assert.ok(chk.checkedCount >= 11, `Expected >=11 builtin packs, got ${chk.checkedCount}`);
 
   // 2. Route backend intents
   const rDb = exp.routePacks({
@@ -218,7 +218,35 @@ try {
   assert.strictEqual(exp.normalizeRemoteUrl('./local/file.md'), null);
   assert.throws(() => exp.normalizeRemoteUrl('http://example.com/insecure.md'), /Insecure HTTP/);
 
-  console.log('test-exp-manager.js PASSED (9/9 checks).');
+  // 10. Sub-role hierarchy and @hard / @catalyst directive parsing & paging
+  const srRoute = exp.routePacks({
+    intent: 'innovative dynamic UI mockup',
+    role: 2,
+    subrole: 'visual-concept',
+    repoRoot,
+    projectRoot: fakeProject,
+    userHome: fakeHome,
+  });
+  assert.strictEqual(srRoute.matches.length, 1);
+  assert.strictEqual(srRoute.matches[0].id, 'ui-visual-concept');
+  assert.strictEqual(srRoute.matches[0].subrole, 'visual-concept');
+
+  const pagedHard = exp.pagePack({
+    target: 'ui-visual-concept:HARD01',
+    repoRoot,
+    projectRoot: fakeProject,
+    userHome: fakeHome,
+  });
+  assert.ok(pagedHard.content.startsWith('@hard HARD01|'));
+  const pagedCat = exp.pagePack({
+    target: 'ui-visual-concept:CAT01',
+    repoRoot,
+    projectRoot: fakeProject,
+    userHome: fakeHome,
+  });
+  assert.ok(pagedCat.content.startsWith('@catalyst CAT01|'));
+
+  console.log('test-exp-manager.js PASSED (10/10 checks).');
 } finally {
   fs.rmSync(tmpBase, { recursive: true, force: true });
 }

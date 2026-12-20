@@ -1,4 +1,4 @@
 @cmap/1 id=b36 span=dec(line+len) f=E:exp,W:write,N:net,A:auth,T:test,H:hot,X:big,U:untested op=>calls,~>contract,!>overlay,!inv
 @shard 0e=templates
-@F 2b6=templates/frontend/README.md
-@B 0e:00=2b6:1+32|AgentLogic Frontend Templates+3|A
+@F 2ba=templates/frontend/README.md
+@B 0e:00=2ba:1+32|AgentLogic Frontend Templates+3|A

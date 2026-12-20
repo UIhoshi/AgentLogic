@@ -428,7 +428,7 @@ if ($manifest.current_version -match '^V7\.') {
     Assert-Exists -Root $RepoRoot -RelativePath "contracts/tool-registry.json" -Label "CLI tool registry contract"
     Assert-Exists -Root $RepoRoot -RelativePath ".gitattributes" -Label "Git LF line-ending contract"
     Assert-Exists -Root $RepoRoot -RelativePath "docs/adr/0001-de-skillification-kernel-exp-tools.md" -Label "V8 de-skillification ADR"
-    foreach ($expFile in @("exp/builtin/backend-db-migrations.cmap", "exp/builtin/backend-concurrency-idempotency.cmap", "exp/builtin/backend-auth-boundaries.cmap", "exp/builtin/backend-reliability-testing.cmap", "exp/builtin/appsec-review-core.cmap", "exp/builtin/gh-pr-ci-sop.cmap", "exp/builtin/code-refinement-core.cmap")) {
+    foreach ($expFile in @("exp/builtin/backend-db-migrations.cmap", "exp/builtin/backend-concurrency-idempotency.cmap", "exp/builtin/backend-auth-boundaries.cmap", "exp/builtin/backend-reliability-testing.cmap", "exp/builtin/backend-devops-deploy.cmap", "exp/builtin/appsec-review-core.cmap", "exp/builtin/gh-pr-ci-sop.cmap", "exp/builtin/code-refinement-core.cmap", "exp/builtin/ui-visual-concept.cmap", "exp/builtin/game-gameplay-feel.cmap", "exp/builtin/novel-story-craft.cmap")) {
         Assert-Exists -Root $RepoRoot -RelativePath $expFile -Label "Built-in experience pack"
     }
     & node ([IO.Path]::Combine($RepoRoot, 'scripts', 'exp-manager.js')) check --repo $RepoRoot | Out-Null

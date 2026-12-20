@@ -116,7 +116,11 @@
           "exp/builtin/backend-reliability-testing.cmap",
           "exp/builtin/appsec-review-core.cmap",
           "exp/builtin/gh-pr-ci-sop.cmap",
-          "exp/builtin/code-refinement-core.cmap"
+          "exp/builtin/code-refinement-core.cmap",
+          "exp/builtin/backend-devops-deploy.cmap",
+          "exp/builtin/ui-visual-concept.cmap",
+          "exp/builtin/game-gameplay-feel.cmap",
+          "exp/builtin/novel-story-craft.cmap"
         ]
       }
     },
@@ -162,7 +166,11 @@
           "exp/builtin/backend-reliability-testing.cmap",
           "exp/builtin/appsec-review-core.cmap",
           "exp/builtin/gh-pr-ci-sop.cmap",
-          "exp/builtin/code-refinement-core.cmap"
+          "exp/builtin/code-refinement-core.cmap",
+          "exp/builtin/backend-devops-deploy.cmap",
+          "exp/builtin/ui-visual-concept.cmap",
+          "exp/builtin/game-gameplay-feel.cmap",
+          "exp/builtin/novel-story-craft.cmap"
         ]
       }
     },
@@ -208,7 +216,11 @@
           "exp/builtin/backend-reliability-testing.cmap",
           "exp/builtin/appsec-review-core.cmap",
           "exp/builtin/gh-pr-ci-sop.cmap",
-          "exp/builtin/code-refinement-core.cmap"
+          "exp/builtin/code-refinement-core.cmap",
+          "exp/builtin/backend-devops-deploy.cmap",
+          "exp/builtin/ui-visual-concept.cmap",
+          "exp/builtin/game-gameplay-feel.cmap",
+          "exp/builtin/novel-story-craft.cmap"
         ]
       }
     }
@@ -252,7 +264,11 @@
       "exp/builtin/backend-reliability-testing.cmap",
       "exp/builtin/appsec-review-core.cmap",
       "exp/builtin/gh-pr-ci-sop.cmap",
-      "exp/builtin/code-refinement-core.cmap"
+      "exp/builtin/code-refinement-core.cmap",
+      "exp/builtin/backend-devops-deploy.cmap",
+      "exp/builtin/ui-visual-concept.cmap",
+      "exp/builtin/game-gameplay-feel.cmap",
+      "exp/builtin/novel-story-craft.cmap"
     ]
   }
 }

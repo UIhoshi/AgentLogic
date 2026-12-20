@@ -919,7 +919,7 @@ function compileAgentLogicKernel({ repoDir, outDir }) {
       const relPath = `exp/builtin/${ef}`;
       const pack = expManager.parseExpPackFile(path.join(expBuiltinDir, ef), 'builtin');
       if (!pack.validHeader) continue;
-      alLines.push(`@E ${pack.id}=${pack.tier}|r=${pack.roles.join(',')}|t=${pack.tags.join(',')}|tools=${pack.tools.join(',')}|${relPath}`);
+      alLines.push(`@E ${pack.id}=${pack.tier}|r=${pack.roles.join(',')}|sr=${pack.subrole || ''}|t=${pack.tags.join(',')}|tools=${pack.tools.join(',')}|${relPath}`);
     }
   }
 
@@ -1283,15 +1283,23 @@ function routeFromKernel(query, kernelDir) {
 
   const scoredExp = expEntries
     .map((line) => {
-      const m = line.match(/^@E\s+([^=]+)=([^|]+)\|r=([^|]*)\|t=([^|]*)\|tools=([^|]*)\|(.+)$/);
-      if (!m) return null;
-      const [, id, tier, rolesStr, tagsStr, toolsStr, relPath] = m;
-      const s = scoreMatch(`${id} ${tagsStr.replace(/,/g, ' ')} ${toolsStr.replace(/,/g, ' ')}`, searchTerms);
+      const mNew = line.match(/^@E\s+([^=]+)=([^|]+)\|r=([^|]*)\|sr=([^|]*)\|t=([^|]*)\|tools=([^|]*)\|(.+)$/);
+      const mOld = !mNew ? line.match(/^@E\s+([^=]+)=([^|]+)\|r=([^|]*)\|t=([^|]*)\|tools=([^|]*)\|(.+)$/) : null;
+      if (!mNew && !mOld) return null;
+      const id = (mNew || mOld)[1];
+      const tier = (mNew || mOld)[2];
+      const rolesStr = (mNew || mOld)[3];
+      const subroleStr = mNew ? mNew[4] : '';
+      const tagsStr = mNew ? mNew[5] : mOld[4];
+      const toolsStr = mNew ? mNew[6] : mOld[5];
+      const relPath = mNew ? mNew[7] : mOld[6];
+      const s = scoreMatch(`${id} ${subroleStr.replace(/[-_]/g, ' ')} ${tagsStr.replace(/,/g, ' ')} ${toolsStr.replace(/,/g, ' ')}`, searchTerms);
       if (s <= 0) return null;
       return {
         id: id.trim(),
         tier: tier.trim(),
         roles: rolesStr ? rolesStr.split(',').filter(Boolean) : [],
+        subrole: subroleStr.trim() || null,
         tags: tagsStr ? tagsStr.split(',').filter(Boolean) : [],
         tools: toolsStr ? toolsStr.split(',').filter(Boolean) : [],
         path: relPath.trim(),
