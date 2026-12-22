@@ -596,5 +596,23 @@
                                                           ],
                                 "code_map_heading":  "Skill Usage",
                                 "transient_task_records":  ".specify/\u003ctask\u003e/skill-execution.json"
-                            }
+                            },
+    "experience_assignment_gate":  {
+                                       "purpose":  "Optional workflow-enforced pre-development gate tracking Lead/Subagent experience pack assignment and gap decisions.",
+                                       "allowed_statuses":  [
+                                                                "covered",
+                                                                "user_supplied",
+                                                                "searched_approved",
+                                                                "explicitly_skipped",
+                                                                "exempt"
+                                                            ],
+                                       "exempt_task_classes":  [
+                                                                   "read_only",
+                                                                   "trivial_fix"
+                                                               ],
+                                       "pre_dev_routes_allowed_before_close":  [
+                                                                                   "role-selection",
+                                                                                   "requirements-grilling"
+                                                                               ]
+                                   }
 }

@@ -402,6 +402,30 @@ try {
     & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $badLocPath -RouteId ui-design -Evidence approved_requirements_brief,mockup_requested_or_explicit_opt_out,approved_mockup_or_explicit_opt_out,visual_verification_plan -Artifact "mockup_or_opt_out_record=$localMockup"
     & $gate -Mode validate -RepoRoot $RepoRoot -TaskStatePath $badLocPath -AllowIncomplete
 
+    # Experience assignment gate checks (-RequireExpGate)
+    $expGatePath = Join-Path $root 'exp-gate-feature.json'
+    $expBrief = New-BriefArtifact 'exp-gate-brief'
+    $expBehavior = New-Artifact 'exp-gate-behavior'
+    & $gate -Mode initialize -RepoRoot $RepoRoot -TaskStatePath $expGatePath -TaskId exp-gate-feature -TaskClass major_feature -ChangeScope multi_file -UiScope none -ExternalEffect none -ClaimType behavior_change -RequireExpGate -LeadRole 1
+    & $gate -Mode preflight -RepoRoot $RepoRoot -TaskStatePath $expGatePath -AvailableSkill product-requirements-grilling,tdd-guide,code-simplifier
+    # Pre-dev route requirements-grilling is allowed while exp_assignment is pending
+    & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $expGatePath -RouteId requirements-grilling -Evidence skill_file_read
+    & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $expGatePath -RouteId requirements-grilling -Evidence single_question_dialogue,approved_requirements_brief,brief_validator_result -Artifact "requirements_brief=$expBrief"
+    # Implementation/test route MUST fail while exp_assignment is still pending
+    Expect-Failure { & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $expGatePath -RouteId test-design -Evidence test_plan } 'test-design must block while exp_assignment gate is pending'
+    & $gate -Mode record-exp-assignment -RepoRoot $RepoRoot -TaskStatePath $expGatePath -ExpStatus searched_approved -LeadRole 1 -AssignedPack backend-db-migrations -SubagentPack backend-reliability-testing -Reason 'User approved searched pack'
+    & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $expGatePath -RouteId test-design -Evidence test_plan
+    & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $expGatePath -RouteId test-design -Evidence relevant_test_or_explicit_gap,command_result -Artifact "behavior_result=$expBehavior"
+    & $gate -Mode record-invocation -RepoRoot $RepoRoot -TaskStatePath $expGatePath -RouteId code-refinement -Evidence code_simplifier_run
+    & $gate -Mode closure -RepoRoot $RepoRoot -TaskStatePath $expGatePath -RouteId code-refinement -Evidence refinement_or_smell_check,behavior_preserved_verification
+    & $gate -Mode validate -RepoRoot $RepoRoot -TaskStatePath $expGatePath
+
+    # trivial_fix auto-exempts exp_assignment even when -RequireExpGate is set
+    $expExemptPath = Join-Path $root 'exp-gate-exempt.json'
+    & $gate -Mode initialize -RepoRoot $RepoRoot -TaskStatePath $expExemptPath -TaskId exp-gate-exempt -TaskClass trivial_fix -ChangeScope isolated -UiScope none -ExternalEffect none -ClaimType none -RequireExpGate
+    $expExemptState = Get-Content -Raw -Encoding UTF8 -LiteralPath $expExemptPath | ConvertFrom-Json
+    if ($expExemptState.exp_assignment.status -ne 'exempt') { throw "trivial_fix with -RequireExpGate must initialize exp_assignment.status to 'exempt', got '$($expExemptState.exp_assignment.status)'." }
+
     Write-Host 'Skill enforcement tests passed.'
 }
 finally {

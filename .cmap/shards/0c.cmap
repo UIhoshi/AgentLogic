@@ -1865,7 +1865,7 @@
 @B 0c:09=2n:96+19|Bug Fixes+2|NA
 @B 0c:0a=2n:115+20|Bug Fixes+2|-
 @B 0c:0b=2n:135+26|Bug Fixes+3|A>0c:4il,0c:64b
-@B 0c:0c=2n:161+48|Bug Fixes+7|N>0c:68e,0c:1o,04:0n
+@B 0c:0c=2n:161+48|Bug Fixes+7|N>0c:68e,0c:1o,04:0o
 @B 0c:0d=2n:209+22|Bug Fixes+3|-
 @B 0c:0e=2n:231+45|Bug Fixes+8|WA>0c:5vl,0c:5q2
 @B 0c:0f=2n:276+45|New Features+8|WA>0c:1xl,0c:1xr,0c:6zl,0c:6ae
@@ -1880,8 +1880,8 @@
 @B 0c:0o=2n:667+33|Bug Fixes+7|->0c:1jd,0c:rk,0c:27
 @B 0c:0p=2n:700+27|New Features+4|A>0c:25,0c:5nj,0c:3z,0c:6yp
 @B 0c:0q=2n:727+24|New Features+4|NA>0c:1m,0c:1se,0c:1gj
-@B 0c:0r=2n:751+74|Bug Fixes+17|NA>0d:ol,04:42,0c:5vm,0c:1m
-@B 0c:0s=2n:825+30|New Features+5|->04:42,0c:6ae,0d:4u3,0c:675
+@B 0c:0r=2n:751+74|Bug Fixes+17|NA>0d:ol,04:43,0c:5vm,0c:1m
+@B 0c:0s=2n:825+30|New Features+5|->04:43,0c:6ae,0d:4u3,0c:675
 @B 0c:0t=2n:855+41|Bug Fixes+7|NA>0c:4jq,0c:fp,0c:6ae,0c:6hf
 @B 0c:0u=2n:896+29|Bug Fixes+5|->0c:22h,0c:6jk,0b:0o
 @B 0c:0v=2n:925+18|Patch Changes+1|A>0c:5wv,0d:qp,0c:24n,0c:6ej
@@ -1890,7 +1890,7 @@
 @B 0c:0y=2n:971+30|Patch Changes+3|NA>0c:1k3,0c:2cu,0d:8u,0a:18
 @B 0c:0z=2n:1001+41|Minor Changes+3|WA>0c:1ir,0c:66s
 @B 0c:10=2n:1042+20|Patch Changes+1|->0c:1k5,0c:1ms
-@B 0c:11=2n:1062+26|Patch Changes+3|EW>04:42,0c:4jq,0c:6ij,0c:1ir
+@B 0c:11=2n:1062+26|Patch Changes+3|EW>04:43,0c:4jq,0c:6ij,0c:1ir
 @B 0c:12=2n:1088+22|Minor Changes+1|EN>0c:1ms,0c:64c,0c:5ng,0c:29r
 @B 0c:13=2n:1110+46|Patch Changes+7|->0c:6yp,0d:4rp,04:00,0c:2cu
 @B 0c:14=2n:1156+44|Patch Changes+7|W>0c:1ms,0c:3pz,0c:1o,0c:4jq
@@ -1899,7 +1899,7 @@
 @B 0c:17=2n:1266+21|Minor Changes+1|-
 @B 0c:18=2n:1287+18|Minor Changes+1|->0c:3z
 @B 0c:19=2n:1305+29|Minor Changes+3|-
-@B 0c:1a=2n:1334+54|Minor Changes+9|NA>0c:1o,0d:ol,04:42,0c:64c
+@B 0c:1a=2n:1334+54|Minor Changes+9|NA>0c:1o,0d:ol,04:43,0c:64c
 @B 0c:1b=2n:1388+49|Patch Changes+13|WNA>0c:6yp
 @B 0c:1c=2n:1437+48|Patch Changes+15|WA>0d:4j0
 @B 0c:1d=2n:1485+55|Patch Changes+17|WNA>0d:la
@@ -2132,7 +2132,7 @@
 @B 0c:7o=39:390+5|parse_encoders#2|X#hdr=fn parse_encoders(stdout: &str) -> Vec<String> {
 @B 0c:7p=3a:1+73|fix.rs:head|WA>0c:7q,0c:5xj
 @B 0c:7q=3a:74+56|attempt_chrome_install+3|->0c:9f,0d:ro,0c:6o,0c:70
-@B 0c:7r=3a:130+119|create_encryption_key_at|EA>0c:2b,0c:46q,04:42,0c:18q
+@B 0c:7r=3a:130+119|create_encryption_key_at|EA>0c:2b,0c:46q,04:43,0c:18q
 @B 0c:7s=3b:1+137|helpers.rs#0|AX>0c:46q,0c:9l,0c:5vo#hdr=//! Stateless helpers shared across doctor submodules.
 @B 0c:7t=3b:138+72|helpers.rs#1|X>0c:9l,0c:6jk,0d:4j0#hdr=//! Stateless helpers shared across doctor submodules.
 @B 0c:7u=3c:1+170|launch.rs:head|WN>0c:rk,0c:6y,0c:7v
@@ -2218,7 +2218,7 @@
 @B 0c:a2=3k:713+64|run_session+3|A>0c:a0,0c:a1,0c:6o,0c:49
 @B 0c:a3=3k:777+57|DashboardConfig+1|A>0c:a4
 @B 0c:a4=3k:834+84|parse_dashboard_command+2|A>0c:2b,0c:12x,0c:a2
-@B 0c:a5=3k:918+59|remove_dashboard_sidecars+2|A>0c:a2,04:42
+@B 0c:a5=3k:918+59|remove_dashboard_sidecars+2|A>0c:a2,04:43
 @B 0c:a6=3k:977+118|run_dashboard_start#0|NAX>0c:a2,0c:6l,0c:a4,0c:a5#hdr=fn run_dashboard_start(port: u16, allowed_origins: Vec<String>, json_mode: bool) {
 @B 0c:a7=3k:1095+62|run_dashboard_start#1|NX>0c:a5,0c:5ng,0c:9p,0c:49#hdr=fn run_dashboard_start(port: u16, allowed_origins: Vec<String>, json_mode: bool) {
 @B 0c:a8=3k:1157+90|print_dashboard_access_urls+1|A>0c:49,0c:a2,0c:a5,0c:9p
@@ -2244,16 +2244,16 @@
 @B 0c:as=3l:79+67|mcp.rs:head#1|WAX#hdr=//! Stdio MCP server for exposing agent-browser to MCP clients. / //! / //! The server keeps stdout
 @B 0c:at=3l:146+45|mcp.rs:head#2|X#hdr=//! Stdio MCP server for exposing agent-browser to MCP clients. / //! / //! The server keeps stdout
 @B 0c:au=3l:191+47|ProtocolError+4|-
-@B 0c:av=3l:238+59|ToolProfile|A>0c:12x,0a:18,04:03,04:43
-@B 0c:aw=3l:297+41|McpConfig|->0d:4j0,04:43,0a:18
+@B 0c:av=3l:238+59|ToolProfile|A>0c:12x,0a:18,04:03,04:44
+@B 0c:aw=3l:297+41|McpConfig|->0d:4j0,04:44,0a:18
 @B 0c:ax=3l:338+182|Default|WA>0c:4il
 @B 0c:ay=3l:520+36|run_mcp_call|->0c:az,0c:bp,0c:ct
 @B 0c:az=3l:556+33|parse_mcp_call|->0c:b1
 @B 0c:b0=3l:589+30|run_mcp|->0c:b1,0c:5vo,0c:b2,0c:cs
 @B 0c:b1=3l:619+50|parse_mcp_config|->0c:4il,0c:63a,0c:12x,0c:b3
 @B 0c:b2=3l:669+86|handle_line+3|->0c:cs,0c:b3,0c:bp
-@B 0c:b3=3l:755+86|initialize_result+3|->0d:4j0,0c:1m,04:43,0a:18
-@B 0c:b4=3l:841+56|tools#0|NAX>04:43,0c:bm,0c:1v8#hdr=fn tools() -> Vec<Value> {
+@B 0c:b3=3l:755+86|initialize_result+3|->0d:4j0,0c:1m,04:44,0a:18
+@B 0c:b4=3l:841+56|tools#0|NAX>04:44,0c:bm,0c:1v8#hdr=fn tools() -> Vec<Value> {
 @B 0c:b5=3l:897+69|tools#1|NX>0c:bm#hdr=fn tools() -> Vec<Value> {
 @B 0c:b6=3l:966+76|tools#2|WX>0c:bm,0c:bj#hdr=fn tools() -> Vec<Value> {
 @B 0c:b7=3l:1042+51|tools#3|AX>0c:bm,0c:bj,0c:bo#hdr=fn tools() -> Vec<Value> {
@@ -2272,7 +2272,7 @@
 @B 0c:bk=3l:2089+69|wait_timeout_schema+1|->0d:4j0
 @B 0c:bl=3l:2158+42|shared_property|N>0c:1m,0c:1o,0c:1n
 @B 0c:bm=3l:2200+46|edit_distance+2|W>0c:61s,0c:bk,0c:bl,0c:bn
-@B 0c:bn=3l:2246+86|is_read_only_tool+2|A>04:43
+@B 0c:bn=3l:2246+86|is_read_only_tool+2|A>04:44
 @B 0c:bo=3l:2332+84|reject_unknown_arguments+1|W>0d:4j0,0c:6ae,0c:bm
 @B 0c:bp=3l:2416+81|call_tool#0|WX>0c:bn,0c:1m,0c:bo,0c:bt#hdr=fn call_tool(params: Option<&Value>, config: &McpConfig) -> Result<Value, ProtocolError> {
 @B 0c:bq=3l:2497+65|call_tool#1|X>0c:c5,0c:c6,0c:c7,0c:bw#hdr=fn call_tool(params: Option<&Value>, config: &McpConfig) -> Result<Value, ProtocolError> {
@@ -2316,18 +2316,18 @@
 @B 0c:cs=3l:4697+37|image_content_from_response+2|->0c:46q,0c:1j9,0c:12x
 @B 0c:ct=3l:4734+101|write_json_line#0|X>0c:cq,0d:4j0,0c:cb,0c:8j#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
 @B 0c:cu=3l:4835+101|write_json_line#1|AX>0c:c5,0c:8j,0c:4h,0c:bp#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
-@B 0c:cv=3l:4936+107|write_json_line#2|NX>0d:4j0,04:43,0c:c3,0c:8j#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
+@B 0c:cv=3l:4936+107|write_json_line#2|NX>0d:4j0,04:44,0c:c3,0c:8j#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
 @B 0c:cw=3l:5043+116|write_json_line#3|NAX>0c:bv,0c:bx,0c:8j,0c:4h#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
-@B 0c:cx=3l:5159+109|write_json_line#4|X>0c:ci,04:43,0c:b2,0c:4il#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
-@B 0c:cy=3l:5268+110|write_json_line#5|WNX>0c:b1,04:43,0d:4j0,0a:18#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
+@B 0c:cx=3l:5159+109|write_json_line#4|X>0c:ci,04:44,0c:b2,0c:4il#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
+@B 0c:cy=3l:5268+110|write_json_line#5|WNX>0c:b1,04:44,0d:4j0,0a:18#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
 @B 0c:cz=3l:5378+121|write_json_line#6|NX>0c:4il,0d:4j0,0c:63a,0c:1ps#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
 @B 0c:d0=3l:5499+104|write_json_line#7|X>0c:bv,0c:c1,0c:8j,0c:4h#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
 @B 0c:d1=3l:5603+102|write_json_line#8|NX>0c:ci,0c:bv,0c:8j,0d:4j0#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
 @B 0c:d2=3l:5705+101|write_json_line#9|AX>0c:bv,0c:c3,0c:5q9,0c:8j#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
-@B 0c:d3=3l:5806+125|write_json_line#10|X>0c:cm,0c:by,04:43,0d:4j0#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
-@B 0c:d4=3l:5931+115|write_json_line#11|X>04:43,0c:bn,0c:bk,0d:4j0#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
+@B 0c:d3=3l:5806+125|write_json_line#10|X>0c:cm,0c:by,04:44,0d:4j0#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
+@B 0c:d4=3l:5931+115|write_json_line#11|X>04:44,0c:bn,0c:bk,0d:4j0#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
 @B 0c:d5=3l:6046+96|write_json_line#12|NX>0c:cb,0c:8j,0c:4h,0c:c1#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
-@B 0c:d6=3l:6142+112|write_json_line#13|NX>0c:cb,04:43,0c:ci,0c:cj#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
+@B 0c:d6=3l:6142+112|write_json_line#13|NX>0c:cb,04:44,0c:ci,0c:cj#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
 @B 0c:d7=3l:6254+99|write_json_line#14|NX>0c:by,0c:4h,0c:8j,0c:cp#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
 @B 0c:d8=3l:6353+107|write_json_line#15|NX>0c:cp,0d:4j0#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
 @B 0c:d9=3l:6460+105|write_json_line#16|WNX>0c:5d9,0c:5vm,0d:4j0,0c:cp#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
@@ -2595,7 +2595,7 @@
 @B 0c:kj=3n:14984+35|handle_mousemove|->0c:kh
 @B 0c:kk=3n:15019+30|handle_mousedown|->0c:kd,0c:6yl
 @B 0c:kl=3n:15049+50|handle_mouseup+2|->0c:kd,0c:6yl,0c:ev
-@B 0c:km=3n:15099+79|attach_webmcp_availability+2|W>0c:kl,0c:ii,04:43,0c:1j9
+@B 0c:km=3n:15099+79|attach_webmcp_availability+2|W>0c:kl,0c:ii,04:44,0c:1j9
 @B 0c:kn=3n:15178+69|inject_lifecycle+1|W>0c:cs
 @B 0c:ko=3n:15247+101|attach_tab_gone_data#0|X>0c:1ps,0c:70,0c:f1,0c:3z#hdr=fn attach_tab_gone_data(resp: &mut Value, state: &DaemonState) {
 @B 0c:kp=3n:15348+98|attach_tab_gone_data#1|WAX>0c:3z,0c:fm,0c:13p,0c:64x#hdr=fn attach_tab_gone_data(resp: &mut Value, state: &DaemonState) {
@@ -2752,7 +2752,7 @@
 @B 0c:ow=3q:63+46|ChromeProcess|->0c:5ng,0c:1se,0c:6fi,0c:5nc
 @B 0c:ox=3q:109+47|Drop+1|A>0c:5ng,0c:5nc,0c:6jk
 @B 0c:oy=3q:156+18|Drop|A>0c:5ng,0c:6fi
-@B 0c:oz=3q:174+37|write_xauth_file+1|A>04:42
+@B 0c:oz=3q:174+37|write_xauth_file+1|A>04:43
 @B 0c:p0=3q:211+120|maybe_start_xvfb|A>0c:oz,0d:387,0c:1n,0c:6jk
 @B 0c:p1=3q:331+63|LaunchOptions+1|N>0c:4il,04:00
 @B 0c:p2=3q:394+39|Default+1|N>0c:4il
@@ -2883,7 +2883,7 @@
 @B 0c:sj=42:428+103|e2e_webmcp_discovery_invocation_and_cancellation#2|X>0c:se,0c:ez,0c:5nc#hdr=async fn e2e_webmcp_discovery_invocation_and_cancellation() {
 @B 0c:sk=42:531+40|e2e_webmcp_delayed_registration_appears_on_next_action|->0c:v9,0c:ez,0c:se
 @B 0c:sl=42:571+110|e2e_webmcp_context_follows_actions_without_explicit_discovery|W>0c:v9,0c:ez,0c:se
-@B 0c:sm=42:681+93|e2e_webmcp_same_document_navigation_preserves_catalog_and_invocations|N>0c:v9,0c:ez,0c:se,04:43
+@B 0c:sm=42:681+93|e2e_webmcp_same_document_navigation_preserves_catalog_and_invocations|N>0c:v9,0c:ez,0c:se,04:44
 @B 0c:sn=42:774+41|e2e_webmcp_ordinary_page_stays_quiet_without_reprobing|->0c:v9,0c:ez,0c:se
 @B 0c:so=42:815+39|e2e_webmcp_opt_out_returns_no_tools+1|->0c:v9,0c:ez,0c:se,0c:12x
 @B 0c:sp=42:854+48|create_storage_state_with_cookie|N>0c:ez,0c:se
@@ -3164,7 +3164,7 @@
 @B 0c:10c=48:1415+59|Shape+3|->0c:63a,0c:10d
 @B 0c:10d=48:1474+45|collect_lists+1|->0c:46q,0c:62k,0c:10c,0c:6ae
 @B 0c:10e=48:1519+94|apply_shape+5|WA>0c:10c,0d:4j0,0c:20d,0c:61s
-@B 0c:10f=48:1613+44|write_private+4|A>0c:20d,04:42,0c:10e,0c:6jk
+@B 0c:10f=48:1613+44|write_private+4|A>0c:20d,04:43,0c:10e,0c:6jk
 @B 0c:10g=48:1657+36|stored_flows|->0c:10e,0c:zj
 @B 0c:10h=48:1693+47|list_flows+1|->0c:10g,0c:10i
 @B 0c:10i=48:1740+37|input_schema+1|W>0c:10e,0c:zj,0c:6jk
@@ -3243,8 +3243,8 @@
 @B 0c:12j=4b:566+114|RunOutcome|N
 @B 0c:12k=4c:1+58|parse_capture+3|A>0d:4j0
 @B 0c:12l=4c:59+37|FlowRecorder|A
-@B 0c:12m=4c:96+120|FlowRecorder#0|AX>0c:64i,04:0u,0c:12u,0c:62h#hdr=impl FlowRecorder {
-@B 0c:12n=4c:216+119|FlowRecorder#1|EWAXU>0c:10f,0c:4il,0c:5vm,04:0u#hdr=impl FlowRecorder {
+@B 0c:12m=4c:96+120|FlowRecorder#0|AX>0c:64i,04:0v,0c:12u,0c:62h#hdr=impl FlowRecorder {
+@B 0c:12n=4c:216+119|FlowRecorder#1|EWAXU>0c:10f,0c:4il,0c:5vm,04:0v#hdr=impl FlowRecorder {
 @B 0c:12o=4c:335+110|FlowRecorder#2|WAX>0c:12s,0c:12x,0c:2d,0c:68e#hdr=impl FlowRecorder {
 @B 0c:12p=4c:445+103|FlowRecorder#3|AX>0c:62h,0c:1ps,0d:4j0,0c:12x#hdr=impl FlowRecorder {
 @B 0c:12q=4c:548+100|FlowRecorder#4|WAX>0c:13p,0c:63a,0d:4j0,0c:5vm#hdr=impl FlowRecorder {
@@ -3571,7 +3571,7 @@
 @B 0c:1bn=55:102+47|save|->0c:1bk,0c:1bl,0c:6jk,0c:20d
 @B 0c:1bo=55:149+42|pinned_owner+1|W>0c:6k,0c:3z,0c:1ps,0c:1bn
 @B 0c:1bp=55:191+119|clear#0|NAX>0c:13p,0c:1bk,0c:1bn,0c:3z#hdr=pub fn clear(session: &str) {
-@B 0c:1bq=55:310+114|clear#1|NAX>0c:1bn,0c:46q,0c:1bk,04:42#hdr=pub fn clear(session: &str) {
+@B 0c:1bq=55:310+114|clear#1|NAX>0c:1bn,0c:46q,0c:1bk,04:43#hdr=pub fn clear(session: &str) {
 @B 0c:1br=55:424+50|clear#2|X>0c:1bo,0c:6fi,0c:3z,0c:1bk#hdr=pub fn clear(session: &str) {
 @B 0c:1bs=56:1+70|TracingState+3|->0c:70,0c:13p
 @B 0c:1bt=56:71+112|trace_stop|->0c:1yw,0c:1bw,0c:5vo,0c:70
@@ -3602,15 +3602,15 @@
 @B 0c:1ci=5e:112+94|InvocationRecord+1|-
 @B 0c:1cj=5e:206+55|InvocationCompletion+1|->0c:1cq,0c:1cp
 @B 0c:1ck=5e:261+103|RuntimeState#0|WX>0c:1ch,0a:18#hdr=impl RuntimeState {
-@B 0c:1cl=5e:364+114|RuntimeState#1|WX>0c:1co,0a:18,04:43,0c:1cg#hdr=impl RuntimeState {
+@B 0c:1cl=5e:364+114|RuntimeState#1|WX>0c:1co,0a:18,04:44,0c:1cg#hdr=impl RuntimeState {
 @B 0c:1cm=5e:478+37|RuntimeState#2|X>0c:13p#hdr=impl RuntimeState {
 @B 0c:1cn=5e:515+26|unsupported_error+1|-
 @B 0c:1co=5e:541+48|normalize_tool+1|A>0c:12x
 @B 0c:1cp=5e:589+78|resolve_tool+5|->0c:1cn,0d:4j0
 @B 0c:1cq=5e:667+96|bounded_value#0|WNX>0c:4il,0c:1co,0c:1ch#hdr=fn bounded_value(value: &Value, cap: usize) -> (Value, bool, usize) {
 @B 0c:1cr=5e:763+112|bounded_value#1|WNX>0c:1ch,0c:1co,0c:1cp,0c:4il#hdr=fn bounded_value(value: &Value, cap: usize) -> (Value, bool, usize) {
-@B 0c:1cs=5e:875+118|bounded_value#2|WNAX>0c:1cn,0c:1cp,0c:4il,04:43#hdr=fn bounded_value(value: &Value, cap: usize) -> (Value, bool, usize) {
-@B 0c:1ct=5e:993+66|bounded_value#3|NX>04:43,0c:4il#hdr=fn bounded_value(value: &Value, cap: usize) -> (Value, bool, usize) {
+@B 0c:1cs=5e:875+118|bounded_value#2|WNAX>0c:1cn,0c:1cp,0c:4il,04:44#hdr=fn bounded_value(value: &Value, cap: usize) -> (Value, bool, usize) {
+@B 0c:1ct=5e:993+66|bounded_value#3|NX>04:44,0c:4il#hdr=fn bounded_value(value: &Value, cap: usize) -> (Value, bool, usize) {
 @B 0c:1cu=5f:1+35|get_boundary_nonce+3|->0c:2b
 @B 0c:1cv=5f:36+76|truncate_if_needed+5|->0c:5vm,0c:1cu
 @B 0c:1cw=5f:112+35|format_storage_text+1|->0c:1cv,0c:5vo
@@ -3665,8 +3665,8 @@
 @B 0c:1e9=5f:4606+45|print_help#3|NAX>0c:1m,0c:6yp,04:00,04:04#hdr=pub fn print_help() {
 @B 0c:1ea=5f:4651+49|print_help#4|X>0c:24n,0c:5xj,0c:6ek#hdr=pub fn print_help() {
 @B 0c:1eb=5f:4700+57|print_help#5|WNX>0c:1m,0c:5xj,0a:18,0d:v8#hdr=pub fn print_help() {
-@B 0c:1ec=5f:4757+46|print_help#6|WNX>0c:66a,0c:6ek,0c:1ms,04:42#hdr=pub fn print_help() {
-@B 0c:1ed=5f:4803+57|print_help#7|X>0c:1o,0c:1se,04:42,0c:6pu#hdr=pub fn print_help() {
+@B 0c:1ec=5f:4757+46|print_help#6|WNX>0c:66a,0c:6ek,0c:1ms,04:43#hdr=pub fn print_help() {
+@B 0c:1ed=5f:4803+57|print_help#7|X>0c:1o,0c:1se,04:43,0c:6pu#hdr=pub fn print_help() {
 @B 0c:1ee=5f:4860+31|print_snapshot_diff|->0c:49,0c:5vo
 @B 0c:1ef=5f:4891+45|print_screenshot_diff|->0c:49
 @B 0c:1eg=5f:4936+118|print_version#0|AX>0d:4j0,0c:1cw,0c:1cx#hdr=pub fn print_version() {
@@ -3751,8 +3751,8 @@
 @B 0c:1gn=5p:538+219|read_restore_check_fn#1|TX#hdr=fn read_restore_check_fn(f: &Flags) -> Option<Requested> {
 @B 0c:1go=5p:757+10|read_restore_check_fn#2|TX#hdr=fn read_restore_check_fn(f: &Flags) -> Option<Requested> {
 @B 0c:1gp=5q:1+90|StoreError+7|A>0c:64e,0c:3z,0c:1bn,0c:13p
-@B 0c:1gq=5q:91+82|untrusted_reason+2|->0c:5xj,0c:1j9,0c:46q,04:42
-@B 0c:1gr=5q:173+78|Store|A>0c:3z,0c:1bn,0c:61s,04:42
+@B 0c:1gq=5q:91+82|untrusted_reason+2|->0c:5xj,0c:1j9,0c:46q,04:43
+@B 0c:1gr=5q:173+78|Store|A>0c:3z,0c:1bn,0c:61s,04:43
 @B 0c:1gs=5q:251+99|clear_file+7|A>0c:5xj,0c:6jk,0d:4j0,0c:24n
 @B 0c:1gt=5q:350+108|Running#0|AX>0c:3z,0c:4il,0c:1bn,0c:1gs#hdr=impl Running {
 @B 0c:1gu=5q:458+126|Running#1|AX>0c:3z,0c:1bn,0c:4il,0c:46q#hdr=impl Running {
@@ -3884,7 +3884,7 @@
 @B 0c:1kc=6f:88+13|Bug Fixes+1|NA
 @B 0c:1kd=6f:101+15|Bug Fixes+1|-
 @B 0c:1ke=6f:116+21|Bug Fixes+2|A>0c:4il,0c:64b
-@B 0c:1kf=6f:137+38|Bug Fixes+5|N>0c:68e,0c:1o,04:0n
+@B 0c:1kf=6f:137+38|Bug Fixes+5|N>0c:68e,0c:1o,04:0o
 @B 0c:1kg=6f:175+16|Bug Fixes+2|-
 @B 0c:1kh=6f:191+37|Bug Fixes+6|WA>0c:5vl,0c:5q2
 @B 0c:1ki=6f:228+39|New Features+6|WA>0c:1xl,0c:1xr,0c:6zl,0c:6ae
@@ -3899,8 +3899,8 @@
 @B 0c:1kr=6f:570+56|Infrastructure+10|->0c:1jd,0c:rk,0c:27
 @B 0c:1ks=6f:626+24|New Features+3|A>0c:25,0c:5nj,0c:3z,0c:6yp
 @B 0c:1kt=6f:650+21|New Features+3|NA>0c:1m,0c:1se,0c:1gj
-@B 0c:1ku=6f:671+67|Bug Fixes+12|NA>0d:ol,04:42,0c:5vm,0c:1m
-@B 0c:1kv=6f:738+24|New Features+3|->04:42,0c:6ae,0d:4u3,0c:675
+@B 0c:1ku=6f:671+67|Bug Fixes+12|NA>0d:ol,04:43,0c:5vm,0c:1m
+@B 0c:1kv=6f:738+24|New Features+3|->04:43,0c:6ae,0d:4u3,0c:675
 @B 0c:1kw=6f:762+42|Bug Fixes+6|NA>0c:4jq,0c:fp,0c:6ae,0c:6hf
 @B 0c:1kx=6f:804+15|Bug Fixes+2|->0c:22h,0c:6jk
 @B 0c:1ky=6f:819+14|Bug Fixes+1|->0b:0o
@@ -3909,7 +3909,7 @@
 @B 0c:1l1=6f:853+27|New Features+2|->0c:5xj
 @B 0c:1l2=6f:880+47|Bug Fixes+7|WNA>0c:1k3,0c:2cu,0d:8u,0a:18
 @B 0c:1l3=6f:927+60|New Features+9|A>0c:1ir,0c:66s,0c:1k5
-@B 0c:1l4=6f:987+45|Bug Fixes+4|EW>04:42,0c:4jq,0c:6ij,0c:1ir
+@B 0c:1l4=6f:987+45|Bug Fixes+4|EW>04:43,0c:4jq,0c:6ij,0c:1ir
 @B 0c:1l5=6f:1032+16|New Features+1|N
 @B 0c:1l6=6f:1048+20|Bug Fixes+1|->0c:13c,0c:69d
 @B 0c:1l7=6f:1068+61|Full Native Rust+3|-
@@ -4037,13 +4037,13 @@
 @B 0c:1ol=7b:149+23|Output format+1|-
 @B 0c:1om=7c:1+13|Project config trust+1|A
 @B 0c:1on=7c:14+6|Browser version check|WN
-@B 0c:1oo=7c:20+11|Threat Model|NA>04:0n
+@B 0c:1oo=7c:20+11|Threat Model|NA>04:0o
 @B 0c:1op=7c:31+13|Known limitations|NA
 @B 0c:1oq=7c:44+54|Authentication Vault|WNA>0a:19,0c:2cu
 @B 0c:1or=7c:98+73|Plugins|NA
 @B 0c:1os=7c:171+32|Content Boundary Markers|EN
 @B 0c:1ot=7c:203+30|Domain Allowlist|EN>0c:1k5,0c:5xj
-@B 0c:1ou=7c:233+54|Action Policy|EWNA>04:0n
+@B 0c:1ou=7c:233+54|Action Policy|EWNA>04:0o
 @B 0c:1ov=7c:287+36|Action Confirmation+1|E>0c:68f
 @B 0c:1ow=7c:323+31|Environment Variables+1|A
 @B 0c:1ox=7d:1+59|Refs (recommended)+5|->0c:3pk
@@ -4109,8 +4109,8 @@
 @B 0c:1ql=84:119+36|Bug Fixes+6|->0c:1jd,0c:rk,0c:27
 @B 0c:1qm=84:155+24|New Features+3|A>0c:25,0c:5nj,0c:3z,0c:6yp
 @B 0c:1qn=84:179+21|New Features+3|NA>0c:1m,0c:1se,0c:1gj
-@B 0c:1qo=84:200+67|Bug Fixes+12|NA>0d:ol,04:42,0c:5vm,0c:1m
-@B 0c:1qp=84:267+24|New Features+3|->04:42,0c:6ae,0d:4u3,0c:675
+@B 0c:1qo=84:200+67|Bug Fixes+12|NA>0d:ol,04:43,0c:5vm,0c:1m
+@B 0c:1qp=84:267+24|New Features+3|->04:43,0c:6ae,0d:4u3,0c:675
 @B 0c:1qq=84:291+42|Bug Fixes+6|NA>0c:4jq,0c:fp,0c:6ae,0c:6hf
 @B 0c:1qr=84:333+15|Bug Fixes+2|->0c:22h,0c:6jk
 @B 0c:1qs=84:348+14|Bug Fixes+1|->0b:0o
@@ -4119,7 +4119,7 @@
 @B 0c:1qv=84:382+27|New Features+2|->0c:5xj
 @B 0c:1qw=84:409+47|Bug Fixes+7|WNA>0c:1k3,0c:2cu,0d:8u,0a:18
 @B 0c:1qx=84:456+60|New Features+9|A>0c:1ir,0c:66s,0c:1k5
-@B 0c:1qy=84:516+45|Bug Fixes+4|EWU>04:42,0c:4jq,0c:6ij,0c:1ir
+@B 0c:1qy=84:516+45|Bug Fixes+4|EWU>04:43,0c:4jq,0c:6ij,0c:1ir
 @B 0c:1qz=84:561+16|New Features+1|N
 @B 0c:1r0=84:577+20|Bug Fixes+1|->0c:13c,0c:69d
 @B 0c:1r1=84:597+61|Full Native Rust+3|-
@@ -4242,13 +4242,13 @@
 @B 0c:1ua=9q:1+97|Video Recording+6|N>0d:o7
 @B 0c:1ub=9r:1+12|robots+1|EU>0c:1wl
 @B 0c:1uc=9s:1+8|Layout+1|EA>0c:1wg,0c:1qe
-@B 0c:1ud=9t:1+17|Security+1|NA>04:0n
+@B 0c:1ud=9t:1+17|Security+1|NA>04:0o
 @B 0c:1ue=9t:18+10|Known limitations|NA
 @B 0c:1uf=9t:28+42|Authentication Vault|WNA>0a:19,0c:2cu
 @B 0c:1ug=9t:70+72|Plugins|NA
 @B 0c:1uh=9t:142+32|Content Boundary Markers|ENU
 @B 0c:1ui=9t:174+28|Domain Allowlist|ENU>0c:1k5
-@B 0c:1uj=9t:202+52|Action Policy|EWNAU>04:0n
+@B 0c:1uj=9t:202+52|Action Policy|EWNAU>04:0o
 @B 0c:1uk=9t:254+36|Action Confirmation+1|EU>0c:68f
 @B 0c:1ul=9t:290+31|Environment Variables+1|A
 @B 0c:1um=9u:1+8|Layout+1|E>0c:1wg,0c:1qe
@@ -4367,7 +4367,7 @@
 @B 0c:1xr=b7:1+36|compilerOptions+18|-
 @B 0c:1xs=b8:1+6|$schema+3|N
 @B 0c:1xt=b9:1+90|Skills Evals+7|ENA>0c:1o,0c:3ub
-@B 0c:1xu=b9:91+54|reference-routing+4|EA>0d:4rp,04:42
+@B 0c:1xu=b9:91+54|reference-routing+4|EA>0d:4rp,04:43
 @B 0c:1xv=b9:145+18|Live WebMCP context eval|WNA
 @B 0c:1xw=ba:1+121|command-usage.ts|EAU>0c:1yh,0c:648,0d:3eq,0c:1m
 @B 0c:1xx=bb:1+54|context-footprint.ts|ENU>0c:1yh
@@ -4388,13 +4388,13 @@
 @B 0c:1yc=bj:1+17|getProvider+1|EU>0c:1yh,0c:1y5,0c:1y7,0c:11x
 @B 0c:1yd=bk:1+51|padRight+3|EU>0c:1yh
 @B 0c:1ye=bk:52+38|computeSummary|EU
-@B 0c:1yf=bk:90+25|printSummary|EU>0b:4u,0c:17r,0c:1yd
+@B 0c:1yf=bk:90+25|printSummary|EU>0b:56,0c:17r,0c:1yd
 @B 0c:1yg=bk:115+31|printResultsJson|EU>0c:17r
 @B 0c:1yh=bl:1+84|Category+10|E>0c:6pu,0d:8u,0c:3ub
 @B 0c:1yi=bm:1+18|name+13|-
 @B 0c:1yj=bn:1+30|run.ts:head|->0c:1yh,0c:1yc,0c:1y9,0c:1yd,0c:1y0,0c:1y1,0c:1xw,0c:1xx,0c:1xy
-@B 0c:1yk=bn:31+41|parseArgs|->0b:21,0b:2o
-@B 0c:1yl=bn:72+23|printUsage|->0b:2o,04:01,0c:3ub
+@B 0c:1yk=bn:31+41|parseArgs|->0b:21,0b:2z
+@B 0c:1yl=bn:72+23|printUsage|->0b:2z,04:01,0c:3ub
 @B 0c:1ym=bn:95+60|main|->0b:0v,0b:21,0c:1yc,0c:1yi
 @B 0c:1yn=bo:1+15|compilerOptions+11|-
 @B 0c:1yo=bp:1+14|webmcp-context.py:head|N
@@ -4449,7 +4449,7 @@
 @B 0c:201=cl:1+20|Identity+1|N>0c:1m
 @B 0c:202=cm:1+13|sandbox.ts|E>0c:233,0c:234
 @B 0c:203=cn:1+7|web_fetch.ts|ENU
-@B 0c:204=co:1+7|web_search.ts|ENU>04:43
+@B 0c:204=co:1+7|web_search.ts|ENU>04:44
 @B 0c:205=cp:1+20|agent-chat.tsx:head|-
 @B 0c:206=cp:21+84|AgentChat|EU
 @B 0c:207=cq:1+50|AgentInputResponse+2|EU>0c:209
@@ -4810,7 +4810,7 @@
 @B 0c:2a2=ha:278+45|fixWindowsShims|W>0c:1ps,0b:0v
 @B 0c:2a3=hb:1+126|sync-version.js|EWU>0c:1m,0c:12x,0c:1ps
 @B 0c:2a4=hc:1+130|provision.sh:head|WNA>0a:18
-@B 0c:2a5=hc:131+91|Log|NA>04:43
+@B 0c:2a5=hc:131+91|Log|NA>04:44
 @B 0c:2a6=hd:1+93|run.sh|E>0c:68f,0c:1j9
 @B 0c:2a7=he:1+44|start.sh|E
 @B 0c:2a8=hf:1+29|stop.sh|EU
@@ -4892,7 +4892,7 @@
 @B 0c:2cc=hs:39+13|Verify the pipeline|N>0c:2cu
 @B 0c:2cd=hs:52+29|Linux / containers / CI+1|WNA
 @B 0c:2ce=hs:81+39|Timing: don't screenshot too early+2|->0c:5nw,0c:1v8,0c:5tg,0c:3py
-@B 0c:2cf=ht:1+110|authenticated-session.sh|EWAU>04:42,0c:61s
+@B 0c:2cf=ht:1+110|authenticated-session.sh|EWAU>04:43,0c:61s
 @B 0c:2cg=hu:1+70|capture-workflow.sh|A>0c:1ms
 @B 0c:2ch=hv:1+64|form-automation.sh|W>0c:61s,0c:6j5
 @B 0c:2ci=hw:1+24|Derive an API client from a recorded session+2|NA
@@ -5161,10 +5161,10 @@
 @B 0c:2jt=ky:100+47|Packaging Script|-
 @B 0c:2ju=kz:1+23|Store Listing Tips & Common Rejections+2|EU>0c:3fc
 @B 0c:2jv=kz:24+31|Detailed Description (16,000 chars max)|A>0c:3fc
-@B 0c:2jw=kz:55+52|The Implementation-Detail Rule+3|A>04:0n
+@B 0c:2jw=kz:55+52|The Implementation-Detail Rule+3|A>04:0o
 @B 0c:2jx=kz:107+77|1. Excessive Permissions+7|NA>0a:18,0c:1yi,0d:3va
 @B 0c:2jy=kz:184+19|After Rejection+1|WN
-@B 0c:2jz=l0:1+52|Modern Web Guidance (On-Demand)+5|WA>0c:2cp,04:0n
+@B 0c:2jz=l0:1+52|Modern Web Guidance (On-Demand)+5|WA>0c:2cp,04:0o
 @B 0c:2k0=l0:53+4|5. Browser Accessibility (a11y) Debugging Loop|->0c:2cr~>0c:3d8
 @B 0c:2k1=l1:1+60|Accessibility Coding Guidelines|-
 @B 0c:2k2=l1:61+10|1. Content Navigability and Structure+1|A>0c:3ul,0c:2ex
@@ -5356,7 +5356,7 @@
 @B 0c:2p8=m2:219+57|Code Example+4|NA>0c:5vm,0d:3va
 @B 0c:2p9=m2:276+15|Guidelines|WNA>0c:6jk,0c:2b7
 @B 0c:2pa=m2:291+36|Code Example+1|A
-@B 0c:2pb=m2:327+65|Guidelines+5|->0c:6af,04:43
+@B 0c:2pb=m2:327+65|Guidelines+5|->0c:6af,04:44
 @B 0c:2pc=m2:392+25|Guidelines+1|N>0c:5vl
 @B 0c:2pd=m3:1+10|IME-safe enter-to-submit|-
 @B 0c:2pe=m3:11+40|Implementation strategy+1|W
@@ -5618,7 +5618,7 @@
 @B 0c:2wi=np:1+16|Passkeys Orientation+2|NA>0a:18
 @B 0c:2wj=np:17+11|3. Decoupled Library Recommendations|A
 @B 0c:2wk=np:28+13|4. Use Case Reference Matrix|A
-@B 0c:2wl=nq:1+6|Quick sign-ins with immediate UI mode|A>04:42
+@B 0c:2wl=nq:1+6|Quick sign-ins with immediate UI mode|A>04:43
 @B 0c:2wm=nq:7+16|Recommended UX patterns and anti-patterns|A>0c:5gw,0c:6ij,0c:621
 @B 0c:2wn=nq:23+11|Privacy and security constraints+1|A>0c:5gw,0c:3z
 @B 0c:2wo=nq:34+24|Options generation endpoint|A>0c:1m
@@ -5633,12 +5633,12 @@
 @B 0c:2wx=nr:146+25|Fallback strategy|NA>0d:3va,0a:1e
 @B 0c:2wy=ns:1+26|Sanitizing Untrusted HTML+1|WNA>0d:8u
 @B 0c:2wz=ns:27+24|2. Using Custom Sanitizer Configurations|-
-@B 0c:2x0=ns:51+14|3. Parsing User Input with Document.parseHTML()|W>04:3u
+@B 0c:2x0=ns:51+14|3. Parsing User Input with Document.parseHTML()|W>04:3v
 @B 0c:2x1=ns:65+42|Fallbacks & browser support for Sanitizer API|EU>0c:1xm
 @B 0c:2x2=nt:1+4|Secure external subresources with Subresource Integrity, CORS, and Referrer Policy|A>0c:1o
 @B 0c:2x3=nt:5+28|1. Generate cryptographic integrity digests for immutable assets|EWNAU>0c:5t3,0d:46,0c:12x,0c:61s
-@B 0c:2x4=nt:33+43|2. Secure HTML scripts, stylesheets, and preloads|N>0c:66h,04:42,0d:3va
-@B 0c:2x5=nt:76+46|3. Secure CSS images, fonts, and imported stylesheets with url() modifiers|NA>0c:5nj,04:42,0c:64c,0c:6jk
+@B 0c:2x4=nt:33+43|2. Secure HTML scripts, stylesheets, and preloads|N>0c:66h,04:43,0d:3va
+@B 0c:2x5=nt:76+46|3. Secure CSS images, fonts, and imported stylesheets with url() modifiers|NA>0c:5nj,04:43,0c:64c,0c:6jk
 @B 0c:2x6=nt:122+82|Fallback strategies|ENU>0c:5nj,0c:27,0c:64c,0c:6ae
 @B 0c:2x7=nu:1+38|Web Security+1|NA>0d:46,0d:6w,0c:0g
 @B 0c:2x8=nu:39+19|When to apply this skill+2|WNA>0c:1o
@@ -5649,8 +5649,8 @@
 @B 0c:2xd=nu:134+11|2.1 Inspect the Application|WA>0d:v8
 @B 0c:2xe=nu:145+26|2.2 Deploy Report-Only Policies+1|NA
 @B 0c:2xf=nu:171+11|2.4 Automated Discovery via Browser APIs and DevTools+1|A>0c:1o
-@B 0c:2xg=nu:182+57|Core enforcement#0|NAX>04:0n,0d:46,0c:1mx#hdr=Web Security > Phase 3: Interpreting Results & Enforcement > Core enforcement
-@B 0c:2xh=nu:239+55|Core enforcement#1|NAX>0d:4rp,0c:2qt,04:0n,0d:46#hdr=Web Security > Phase 3: Interpreting Results & Enforcement > Core enforcement
+@B 0c:2xg=nu:182+57|Core enforcement#0|NAX>04:0o,0d:46,0c:1mx#hdr=Web Security > Phase 3: Interpreting Results & Enforcement > Core enforcement
+@B 0c:2xh=nu:239+55|Core enforcement#1|NAX>0d:4rp,0c:2qt,04:0o,0d:46#hdr=Web Security > Phase 3: Interpreting Results & Enforcement > Core enforcement
 @B 0c:2xi=nu:294+41|Core enforcement#2|NAX>0c:1se,0d:6w,0c:1ps,0d:ro#hdr=Web Security > Phase 3: Interpreting Results & Enforcement > Core enforcement
 @B 0c:2xj=nu:335+57|Companion policies (deploy in parallel)|WNA>0c:0g,0c:1xj,0d:v8,0c:1py
 @B 0c:2xk=nv:1+15|Prevent DOM-based XSS attacks with Trusted Types+1|A>0c:5a0,0d:46
@@ -5788,7 +5788,7 @@
 @B 0c:318=ol:1+10|Rearrange Items with Drag and Drop|N
 @B 0c:319=ol:11+24|Keep movement active while reordering|W>0c:67a,0a:1e,0c:1m,0c:5tg
 @B 0c:31a=ol:35+4|Scroll while dragging|->0c:5vi
-@B 0c:31b=ol:39+18|Support keyboard reordering|W>04:42,0c:13o,0c:5vi
+@B 0c:31b=ol:39+18|Support keyboard reordering|W>04:43,0c:13o,0c:5vi
 @B 0c:31c=ol:57+24|Align reading order with visual layout+3|N
 @B 0c:31d=ol:81+27|moveBefore()+2|W>0c:13o
 @B 0c:31e=om:1+23|Build a Draggable Element+1|-
@@ -5859,9 +5859,9 @@
 @B 0c:337=p3:1+18|Scoped Component Transitions+3|W>0d:r9,0c:675
 @B 0c:338=p3:19+23|3. Self-Participation and Overflow Clipping|-
 @B 0c:339=p3:42+6|4. Concurrent and Nested Transitions|-
-@B 0c:33a=p3:48+72|Example|W>0c:6zq,04:3u,0c:61s,0d:4j0
+@B 0c:33a=p3:48+72|Example|W>0c:6zq,04:3v,0c:61s,0d:4j0
 @B 0c:33b=p3:120+69|Running an outer transition|W>0d:r9
-@B 0c:33c=p3:189+11|Constraints & Accessibility|W>04:3u
+@B 0c:33c=p3:189+11|Constraints & Accessibility|W>04:3v
 @B 0c:33d=p3:200+31|Fallback strategies|W
 @B 0c:33e=p4:1+14|Triggering Effects After Programmatic Scrolling Completes+1|->0c:13j
 @B 0c:33f=p4:15+28|Interrupted Scrolls & Focus Management|->0c:13o
@@ -6094,7 +6094,7 @@
 @B 0c:39q=q2:1+30|Adapt to the form factor+2|N>0c:66a,0c:626
 @B 0c:39r=q2:31+46|Let components respond to their container+3|->0c:1n,0d:4j0,0c:1jd
 @B 0c:39s=q2:77+33|Keep content inside its box+2|->0c:66a,0c:626
-@B 0c:39t=q3:1+27|Implement natural interactions+2|->0c:626,0c:5nj,04:42
+@B 0c:39t=q3:1+27|Implement natural interactions+2|->0c:626,0c:5nj,04:43
 @B 0c:39u=q3:28+29|Open disclosures from their trigger|->0d:pm
 @B 0c:39v=q3:57+35|Make horizontal scrollers swipeable+1|->0c:5vn
 @B 0c:39w=q3:92+21|Make every action reachable without a mouse+1|-
@@ -6261,14 +6261,14 @@
 @B 0c:3ed=re:1+17|SKILL.md|-
 @B 0c:3ee=rf:1+6|interface+1|-
 @B 0c:3ef=rg:1+15|Office Professional Design & QA Suite (office-pro-suite)+2|->0c:6b1
-@B 0c:3eg=rg:16+38|2. Excel (.xlsx) — Formula Integrity & Tie-Out QA (@hard)+4|EA>0c:2gv,04:43
+@B 0c:3eg=rg:16+38|2. Excel (.xlsx) — Formula Integrity & Tie-Out QA (@hard)+4|EA>0c:2gv,04:44
 @B 0c:3eh=rh:1+24|Clear-Brief Fast Path+2|WA>0c:2b
 @B 0c:3ei=ri:1+5|interface|-
 @B 0c:3ej=rj:1+30|Requirements Brief+10|A
 @B 0c:3ek=rk:1+13|Role Persona Router (role-persona-router)+2|-
 @B 0c:3el=rk:14+21|2. The 12-Role Orthogonal Expert Matrix ([1]–[12])|A>0c:6b1
-@B 0c:3em=rk:35+15|3. Turn 1 Interactive Recommendation Protocol|W
-@B 0c:3en=rk:50+20|4. Dual-Axis Subagent Role Assignment & Squad Guardrails|WA>0c:1ux
+@B 0c:3em=rk:35+19|3. Turn 1 Interactive Recommendation Protocol|W
+@B 0c:3en=rk:54+20|4. Dual-Axis Subagent Role Assignment & Squad Guardrails|WA
 @B 0c:3eo=rl:1+26|GLOSSARY.md Format+1|-
 @B 0c:3ep=rl:27+10|Rules|W
 @B 0c:3eq=rm:1+28|Learning Record Format+3|-
@@ -6504,7 +6504,7 @@
 @B 0c:3l4=vw:181+27|Supported scenarios|NA
 @B 0c:3l5=vw:208+21|Key files|->0c:1k3,0d:ro,0c:5f9~>0c:3l9,0c:3m0,0c:3rb,0c:5af,0c:3rg,0c:3r6,0c:3ub,0c:5d5,0c:5c2,0c:5eg,0c:5es,0c:5cd,0c:3fu
 @B 0c:3l6=vw:229+21|Testing (run after any routing/config change)+1|N>0c:05,0c:rk
-@B 0c:3l7=vw:250+72|Repository layout+5|NA>0c:5fa,0d:qt,04:43
+@B 0c:3l7=vw:250+72|Repository layout+5|NA>0c:5fa,0d:qt,04:44
 @B 0c:3l8=vw:322+14|Disclaimer+2|A~>0c:3mo,0c:3oo,0c:3ol,0c:3oh,0c:3o1
 @B 0c:3l9=vx:1+12|Cybersecurity Skills Router — AI Agent Bootstrap|NA~>0c:3kz,0c:3ls
 @B 0c:3la=vx:13+12|0. Consent-Gated Setup for AI Agents|A
@@ -6519,12 +6519,12 @@
 @B 0c:3lj=vx:357+74|General Integration Principles+9|WNA
 @B 0c:3lk=vx:431+90|Recommended Verification Checklist+6|WNA
 @B 0c:3ll=vx:521+66|Experience Reuse Mechanism+6|A
-@B 0c:3lm=vx:587+29|Important Files in This Package+1|A>0d:qt,04:43
+@B 0c:3lm=vx:587+29|Important Files in This Package+1|A>0d:qt,04:44
 @B 0c:3ln=vy:1+39|README_EN.md:head|NA
 @B 0c:3lo=vy:40+50|About+3|N~>0c:3l9,0c:5af
 @B 0c:3lp=vy:90+27|Installation+1|N~>0c:3pl,0c:3ox,0c:3p1
 @B 0c:3lq=vy:117+28|Supported scenarios+1|NA>0d:ro~>0c:3l9,0c:3m0,0c:5af,0c:3rg
-@B 0c:3lr=vy:145+77|Repository layout+4|NA>0d:qt,04:43
+@B 0c:3lr=vy:145+77|Repository layout+4|NA>0d:qt,04:44
 @B 0c:3ls=vz:1+50|README_zh.md:head|NA
 @B 0c:3lt=vz:51+20|关于项目|-~>0c:3l9
 @B 0c:3lu=vz:71+24|当前状态|N~>0c:3rb,0c:5af
@@ -6534,7 +6534,7 @@
 @B 0c:3ly=vz:242+77|仓库结构+5|NA
 @B 0c:3lz=vz:319+14|免责声明+2|A~>0c:3mo,0c:3op,0c:3ol,0c:3oh,0c:3o1
 @B 0c:3m0=w0:1+16|Reverse Engineering / Penetration Testing / Security Task Auto-Routing Rules+1|A
-@B 0c:3m1=w0:17+54|Activated task hot path#0|NAX>04:43#hdr=Reverse Engineering / Penetration Testing / Security Task Auto-Routing Rules > Activated task hot path
+@B 0c:3m1=w0:17+54|Activated task hot path#0|NAX>04:44#hdr=Reverse Engineering / Penetration Testing / Security Task Auto-Routing Rules > Activated task hot path
 @B 0c:3m2=w0:71+51|Activated task hot path#1|WAX>0c:5xj,0c:1xr#hdr=Reverse Engineering / Penetration Testing / Security Task Auto-Routing Rules > Activated task hot path
 @B 0c:3m3=w0:122+72|Activated task hot path#2|WAX>0c:4jq,0c:675,0d:qs,0d:vc#hdr=Reverse Engineering / Penetration Testing / Security Task Auto-Routing Rules > Activated task hot path
 @B 0c:3m4=w0:194+39|Activated task hot path#3|WNAX>0c:620#hdr=Reverse Engineering / Penetration Testing / Security Task Auto-Routing Rules > Activated task hot path
@@ -6565,7 +6565,7 @@
 @B 0c:3mt=w5:1+64|build.sh|N>0c:1xj,0c:1k5
 @B 0c:3mu=w6:1+89|resolveToken+4|NA>0c:2cu,0c:1k5,0c:68e,0c:11x
 @B 0c:3mv=w6:90+40|callTool+1|NA>0c:11x,0c:1hy,0c:12x,0c:3mw
-@B 0c:3mw=w6:130+84|getToolDescription|ENA>0c:1gj,0c:1j0,0c:1n,04:42
+@B 0c:3mw=w6:130+84|getToolDescription|ENA>0c:1gj,0c:1j0,0c:1n,04:43
 @B 0c:3mx=w6:214+31|getToolParams#0|NX>0c:y2#hdr=function getToolParams(name) {
 @B 0c:3my=w6:245+45|getToolParams#1|NAX#hdr=function getToolParams(name) {
 @B 0c:3mz=w6:290+48|handleRequest|->0c:3mu,0c:3mv
@@ -6698,7 +6698,7 @@
 @B 0c:3qi=x7:208+38|quick-setup.sh#2|X#hdr=#!/usr/bin/env bash
 @B 0c:3qj=x8:1+89|refresh-tool-index.sh#0|X>0c:2cu#hdr=#!/usr/bin/env bash
 @B 0c:3qk=x8:90+113|refresh-tool-index.sh#1|NX>0c:63a#hdr=#!/usr/bin/env bash
-@B 0c:3ql=x9:1+46|test-pwntools-discovery.sh:head|AT>0b:38,0c:1xm
+@B 0c:3ql=x9:1+46|test-pwntools-discovery.sh:head|AT>0b:3j,0c:1xm
 @B 0c:3qm=x9:47+120|catalog_bounds#0|TX>0c:5vm,0c:5uh,0c:2b,0c:68f#hdr=def catalog_bounds(catalog_lines, label):
 @B 0c:3qn=x9:167+111|catalog_bounds#1|EATX>0c:2b,0c:68f,0c:63a,0d:1mw#hdr=def catalog_bounds(catalog_lines, label):
 @B 0c:3qo=x9:278+10|catalog_bounds#2|TX#hdr=def catalog_bounds(catalog_lines, label):
@@ -6820,13 +6820,13 @@
 @B 0c:3tw=y9:137+53|parse_scope|A>0c:3tt,0c:6b1,0c:2b,0c:68f
 @B 0c:3tx=y9:190+12|report_sections|->0c:1gj,0c:1ps,0c:68f
 @B 0c:3ty=y9:202+50|parse_reports+1|->0c:3tt,0c:3tx,0c:2b
-@B 0c:3tz=y9:252+34|is_within+2|W>0b:38,0c:1j9,0c:3tt,0c:1hy
+@B 0c:3tz=y9:252+34|is_within+2|W>0b:3j,0c:1j9,0c:3tt,0c:1hy
 @B 0c:3u0=y9:286+50|parse_evidence|->0c:3tt,0c:6b1,0c:68f,0c:3ty
 @B 0c:3u1=y9:336+66|build_traceability+1|->0c:1hy,0c:3tt,0c:3tu,0c:3tv
 @B 0c:3u2=y9:402+37|render_markdown|->0c:y2
 @B 0c:3u3=y9:439+18|main|->0b:0v,0d:u1,0c:3u1,0c:68f
 @B 0c:3u4=ya:1+13|test_review_case.py:head|T>0c:1hy
-@B 0c:3u5=ya:14+123|ReviewCaseTests#0|NATX>0d:1mw,0b:38,0c:3u1#hdr=class ReviewCaseTests(unittest.TestCase):
+@B 0c:3u5=ya:14+123|ReviewCaseTests#0|NATX>0d:1mw,0b:3j,0c:3u1#hdr=class ReviewCaseTests(unittest.TestCase):
 @B 0c:3u6=ya:137+62|ReviewCaseTests#1|TX>0c:3u1,0c:3u2,0d:1mw,0b:0v#hdr=class ReviewCaseTests(unittest.TestCase):
 @B 0c:3u7=yb:1+100|Cloud / Container / Kubernetes Security+12|A
 @B 0c:3u8=yc:1+16|Cloud / K8s 检查清单（精简）+3|A
@@ -6994,7 +6994,7 @@
 @B 0c:3yq=zv:326+41|Web 代理 / BurpSuite — 已执行操作|ENAU
 @B 0c:3yr=zv:367+53|框架 / CMS — 已执行操作|ENAU
 @B 0c:3ys=zv:420+34|凭据提取 / 后渗透 — 已执行操作|A
-@B 0c:3yt=zv:454+36|反弹 Shell / C2 — 已执行操作|EU>0b:3p,0b:1r,0c:70,0c:6pu
+@B 0c:3yt=zv:454+36|反弹 Shell / C2 — 已执行操作|EU>0b:40,0b:1r,0c:70,0c:6pu
 @B 0c:3yu=zv:490+18|报告 / 输出 — 已执行操作|A
 @B 0c:3yv=zw:1+44|逆向工程操作先例库+1|NA
 @B 0c:3yw=zw:45+31|IDA Pro / Ghidra — 已执行操作|ENAU
@@ -7062,7 +7062,7 @@
 @B 0c:40m=10f:176+18|常见坑+1|WN
 @B 0c:40n=10g:1+25|仿真与模糊测试+1|N
 @B 0c:40o=10g:26+62|用户态仿真（QEMU User Mode）+3|N
-@B 0c:40p=10g:88+92|完整流程+5|N>04:42
+@B 0c:40p=10g:88+92|完整流程+5|N>04:43
 @B 0c:40q=10g:180+127|AFL++ QEMU mode（对仿真二进制 fuzz）+5|ENU>0b:0v,0c:1j0,0c:70,0c:13p
 @B 0c:40r=10g:307+32|一键 fuzz 工作流+1|N
 @B 0c:40s=10h:1+87|固件提取方法论（OWASP FSTM Stage 4）+5|NA
@@ -7377,7 +7377,7 @@
 @B 0c:49d=138:879+70|计算机枚举  computer-enum|T
 @B 0c:49e=139:1+73|免杀与规避+1|NT
 @B 0c:49f=139:74+54|AMSI绕过  amsi-bypass|T
-@B 0c:49g=139:128+54|ETW Patch绕过  etw-patch|T>0b:4y
+@B 0c:49g=139:128+54|ETW Patch绕过  etw-patch|T>0b:5a
 @B 0c:49h=139:182+49|API Unhooking  api-unhooking|T
 @B 0c:49i=139:231+55|进程注入  process-injection|T
 @B 0c:49j=139:286+52|AppLocker绕过  applocker-bypass|NT
@@ -7438,7 +7438,7 @@
 @B 0c:4b2=13c:553+44|Cron提权  cron-exploit|T
 @B 0c:4b3=13c:597+45|内核漏洞提权  kernel-exploit|T
 @B 0c:4b4=13c:642+98|Potato系列提权攻击  potato-attack#0|NATX#hdr=权限提升 > Potato系列提权攻击  potato-attack
-@B 0c:4b5=13c:740+81|Potato系列提权攻击  potato-attack#1|NATX>0b:4y#hdr=权限提升 > Potato系列提权攻击  potato-attack
+@B 0c:4b5=13c:740+81|Potato系列提权攻击  potato-attack#1|NATX>0b:5a#hdr=权限提升 > Potato系列提权攻击  potato-attack
 @B 0c:4b6=13d:1+69|权限维持+1|T
 @B 0c:4b7=13d:70+41|WMI持久化  persistence-wmi|T
 @B 0c:4b8=13d:111+34|启动文件夹持久化  persistence-startup|T
@@ -7593,7 +7593,7 @@
 @B 0c:4fd=13o:109+107|FreeMarker模板注入  ssti-freemarker|T>0c:y0,0c:1ps
 @B 0c:4fe=13o:216+123|Velocity模板注入  ssti-velocity|T>0c:y0
 @B 0c:4ff=13o:339+118|Thymeleaf模板注入  ssti-thymeleaf|T>0c:y0,0c:1ps
-@B 0c:4fg=13o:457+127|Smarty模板注入  ssti-smarty|WT>0c:y0,0b:5t
+@B 0c:4fg=13o:457+127|Smarty模板注入  ssti-smarty|WT>0c:y0,0b:68
 @B 0c:4fh=13o:584+114|Mako模板注入  ssti-mako|T>0c:1j9
 @B 0c:4fi=13o:698+118|Tornado模板注入  ssti-tornado|NAT>0c:1j9
 @B 0c:4fj=13o:816+110|Django模板注入  ssti-django|NAT
@@ -7768,7 +7768,7 @@
 @B 0c:4k8=143:1554+39|commands+5|T
 @B 0c:4k9=143:1593+39|commands+5|T
 @B 0c:4ka=143:1632+27|commands+5|T>0c:70,0c:6pu
-@B 0c:4kb=143:1659+27|commands+5|NT>0b:3p,0b:1r
+@B 0c:4kb=143:1659+27|commands+5|NT>0b:40,0b:1r
 @B 0c:4kc=143:1686+33|commands+5|T
 @B 0c:4kd=143:1719+51|commands+5|WNT
 @B 0c:4ke=143:1770+57|commands+5|WT
@@ -7953,7 +7953,7 @@
 @B 0c:4pd=14h:2933+99|XSS过滤器绕过  xss-filter-bypass+3|NT
 @B 0c:4pe=14h:3032+91|XSS键盘记录  xss-keylogger+4|NT>0c:zz,0c:y0
 @B 0c:4pf=14h:3123+64|Velocity模板注入  ssti-velocity+1|T>0c:y0
-@B 0c:4pg=14h:3187+41|Smarty模板注入  ssti-smarty|WT>0b:5t
+@B 0c:4pg=14h:3187+41|Smarty模板注入  ssti-smarty|WT>0b:68
 @B 0c:4ph=14h:3228+34|Mako模板注入  ssti-mako|T>0c:1j9
 @B 0c:4pi=14h:3262+102|Tornado模板注入  ssti-tornado+2|AT>0c:1j9
 @B 0c:4pj=14h:3364+37|Pug/Jade模板注入  ssti-pug+1|T
@@ -8107,10 +8107,10 @@
 @B 0c:4tn=14q:1461+152|Linux权限提升  linux-privesc+4|T
 @B 0c:4to=14q:1613+157|Juicy Potato提权  juicy-potato+5|T
 @B 0c:4tp=14q:1770+31|内核漏洞提权  kernel-exploit|T
-@B 0c:4tq=14q:1801+133|Potato系列提权攻击  potato-attack|NAT>0b:4y
+@B 0c:4tq=14q:1801+133|Potato系列提权攻击  potato-attack|NAT>0b:5a
 @B 0c:4tr=14q:1934+48|免杀与规避+1|NT
 @B 0c:4ts=14q:1982+35|AMSI绕过  amsi-bypass|T
-@B 0c:4tt=14q:2017+38|ETW Patch绕过  etw-patch|T>0b:4y
+@B 0c:4tt=14q:2017+38|ETW Patch绕过  etw-patch|T>0b:5a
 @B 0c:4tu=14q:2055+36|API Unhooking  api-unhooking|T
 @B 0c:4tv=14q:2091+38|进程注入  process-injection|T
 @B 0c:4tw=14q:2129+38|AppLocker绕过  applocker-bypass|NT
@@ -8252,7 +8252,7 @@
 @B 0c:4xo=14x:109+29|3.3 Log4Shell 通用探针（每个输入点都试）|AT
 @B 0c:4xp=14x:138+53|3.4 反序列化探针+2|NAT>0c:68f
 @B 0c:4xq=14x:191+40|3.7 OGNL（Struts2）探针+3|T>0c:13p,0d:4j0,0c:1ps,0c:1yi
-@B 0c:4xr=14x:231+85|5.1 反弹 shell+5|NT>0c:70,0c:6pu,0c:y0,0b:3p
+@B 0c:4xr=14x:231+85|5.1 反弹 shell+5|NT>0c:70,0c:6pu,0c:y0,0b:40
 @B 0c:4xs=14x:316+23|6.3 Fastjson 反序列化|T
 @B 0c:4xt=14x:339+104|6.4 Struts2 系列+9|NT>0c:y0
 @B 0c:4xu=14x:443+40|7.3 命令输出样式+2|NT
@@ -8292,7 +8292,7 @@
 @B 0c:4ys=14x:3048+65|FreeMarker模板注入  ssti-freemarker|T>0c:y0,0c:1ps
 @B 0c:4yt=14x:3113+76|Velocity模板注入  ssti-velocity|T>0c:y0
 @B 0c:4yu=14x:3189+72|Thymeleaf模板注入  ssti-thymeleaf|T>0c:y0,0c:1ps
-@B 0c:4yv=14x:3261+83|Smarty模板注入  ssti-smarty|WT>0c:y0,0b:5t
+@B 0c:4yv=14x:3261+83|Smarty模板注入  ssti-smarty|WT>0c:y0,0b:68
 @B 0c:4yw=14x:3344+74|Mako模板注入  ssti-mako|T>0c:1j9
 @B 0c:4yx=14x:3418+77|Tornado模板注入  ssti-tornado|T>0c:1j9
 @B 0c:4yy=14x:3495+71|Django模板注入  ssti-django|AT
@@ -8449,7 +8449,7 @@
 @B 0c:535=15m:1+64|本包领域覆盖图（深度优先）+3|A
 @B 0c:536=15n:1+26|Reverse Engineering+3|A
 @B 0c:537=15n:27+44|默认沙盒上下文（Default Sandbox Context）+1|N>0c:29r,0c:2cu
-@B 0c:538=15n:71+19|Additional Resources|->04:43,0d:v8~>0c:5a8,0c:59q,0c:59c,0c:53b,0c:578,0c:56v,0c:561,0c:56a,0c:55p,0c:559,0c:54x,0c:57u,0c:57o,0c:548
+@B 0c:538=15n:71+19|Additional Resources|->04:44,0d:v8~>0c:5a8,0c:59q,0c:59c,0c:53b,0c:578,0c:56v,0c:561,0c:56a,0c:55p,0c:559,0c:54x,0c:57u,0c:57o,0c:548
 @B 0c:539=15n:90+93|When to Pivot+9|WA>0d:v8,0c:3oy
 @B 0c:53a=15n:183+33|Deep-Dive Notes+2|-~>0c:548
 @B 0c:53b=15o:1+4|CTF Reverse - Anti-Analysis Techniques & Bypasses|-
@@ -8460,7 +8460,7 @@
 @B 0c:53g=15o:340+73|CPUID Hypervisor Bit+5|->0c:rk,0c:1xj
 @B 0c:53h=15o:413+64|Frida Detection+1|->0c:70,0c:1k5,0c:3z
 @B 0c:53i=15o:477+78|Code Integrity / Self-Hashing+5|->0c:1m
-@B 0c:53j=15o:555+47|Control Flow Flattening (Advanced)+1|N>04:43,0c:68f~>0c:58q
+@B 0c:53j=15o:555+47|Control Flow Flattening (Advanced)+1|N>04:44,0c:68f~>0c:58q
 @B 0c:53k=15o:602+23|SIGILL Handler for Execution Mode Switching (Hack.lu 2015)|-
 @B 0c:53l=15o:625+18|SIGFPE Signal Handler Side-Channel via strace Counting (PlaidCTF 2017)|-
 @B 0c:53m=15o:643+60|Instruction Trace Inversion with Keystone and Unicorn (MeePwn CTF 2017)|->0d:1yy
@@ -8541,7 +8541,7 @@
 @B 0c:55p=15y:1+48|CTF Reverse - Language-Specific Techniques+3|->0c:57c,0c:68f~>0c:559,0c:54x
 @B 0c:55q=15y:49+31|Bytecode Analysis Tips+3|N
 @B 0c:55r=15y:80+44|Pyarmor 8/9 Static Unpack (1shot)+1|-
-@B 0c:55s=15y:124+59|HarmonyOS HAP/ABC Reverse (abc-decompiler)+1|N>04:42,04:43
+@B 0c:55s=15y:124+59|HarmonyOS HAP/ABC Reverse (abc-decompiler)+1|N>04:43,04:44
 @B 0c:55t=15y:183+41|Brainfuck Character-by-Character Static Analysis (BSidesSF 2026)|->0c:57c,0c:2it,0c:1j9,0c:63a
 @B 0c:55u=15y:224+54|Brainfuck Side-Channel via Read Count Oracle (BSidesSF 2026)|->0c:2it,0c:1gj,0c:68f,0c:1xm
 @B 0c:55v=15y:278+71|Brainfuck Comparison Idiom Detection (BSidesSF 2026)+2|->0c:2it,0c:5vi,0c:68f
@@ -8592,7 +8592,7 @@
 @B 0c:574=161:341+34|Backdoored Shared Library Detection via String Diffing (Hack.lu CTF 2012)|->0c:1sa,0c:2it,0d:ro
 @B 0c:575=161:375+42|Custom binfmt Kernel Module with RC4 Flat Binaries (BSidesSF 2026)|->0c:2it,0c:27,0c:6gt,0c:1j9
 @B 0c:576=161:417+74|Hash-Resolved Imports / No-Import Ransomware (BSidesSF 2026)|->0c:2it,0c:1j9,0c:68f,0c:1xm
-@B 0c:577=161:491+43|ELF Section Header Corruption for Anti-Analysis (BSidesSF 2026)|->0c:2it,04:43,0c:1j9,0c:68f~>0c:561,0c:56a
+@B 0c:577=161:491+43|ELF Section Header Corruption for Anti-Analysis (BSidesSF 2026)|->0c:2it,04:44,0c:1j9,0c:68f~>0c:561,0c:56a
 @B 0c:578=162:1+2|CTF Reverse - Patterns & Techniques|-
 @B 0c:579=162:3+54|Table of Contents|W>0c:1nl,0c:2cu
 @B 0c:57a=162:57+47|Custom VM Reversing+4|-
@@ -8610,7 +8610,7 @@
 @B 0c:57m=162:734+17|Signal Handler Chain + LD_PRELOAD Oracle (Nuit du Hack 2016)|->0b:0v
 @B 0c:57n=162:751+52|printf Format String VM Decompilation to Z3 (SECCON 2017)|->0c:rk,0c:1o,0c:68f
 @B 0c:57o=163:1+17|CTF Reverse - Hardware and Advanced Architecture Reversing+1|->0c:3gz
-@B 0c:57p=163:18+84|HD44780 LCD Controller GPIO Reconstruction (32C3 2015)+4|->0c:1ir,0c:4h,0c:1m,04:42~>0c:5a8
+@B 0c:57p=163:18+84|HD44780 LCD Controller GPIO Reconstruction (32C3 2015)+4|->0c:1ir,0c:4h,0c:1m,04:43~>0c:5a8
 @B 0c:57q=163:102+94|ARM64/AArch64 Reversing and Exploitation|->0c:5un,0c:3oy
 @B 0c:57r=163:196+31|MIPS64 Cavium OCTEON Coprocessor 2 Crypto (SEC-T CTF 2017)|->0c:3gz,0c:5tj
 @B 0c:57s=163:227+40|EFM32 ARM Microcontroller MMIO AES (SEC-T CTF 2017)|->0c:5tj
@@ -8690,7 +8690,7 @@
 @B 0c:59u=16a:220+87|Frida Memoization for Recursive Function Speedup (hxp CTF 2017)+3|->0c:68f
 @B 0c:59v=16a:307+75|Symbolic Input with Constraints+2|->0c:1yi,0c:68f,0c:1xm
 @B 0c:59w=16a:382+30|Common Patterns and Tips|->0c:1gj
-@B 0c:59x=16a:412+25|Dealing with Path Explosion|->0c:1yi,0c:3z,0b:38
+@B 0c:59x=16a:412+25|Dealing with Path Explosion|->0c:1yi,0c:3z,0b:3j
 @B 0c:59y=16a:437+28|angr CFG Recovery+1|->0c:68f,0c:y2,0c:666
 @B 0c:59z=16a:465+19|Basic Commands|->0b:0v,0c:5un,0c:1gj
 @B 0c:5a0=16a:484+97|Scripting (Python)+7|N>0c:68f
@@ -8701,7 +8701,7 @@
 @B 0c:5a5=16a:768+14|Opcode-Only Trace Reconstruction (0CTF 2016)|N
 @B 0c:5a6=16a:782+38|LD_PRELOAD time() Freeze for Deterministic Analysis (EKOPARTY 2017)|->0c:2b,0c:57c
 @B 0c:5a7=16a:820+28|LD_PRELOAD memcmp Side-Channel for Byte-by-Byte Bruteforce (Blaze CTF 2018)|-
-@B 0c:5a8=16b:1+94|CTF Reverse - Tools Reference+6|->0c:2it,0c:57c,04:43~>0c:59q
+@B 0c:5a8=16b:1+94|CTF Reverse - Tools Reference+6|->0c:2it,0c:57c,04:44~>0c:59q
 @B 0c:5a9=16b:95+87|Radare2+8|->0c:68f
 @B 0c:5aa=16b:182+114|Mixed-Mode (64 to 32) Switch+10|N>0c:y2,0c:68f,0c:1j9,0c:66h
 @B 0c:5ab=16b:296+69|Extraction+7|N
@@ -8745,7 +8745,7 @@
 @B 0c:5bd=16g:414+38|Expand+1|EU
 @B 0c:5be=16g:452+36|Ensure|ENU
 @B 0c:5bf=16g:488+79|Ensure+3|ENU
-@B 0c:5bg=16g:567+55|ConvertTo+1|EU>0b:3q
+@B 0c:5bg=16g:567+55|ConvertTo+1|EU>0b:41
 @B 0c:5bh=16g:622+80|Set|EWAU
 @B 0c:5bi=16g:702+72|Ensure+2|EAU
 @B 0c:5bj=16g:774+80|Start+2|EAU
@@ -8775,7 +8775,7 @@
 @B 0c:5c7=16l:113+97|case-init.sh#1|NAX#hdr=#!/usr/bin/env bash
 @B 0c:5c8=16l:210+138|case-init.sh#2|WNAX>0c:2d6,0c:6ae#hdr=#!/usr/bin/env bash
 @B 0c:5c9=16l:348+20|case-init.sh#3|WNAX>0c:6ae#hdr=#!/usr/bin/env bash
-@B 0c:5ca=16m:1+74|consolidate-evidence.ps1|E>0b:3q
+@B 0c:5ca=16m:1+74|consolidate-evidence.ps1|E>0b:41
 @B 0c:5cb=16n:1+29|mark_superseded+2|->0c:6b1
 @B 0c:5cc=16n:30+53|main|->0b:0v,0d:u1,0c:2b,0c:63a
 @B 0c:5cd=16o:1+125|extract-summaries.ps1|EWU
@@ -8793,7 +8793,7 @@
 @B 0c:5cp=16s:261+79|Get#3|X#hdr=function Get-ReverseToolCatalog {
 @B 0c:5cq=16s:340+96|Get#4|AX#hdr=function Get-ReverseToolCatalog {
 @B 0c:5cr=16s:436+92|Get#5|AX>0c:2gn#hdr=function Get-ReverseToolCatalog {
-@B 0c:5cs=16s:528+34|Get+1|EU>0b:3q
+@B 0c:5cs=16s:528+34|Get+1|EU>0b:41
 @B 0c:5ct=16s:562+60|ConvertTo+2|EU
 @B 0c:5cu=16s:622+79|Get+2|EU
 @B 0c:5cv=16s:701+87|Get+4|EU
@@ -8812,7 +8812,7 @@
 @B 0c:5d8=16v:1+84|master-route.sh:head|->0c:1hy,0c:68f
 @B 0c:5d9=16v:85+85|matches|->0c:6b1,0c:y2,0c:68f,0d:1mw
 @B 0c:5da=16w:1+91|refresh-tool-index.ps1#0|EXU#hdr=[CmdletBinding()]
-@B 0c:5db=16w:92+93|refresh-tool-index.ps1#1|NX>0b:3q#hdr=[CmdletBinding()]
+@B 0c:5db=16w:92+93|refresh-tool-index.ps1#1|NX>0b:41#hdr=[CmdletBinding()]
 @B 0c:5dc=16x:1+97|refresh-tool-index.sh:head#0|NX>0c:7k#hdr=#!/usr/bin/env bash / # refresh-tool-index.sh — generic Linux/macOS tool index refresh / #
 @B 0c:5dd=16x:98+46|refresh-tool-index.sh:head#1|NAX#hdr=#!/usr/bin/env bash / # refresh-tool-index.sh — generic Linux/macOS tool index refresh / #
 @B 0c:5de=16x:144+118|refresh-tool-index.sh:head#2|WX#hdr=#!/usr/bin/env bash / # refresh-tool-index.sh — generic Linux/macOS tool index refresh / #
@@ -8838,7 +8838,7 @@
 @B 0c:5dy=173:97+58|Write#1|ETX#hdr=function Write-UnixExecutable {
 @B 0c:5dz=173:155+39|Write#2|EATX#hdr=function Write-UnixExecutable {
 @B 0c:5e0=174:1+64|test-client-neutral-bootstrap.ps1|T
-@B 0c:5e1=175:1+124|test-client-neutral-bootstrap.sh#0|ETX>0c:6qg,0c:5vm,0d:1mw,0b:38#hdr=#!/usr/bin/env bash
+@B 0c:5e1=175:1+124|test-client-neutral-bootstrap.sh#0|ETX>0c:6qg,0c:5vm,0d:1mw,0b:3j#hdr=#!/usr/bin/env bash
 @B 0c:5e2=175:125+103|test-client-neutral-bootstrap.sh#1|TX>0c:2b,0c:63a,0c:3z,0c:y2#hdr=#!/usr/bin/env bash
 @B 0c:5e3=175:228+51|test-client-neutral-bootstrap.sh#2|TX>0c:3z#hdr=#!/usr/bin/env bash
 @B 0c:5e4=176:1+9|test-consolidate-evidence.ps1:head|WT
@@ -8866,7 +8866,7 @@
 @B 0c:5eq=17f:96+34|check_agent_entry_contract+3|->0c:y2,0c:6b1,0c:1xm,0c:63a
 @B 0c:5er=17f:130+77|main|A>0b:0v,0c:5eq,0c:y2,0c:1xm
 @B 0c:5es=17g:1+24|Ok+1|EU>0d:p2
-@B 0c:5et=17g:25+54|Bad#0|X>04:37#hdr=function Bad($m) { Write-Host "[FAIL] $m" -ForegroundColor Red; [void]$fail.Add($m) }
+@B 0c:5et=17g:25+54|Bad#0|X>04:38#hdr=function Bad($m) { Write-Host "[FAIL] $m" -ForegroundColor Red; [void]$fail.Add($m) }
 @B 0c:5eu=17g:79+87|Bad#1|AX#hdr=function Bad($m) { Write-Host "[FAIL] $m" -ForegroundColor Red; [void]$fail.Add($m) }
 @B 0c:5ev=17g:166+18|Bad#2|AX#hdr=function Bad($m) { Write-Host "[FAIL] $m" -ForegroundColor Red; [void]$fail.Add($m) }
 @B 0c:5ew=17g:184+46|Assert#0|WNAX#hdr=function Assert-Fields([string]$path, [string[]]$needles) {
@@ -8942,11 +8942,11 @@
 @B 0c:5gu=183:338+50|formatErrorEntry|NA>0c:5gt
 @B 0c:5gv=183:388+93|handleSessionEndSweep+1|W>0c:5gt,0c:1m,0c:5gs,0c:5gu
 @B 0c:5gw=183:481+85|handleBootstrap+1|EA>0c:5gr,0c:5gv,0c:1m
-@B 0c:5gx=184:1+69|makeBootstrapEvent+4|WT>0c:5go,0b:5t
-@B 0c:5gy=184:70+84|errorsFile#0|WATX>0c:1ps,0c:5gx,0c:5gw,0b:5t#hdr=const errorsFile = () => path.join(workspaceDir, '.learnings', 'ERRORS.md');
+@B 0c:5gx=184:1+69|makeBootstrapEvent+4|WT>0c:5go,0b:68
+@B 0c:5gy=184:70+84|errorsFile#0|WATX>0c:1ps,0c:5gx,0c:5gw,0b:68#hdr=const errorsFile = () => path.join(workspaceDir, '.learnings', 'ERRORS.md');
 @B 0c:5gz=184:154+87|errorsFile#1|WATX>0c:1ps,0c:5gx,0c:5gw,0c:5gy#hdr=const errorsFile = () => path.join(workspaceDir, '.learnings', 'ERRORS.md');
 @B 0c:5h0=184:241+33|errorsFile#2|ATX>0c:5gx,0c:5gw,0c:5gy,0c:1ps#hdr=const errorsFile = () => path.join(workspaceDir, '.learnings', 'ERRORS.md');
-@B 0c:5h1=184:274+73|runRuntimeSweep#0|EWATX>0b:5t,0c:5gx,0c:11x,0c:61s#hdr=async function runRuntimeSweep({ marker = true, optIn = true, mode = 'pages', legacyText } = {}) {
+@B 0c:5h1=184:274+73|runRuntimeSweep#0|EWATX>0b:68,0c:5gx,0c:11x,0c:61s#hdr=async function runRuntimeSweep({ marker = true, optIn = true, mode = 'pages', legacyText } = {}) {
 @B 0c:5h2=184:347+77|runRuntimeSweep#1|ATX>0c:5h1,0c:63a,0c:1ps,0c:5gx#hdr=async function runRuntimeSweep({ marker = true, optIn = true, mode = 'pages', legacyText } = {}) {
 @B 0c:5h3=185:1+84|handler.ts:head|A
 @B 0c:5h4=185:85+42|SweepExcerpt+4|->0c:1m
@@ -9031,7 +9031,7 @@
 @B 0c:5jb=18p:24+30|XML-Structured Prompts+4|-
 @B 0c:5jc=18q:1+80|Reference Prompts+5|NA
 @B 0c:5jd=18r:1+24|Cognitive Shortcuts+4|N
-@B 0c:5je=18s:1+40|Output Limits and Consumer Truncation+4|NA>0c:5q9,0c:1pq,04:43,0c:3py
+@B 0c:5je=18s:1+40|Output Limits and Consumer Truncation+4|NA>0c:5q9,0c:1pq,04:44,0c:3py
 @B 0c:5jf=18t:1+12|RLHF and Compute Economics+2|NA
 @B 0c:5jg=18t:13+16|Stopping Pressure+1|A
 @B 0c:5jh=18u:1+29|Training Data Bias+3|WNA
@@ -9116,7 +9116,7 @@
 @B 0c:5lo=195:585+80|9. TYPOGRAPHY-FIRST DISCIPLINE+10|N
 @B 0c:5lp=195:665+58|12. DENSITY & SPACING DISCIPLINE+3|N>0c:5vi,0c:5q1,0c:5tl
 @B 0c:5lq=195:723+100|Gradient Discipline+8|->0c:6kv
-@B 0c:5lr=195:823+62|16. MULTI-IMAGE CONSISTENCY RULE+5|N>0c:5s8,04:42,0c:5vi
+@B 0c:5lr=195:823+62|16. MULTI-IMAGE CONSISTENCY RULE+5|N>0c:5s8,04:43,0c:5vi
 @B 0c:5ls=195:885+29|Data-viz restraint+4|-
 @B 0c:5lt=195:914+48|19. RESPONSE BEHAVIOR+3|->0c:5q1
 @B 0c:5lu=195:962+27|Example 3+1|-
@@ -9236,7 +9236,7 @@
 @B 0c:5p0=1a3:31+22|P|-
 @B 0c:5p1=1a3:53+51|overpass+5|WN>0c:12x,0d:3va,0c:1m,0c:11x
 @B 0c:5p2=1a3:104+20|clipRing|->0c:5p1
-@B 0c:5p3=1a3:124+37|simplify+4|->0c:5p1,0c:17r,04:3u
+@B 0c:5p3=1a3:124+37|simplify+4|->0c:5p1,0c:17r,04:3v
 @B 0c:5p4=1a3:161+29|chains|W
 @B 0c:5p5=1a3:190+66|sea+2|->0c:5p4,0c:5p1,0c:1ps
 @B 0c:5p6=1a3:256+26|walkable+3|->0c:1ps,0c:5p1,0c:5p2,0c:5p3
@@ -9997,7 +9997,7 @@
 @B 0c:6a5=1es:1146+65|mountProduct#0|EWAX>0c:5q2,0c:69v,0c:12z,0c:5q1#hdr=export function mountProduct(product, el, opts = {}) {
 @B 0c:6a6=1es:1211+59|mountProduct#1|AX>0c:6a4,0c:17r,0c:5tj,0c:61z#hdr=export function mountProduct(product, el, opts = {}) {
 @B 0c:6a7=1es:1270+65|mountProduct#2|AX>0c:5q4,0c:17r,0c:5q1,0c:12z#hdr=export function mountProduct(product, el, opts = {}) {
-@B 0c:6a8=1es:1335+50|mountProduct#3|NAX>04:42,0c:5xb,0c:6ae,0c:5vi#hdr=export function mountProduct(product, el, opts = {}) {
+@B 0c:6a8=1es:1335+50|mountProduct#3|NAX>04:43,0c:5xb,0c:6ae,0c:5vi#hdr=export function mountProduct(product, el, opts = {}) {
 @B 0c:6a9=1es:1385+4|lightOf|E>0c:5tg,0c:652
 @B 0c:6aa=1et:1+44|make-posters.mjs:head|WN>0c:69e,0c:1se,0c:6ae,0c:620
 @B 0c:6ab=1et:45+44|opt+2|N>0c:63a,0c:12x,0c:1hy,0c:1ps
@@ -10146,7 +10146,7 @@
 @B 0c:6ea=1f1:13799+74|licence+56|N
 @B 0c:6eb=1f1:13873+9|lqip+4|-
 @B 0c:6ec=1f2:1+86|file+54|N>0c:639
-@B 0c:6ed=1f3:1+46|opt+4|N>04:43,0c:1m,0c:66s,0c:1hy
+@B 0c:6ed=1f3:1+46|opt+4|N>04:44,0c:1m,0c:66s,0c:1hy
 @B 0c:6ee=1f3:47+28|validate+4|->0c:41,0a:1d,0c:1hy,0c:1ps
 @B 0c:6ef=1f3:75+34|buildIndex|W>0c:6ee,0c:12x,0c:41,0c:6b2
 @B 0c:6eg=1f3:109+29|readIndex+1|->0c:5nu,0c:12x,0c:6ef,0c:5ne
@@ -10349,7 +10349,7 @@
 @B 0c:6jx=1h4:23+34|The card+1|A>0c:5nj,0c:6b2,0c:61s,0c:68f
 @B 0c:6jy=1h4:57+17|The panel|->0c:ax,0c:61x,0c:5ne,0c:61s
 @B 0c:6jz=1h4:74+42|The fragment on it#0|NX>0d:4u3,0c:61u,0c:5vm,0c:6ak#hdr=Cards > The fragment on it
-@B 0c:6k0=1h4:116+36|The fragment on it#1|X>0c:61r,04:43,0c:5vm,0c:6ez#hdr=Cards > The fragment on it
+@B 0c:6k0=1h4:116+36|The fragment on it#1|X>0c:61r,04:44,0c:5vm,0c:6ez#hdr=Cards > The fragment on it
 @B 0c:6k1=1h4:152+15|Edges and fades|->0c:5nj,0c:5vr
 @B 0c:6k2=1h4:167+36|Grounds|->0c:1ms,0c:66s,0c:61x,0c:68f
 @B 0c:6k3=1h4:203+23|Light on a laptop GPU|N>0c:5nl,0c:66a,0c:620,0c:5vi

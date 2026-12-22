@@ -7,7 +7,7 @@
 # This is a blocking gate; do not begin implementation before it is complete.
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('initialize','preflight','record-invocation','closure','reopen','validate','validate-project-usage')]
+    [ValidateSet('initialize','preflight','record-exp-assignment','record-invocation','closure','reopen','validate','validate-project-usage')]
     [string]$Mode,
     [string]$RepoRoot,
     [string]$TaskStatePath,
@@ -28,7 +28,13 @@ param(
     [string]$Reason,
     [string]$ProjectRoot,
     [switch]$AllowIncomplete,
-    [switch]$NewSession
+    [switch]$NewSession,
+    [switch]$RequireExpGate,
+    [int]$LeadRole = 0,
+    [ValidateSet('covered','user_supplied','searched_approved','explicitly_skipped','exempt')]
+    [string]$ExpStatus,
+    [string[]]$AssignedPack = @(),
+    [string[]]$SubagentPack = @()
 )
 
 $ErrorActionPreference = 'Stop'
@@ -267,6 +273,14 @@ function Assert-ArtifactIntegrity([object]$RouteRecord, [object]$Route) {
         if ($currentHash -ne $artifact[0].sha256) { throw "Route '$($Route.id)' artifact '$kind' changed after it was recorded." }
     }
 }
+function Assert-ExpAssignmentReady([object]$State, [string]$RouteId, [string]$ActionLabel) {
+    if ($null -eq $State.exp_assignment -or $State.exp_assignment.required -ne $true) { return }
+    if ($RouteId -in @('role-selection','requirements-grilling')) { return }
+    $allowedStatuses = @('covered','user_supplied','searched_approved','explicitly_skipped','exempt')
+    if ($allowedStatuses -notcontains [string]$State.exp_assignment.status) {
+        throw "Experience pack assignment gate is pending for task '$($State.task_id)'. Run -Mode record-exp-assignment before $ActionLabel."
+    }
+}
 function Assert-ClosedRouteComplete([object]$State, [object]$Route, [object]$RouteRecord) {
     Assert-ClosedDependencies -State $State -Route $Route -RouteRecord $RouteRecord -Transition 'validate'
     $missingInv = @($Route.invocation_evidence | Where-Object { @($RouteRecord.invocation_evidence) -notcontains $_ })
@@ -363,7 +377,16 @@ if ($Mode -eq 'initialize') {
         $selectedSkill = if ($availablePrimary.Count -gt 0) { $availablePrimary[0] } else { @($route.primary_host_skill_aliases)[0] }
         [ordered]@{ route_id=$id; state='pending'; selected_skill=$selectedSkill; workflow_requires=@(Get-WorkflowRequires -RouteId $id -Classification $classificationObject -Graph $graph -Contract $contract); available_skills=@(); invocation_evidence=@(); closure_evidence=@(); remote_target=$null; blocked_reason=$null }
     }
-    $state = [ordered]@{ schema_version=1; task_id=$TaskId; classification=$classification; workflow_pipeline_ids=@(Get-WorkflowPipelineIds -Classification $classificationObject -Graph $graph -Contract $contract); matched_route_ids=$matched; routes=@($routeRecords) }
+    $expStatusInit = if ($TaskClass -in @('read_only','trivial_fix')) { 'exempt' } else { 'pending' }
+    $expAssignment = [ordered]@{
+        required = [bool]$RequireExpGate
+        status = $expStatusInit
+        lead_role = $(if ($LeadRole -gt 0) { $LeadRole } else { $null })
+        assigned_packs = @($AssignedPack | Where-Object { -not [string]::IsNullOrWhiteSpace([string]$_) })
+        subagent_packs = @($SubagentPack | Where-Object { -not [string]::IsNullOrWhiteSpace([string]$_) })
+        reason = $null
+    }
+    $state = [ordered]@{ schema_version=1; task_id=$TaskId; classification=$classification; workflow_pipeline_ids=@(Get-WorkflowPipelineIds -Classification $classificationObject -Graph $graph -Contract $contract); matched_route_ids=$matched; routes=@($routeRecords); exp_assignment=$expAssignment }
     Write-Json -Path $TaskStatePath -Value $state
     Write-Host "Initialized skill enforcement task state with routes: $($matched -join ', ')"
     exit 0
@@ -371,11 +394,29 @@ if ($Mode -eq 'initialize') {
 
 $state = Read-Json -Path $TaskStatePath -Label 'skill execution state'
 Assert-TaskState -State $state -Routing $script:routing -Contract $contract -Graph $graph
+if ($Mode -eq 'record-exp-assignment') {
+    if ([string]::IsNullOrWhiteSpace($ExpStatus)) { throw 'record-exp-assignment requires -ExpStatus.' }
+    $prevRequired = ($null -ne $state.exp_assignment -and $state.exp_assignment.required -eq $true)
+    $effectiveLead = if ($LeadRole -gt 0) { $LeadRole } elseif ($null -ne $state.exp_assignment) { $state.exp_assignment.lead_role } else { $null }
+    $newExp = [ordered]@{
+        required = $prevRequired
+        status = $ExpStatus
+        lead_role = $effectiveLead
+        assigned_packs = @($AssignedPack | Where-Object { -not [string]::IsNullOrWhiteSpace([string]$_) })
+        subagent_packs = @($SubagentPack | Where-Object { -not [string]::IsNullOrWhiteSpace([string]$_) })
+        reason = $(if ([string]::IsNullOrWhiteSpace($Reason)) { $null } else { $Reason.Trim() })
+    }
+    $state | Add-Member -Force -NotePropertyName exp_assignment -NotePropertyValue ([pscustomobject]$newExp)
+    Write-Json -Path $TaskStatePath -Value $state
+    Write-Host "Recorded experience assignment status '$ExpStatus' for task '$($state.task_id)'."
+    exit 0
+}
 if ($Mode -eq 'validate') {
     foreach ($record in @($state.routes | Where-Object state -eq 'closed')) {
         Assert-ClosedRouteComplete -State $state -Route (Get-Route -Routing $script:routing -Id $record.route_id) -RouteRecord $record
     }
     if (-not $AllowIncomplete) {
+        Assert-ExpAssignmentReady -State $state -RouteId '' -ActionLabel 'final validation'
         $unclosed = @($state.routes | Where-Object { $_.state -ne 'closed' } | ForEach-Object { "$($_.route_id) ($($_.state))" })
         if ($unclosed.Count -gt 0 -or @($state.routes).Count -ne @($state.matched_route_ids).Count) {
             throw "Task state '$($state.task_id)' has unclosed routes: $($unclosed -join ', '). Pass -AllowIncomplete to validate only in-progress closed artifacts."
@@ -434,6 +475,7 @@ if ($Mode -eq 'reopen') {
 }
 if ($Mode -eq 'record-invocation') {
     if ($record.state -notin @('preflight_passed','invoked')) { throw "Route '$RouteId' requires preflight before invocation." }
+    Assert-ExpAssignmentReady -State $state -RouteId $RouteId -ActionLabel "invoking route '$RouteId'"
     Assert-ClosedDependencies -State $state -Route $route -RouteRecord $record -Transition 'record invocation'
     if (@($Evidence).Count -eq 0) { throw 'record-invocation requires at least one -Evidence value.' }
     Add-UniqueEvidence -RouteRecord $record -Property 'invocation_evidence' -Values @('invocation_record') + @($Evidence)

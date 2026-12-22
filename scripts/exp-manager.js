@@ -1017,6 +1017,667 @@ function renderCatalogMarkdown({ repoRoot, projectRoot, userHome } = {}) {
   return `${lines.join('\n')}\n`;
 }
 
+const VALID_ASSIGNMENT_STATUSES = ['covered', 'user_supplied', 'searched_approved', 'explicitly_skipped', 'exempt'];
+const EXEMPT_TASK_CLASSES = new Set(['read_only', 'trivial_fix']);
+const GENERIC_STACK_STOPWORDS = new Set(['app', 'web', 'core', 'backend', 'frontend', 'general', 'service']);
+const SECRET_PATTERNS = [
+  { name: 'openai_key', regex: /\bsk-[A-Za-z0-9_-]{16,}\b/ },
+  { name: 'github_pat', regex: /\bgh[pousr]_[A-Za-z0-9]{20,}\b/ },
+  { name: 'aws_access_key', regex: /\bAKIA[0-9A-Z]{16}\b/ },
+  { name: 'private_key_block', regex: /BEGIN [A-Z ]*PRIVATE KEY/ },
+];
+
+function getAssignmentStatePath(projectRoot) {
+  return path.join(path.resolve(projectRoot || process.cwd()), '.cmap', 'exp', 'assignment-state.json');
+}
+
+function loadProjectAssignmentState({ projectRoot } = {}) {
+  const statePath = getAssignmentStatePath(projectRoot);
+  const empty = {
+    schema_version: 1,
+    active_role: null,
+    active_packs: [],
+    skipped_gaps: [],
+    decisions: [],
+    promotion_candidates: [],
+    updated_at: null,
+  };
+  if (!fs.existsSync(statePath)) return { statePath, state: empty };
+  try {
+    const raw = JSON.parse(readUtf8(statePath));
+    return {
+      statePath,
+      state: {
+        ...empty,
+        ...raw,
+        schema_version: 1,
+        active_packs: Array.isArray(raw.active_packs) ? raw.active_packs : [],
+        skipped_gaps: Array.isArray(raw.skipped_gaps) ? raw.skipped_gaps : [],
+        decisions: Array.isArray(raw.decisions) ? raw.decisions : [],
+        promotion_candidates: Array.isArray(raw.promotion_candidates) ? raw.promotion_candidates : [],
+      },
+    };
+  } catch {
+    return { statePath, state: empty };
+  }
+}
+
+function saveProjectAssignmentState(statePath, state) {
+  const next = {
+    ...state,
+    schema_version: 1,
+    updated_at: new Date().toISOString(),
+  };
+  writeUtf8(statePath, `${JSON.stringify(next, null, 2)}\n`);
+  return next;
+}
+
+function loadRolePersonasSafe(repoRoot) {
+  const absRepo = path.resolve(repoRoot || getDefaultRepoRoot());
+  const rolePath = path.join(absRepo, 'contracts', 'role-personas.json');
+  try {
+    if (fs.existsSync(rolePath)) {
+      return JSON.parse(readUtf8(rolePath));
+    }
+  } catch {
+    // ignore invalid or missing role-personas.json
+  }
+  return { lead_roles: [], subagent_functional_roles: [] };
+}
+
+function detectProjectStacksSafe({ projectRoot, intent, repoRoot } = {}) {
+  const absProject = path.resolve(projectRoot || process.cwd());
+  if (!fs.existsSync(absProject)) return [];
+  try {
+    const radar = require('./skill-radar.js');
+    if (typeof radar.fingerprintProject !== 'function') return [];
+    const fp = radar.fingerprintProject({
+      projectDir: absProject,
+      intent: intent || '',
+      repoRoot: path.resolve(repoRoot || getDefaultRepoRoot()),
+    });
+    const stacks = Array.isArray(fp && fp.detected_stacks) ? fp.detected_stacks : [];
+    const out = [];
+    const seen = new Set();
+    for (const st of stacks) {
+      const id = String((st && (st.id || st.stack || st.name)) || st || '').trim().toLowerCase();
+      if (id && !seen.has(id)) {
+        seen.add(id);
+        out.push(id);
+      }
+    }
+    return out;
+  } catch {
+    return [];
+  }
+}
+
+function selectPackEntriesForPlane(pack, plane) {
+  if (!pack) return [];
+  if (pack.tier === 'L1') {
+    return pack.sections.slice(0, 3).map((s) => s.id);
+  }
+  if (plane === 'catalyst') {
+    const catIds = [
+      ...pack.catalyst.map((x) => x.id),
+      ...pack.heuristics.map((x) => x.id),
+      ...pack.anchors.map((x) => x.id),
+    ];
+    if (catIds.length > 0) return catIds.slice(0, 8);
+    return pack.hard.map((x) => x.id).slice(0, 4);
+  }
+  return [
+    ...pack.hard.map((x) => x.id),
+    ...pack.rules.map((x) => x.id),
+  ].slice(0, 8);
+}
+
+function parseSubagentSpec(raw) {
+  const text = String(raw || '').trim();
+  if (!text) return null;
+  const colonIdx = text.indexOf(':');
+  const posture = (colonIdx >= 0 ? text.slice(0, colonIdx) : 'implement').trim().toLowerCase();
+  const rhs = (colonIdx >= 0 ? text.slice(colonIdx + 1) : text).trim();
+  const slashIdx = rhs.indexOf('/');
+  const target = (slashIdx >= 0 ? rhs.slice(0, slashIdx) : rhs).trim();
+  const subrole = slashIdx >= 0 ? rhs.slice(slashIdx + 1).trim() : '';
+  return {
+    posture: ['explore', 'plan', 'implement', 'review', 'verify'].includes(posture) ? posture : 'implement',
+    target,
+    subrole,
+    template: false,
+  };
+}
+
+function formatPackSummary(pack, score, reasons) {
+  return {
+    id: pack.id,
+    layer: pack.layer,
+    tier: pack.tier,
+    subrole: pack.subrole || null,
+    score: score || 0,
+    reasons: reasons || [],
+    summary: String((pack.meta && pack.meta.summary) || ''),
+    hard_count: pack.hard.length + pack.rules.length,
+    catalyst_count: pack.catalyst.length + pack.heuristics.length,
+    page_cmd: `node scripts/exp-manager.js page ${pack.id}`,
+  };
+}
+
+function assignExperience({
+  role,
+  intent = '',
+  stack = '',
+  taskClass = '',
+  subagents = '',
+  projectRoot,
+  repoRoot,
+  userHome,
+} = {}) {
+  const roleNum = Number(role);
+  if (!Number.isInteger(roleNum) || roleNum < 1 || roleNum > 12) {
+    throw new Error(`A valid --role number (1-12) is required; got '${role}'.`);
+  }
+
+  const absRepo = path.resolve(repoRoot || getDefaultRepoRoot());
+  const absProject = path.resolve(projectRoot || process.cwd());
+  const personas = loadRolePersonasSafe(absRepo);
+  const leadRole = (personas.lead_roles || []).find((r) => Number(r.number) === roleNum) || {
+    number: roleNum,
+    id: `role-${roleNum}`,
+    title: `Role [${roleNum}]`,
+    default_skills: [],
+    default_experience_packs: [],
+    sub_roles: [],
+  };
+  const functionalRoles = new Map(
+    (personas.subagent_functional_roles || []).map((f) => [String(f.id).toLowerCase(), f])
+  );
+
+  const { effective } = discoverPacks({ repoRoot: absRepo, projectRoot: absProject, userHome });
+  const packById = new Map(effective.map((p) => [p.id, p]));
+
+  const explicitStacks = parseCsvList(stack).map((s) => s.toLowerCase());
+  const detectedStacks = detectProjectStacksSafe({ projectRoot: absProject, intent, repoRoot: absRepo });
+  const mergedStacks = [...new Set([...explicitStacks, ...detectedStacks])];
+
+  const routed = routePacks({
+    intent,
+    role: roleNum,
+    stack: mergedStacks.join(','),
+    top: 10,
+    repoRoot: absRepo,
+    projectRoot: absProject,
+    userHome,
+  });
+
+  // Lead Agent assignment (anti-bloat cap: Top 1-3)
+  let leadPacks = routed.matches
+    .filter((m) => m.score > 0 && packById.has(m.id))
+    .slice(0, 3)
+    .map((m) => formatPackSummary(packById.get(m.id), m.score, m.reasons));
+
+  let usedDefaultFallback = false;
+  if (leadPacks.length === 0 && Array.isArray(leadRole.default_experience_packs)) {
+    const fallbackPacks = leadRole.default_experience_packs
+      .filter((id) => packById.has(id))
+      .slice(0, 3)
+      .map((id) => formatPackSummary(packById.get(id), 0, [`role_default:${roleNum}`]));
+    if (fallbackPacks.length > 0) {
+      leadPacks = fallbackPacks;
+      usedDefaultFallback = true;
+    }
+  }
+
+  // Subagent specs: explicit --subagents or default templates from role sub_roles + independent-verifier
+  const explicitSubSpecs = parseCsvList(subagents).map(parseSubagentSpec).filter(Boolean);
+  const subSpecs = explicitSubSpecs.length > 0
+    ? explicitSubSpecs
+    : [
+        ...(Array.isArray(leadRole.sub_roles) ? leadRole.sub_roles.slice(0, 3) : []).map((sr) => ({
+          posture: 'implement',
+          target: String(roleNum),
+          subrole: sr,
+          template: true,
+        })),
+        {
+          posture: 'verify',
+          target: 'independent-verifier',
+          subrole: '',
+          template: true,
+        },
+      ];
+
+  const subagentAssignments = subSpecs.map((spec) => {
+    const plane = ['explore', 'plan'].includes(spec.posture) ? 'catalyst' : 'hard';
+    const targetLower = String(spec.target || '').toLowerCase();
+    const isFunctional = functionalRoles.has(targetLower);
+
+    let resolvedRole = roleNum;
+    let boundSkills = [];
+    let label = `${spec.posture}:${spec.target}${spec.subrole ? `/${spec.subrole}` : ''}`;
+
+    if (isFunctional) {
+      boundSkills = [];
+      resolvedRole = roleNum;
+    } else {
+      const targetNum = Number(spec.target);
+      const matchedPersona = Number.isInteger(targetNum)
+        ? (personas.lead_roles || []).find((r) => Number(r.number) === targetNum)
+        : (personas.lead_roles || []).find((r) => String(r.id).toLowerCase() === targetLower);
+      if (matchedPersona) {
+        resolvedRole = Number(matchedPersona.number);
+        boundSkills = Array.isArray(matchedPersona.default_skills) ? matchedPersona.default_skills : [];
+      } else {
+        boundSkills = Array.isArray(leadRole.default_skills) ? leadRole.default_skills : [];
+      }
+    }
+
+    let pickedMatches = [];
+    if (targetLower === 'independent-verifier') {
+      const qaRouted = routePacks({
+        intent: `${intent} test verification qa audit`.trim(),
+        role: resolvedRole,
+        stack: mergedStacks.join(','),
+        top: 6,
+        repoRoot: absRepo,
+        projectRoot: absProject,
+        userHome,
+      });
+      pickedMatches = qaRouted.matches
+        .filter((m) => packById.has(m.id))
+        .sort((a, b) => {
+          const aQa = /qa|test|verify|reliability|review|pitfall/.test(`${a.id} ${(a.tags || []).join(' ')}`) ? 1 : 0;
+          const bQa = /qa|test|verify|reliability|review|pitfall/.test(`${b.id} ${(b.tags || []).join(' ')}`) ? 1 : 0;
+          return (bQa - aQa) || (b.score - a.score) || a.id.localeCompare(b.id);
+        })
+        .slice(0, 2);
+      if (pickedMatches.length === 0 && leadPacks.length > 0) {
+        pickedMatches = leadPacks.slice(0, 2).map((lp) => ({ id: lp.id, score: lp.score }));
+      }
+    } else {
+      const subRouted = routePacks({
+        intent: `${intent} ${spec.subrole || ''}`.trim(),
+        role: resolvedRole,
+        subrole: spec.subrole || undefined,
+        stack: mergedStacks.join(','),
+        top: 4,
+        repoRoot: absRepo,
+        projectRoot: absProject,
+        userHome,
+      });
+      pickedMatches = subRouted.matches.filter((m) => packById.has(m.id)).slice(0, 2);
+      if (pickedMatches.length === 0 && spec.subrole) {
+        const broad = routePacks({
+          intent: `${intent} ${spec.subrole}`.trim(),
+          role: resolvedRole,
+          stack: mergedStacks.join(','),
+          top: 4,
+          repoRoot: absRepo,
+          projectRoot: absProject,
+          userHome,
+        });
+        pickedMatches = broad.matches.filter((m) => packById.has(m.id)).slice(0, 2);
+      }
+      if (pickedMatches.length === 0 && leadPacks.length > 0) {
+        pickedMatches = leadPacks.slice(0, 1).map((lp) => ({ id: lp.id, score: lp.score }));
+      }
+    }
+
+    const packs = pickedMatches.map((m) => {
+      const p = packById.get(m.id);
+      const entries = selectPackEntriesForPlane(p, plane);
+      return {
+        id: p.id,
+        layer: p.layer,
+        tier: p.tier,
+        subrole: p.subrole || null,
+        plane,
+        entries,
+      };
+    });
+
+    const pageCommands = [];
+    for (const pk of packs) {
+      if (pk.entries.length > 0) {
+        for (const eid of pk.entries.slice(0, 3)) {
+          pageCommands.push(`node scripts/exp-manager.js page ${pk.id}:${eid}`);
+        }
+      } else {
+        pageCommands.push(`node scripts/exp-manager.js page ${pk.id}`);
+      }
+    }
+
+    return {
+      identity: label,
+      posture: spec.posture,
+      target: spec.target,
+      subrole: spec.subrole || null,
+      plane,
+      template: spec.template,
+      bound_skills: boundSkills,
+      packs,
+      page_commands: pageCommands.slice(0, 4),
+    };
+  });
+
+  // Gap detection & small-task exemption
+  const exempt = EXEMPT_TASK_CLASSES.has(String(taskClass || '').trim().toLowerCase());
+  const { statePath, state } = loadProjectAssignmentState({ projectRoot: absProject });
+  const skippedGaps = new Set(state.skipped_gaps || []);
+
+  const uncoveredStacks = [];
+  for (const st of mergedStacks) {
+    if (GENERIC_STACK_STOPWORDS.has(st)) continue;
+    const parts = st.split(/[-_]+/).filter((x) => x.length >= 2 && !GENERIC_STACK_STOPWORDS.has(x) && !['orm', 'sdk', 'cli', 'api'].includes(x));
+    const checkTokens = parts.length > 0 ? parts : [st];
+    const covered = checkTokens.some((tok) =>
+      effective.some((p) => p.tags.includes(tok) || p.id.toLowerCase().includes(tok))
+    ) || effective.some((p) => p.tags.includes(st) || p.id.toLowerCase().includes(st));
+    if (!covered) uncoveredStacks.push(st);
+  }
+
+  const intentTokens = tokenizeQuery(intent);
+  const topScore = routed.matches.length > 0 ? routed.matches[0].score : 0;
+  const weakOrMissingRoleMatch =
+    leadPacks.length === 0 ||
+    (intentTokens.length >= 2 && topScore < 6) ||
+    (usedDefaultFallback && intentTokens.length >= 2);
+
+  const rawGapKeys = [];
+  const reasons = [];
+  if (leadPacks.length === 0) {
+    rawGapKeys.push(`role:${roleNum}:none`);
+    reasons.push(`Role [${roleNum}] has no matching experience packs.`);
+  } else if (weakOrMissingRoleMatch) {
+    const topTok = intentTokens[0] || 'general';
+    rawGapKeys.push(`role:${roleNum}:${topTok}`);
+    reasons.push(`Weak experience pack match (topScore=${topScore}) for role [${roleNum}] intent.`);
+  }
+  for (const st of uncoveredStacks) {
+    rawGapKeys.push(`stack:${st}`);
+    reasons.push(`Detected stack '${st}' has no covering experience pack.`);
+  }
+
+  const previouslySkipped = rawGapKeys.filter((k) => skippedGaps.has(k));
+  const activeGapKeys = rawGapKeys.filter((k) => !skippedGaps.has(k));
+  const gapNeeded = !exempt && activeGapKeys.length > 0;
+  const enforcementStatus = exempt ? 'exempt' : (gapNeeded ? 'gap_requires_decision' : 'covered');
+
+  return {
+    role: {
+      number: roleNum,
+      id: leadRole.id,
+      title: leadRole.title,
+      default_skills: leadRole.default_skills || [],
+      sub_roles: leadRole.sub_roles || [],
+    },
+    intent: intent || '',
+    task_class: taskClass || null,
+    stacks: mergedStacks,
+    lead_packs: leadPacks,
+    subagent_assignments: subagentAssignments,
+    gap: {
+      needed: gapNeeded,
+      exempt,
+      reason: exempt
+        ? `Task class '${taskClass}' is exempt from pre-dev experience gap prompts.`
+        : (gapNeeded ? reasons.join(' ') : (previouslySkipped.length > 0 ? 'All detected gaps were previously skipped for this project.' : 'Covered by existing experience packs.')),
+      gap_keys: activeGapKeys,
+      uncovered_stacks: uncoveredStacks,
+      previously_skipped: previouslySkipped,
+      recommended_actions: [
+        'ask_user_material',
+        'autonomous_search_and_compare',
+        'skip_and_record',
+      ],
+      offline_fallback: 'If offline or search fails, use existing builtin packs, request local user material, or skip and record decision.',
+    },
+    enforcement_status: enforcementStatus,
+    state_path: statePath,
+  };
+}
+
+function recordAssignmentDecision({
+  projectRoot,
+  role,
+  status,
+  packs = [],
+  skipGaps = [],
+  reason = '',
+} = {}) {
+  const cleanStatus = String(status || '').trim();
+  if (!VALID_ASSIGNMENT_STATUSES.includes(cleanStatus)) {
+    throw new Error(`Invalid status '${cleanStatus}'. Allowed: ${VALID_ASSIGNMENT_STATUSES.join(', ')}`);
+  }
+  const { statePath, state } = loadProjectAssignmentState({ projectRoot });
+  const roleNum = role !== undefined && role !== null && String(role).trim() !== '' ? Number(role) : state.active_role;
+  const packList = parseCsvList(packs);
+  const skipList = parseCsvList(skipGaps);
+
+  state.active_role = Number.isInteger(roleNum) && roleNum >= 1 && roleNum <= 12 ? roleNum : state.active_role;
+  if (packList.length > 0) {
+    state.active_packs = [...new Set([...state.active_packs, ...packList])];
+  }
+  if (skipList.length > 0) {
+    state.skipped_gaps = [...new Set([...state.skipped_gaps, ...skipList])];
+  }
+  state.decisions.push({
+    status: cleanStatus,
+    role: state.active_role,
+    packs: packList,
+    skip_gaps: skipList,
+    reason: String(reason || '').trim(),
+    ts: new Date().toISOString(),
+  });
+  const saved = saveProjectAssignmentState(statePath, state);
+  return { statePath, state: saved };
+}
+
+function formatComparisonTable({ candidates = [], repoRoot, projectRoot, userHome } = {}) {
+  const absRepo = path.resolve(repoRoot || getDefaultRepoRoot());
+  const { effective } = discoverPacks({ repoRoot: absRepo, projectRoot, userHome });
+  const existingById = new Map(effective.map((p) => [p.id, p]));
+  const capped = (Array.isArray(candidates) ? candidates : []).slice(0, 5);
+
+  const rows = capped.map((cand, idx) => {
+    const id = slugifyId(cand.id || cand.title || `cand-${idx + 1}`);
+    const title = String(cand.title || id).replace(/\|/g, '/');
+    const source = String(cand.source || cand.source_type || 'unknown').replace(/\|/g, '/');
+    const roles = parseCsvList(cand.roles).join(',') || '-';
+    const subrole = String(cand.subrole || '-').trim();
+    const hardItems = Array.isArray(cand.hard_summary)
+      ? cand.hard_summary.slice(0, 3)
+      : parseCsvList(String(cand.hard_summary || '').split(';').join(',')).slice(0, 3);
+    const hardText = (hardItems.length > 0 ? hardItems.join('; ') : '-').replace(/\|/g, '/');
+
+    const sample = `${cand.sample_text || ''}\n${Array.isArray(cand.hard_summary) ? cand.hard_summary.join('\n') : (cand.hard_summary || '')}`;
+    const sec = scanTextSecurity(sample, absRepo);
+
+    let dedup = 'clear';
+    if (existingById.has(id)) {
+      dedup = 'duplicate_id';
+    } else {
+      const candTags = parseCsvList(cand.tags).map((t) => t.toLowerCase());
+      if (candTags.length > 0) {
+        for (const ex of effective) {
+          const overlap = candTags.filter((t) => ex.tags.includes(t)).length;
+          if (overlap / candTags.length >= 0.6) {
+            dedup = `partial_overlap:${ex.id}`;
+            break;
+          }
+        }
+      }
+    }
+
+    const licenseRaw = String(cand.license || 'unknown').trim();
+    const licenseStatus = /agpl/i.test(licenseRaw) ? 'review_agpl_no_code_import' : 'ok';
+    const suggestedLayer = ['project', 'user', 'builtin-candidate'].includes(cand.suggested_layer)
+      ? cand.suggested_layer
+      : 'project';
+
+    return {
+      index: idx + 1,
+      id,
+      title,
+      source,
+      roles,
+      subrole,
+      hard_summary: hardText,
+      security_ok: sec.safe,
+      security_hits: sec.hits,
+      dedup,
+      license: licenseRaw,
+      license_status: licenseStatus,
+      suggested_layer: suggestedLayer,
+    };
+  });
+
+  const mdLines = [
+    '| # | Pack & Source | Role / Subrole | Core @hard Summary (<=3) | Safety / Dedup / License | Target Layer |',
+    '| --- | --- | --- | --- | --- | --- |',
+  ];
+  for (const r of rows) {
+    const safety = `${r.security_ok ? 'safe' : 'BLOCKED'} / ${r.dedup} / ${r.license_status}`;
+    const layerLabel = r.suggested_layer === 'project'
+      ? '.cmap/exp/'
+      : (r.suggested_layer === 'user' ? '~/.agentlogic/exp/' : 'exp/builtin/ (approval req)');
+    mdLines.push(`| ${r.index} | \`${r.id}\` (${r.title}) — ${r.source} | r=${r.roles} / ${r.subrole} | ${r.hard_summary} | ${safety} | ${layerLabel} |`);
+  }
+  mdLines.push('');
+  mdLines.push('Quick reply: **采用 [编号]** / **全选** / **改用我提供的材料** / **跳过并继续**');
+
+  return {
+    count: rows.length,
+    truncated: Array.isArray(candidates) && candidates.length > 5,
+    rows,
+    markdown: mdLines.join('\n'),
+  };
+}
+
+function scanSecrets(text) {
+  const normalized = normalizeLf(text);
+  const hits = [];
+  for (const pat of SECRET_PATTERNS) {
+    if (pat.regex.test(normalized)) hits.push(pat.name);
+  }
+  return hits;
+}
+
+function promoteExperience({
+  packId,
+  target = 'builtin',
+  projectRoot,
+  repoRoot,
+  userHome,
+  approveLogicWrite = false,
+  reason = '',
+} = {}) {
+  const cleanId = slugifyId(packId);
+  if (!cleanId) throw new Error('A valid --pack id is required.');
+  if (!['user', 'builtin'].includes(target)) {
+    throw new Error(`Promotion target must be 'user' or 'builtin', got '${target}'.`);
+  }
+
+  const absRepo = path.resolve(repoRoot || getDefaultRepoRoot());
+  const absProject = path.resolve(projectRoot || process.cwd());
+  const dirs = getLayerDirs({ repoRoot: absRepo, projectRoot: absProject, userHome });
+
+  let sourceLayer = null;
+  let sourcePath = null;
+  for (const candidateLayer of ['project', 'user']) {
+    const p = path.join(dirs[candidateLayer], `${cleanId}.cmap`);
+    if (fs.existsSync(p)) {
+      sourceLayer = candidateLayer;
+      sourcePath = p;
+      break;
+    }
+  }
+  if (!sourcePath) {
+    throw new Error(`Source experience pack '${cleanId}.cmap' not found in project (.cmap/exp/) or user (~/.agentlogic/exp/) layer.`);
+  }
+
+  const pack = parseExpPackFile(sourcePath, sourceLayer);
+  if (!pack.validHeader) {
+    throw new Error(`Pack '${cleanId}' is missing valid '@cmap/1 kind=exp-pack' header.`);
+  }
+  if (target === 'builtin' && pack.tier !== 'L2') {
+    throw new Error(`Only distilled L2 packs can be promoted to builtin (got tier='${pack.tier}').`);
+  }
+  if (pack.hard.length === 0 && pack.rules.length === 0 && pack.heuristics.length === 0 && pack.catalyst.length === 0) {
+    throw new Error(`Pack '${cleanId}' has no @hard, @rule, @heuristic, or @catalyst entries.`);
+  }
+  const sec = scanTextSecurity(pack.raw, absRepo);
+  if (!sec.safe) {
+    const err = new Error(`Security scan blocked promotion of '${cleanId}': ${sec.hits.join(', ')}`);
+    err.code = 'SECURITY_BLOCKED';
+    throw err;
+  }
+  const absHits = findAbsolutePaths(pack.raw);
+  if (absHits.length > 0) {
+    throw new Error(`Promotion blocked: '${cleanId}' contains absolute path at line ${absHits[0].line}.`);
+  }
+  const secretHits = scanSecrets(pack.raw);
+  if (secretHits.length > 0) {
+    throw new Error(`Promotion blocked: '${cleanId}' contains potential secret pattern(s): ${secretHits.join(', ')}.`);
+  }
+
+  if (target === 'user') {
+    const targetPath = path.join(dirs.user, `${cleanId}.cmap`);
+    writeUtf8(targetPath, pack.raw);
+    return {
+      status: 'promoted_to_user',
+      packId: cleanId,
+      sourceLayer,
+      targetPath,
+      sanitized: true,
+    };
+  }
+
+  const { statePath, state } = loadProjectAssignmentState({ projectRoot: absProject });
+  if (!approveLogicWrite) {
+    const exists = state.promotion_candidates.some((c) => c.pack_id === cleanId && c.target === 'builtin');
+    if (!exists) {
+      state.promotion_candidates.push({
+        pack_id: cleanId,
+        source_layer: sourceLayer,
+        target: 'builtin',
+        sanitized: true,
+        reason: String(reason || '').trim(),
+        queued_at: new Date().toISOString(),
+      });
+      saveProjectAssignmentState(statePath, state);
+    }
+    return {
+      status: 'queued_for_user_approval',
+      packId: cleanId,
+      sourceLayer,
+      sanitized: true,
+      statePath,
+      next_action: 'Re-run with --approve-logic-write after explicit user confirmation inside AgentLogic.',
+    };
+  }
+
+  const builtinPath = path.join(dirs.builtin, `${cleanId}.cmap`);
+  writeUtf8(builtinPath, pack.raw);
+  if (fs.existsSync(statePath)) {
+    state.promotion_candidates = state.promotion_candidates.filter((c) => c.pack_id !== cleanId);
+    saveProjectAssignmentState(statePath, state);
+  }
+  return {
+    status: 'promoted_to_builtin',
+    packId: cleanId,
+    sourceLayer,
+    targetPath: builtinPath,
+    sanitized: true,
+    next_steps: [
+      'node scripts/cmap.js compile-agentlogic',
+      'powershell -NoProfile -ExecutionPolicy Bypass -File scripts/validate-package.ps1',
+      're-install host',
+    ],
+  };
+}
+
 function parseArgs(argv) {
   const flags = {};
   const positional = [];
@@ -1183,7 +1844,71 @@ function main() {
       return;
     }
 
-    console.log('Usage: node scripts/exp-manager.js <list|route|page|import|append-entry|check|render-md> ...');
+    if (cmd === 'assign') {
+      const res = assignExperience({
+        role: flags.role,
+        intent: flags.intent || positional.slice(1).join(' '),
+        stack: flags.stack || '',
+        taskClass: flags['task-class'] || '',
+        subagents: flags.subagents || '',
+        projectRoot,
+        repoRoot,
+        userHome,
+      });
+      if (asJson) {
+        console.log(JSON.stringify(res, null, 2));
+      } else {
+        console.log(`Role [${res.role.number}] ${res.role.title} | status=${res.enforcement_status}`);
+        console.log(`Lead packs (${res.lead_packs.length}): ${res.lead_packs.map((p) => p.id).join(', ') || 'none'}`);
+        for (const sa of res.subagent_assignments) {
+          console.log(`  Subagent ${sa.identity} [${sa.plane}]: ${sa.packs.map((p) => p.id).join(', ') || 'none'}`);
+        }
+        if (res.gap.needed) {
+          console.log(`GAP: ${res.gap.reason} (keys=${res.gap.gap_keys.join(', ')})`);
+        }
+      }
+      return;
+    }
+
+    if (cmd === 'record-decision') {
+      const res = recordAssignmentDecision({
+        projectRoot,
+        role: flags.role,
+        status: flags.status,
+        packs: flags.packs || '',
+        skipGaps: flags['skip-gaps'] || '',
+        reason: flags.reason || '',
+      });
+      console.log(JSON.stringify(res, null, 2));
+      return;
+    }
+
+    if (cmd === 'compare-table') {
+      const candFile = flags.candidates;
+      if (!candFile) throw new Error('compare-table requires --candidates <json-file>.');
+      const raw = JSON.parse(readUtf8(path.resolve(candFile)));
+      const candidates = Array.isArray(raw) ? raw : (Array.isArray(raw.candidates) ? raw.candidates : []);
+      const res = formatComparisonTable({ candidates, repoRoot, projectRoot, userHome });
+      if (asJson) console.log(JSON.stringify(res, null, 2));
+      else console.log(res.markdown);
+      return;
+    }
+
+    if (cmd === 'promote') {
+      const res = promoteExperience({
+        packId: flags.pack || positional[1],
+        target: flags.target || 'builtin',
+        projectRoot,
+        repoRoot,
+        userHome,
+        approveLogicWrite: Boolean(flags['approve-logic-write']),
+        reason: flags.reason || '',
+      });
+      console.log(JSON.stringify(res, null, 2));
+      return;
+    }
+
+    console.log('Usage: node scripts/exp-manager.js <list|route|page|assign|record-decision|compare-table|promote|import|append-entry|check|render-md> ...');
     if (cmd) process.exitCode = 1;
   } catch (err) {
     console.error(`ERROR: ${err.message}`);
@@ -1199,6 +1924,11 @@ module.exports = {
   discoverPacks,
   routePacks,
   pagePack,
+  assignExperience,
+  recordAssignmentDecision,
+  formatComparisonTable,
+  promoteExperience,
+  loadProjectAssignmentState,
   importExperience,
   importExperienceRemote,
   normalizeRemoteUrl,

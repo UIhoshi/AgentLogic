@@ -44,6 +44,10 @@ On Turn 1 of any new project/task (unless it is an active continuation of an ong
 4. **Persist & Inherit the Active Role Contract in `PROJECT_MAP.md`**:
    - Once confirmed, record the selected `Active Lead Role`, `Upcoming / Supporting Roles`, active Work Tree branch, linked skill pipeline, and any next-session reminders in `.specify/<task>/role-profile.json` **and** update `PROJECT_MAP.md` (`Work Tree` + `Pre-Work Reminders & Role / Change Ledger`).
    - On subsequent sessions in an existing repository, read `PROJECT_MAP.md` first (Work Tree, Cross-Branch Intersections, Pre-Work Reminders, Role/Change Ledger, and Quick-Recall Tool Index) to inherit prior role context and reminders before scanning other files, switching Lead Roles explicitly only when entering a branch with a different domain.
+5. **Post-Role Auto-Assignment & Pre-Dev Experience Gap Gate**:
+   - Immediately after role confirmation, run `node <enforcement>/scripts/exp-manager.js assign --role <n> --intent "<intent>" --task-class <cls> --project . --json` to assign Top 1–3 Lead packs and pruned subagent packs.
+   - For non-exempt tasks (`read_only` and `trivial_fix` are exempt), if `gap.needed=true`, pause before coding and ask the user whether to provide domain materials or let the agent search autonomously (with offline fallback to builtin/local/skip). Present Top 3–5 search candidates using `exp-manager.js compare-table` (6 columns + quick choices).
+   - Persist decisions via `exp-manager.js record-decision` (`.cmap/exp/assignment-state.json`) and close via `skill-enforcement.ps1 -Mode record-exp-assignment`. Default imports go to `.cmap/exp/` (personal cross-project to `~/.agentlogic/exp/`); never silently write `AgentLogic/exp/builtin/`—queue via `exp-manager.js promote --pack <id> --target builtin` for explicit user approval.
 
 ---
 
@@ -62,7 +66,7 @@ Whenever spawning a subagent (`invoke_subagent` / Task tool / parallel worker) i
      - **`codebase-explorer`**: Read-only wide search, call-chain tracing, and fact compression to protect the Lead Agent's context window.
      - **`independent-verifier`**: Independent test runner, `?t=` multi-frame browser capture, and side-by-side Design QA / continuity referee (**never edits production code**).
 3. **4 Mandatory Squad Guardrails**:
-   - **Propagate Bound Skills (`Skill-First Reflex`)**: Every subagent prompt MUST name its bound `SKILL.md` paths and closure evidence so automatic skill discipline never drops in child contexts.
+   - **Propagate Bound Skills & Pruned Experience Packs (`Skill-First Reflex`)**: Every subagent prompt MUST name its bound `SKILL.md` paths, closure evidence, and pruned `exp-manager.js` packs (`implement|review|verify` $\rightarrow$ `@hard`, `explore|plan` $\rightarrow$ `@catalyst`, `independent-verifier` $\rightarrow$ QA `@hard`) so skill and experience discipline never drops in child contexts.
    - **Disjoint Write Ownership**: Parallel `implement` subagents MUST own non-overlapping directories/files or run in isolated `worktree` / `branch` workspaces.
    - **Bounded Nesting (`max_depth = 1`)**: Subagents do not recursively spawn uncontrolled subagent trees unless explicitly authorized.
    - **Lead Arbitration & Knowledge Sync**: Only the Lead Role resolves cross-module interface conflicts and updates `PROJECT_MAP.md`, `CODE_MAP.md`, and `.learnings/ERRORS.md`.
