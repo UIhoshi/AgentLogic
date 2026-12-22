@@ -1,12 +1,12 @@
 @cmap/1 kind=version-kernel ver=V7.1.4 entry=kernel/01_entry_and_gates.cmap profile=core-enhanced op=>next,!inv
 @V V7.1.4|prev=V7.1.3|status=active|hosts=antigravity,codex,generic|main=kernel/00_version_v7_1_4.cmap
-@mandate V7.1.4 adds machine-native Error Ledger (`.cmap/errors.jsonl`, `scripts/error-ledger.js`), 3-layer hybrid Experience Pack engine (`scripts/exp-manager.js` with 11 built-in sub-role packs + controlled HTTPS/gh: remote import), declarative CLI Tool Runtime (`scripts/tool-runtime.js`, `contracts/tool-registry.json`), core protocols (`@proto backend`, `@proto refine`, `@proto appsec`), `@hard`/`@catalyst` governance split, bidirectional subagent Dispatch Packet + `[BLOCKER]/[PROPOSAL]/[RISK]` feedback, default `MITNC-1.0` license policy, `cmap.js route` `@E` routing, cross-host hook exposure, `.gitattributes` LF lock, decoupled role/package validators, and `docs/adr/0001-de-skillification-kernel-exp-tools.md` — retaining V7.1.3 machine-native `@cmap/1` layers, Gates 1-4, M01-M55, 12 Lead Roles, Dual-Axis Subagent Squads, 27 auto-routes, 18 first-party / 165 registered portable skills, and 56 external reference attributions (supported hosts: `antigravity`, `codex`, `generic`).
+@mandate V7.1.4 adds machine-native Error Ledger (`.cmap/errors.jsonl`, `scripts/error-ledger.js`), 3-layer hybrid Experience Pack engine (`scripts/exp-manager.js` with 11 built-in sub-role packs + controlled HTTPS/gh: remote import), declarative CLI Tool Runtime (`scripts/tool-runtime.js`, `contracts/tool-registry.json`), core protocols (`@proto backend`, `@proto refine`, `@proto appsec`), `@hard`/`@catalyst` governance split, bidirectional subagent Dispatch Packet + `[BLOCKER]/[PROPOSAL]/[RISK]` feedback, default `MITNC-1.0` license policy, `cmap.js route` `@E` routing, cross-host hook exposure, `.gitattributes` LF lock, decoupled role/package validators, and `docs/adr/0001-de-skillification-kernel-exp-tools.md` — retaining V7.1.3 machine-native `@cmap/1` layers, Gates 1-4, M01-M55, 12 Lead Roles, Dual-Axis Subagent Squads, 27 auto-routes, 18 first-party / 165 registered portable skills, and 51 external reference attributions (supported hosts: `antigravity`, `codex`, `generic`).
 @arch src=kernel/*.cmap+contracts/*.json+exp/builtin/*.cmap+skills/**/SKILL.md -> compile=dist/kernel/{agentlogic,skills,rules}.cmap -> repo-mem=.cmap/{root.cmap,shards/*.cmap,overlay.jsonl,caps.jsonl,causal.jsonl,errors.jsonl} -> human-view=on-demand `node scripts/cmap.js render-md --kernel`
 
 @parity hosts=antigravity(.gemini/GEMINI.md+AGENTS_BUNDLE.md),codex(.codex/agentlogic/model_instructions.md+AGENTLOGIC_BUNDLE.md),generic(dist/generic/AGENTLOGIC.md)
 @parity_rules Turn1=Gate1(context-reset+12-role-menu+dual-axis-subagents) Gate2=grilling>ui-ux-pro-max>text2img-mockup>approval+mockup-revision>real-world-ref>design-qa Gate3=skill-radar-4state+3s-scan>read-skill>announce>closure(18-first-party) Gate4=.cmap-paged-memory+causal-ledger+render-md-on-demand
 
-@refs count=56
+@refs count=51
 @ref zhaoxuya520/reverse-skill|https://github.com/zhaoxuya520/reverse-skill|skills/reverse-skill/,kernel/04_skills_and_roles.cmap
 @ref github/spec-kit|https://github.com/github/spec-kit|spec-kit/,kernel/02_loop_sdd_sra.cmap
 @ref Leonxlnx/taste-skill|https://github.com/Leonxlnx/taste-skill|skills/taste-skill/,kernel/05_frontend_visual_3d.cmap
@@ -24,7 +24,6 @@
 @ref img2threejs/img2threejs|https://github.com/img2threejs/img2threejs|kernel/05_frontend_visual_3d.cmap
 @ref morluto/rea|https://github.com/morluto/rea|skills/engineering/decompile-reconstruction/SKILL.md
 @ref LaurieWired/GhidraMCP|https://github.com/LaurieWired/GhidraMCP|skills/engineering/decompile-reconstruction/SKILL.md
-@ref anthropics/claude-plugins-official|https://github.com/anthropics/claude-plugins-official|skills/engineering/code-simplifier/SKILL.md
 @ref ast-grep/ast-grep|https://github.com/ast-grep/ast-grep|skills/engineering/code-simplifier/SKILL.md
 @ref obra/superpowers|https://github.com/obra/superpowers|skills/engineering/code-simplifier/SKILL.md
 @ref nextlevelbuilder/ui-ux-pro-max-skill|https://github.com/nextlevelbuilder/ui-ux-pro-max-skill|skills/design/ui-ux-pro-max/SKILL.md
@@ -32,11 +31,8 @@
 @ref GoogleCloudPlatform/vertex-ai-creative-studio|https://github.com/GoogleCloudPlatform/vertex-ai-creative-studio|skills/creative/multimodal-media-director/SKILL.md
 @ref eachlabs/skills|https://github.com/eachlabs/skills|skills/creative/multimodal-media-director/SKILL.md
 @ref MiniMax-AI/MiniMax-MCP|https://github.com/MiniMax-AI/MiniMax-MCP|skills/creative/multimodal-media-director/SKILL.md
-@ref guinacio/claude-image-gen|https://github.com/guinacio/claude-image-gen|skills/creative/multimodal-media-director/SKILL.md
-@ref anthropics/skills|https://github.com/anthropics/skills|skills/productivity/office-pro-suite/SKILL.md
 @ref msitarzewski/agency-agents|https://github.com/msitarzewski/agency-agents|skills/productivity/role-persona-router/SKILL.md
 @ref bmad-code-org/BMAD-METHOD|https://github.com/bmad-code-org/BMAD-METHOD|skills/productivity/role-persona-router/SKILL.md
-@ref zenstory-ai/oh-story-claudecode|https://github.com/zenstory-ai/oh-story-claudecode|skills/creative/novel-story-architect/SKILL.md
 @ref danjdewhurst/story-skills|https://github.com/danjdewhurst/story-skills|skills/creative/novel-story-architect/SKILL.md
 @ref MJbae/awesome-novel-studio|https://github.com/MJbae/awesome-novel-studio|skills/creative/novel-story-architect/SKILL.md
 @ref jgraph/drawio-mcp|https://github.com/jgraph/drawio-mcp|skills/engineering/diagram-flowchart-architect/SKILL.md
@@ -53,7 +49,6 @@
 @ref google-labs-code/design.md|https://github.com/google-labs-code/design.md|skills/design/ui-ux-pro-max/SKILL.md,kernel/05_frontend_visual_3d.cmap
 @ref google-labs-code/stitch-skills|https://github.com/google-labs-code/stitch-skills|skills/design/ui-ux-pro-max/SKILL.md,kernel/05_frontend_visual_3d.cmap
 @ref ChromeDevTools/chrome-devtools-mcp|https://github.com/ChromeDevTools/chrome-devtools-mcp|skills/frontend/modern-web-guidance/SKILL.md,kernel/05_frontend_visual_3d.cmap
-@ref Donchitos/Claude-Code-Game-Studios|https://github.com/Donchitos/Claude-Code-Game-Studios|skills/frontend/web-game-studio/SKILL.md
 @ref majidmanzarpour/threejs-game-skills|https://github.com/majidmanzarpour/threejs-game-skills|skills/frontend/web-game-studio/SKILL.md
 @ref gamedev-skills/awesome-gamedev-agent-skills|https://github.com/gamedev-skills/awesome-gamedev-agent-skills|skills/frontend/web-game-studio/SKILL.md
 @ref htdt/godogen|https://github.com/htdt/godogen|skills/frontend/web-game-studio/SKILL.md

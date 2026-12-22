@@ -1,7 +1,7 @@
 # MANDATORY LOGIC GATE
 #
 # Read `AGENTS.md` and `README.md` before making changes here.
-# Then follow the repository-declared logic entry chain (`kernel/01_entry_and_gates.cmap`, `kernel/00_version_v7_1_4.cmap`, `dist/kernel/agentlogic.cmap`).
+# Then follow the repository-declared logic entry chain (`kernel/01_entry_and_gates.cmap`, `kernel/00_version_v7_1_5.cmap`, `dist/kernel/agentlogic.cmap`).
 # Before every new coding round, explicitly decide whether the current task extends the previous coding round.
 # If it does not, explicitly ask whether to forget/compress context before continuing.
 # Treat this flow as a blocking gate; do not begin implementation before it is complete.
@@ -39,3 +39,4 @@
 @compaction_ladder 1=verbatim > 2=trim-low-value-tool-output > 3=structured-state-flush(active-entry,phase,TODOs,blockers,handles,perms,changed-files,errors) > 4=safe-scope-shrink; !flush-before-drop
 @layer_separation method-layer(AgentLogic) != project-fact-layer(.cmap/ + source); capability-claims MUST separate: declared | registered | runtime-available | permitted | verified
 @hard_vs_catalyst split ALL rules & experience into two planes: `@hard` (mandatory guardrails: unauthorized-edit bans, security/data/migration safety, factual/numerical/continuity truth, real runtime/browser/render verification, artifact storage rules — enforced strictly during implementation & targeted fixes) vs `@catalyst` (creative amplifiers: aesthetic, layout, motion, gameplay, narrative, and greenfield architecture ideation — NEVER apply rigid template bans during creative/mockup exploration; treat domain/aesthetic experience as inspiration palettes & `BAD/GOOD` anchors)
+@rule_boundary rules govern ONLY (1) truthfulness/correctness invariants (zero fabrication, live formulas, self-refute AppSec, canon continuity, address-cited decompilation), (2) counter-intuitive platform/engineering traps (Chrome MV3 API traps, PowerShell encoding, regional resume norms like JP rirekisho/shokumu-keirekisho, Mermaid quoting), and (3) concrete verification closure (real browser screenshots, rendered PDF/PPT inspection, green-to-green tests, project-local mockup sign-off). NEVER micromanage aesthetics, visual templates, color/font/type-scale choices, latest design trends, prose word/punctuation bans, shot-cut timers, fast-churning model names, universal coding common sense, or multi-folder ceremony on small tasks.

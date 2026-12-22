@@ -5,7 +5,7 @@ description: Autonomous post-implementation code refinement, AST-aware structura
 
 # Code Simplifier & AST-Aware Refactoring (`code-simplifier`)
 
-This skill refines and simplifies newly written or modified code for clarity, consistency, and maintainability **without changing external behavior**. It synthesizes patterns from Anthropic's official `code-simplifier` (`anthropics/claude-plugins-official`), `ast-grep` structural refactoring (`ast-grep/ast-grep`), `obra/superpowers` v7.0.2 Red-Green-Refactor & verification-before-completion discipline, and `DietrichGebert/ponytail` (pre-implementation YAGNI subtraction & `shortcut:` debt ledger), complementing `improve-codebase-architecture` (macro module deepening).
+This skill refines and simplifies newly written or modified code for clarity, consistency, and maintainability **without changing external behavior**. It synthesizes patterns from `ast-grep` structural refactoring (`ast-grep/ast-grep`), `obra/superpowers` v7.0.2 Red-Green-Refactor & verification-before-completion discipline, and `DietrichGebert/ponytail` (pre-implementation YAGNI subtraction & `shortcut:` debt ledger), complementing `improve-codebase-architecture` (macro module deepening).
 
 ## Automatic Trigger Contract (Encounter -> Auto-Use)
 

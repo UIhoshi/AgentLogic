@@ -2,7 +2,6 @@
 
 Progressive-disclosure reference for Role `[10]` (`game-graphics-lead`) and `web-game-studio`. Synthesizes patterns from:
 - `openai/plugins` (`game-studio`, `MIT`)
-- `Donchitos/Claude-Code-Game-Studios` (`MIT` — one-page `game-brief.md`, no-emoji visual floor, honest handover card)
 - `majidmanzarpour/threejs-game-skills` (`MIT` — change-scaled QA, deterministic Three.js VFX/audio & bot playtest)
 - `gamedev-skills/awesome-gamedev-agent-skills` (`Apache-2.0` — 12-engine routing discipline)
 - `htdt/godogen` (`MIT` — cross-engine selection & asset/capture workflow)

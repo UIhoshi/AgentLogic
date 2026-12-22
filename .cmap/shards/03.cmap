@@ -17,10 +17,10 @@
 @B 03:08=09:73+52|buildHygieneNotice+1|->03:07,0c:12x,0c:1hy,0d:4u8
 @B 03:09=09:125+7|buildOnboardingNotice|-
 @B 03:0a=09:132+82|resolveStartupContext|->0c:12x,0c:1hy,03:07,03:08
-@B 03:0b=09:214+43|emit|->03:0a,0c:62l
+@B 03:0b=09:214+43|emit|->03:0a,0c:61s
 @B 03:0c=0a:1+56|readTextSafe+3|->03:07,0c:12x
 @B 03:0d=0a:57+54|resolveState|->0c:1hy,03:07
 @B 03:0e=0a:111+33|formatLine|->03:0d
-@B 03:0f=0a:144+36|emit|->03:0b,0c:12x,03:0e,0c:62l
+@B 03:0f=0a:144+36|emit|->03:0b,0c:12x,03:0e,0c:61s
 @B 03:0g=0b:1+91|install.ps1|EW>0b:3q
 @B 03:0h=0c:1+49|install.ps1|E

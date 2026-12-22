@@ -29,7 +29,7 @@ try {
   // 1. Check built-in packs
   const chk = exp.checkPacks({ repoRoot, projectRoot: fakeProject, userHome: fakeHome });
   assert.strictEqual(chk.ok, true, `exp check failed: ${JSON.stringify(chk.errors)}`);
-  assert.ok(chk.checkedCount >= 11, `Expected >=11 builtin packs, got ${chk.checkedCount}`);
+  assert.ok(chk.checkedCount >= 16, `Expected >=16 builtin packs, got ${chk.checkedCount}`);
 
   // 2. Route backend intents
   const rDb = exp.routePacks({
@@ -59,6 +59,24 @@ try {
     userHome: fakeHome,
   });
   assert.strictEqual(rAuth.matches[0].id, 'backend-auth-boundaries');
+
+  const rCareer = exp.routePacks({
+    intent: 'japan rirekisho ats resume tailoring',
+    role: 12,
+    repoRoot,
+    projectRoot: fakeProject,
+    userHome: fakeHome,
+  });
+  assert.ok(rCareer.matches.length > 0 && rCareer.matches[0].id === 'career-resume-craft', 'Expected career-resume-craft match');
+
+  const rMv3 = exp.routePacks({
+    intent: 'chrome extension mv3 side panel offscreen service worker',
+    role: 2,
+    repoRoot,
+    projectRoot: fakeProject,
+    userHome: fakeHome,
+  });
+  assert.ok(rMv3.matches.length > 0 && rMv3.matches[0].id === 'chrome-mv3-pitfalls', 'Expected chrome-mv3-pitfalls match');
 
   // 3. Page full L2 pack and single entry within token budget
   const pagedFull = exp.pagePack({

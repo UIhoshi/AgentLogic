@@ -599,7 +599,7 @@
                                                               "figma-implement-design",
                                                               "chrome-extensions"
                                                           ],
-                       "selection_rule":  "Use senior-frontend and modern-web-guidance only after requirements and mockup gates close. Always consult modern-web-guidance (via npx or local guides/) for HTML/CSS/DOM/client-side JS to enforce Baseline browser compatibility, native web platform APIs, CWV performance, and accessibility. Use figma-implement-design when an approved Figma node is the implementation source, and chrome-extensions when building/publishing Manifest V3 browser extensions.",
+                       "selection_rule":  "Use senior-frontend and modern-web-guidance (on-demand for evolving Web Platform APIs, Baseline checks, CWV/a11y; prefer local guides/ first) only after requirements and mockup gates close. Use figma-implement-design when an approved Figma node is the implementation source, and chrome-extensions when building/publishing Manifest V3 browser extensions.",
                        "fallback":  "block_before_ui_code",
                        "closure_evidence":  [
                                                 "approved_requirements_brief",
@@ -747,7 +747,7 @@
                                                               "taste-skill",
                                                               "senior-frontend"
                                                           ],
-                       "selection_rule":  "Automatically use modern-web-guidance (via npx or local guides/) for any HTML/CSS/DOM/client-side JS fix, CWV/a11y improvement, or legacy-scan modernization without requiring full net-new UI mockup approval. Enforce Real-World Visual \u0026 Motion Reference Grounding (actual downloaded photos/GIFs inspected via read_file, never text-only search summaries) for any real-world SVG/Canvas/animation.",
+                       "selection_rule":  "Consult modern-web-guidance on-demand (prefer local guides/ first) for evolving Web Platform APIs, Baseline compatibility checks, CWV/a11y improvements, or legacy-scan modernization without requiring full net-new UI mockup approval. Enforce Real-World Visual \u0026 Motion Reference Grounding (actual downloaded photos/GIFs inspected via read_file, never text-only search summaries) for any real-world SVG/Canvas/animation.",
                        "fallback":  "allow_native_local_modern_web_guides",
                        "closure_evidence":  [
                                                 "modern_web_guidance_checked",

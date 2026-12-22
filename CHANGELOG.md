@@ -1,5 +1,19 @@
 # Changelog
 
+## V7.1.5 — 2026-12-22
+
+### Changed — Anti-Micromanagement & Rule-vs-Freedom Refactor
+- **Codified `@rule_boundary` Charter (`kernel/01_entry_and_gates.cmap`)**: Rules govern only truthfulness/correctness invariants, counter-intuitive platform/engineering traps, and concrete verification closure—explicitly barring micromanagement of aesthetics, visual templates, fonts/type scales, latest design trends, prose word/punctuation bans, shot-cut timers, fast-churning model names, universal coding common sense, and small-task folder ceremony.
+- **De-Micromanaged 10 First-Party Skills (`skills/`)**:
+  - `career-job-search`, `office-pro-suite`, `ui-ux-pro-max`, `novel-story-architect`, `screenplay-manga-director`, `multimodal-media-director`, `diagram-flowchart-architect`, and `product-requirements-grilling`: kept every `@hard` floor (zero fabrication, JP `履歴書`/`職務経歴書` & Global ATS parseability, live Excel formulas & tie-outs, rendered PDF/PPT/DOCX visual QA, Gate 2 project-local mockup sign-off, `.story-bible/` canon & epistemic isolation, Tier-1 root character anchors, Mermaid quoting, orthogonal `.drawio` routing) while stripping rigid template/style/word-count/timer cages and adding clear-brief fast paths.
+  - `modern-web-guidance`: switched from mandatory `npx` on every HTML/CSS/JS edit to **on-demand local-first lookup** (`guides/` before `npx`) for evolving Web Platform APIs, Baseline checks, `legacy-scan`, and `a11y-debugging` (updated `kernel/05_frontend_visual_3d.cmap`, `contracts/skill-routing.json`, `scripts/build-profile.ps1`, and `scripts/install.js`).
+  - `chrome-extensions`: distilled from **530 lines (~21 KB)** down to a **62-line (~4.5 KB)** 20-trap MV3 pitfall card while keeping all `references/` intact and making `CHROMEWEBSTORE.md` strictly on-demand for publishing.
+- **Streamlined External References (`56 -> 51`)**: Removed 5 superseded Anthropic/Claude `@ref` attributions (`anthropics/claude-plugins-official`, `anthropics/skills`, `guinacio/claude-image-gen`, `zenstory-ai/oh-story-claudecode`, `Donchitos/Claude-Code-Game-Studios`) and updated `contracts/skill-provenance.json`, `AGENTS.md`, `kernel/00_version_v7_1_5.cmap`, `kernel/07_publishing_and_release.cmap`, and `README.md`.
+
+### Added
+- **5 New Built-In `@hard`/`@catalyst` Experience Packs (`exp/builtin/`, `11 -> 16`)**: Added `career-resume-craft`, `office-doc-qa`, `chrome-mv3-pitfalls`, `diagram-clarity-core`, and `media-storyboard-core`, wired into `contracts/role-personas.json`, `contracts/host-skill-capabilities.json`, `scripts/validate-package.ps1`, and `scripts/test-exp-manager.js`.
+- **Modern UI Motion Reference Catalog, `WebGPURenderer + TSL` & PCG Factory Rule (`ui-visual-concept.cmap`, `game-gameplay-feel.cmap`, `web-game-studio`, `living-ui` v1.1.0)**: Added on-demand modern motion/component library pointers (`reactbits.dev`, `ui.aceternity.com`, `motion-primitives.com`, `cult-ui.com`, `animate-ui.com`, `libraries.dev`), high-fidelity browser 3D guidance (`Three.js WebGPURenderer` + `TSL` with WebGL2 fallback), and parameterized PCG / GPU `InstancedMesh` / headless asset pipeline heuristics — paired with 4 new zero-dep primitives in companion `living-ui` v1.1.0 (`BorderBeam`, `PointerRipple`, `LiquidOrb`, `GlossParallaxCard`).
+
 ## V7.1.4 — 2026-12-20
 
 ### Added

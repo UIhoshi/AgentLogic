@@ -432,21 +432,13 @@
       "entrypoint": "skills/creative/multimodal-media-director/SKILL.md",
       "ownership": "first-party",
       "upstream": null,
-      "supersedes": ["claude-image-gen"]
+      "supersedes": []
     },
     {
       "id": "office-pro-suite",
       "entrypoint": "skills/productivity/office-pro-suite/SKILL.md",
-      "ownership": "adapted",
-      "upstream": {
-        "repo": "anthropics/skills",
-        "ref": "main",
-        "subpath": "skills/docx",
-        "pinned_commit": "2026-baseline",
-        "folder_tree_sha": "",
-        "license": "Apache-2.0",
-        "deprecated_upstream": false
-      },
+      "ownership": "first-party",
+      "upstream": null,
       "supersedes": ["docx", "xlsx", "pptx", "pdf"]
     },
     {
@@ -533,16 +525,8 @@
     {
       "id": "code-simplifier",
       "entrypoint": "skills/engineering/code-simplifier/SKILL.md",
-      "ownership": "adapted",
-      "upstream": {
-        "repo": "anthropics/claude-plugins-official",
-        "ref": "main",
-        "subpath": "plugins/code-simplifier",
-        "pinned_commit": "2026-baseline",
-        "folder_tree_sha": "",
-        "license": "MIT",
-        "deprecated_upstream": false
-      },
+      "ownership": "first-party",
+      "upstream": null,
       "supersedes": []
     },
     {

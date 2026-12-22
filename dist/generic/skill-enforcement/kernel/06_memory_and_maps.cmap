@@ -3,7 +3,7 @@
 
 ## 1. Cross-Directory & 4-Layer System Architecture (M07,M08,M11,M26,M40)
 @layers
-  L1(Strategy/Entry): `AGENTS.md`, `README.md`, `kernel/01_entry_and_gates.cmap`, `kernel/00_version_v7_1_4.cmap`, `manifest.json`
+  L1(Strategy/Entry): `AGENTS.md`, `README.md`, `kernel/01_entry_and_gates.cmap`, `kernel/00_version_v7_1_5.cmap`, `manifest.json`
   L2(Loop/Lifecycle/Contracts): `kernel/02_loop_sdd_sra.cmap`, `kernel/04_skills_and_roles.cmap`, `kernel/05_frontend_visual_3d.cmap`, `kernel/06_memory_and_maps.cmap`, `dist/kernel/agentlogic.cmap`, `contracts/*.json`, `spec-kit/`, `.specify/`
   L3(Control/Safety/Verify): `kernel/03_tools_safety_verify.cmap`, `kernel/07_publishing_and_release.cmap`, `scripts/{check-logic-entry.js,validate-package.ps1,maintainer-check.ps1,eval-skills.ps1,skill-enforcement.ps1,test-cmap.js,doctor.ps1}`
   L4(Drivers/Engines/Outputs): `skills/`(18 first-party auto + 165 registered), `scripts/cmap.js`, `dist/`, `dist/kernel/{agentlogic,skills,rules}.cmap`, `dist/codex-plugin/`, `templates/frontend/`, `adapters/`

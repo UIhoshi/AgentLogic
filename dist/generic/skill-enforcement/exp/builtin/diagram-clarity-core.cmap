@@ -1,0 +1,8 @@
+@cmap/1 kind=exp-pack tier=L2 id=diagram-clarity-core role=7 subrole=c4-system tags=diagram,flowchart,mermaid,drawio,excalidraw,architecture,swimlane,erd,sequence
+@meta source=builtin-hard-catalyst-diagram updated=2026-12-22 summary="Source-grounded accuracy, Mermaid quoting & orthogonal routing (@hard) paired with adaptive palettes and layout freedom (@catalyst)."
+@hard HARD01|Ground diagrams of existing repos in real source artifacts (code, TF, K8s, SQL/Prisma, OpenAPI, Actions)—never invent component names or drop manual coordinates during sync.
+@hard HARD02|Quote every Mermaid node label containing parentheses, brackets, colons, or slashes, avoid raw HTML in labels, and stick to supported Mermaid diagram types.
+@catalyst CAT01|Pick color palettes, container grouping, cloud stencils, or tube-map layouts freely to suit the subject—never enforce hardcoded 5-color or fixed node-per-container caps.
+@rule DG01|symptom=Arrows cut straight through labels or nodes overlap in .drawio/.excalidraw|cause=Auto-layout shortcuts or missing explicit port/padding math|fix=Use grid-snapped coordinates, orthogonal edge routing with explicit exitX/exitY and entryX/entryY ports, generous CJK/EN label widths, and containerId text binding in Excalidraw|guard=Verify zero overlapping bounding boxes and zero orphan edges
+@heuristic H01|Use .drawio for formal editable deliverables, .excalidraw for collaborative whiteboards, and validated Mermaid for Markdown/README previews.
+@anchor A01|BAD: A[Auth Gateway (JWT / OAuth2)] in Mermaid (syntax crash) or invented microservices. || GOOD: A["Auth Gateway (JWT / OAuth2)"] grounded in actual repo routes. || WHY: Syntax integrity and factual accuracy matter far more than hardcoded color tables.

@@ -152,7 +152,7 @@ function buildBundleContent(manifest, profileName, targetHost) {
     '> - **Text-to-Image / Video / Programmatic Video / Music** -> `multimodal-media-director` (art direction, shot-by-shot camera storyboards, Remotion/HyperFrames code video, BPM/Key/Metatag arrangement)',
     '> - **Novel / Fiction / Script Writing** -> `novel-story-architect` (`.story-bible/` continuity compiler, scene beat sheets, anti-AI-cliche prose filter)',
     '> - **Flowcharts / Swimlanes / Architecture Diagrams** -> `diagram-flowchart-architect` (`.drawio` XML, `.excalidraw` JSON, and themed `Mermaid`)',
-    '> - **Modern Web Frontend (HTML/CSS/DOM/JS/CWV/A11y)** -> `modern-web-guidance` (query `npx -y modern-web-guidance@latest` or local `guides/` first, plus `legacy-scan`)',
+    '> - **Modern Web Frontend (HTML/CSS/DOM/JS/CWV/A11y)** -> `modern-web-guidance` (on-demand for evolving Web Platform APIs, Baseline checks, legacy-scan & a11y; prefer local `guides/` first)',
     '> - **Chrome / Browser Extensions (Manifest V3 & Web Store)** -> `chrome-extensions` (MV3 service workers, side panels, CSP sandboxes, store compliance)',
     '> - **Security Review / Diff Audit / Threat Model / Ownership** -> `appsec-review` (diff-scoped reachability, `SECURITY.md` resolution, `confirmed`/`not_actionable`/`needs_review` verdicts, STRIDE)',
     '> - **Web Data Visualization (Charts / Dashboards / Maps / D3 / Vega / Canvas2D)** -> `web-data-visualization` (evidence-bearing encodings, dual desktop/mobile views, URL state, a11y)',

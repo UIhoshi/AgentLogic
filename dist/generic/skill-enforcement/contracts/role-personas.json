@@ -57,7 +57,8 @@
       ],
       "default_experience_packs": [
         "ui-visual-concept",
-        "code-refinement-core"
+        "code-refinement-core",
+        "chrome-mv3-pitfalls"
       ]
     },
     {
@@ -90,6 +91,9 @@
         "exec-docx",
         "storyline-pptx",
         "pdf-render-qa"
+      ],
+      "default_experience_packs": [
+        "office-doc-qa"
       ]
     },
     {
@@ -106,6 +110,9 @@
         "cinema-video",
         "code-video-remotion",
         "music-arranger"
+      ],
+      "default_experience_packs": [
+        "media-storyboard-core"
       ]
     },
     {
@@ -140,6 +147,9 @@
         "swimlane-bpm",
         "er-schema",
         "whiteboard-excalidraw"
+      ],
+      "default_experience_packs": [
+        "diagram-clarity-core"
       ]
     },
     {
@@ -219,6 +229,9 @@
         "short-video-hook",
         "film-screenplay",
         "av-shooting-table"
+      ],
+      "default_experience_packs": [
+        "media-storyboard-core"
       ]
     },
     {
@@ -237,6 +250,9 @@
         "global-ats",
         "cn-boss-liepin",
         "interview-coach"
+      ],
+      "default_experience_packs": [
+        "career-resume-craft"
       ]
     }
   ],

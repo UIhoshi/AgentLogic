@@ -1,23 +1,23 @@
 ---
 name: product-requirements-grilling
-description: Clarify product requirements and net-new or substantially redesigned UI before specification, mockup generation, or implementation. Use for new projects, major features, new screens, substantial layout changes, bookings, payments, permissions, and other high-impact user flows. Ask one decision question at a time and produce an approved requirements brief.
+description: Clarify genuinely unresolved product or high-impact UI decisions before specification, mockup generation, or implementation. Ask one decision question at a time (with a recommended default) and skip unnecessary questionnaires when intent is already clear.
 ---
 
-Inspect the repository before asking about facts it can answer. Ask exactly one unresolved decision at a
- time and give a recommended answer with its trade-off. Do not ask bulk questionnaires.
+Inspect the repository before asking about facts it can answer.
 
-For a net-new project, UI idea, or substantial UI refactor, resolve: business goal and users; core
-flow; scope and non-goals; content/brand/assets; integrations and permissions; responsive,
-accessibility, and performance constraints; and acceptance criteria.
+## Clear-Brief Fast Path
 
-Write `.specify/<task>/requirements-brief.md` using `assets/requirements-brief.md`. Mark each
-decision as user-confirmed, recommended-and-accepted, or unresolved. Do not generate a mockup,
-write formal UI code, or declare the specification complete until required sections are complete and
-the user has approved the brief.
+If the user's request is already unambiguous, low-risk, and concrete (or isolated small edits), do **not** run a ritual 7-dimension questionnaire. Proceed directly (for net-new UI still record a crisp `.specify/<task>/requirements-brief.md` from stated decisions before mockup generation so Gate 2 stays traceable).
 
-After approval, proceed directly to `ui-ux-pro-max` (pure visual design specification) followed by mandatory text-to-image mockup generation (unless the user explicitly opts out). For an existing layout the user dislikes, first obtain a current screenshot using the required visual capture path; combine that screenshot and the user's stated dissatisfaction/change brief in the image creation or edit request. Present the resulting mockup and wait for approval or explicit opt-out before UI implementation.
+## Unresolved Decision Protocol
 
-Use `scripts/validate-requirements-brief.ps1` before mockup generation and UI implementation. If it
-fails, report the missing sections and continue the one-question flow.
+When high-impact decisions remain unresolved (goal/users, core flow, scope/non-goals, brand/assets, integrations/permissions, responsive/a11y constraints, or acceptance criteria):
+- Ask **exactly one** unresolved decision question at a time with a recommended answer and brief trade-off (no bulk questionnaires).
+- Write `.specify/<task>/requirements-brief.md` using `assets/requirements-brief.md`, marking each decision as user-confirmed, recommended-and-accepted, or unresolved.
+- Do not generate a mockup or write formal UI code until required sections are complete and approved.
 
-If requirements change after mockup approval, treat the earlier mockup approval as stale and block UI coding. Reopen `requirements-grilling` via `scripts/skill-enforcement.ps1 -Mode reopen`, update `requirements-brief.md`, and ask the user whether to (A) generate a new mockup revision or (B) reuse the base mockup after explicitly confirming changed feature placement, visual hierarchy, and key interaction details in a recorded delta-confirmation artifact.
+After approval, proceed directly to `ui-ux-pro-max` followed by mandatory project-local text-to-image mockup generation (`.specify/mockups/`), unless the user explicitly opts out. For an existing layout the user dislikes, capture a current screenshot first and include it alongside the change brief.
+
+Run `scripts/validate-requirements-brief.ps1` before mockup generation and UI implementation; if missing sections remain, resolve only those gaps.
+
+If requirements change after mockup approval, treat prior approval as stale and block UI coding: reopen `requirements-grilling` via `scripts/skill-enforcement.ps1 -Mode reopen`, update `requirements-brief.md`, and ask the user whether to (A) generate a new mockup revision or (B) reuse the base mockup with a recorded delta-confirmation artifact covering changed placement, visual hierarchy, and key interactions.

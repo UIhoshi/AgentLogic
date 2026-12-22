@@ -95,7 +95,7 @@
           "contracts/skill-workflow-graph.json",
           "contracts/role-personas.json",
           "contracts/host-skill-capabilities.json",
-          "kernel/00_version_v7_1_4.cmap",
+          "kernel/00_version_v7_1_5.cmap",
           "kernel/01_entry_and_gates.cmap",
           "kernel/02_loop_sdd_sra.cmap",
           "kernel/03_tools_safety_verify.cmap",
@@ -120,7 +120,12 @@
           "exp/builtin/backend-devops-deploy.cmap",
           "exp/builtin/ui-visual-concept.cmap",
           "exp/builtin/game-gameplay-feel.cmap",
-          "exp/builtin/novel-story-craft.cmap"
+          "exp/builtin/novel-story-craft.cmap",
+          "exp/builtin/career-resume-craft.cmap",
+          "exp/builtin/office-doc-qa.cmap",
+          "exp/builtin/chrome-mv3-pitfalls.cmap",
+          "exp/builtin/diagram-clarity-core.cmap",
+          "exp/builtin/media-storyboard-core.cmap"
         ]
       }
     },
@@ -145,7 +150,7 @@
           "contracts/skill-workflow-graph.json",
           "contracts/role-personas.json",
           "contracts/host-skill-capabilities.json",
-          "kernel/00_version_v7_1_4.cmap",
+          "kernel/00_version_v7_1_5.cmap",
           "kernel/01_entry_and_gates.cmap",
           "kernel/02_loop_sdd_sra.cmap",
           "kernel/03_tools_safety_verify.cmap",
@@ -170,7 +175,12 @@
           "exp/builtin/backend-devops-deploy.cmap",
           "exp/builtin/ui-visual-concept.cmap",
           "exp/builtin/game-gameplay-feel.cmap",
-          "exp/builtin/novel-story-craft.cmap"
+          "exp/builtin/novel-story-craft.cmap",
+          "exp/builtin/career-resume-craft.cmap",
+          "exp/builtin/office-doc-qa.cmap",
+          "exp/builtin/chrome-mv3-pitfalls.cmap",
+          "exp/builtin/diagram-clarity-core.cmap",
+          "exp/builtin/media-storyboard-core.cmap"
         ]
       }
     },
@@ -195,7 +205,7 @@
           "contracts/skill-workflow-graph.json",
           "contracts/role-personas.json",
           "contracts/host-skill-capabilities.json",
-          "kernel/00_version_v7_1_4.cmap",
+          "kernel/00_version_v7_1_5.cmap",
           "kernel/01_entry_and_gates.cmap",
           "kernel/02_loop_sdd_sra.cmap",
           "kernel/03_tools_safety_verify.cmap",
@@ -220,7 +230,12 @@
           "exp/builtin/backend-devops-deploy.cmap",
           "exp/builtin/ui-visual-concept.cmap",
           "exp/builtin/game-gameplay-feel.cmap",
-          "exp/builtin/novel-story-craft.cmap"
+          "exp/builtin/novel-story-craft.cmap",
+          "exp/builtin/career-resume-craft.cmap",
+          "exp/builtin/office-doc-qa.cmap",
+          "exp/builtin/chrome-mv3-pitfalls.cmap",
+          "exp/builtin/diagram-clarity-core.cmap",
+          "exp/builtin/media-storyboard-core.cmap"
         ]
       }
     }
@@ -243,7 +258,7 @@
       "contracts/skill-workflow-graph.json",
       "contracts/role-personas.json",
       "contracts/host-skill-capabilities.json",
-      "kernel/00_version_v7_1_4.cmap",
+      "kernel/00_version_v7_1_5.cmap",
       "kernel/01_entry_and_gates.cmap",
       "kernel/02_loop_sdd_sra.cmap",
       "kernel/03_tools_safety_verify.cmap",
@@ -268,7 +283,12 @@
       "exp/builtin/backend-devops-deploy.cmap",
       "exp/builtin/ui-visual-concept.cmap",
       "exp/builtin/game-gameplay-feel.cmap",
-      "exp/builtin/novel-story-craft.cmap"
+      "exp/builtin/novel-story-craft.cmap",
+      "exp/builtin/career-resume-craft.cmap",
+      "exp/builtin/office-doc-qa.cmap",
+      "exp/builtin/chrome-mv3-pitfalls.cmap",
+      "exp/builtin/diagram-clarity-core.cmap",
+      "exp/builtin/media-storyboard-core.cmap"
     ]
   }
 }

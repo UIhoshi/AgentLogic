@@ -5,7 +5,7 @@ description: Design, prototype, architect, and playtest 2D and 3D browser games 
 
 # Web Game Studio (`web-game-studio`)
 
-This skill governs Role `[10]` (`game-graphics-lead`) and synthesizes **MIT** `game-studio` (`openai/plugins`), `Claude-Code-Game-Studios` (`MIT`), `threejs-game-skills` (`MIT`), `awesome-gamedev-agent-skills` (`Apache-2.0`), and `godogen` (`MIT`) alongside AgentLogic's visual reference grounding and multi-state browser verification gates.
+This skill governs Role `[10]` (`game-graphics-lead`) and synthesizes **MIT** `game-studio` (`openai/plugins`), `threejs-game-skills` (`MIT`), `awesome-gamedev-agent-skills` (`Apache-2.0`), and `godogen` (`MIT`) alongside AgentLogic's visual reference grounding and multi-state browser verification gates.
 
 > For the `design/game-brief.md` template, dual-axis Subagent squad table, cross-engine & external MCP router, Web Audio/Juice standards, and Honest Handover Card format, read [references/game-production-and-qa.md](references/game-production-and-qa.md).
 
@@ -32,7 +32,7 @@ Automatically activate this skill whenever the user asks to design, prototype, b
 ## 4. Stage 3 — Engine Selection & On-Demand External Tooling Router
 
 1. **Default to 2D Phaser 3 (or Modular Fixed-Timestep Canvas2D)**: Fastest iteration and predictable feel for 2D browser games.
-2. **3D Path When Requested**: Use **Three.js** or **React Three Fiber + Rapier** for 3D gameplay, cameras, or shader worlds.
+2. **3D Path When Requested**: Use **Three.js** (`WebGPURenderer` + **TSL** node shaders with automatic WebGL2 fallback for high-fidelity lighting, water/refraction, foliage, or custom shaders) or **React Three Fiber + Rapier** for 3D gameplay and physics. For large worlds or thousands of repeatable assets, apply the **PCG Factory Rule**: build a parameterized procedural generator (heightmap/skeleton -> PCG algorithm + GPU `InstancedMesh` -> headless asset scripts such as Blender `--background --python` -> engine lighting/render) rather than hand-coding static objects.
 3. **Desktop / External Tooling Boundary (Module 49)**: If the user targets **Godot** (preferred plain-text `.tscn`/`.gd` scenes), **Unity**, or **Unreal**, or needs Blender/Unity/Godot MCPs, `pixelfx`, `TRELLIS.2`, or `ACE-Step 1.5`, check local availability first and request **one scoped consent bundle** before installing—never bundle or silently install external tools.
 
 ---
@@ -53,4 +53,4 @@ Automatically activate this skill whenever the user asks to design, prototype, b
 ---
 
 ## 7. Attribution
-- Synthesized from `openai/plugins` (`plugins/game-studio`, `MIT`), `Donchitos/Claude-Code-Game-Studios` (`MIT`), `majidmanzarpour/threejs-game-skills` (`MIT`), `gamedev-skills/awesome-gamedev-agent-skills` (`Apache-2.0`), and `htdt/godogen` (`MIT`).
+- Synthesized from `openai/plugins` (`plugins/game-studio`, `MIT`), `majidmanzarpour/threejs-game-skills` (`MIT`), `gamedev-skills/awesome-gamedev-agent-skills` (`Apache-2.0`), and `htdt/godogen` (`MIT`).
