@@ -109,27 +109,25 @@ Whenever a project `DESIGN.md` exists, read it first and inject a structured **`
 
 ---
 
-## Part 3: Anti-AI-Slop Craft, Opening Format Fit & Typography Discipline (`gemini-frontend-design`)
+## Part 3: High-Altitude Visual-Director Craft & Opening Format Fit
+
+*(Harmonized with `@rule_boundary` & `@creative_unshackle`: `@hard` guardrails cover contrast, accessibility, zero-CLS, interruptibility, and real-browser QA — while visual direction, typography pairing, palette, copy length, and expressive layout motifs stay completely unshackled.)*
 
 ### 1. Opening Screen Format Fit
-- **Content & workspace formats open directly**: News front pages, blogs, dashboards, analytics consoles, documentation, search/directory indexes, utility tools, and resumes MUST open directly into live content, masthead + story grid, or workspace—never bury real tools/data under a `100vh` marketing hero banner.
-- **Hero-led pages abandon the `50/50` split template**: For brands, products, storefronts, portfolios, and events, never trap `<h1>` in a half-width left column beside a right media box with a 3–4 column KPI footer bar below. Command full width, centered monumental type, full-bleed `y = 0` photography/canvas behind a borderless header, or layered foreground occlusion, paired with **`<= 25` words** of supporting copy and one primary action.
-- **Sustain ambition below the fold**: Never drop from an ambitious hero into generic 3-column card rows; vary pacing across full-bleed stages, interactive tools, asymmetric splits, and focused reading sections.
+- **Content & workspace formats open directly**: News front pages, blogs, dashboards, analytics consoles, documentation, search/directory indexes, utility tools, and resumes should open directly into live content, masthead + story grid, or workspace rather than burying real tools/data under an unnecessary marketing hero banner.
+- **Hero-led pages think spatially**: For brands, products, storefronts, portfolios, and events, avoid defaulting blindly to a half-width left headline + right box + KPI bar. Explore full-bleed `y=0` canvas/photography, monumental centered type, asymmetric splits, or foreground depth layering that immediately expresses the product's world and primary action.
+- **Sustain ambition below the fold**: Vary pacing across full-bleed stages, interactive demos, asymmetric splits, editorial bands, and focused reading sections instead of dropping into repetitive identical card rows.
 
-### 2. Color Conviction & Header Separation
-- **Explore beyond default beige or neon-purple**: Unless requested, avoid automatic warm beige + terracotta or dark slate + neon purple glow; explore chromatic color-blocking, deep ink/forest/marine darks, cool architectural stone, or crisp gallery light with WCAG AA `4.5:1` text contrast.
-- **Clean header discipline**: Keep desktop navigation on one compact line with stronger brand wordmark weight/scale; give fixed scrolled headers clean surface separation so content never collides behind nav links.
+### 2. Color Conviction, Materiality & Header Separation
+- **Commit to a deliberate palette**: Move beyond reflex defaults when the brief doesn't ask for them — explore chromatic color-blocking, deep ink/forest/marine darks, cool architectural stone, grain/shader atmosphere, or crisp gallery light with WCAG AA `>=4.5:1` body contrast.
+- **Clean header discipline**: Keep desktop navigation uncluttered and give fixed scrolled headers crisp surface separation so content never collides behind nav links.
 
-### 3. Strict 2-Font & 3-Body-Size Typography Lock
-- **Max 2 font families**: Either 1 versatile sans across weights or 1 intentional 2-font pairing. Do **not** add a 3rd monospace font for prices/timers/counters—use `font-variant-numeric: tabular-nums` unless building a code/docs/terminal tool.
-- **Max 3 body font-size steps below the hero**: Differentiate `<h3>`, labels, and buttons via weight, family, and color (`4` steps allowed only when a dense dashboard or multi-column table is requested; above-the-fold `<h1>` and navbar brand wordmark exempt).
-- **Consistent scale & zero micro-slop**: Keep consecutive body paragraphs and lists at the same scale (no oversized `.lead` split), prose `<= 65ch`, sentence-case UI labels (avoid tracked-out `ALL CAPS` micro-labels), and **zero `< 13px` (`0.8125rem`) text above the fold**.
+### 3. Intentional Typography & Hierarchy
+- **Deliberate type pairing & scale**: Pick font families, weights, and type scale steps that fit the surface's voice (using `font-variant-numeric: tabular-nums` whenever dynamic numbers align or update). Avoid accidental clutter or unreadable micro-text; keep reading columns comfortable (`~60–75ch`) and headings crisp with `text-wrap: balance`.
 
-### 4. Zero Decorative UI Clutter & Copy/Motion Hygiene
-- **No eyebrow kickers or non-interactive chips/badges**: Start sections directly with `<h1>`/`<h2>`—omit `.eyebrow`/`.kicker` labels and decorative non-interactive badges, pills, or category tags (rounded or square) above headings, over images, or inside cards (use plain typographic hierarchy; reserve pill/bordered shapes for interactive controls or real table status cells).
-- **No button walls or nested card cages**: At most one primary CTA button per marketing/content section; use segmented toggles, tabs, radios, switches, or `<select>` instead of clusters of bordered mode buttons; group with whitespace, `1px` hairlines, or surface tint rather than card-inside-card borders.
-- **No fake numbering or synthetic telemetry**: Omit decorative `01`/`02`/Roman heading prefixes unless genuinely sequential, and omit synthetic `"LIVE"` dots or `"SCROLL"` cues.
-- **Direct copy & living choreography**: Lead headings with user benefits rather than raw specs, keep headlines whole (no `<br><em>` italic splits), cut AI filler (`"seamless"`, `"elevate"`, `"reimagined"`) and em-dash clutter in generated copy. Differentiate Track A static brochure pages (restrained `140ms–240ms` ease-out) from Track B interactive apps & atmospheric utilities (Whole-UI Living Motion via `living-ui`: critically damped RK4 springs, Auto-FLIP layout reflow, View Transitions, pointer specular rim light, and dynamic domain backgrounds such as interactive weather skies—never `transition: all`). Render headlines visible at rest (`opacity` never stuck at `0`), preserve `>=4.5:1` contrast over dynamic backgrounds, and honor `@media (prefers-reduced-motion: reduce)`.
+### 4. Deliberate Restraint Over Blanket Bans
+- **Earn every element**: Eyebrows, badges, numbering (`01`/`02`), decorative marks, and secondary actions are all valid **when they serve the visual world and user comprehension** — cut only accidental clutter, nested box-soup, competing primary CTAs in the same band, and filler copy.
+- **Match motion to surface mode**: Track A / `Read` surfaces stay calm and restrained; `Operate` & interactive surfaces apply Default-ON Whole-UI Living Motion (`living-ui` springs, Auto-FLIP, View Transitions, domain atmospheres) while keeping `100+/day` keyboard/`Cmd+K` actions at `0ms` and honoring `@media (prefers-reduced-motion: reduce)`. Render content visible at rest (`opacity` never stuck at `0`).
 
 ### 5. Full-Page Multi-Viewport & Dynamic State Critique
-Before closing delivery, inspect **desktop opening viewport, scrolled below-the-fold sections through the footer, AND `390x844` mobile layout** PLUS **interactive/atmospheric state transitions** (tab switches, Auto-FLIP filter/reorder, drawer/modal open, and dynamic sky/theme/state switches) in a real browser—checking single-line desktop nav, scrolled header separation, zero text/visual collisions, contrast legibility across all dynamic states, and zero horizontal overflow.
+Before closing delivery, inspect **desktop opening viewport, scrolled below-the-fold sections through the footer, AND `390x844` mobile layout** PLUS **interactive/atmospheric state transitions** (tab switches, Auto-FLIP filter/reorder, drawer/modal open, 30%/70% animation interruptions, and dynamic sky/theme/state switches) in a real browser—checking single-line desktop nav, scrolled header separation, zero text/visual collisions, contrast legibility across all dynamic states, and zero horizontal overflow.
