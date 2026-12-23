@@ -20,23 +20,24 @@
 @F 17=exp/builtin/ui-stack-components.cmap
 @F 18=exp/builtin/ui-visual-concept.cmap
 @B 07:00=0q:1+13|appsec-review-core.cmap|WNA>0c:y0,0c:1yi
-@B 07:01=0r:1+15|backend-auth-boundaries.cmap|WNA>0c:6je,0c:626,0c:1j0,0c:5w1
-@B 07:02=0s:1+15|backend-concurrency-idempotency.cmap|WN>0c:6bb,0c:6xz
+@B 07:01=0r:1+15|backend-auth-boundaries.cmap|WNA>0c:6jf,0c:627,0c:1j0,0c:5w2
+@B 07:02=0s:1+15|backend-concurrency-idempotency.cmap|WN>0c:6bc,0c:6y0
 @B 07:03=0t:1+16|backend-db-migrations.cmap|WN
 @B 07:04=0u:1+10|backend-devops-deploy.cmap|WNA
-@B 07:05=0v:1+15|backend-reliability-testing.cmap|EWNAU>0c:25,0d:8u,0c:5uw
+@B 07:05=0v:1+15|backend-reliability-testing.cmap|EWNAU>0c:25,0d:8u,0c:5ux
 @B 07:06=0w:1+10|career-resume-craft.cmap|EWU>0c:27
-@B 07:07=0x:1+12|chrome-mv3-pitfalls.cmap|WA>0c:6bb,0c:64k
+@B 07:07=0x:1+12|chrome-mv3-pitfalls.cmap|WA>0c:6bc,0c:64l
 @B 07:08=0y:1+11|code-refinement-core.cmap|W
 @B 07:09=0z:1+9|diagram-clarity-core.cmap|WNA
 @B 07:0a=10:1+11|game-gameplay-feel.cmap|WN>04:09
-@B 07:0b=11:1+11|gh-pr-ci-sop.cmap|WNA>0c:5vu
+@B 07:0b=11:1+11|gh-pr-ci-sop.cmap|WNA>0c:5vv
 @B 07:0c=12:1+10|media-storyboard-core.cmap|W
 @B 07:0d=13:1+9|novel-story-craft.cmap|WNA
 @B 07:0e=14:1+11|office-doc-qa.cmap|EWAU>0c:1m
-@B 07:0f=15:1+12|ui-craft-hardening.cmap|WN>0c:6rt,0c:1l3,0c:3z,0c:5vv
-@B 07:0g=16:1+13|ui-motion-interaction.cmap|EWAU>0c:13c,0c:5vw,0c:32q,0c:5ns
-@B 07:0h=17:1+12|ui-stack-components.cmap|WA>0c:6ho,0c:3p6,0c:32q,0c:22h
-@B 07:0i=18:1+8|ui-visual-concept.cmap#0|WAX>04:09,0c:626,0c:5vr,0c:620#hdr=@cmap/1 kind=exp-pack tier=L2 id=ui-visual-concept role=2 subrole=visual-concept tags=ui,ux,design,m
-@B 07:0j=18:9+5|ui-visual-concept.cmap#1|EWAXU>0c:13f,0a:17,0c:5vu,0d:3eo#hdr=@cmap/1 kind=exp-pack tier=L2 id=ui-visual-concept role=2 subrole=visual-concept tags=ui,ux,design,m
-@B 07:0k=18:14+7|ui-visual-concept.cmap#2|AX>04:43#hdr=@cmap/1 kind=exp-pack tier=L2 id=ui-visual-concept role=2 subrole=visual-concept tags=ui,ux,design,m
+@B 07:0f=15:1+12|ui-craft-hardening.cmap|WN>0c:6ru,0c:1l3,0c:3z,0c:5vw
+@B 07:0g=16:1+9|ui-motion-interaction.cmap#0|EWAXU>0c:13c,0c:5vx,0c:32r,0c:5nt#hdr=@cmap/1 kind=exp-pack tier=L2 id=ui-motion-interaction role=2 subrole=motion-living-ui tags=motion,a
+@B 07:0h=16:10+6|ui-motion-interaction.cmap#1|X>04:43,0c:5vx,0c:5vs#hdr=@cmap/1 kind=exp-pack tier=L2 id=ui-motion-interaction role=2 subrole=motion-living-ui tags=motion,a
+@B 07:0i=17:1+12|ui-stack-components.cmap|WA>0c:6hp,0c:3p7,0c:32r,0c:22h
+@B 07:0j=18:1+8|ui-visual-concept.cmap#0|WAX>04:09,0c:627,0c:5vs,0c:621#hdr=@cmap/1 kind=exp-pack tier=L2 id=ui-visual-concept role=2 subrole=visual-concept tags=ui,ux,design,m
+@B 07:0k=18:9+5|ui-visual-concept.cmap#1|EWAXU>0c:13f,0a:17,0c:5vv,0d:3eo#hdr=@cmap/1 kind=exp-pack tier=L2 id=ui-visual-concept role=2 subrole=visual-concept tags=ui,ux,design,m
+@B 07:0l=18:14+7|ui-visual-concept.cmap#2|AX>04:43#hdr=@cmap/1 kind=exp-pack tier=L2 id=ui-visual-concept role=2 subrole=visual-concept tags=ui,ux,design,m

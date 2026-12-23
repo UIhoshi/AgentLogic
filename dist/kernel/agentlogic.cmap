@@ -78,7 +78,7 @@
 @E novel-story-craft=L2|r=6|sr=story-craft|t=novel,fiction,story,writing,worldbuilding,continuity,prose|tools=rg|exp/builtin/novel-story-craft.cmap
 @E office-doc-qa=L2|r=4|sr=pdf-render-qa|t=office,docx,xlsx,pptx,pdf,excel,spreadsheet,deck,tieout,formula,web-ppt,slides|tools=pdftoppm|exp/builtin/office-doc-qa.cmap
 @E ui-craft-hardening=L2|r=2|sr=modern-web-a11y|t=a11y,axe-core,cls,layout-shift,i18n,rtl,overflow,hardening,storybook,playwright,audit,polish,critique,responsive,forms,empty-state|tools=rg,playwright|exp/builtin/ui-craft-hardening.cmap
-@E ui-motion-interaction=L2|r=2|sr=motion-living-ui|t=motion,animation,easing,spring,micro-interaction,interruptible,gestures,living-ui,framer-motion,sonner,embla,dnd-kit,tooltip,drawer,modal|tools=rg,playwright|exp/builtin/ui-motion-interaction.cmap
+@E ui-motion-interaction=L2|r=2|sr=motion-living-ui|t=motion,animation,easing,spring,micro-interaction,interruptible,gestures,living-ui,framer-motion,sonner,embla,dnd-kit,tooltip,drawer,modal,streaming,ai-ui,view-transitions,bottom-sheet,dvh|tools=rg,playwright|exp/builtin/ui-motion-interaction.cmap
 @E ui-stack-components=L2|r=2|sr=design-tokens|t=shadcn,base-ui,tailwind,lucide,fontsource,magicui,recharts,sonner,embla,dnd-kit,cmdk,storybook,components,tokens,design-md,stack,library,icons,fonts|tools=rg|exp/builtin/ui-stack-components.cmap
 @E ui-visual-concept=L2|r=2|sr=visual-concept|t=ui,ux,design,mockup,motion,living-ui,frontend,layout,dashboard,ppt,slides|tools=rg,playwright|exp/builtin/ui-visual-concept.cmap
 @S 00=agentcore|U|manual|skills/agent-browser/skill-data/agentcore/SKILL.md|explicit_user_request,dynamic_browser_or_session_task,permission_and_scope_confirmed

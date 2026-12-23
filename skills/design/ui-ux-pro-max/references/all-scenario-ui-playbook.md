@@ -88,6 +88,12 @@ Classify every UI surface before choosing layout, density, or motion. Never appl
 - **Screen-reader clarity**: mark split animated digit reels `aria-hidden="true"` and expose a single `sr-only` / `aria-live="polite"` node with the whole formatted value.
 - **Reduced motion**: swap straight to the new value while preserving color/Delta semantic feedback.
 
+### 5. AI Streaming, Cross-View Choreography, Touch Physics & Frame Budget
+- **AI Streaming & Agentic UI**: Use **Smart Auto-Scroll** (follow bottom while pinned, yield immediately on manual upward scroll and float a Jump-to-Bottom pill); animate generative cards with subtle `opacity + 6px` reveal while keeping unclosed code/table blocks stable; auto-collapse completed thinking/tool traces smoothly into a 1-line summary; keep Stop/Regenerate at `0ms`.
+- **Shared-Element & Directional Views**: Assign `view-transition-name` dynamically **only** to the active clicked item and clear it on finish (never duplicate across list items); match transition direction to navigation order (forward/back/tab index).
+- **Mobile Gestures & Viewport Stability**: Support velocity + threshold dismissal with edge damping and `overscroll-behavior: contain` on bottom sheets/swipes; use `100dvh` + `env(safe-area-inset-bottom)` (never raw `100vh`) for pinned mobile inputs/bars; set `scrollbar-gutter: stable` so desktop scroll-locked modals never shift the page horizontally.
+- **Frame Budget & Off-Screen Sleep**: Limit stacked `backdrop-filter: blur()` surface area; pause off-screen Canvas/WebGL/video loops via `IntersectionObserver` + `document.visibilitychange` and clamp `Math.min(dt, 0.05)` on resume to prevent time-jump bursts.
+
 ---
 
 ## Part 4: Zero-CLS, Worst-Case Data/i18n Hardening & 5-Dimension Audit
