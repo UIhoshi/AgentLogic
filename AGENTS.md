@@ -22,7 +22,7 @@ or begin implementation before the logic-entry loop above has been completed.
 
 ## Machine Entry Chain (Read Before Modifying Repo)
 - `entry_gates`: `kernel/01_entry_and_gates.cmap` (Startup Gate, Priority, Task Applicability, Entry Checklist)
-- `version_kernel`: `kernel/00_version_v7_1_6.cmap` (`V7.1.6` mandate + 53 `@ref` sources)
+- `version_kernel`: `kernel/00_version_v7_1_6.cmap` (`V7.1.6` mandate + 15 upstream `@ref` attributions)
 - `compiled_kernel`: `dist/kernel/agentlogic.cmap` + `dist/kernel/rules.cmap` + `dist/kernel/skills.cmap`
 - `repo_memory`: `.cmap/root.cmap` (query via `node scripts/cmap.js locate|page|impact`)
 - `fast_dispatch`: `node scripts/cmap.js route "<intent>"` -> `node scripts/cmap.js page <bid>`

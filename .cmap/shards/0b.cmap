@@ -122,7 +122,7 @@
 @B 0b:29=1x:181+98|parseExpPackFile|->0b:0x,0c:63h,0b:28,0b:1v
 @B 0b:2a=1x:279+36|discoverPacks+1|A>0b:27,0b:29,0c:63h
 @B 0b:2b=1x:315+136|routePacks|A>0b:2a,0b:1v
-@B 0b:2c=1x:451+88|pagePack|A>0c:11x,0a:1g,0b:2a,0b:0x
+@B 0b:2c=1x:451+88|pagePack|A>0c:11x,0a:1d,0b:2a,0b:0x
 @B 0b:2d=1x:539+33|clipTextToTokens+1|A>0b:08,0b:0w,0c:63h,0b:2a
 @B 0b:2e=1x:572+38|indexMarkdownSections|A>0b:08,0c:63h,0b:0w,0b:2d
 @B 0b:2f=1x:610+52|collectSourceMarkdown|->0c:1hy,0c:11x,0b:0x
