@@ -1920,7 +1920,7 @@
 @B 0c:1r=2t:68+4|Interpreting results|-
 @B 0c:1s=2u:1+32|bench.ts:head|W>0c:25,0c:2b,0d:q0
 @B 0c:1t=2u:33+39|loadEnv|A>0c:63g
-@B 0c:1u=2u:72+107|parseArgs+5|N>0b:21,0c:11x
+@B 0c:1u=2u:72+107|parseArgs+5|N>0b:22,0c:11x
 @B 0c:1v=2u:179+43|computeStats+2|->0c:17r
 @B 0c:1w=2u:222+24|findDaemonPids|->0c:1u,0c:63g
 @B 0c:1x=2u:246+71|collectProcessMetrics+3|->0c:1u,0c:63g
@@ -4389,14 +4389,14 @@
 @B 0c:1yc=bm:1+17|getProvider+1|EU>0c:1yh,0c:1y5,0c:1y7,0c:11x
 @B 0c:1yd=bn:1+51|padRight+3|EU>0c:1yh
 @B 0c:1ye=bn:52+38|computeSummary|EU
-@B 0c:1yf=bn:90+25|printSummary|EU>0b:56,0c:17r,0c:1yd
+@B 0c:1yf=bn:90+25|printSummary|EU>0b:57,0c:17r,0c:1yd
 @B 0c:1yg=bn:115+31|printResultsJson|EU>0c:17r
 @B 0c:1yh=bo:1+84|Category+10|E>0c:6q0,0d:8u,0c:3uh
 @B 0c:1yi=bp:1+18|name+13|-
 @B 0c:1yj=bq:1+30|run.ts:head|->0c:1yh,0c:1yc,0c:1y9,0c:1yd,0c:1y0,0c:1y1,0c:1xw,0c:1xx,0c:1xy
-@B 0c:1yk=bq:31+41|parseArgs|->0b:21,0b:2z
-@B 0c:1yl=bq:72+23|printUsage|->0b:2z,04:01,0c:3uh
-@B 0c:1ym=bq:95+60|main|->0b:0v,0b:21,0c:1yc,0c:1yi
+@B 0c:1yk=bq:31+41|parseArgs|->0b:22,0b:30
+@B 0c:1yl=bq:72+23|printUsage|->0b:30,04:01,0c:3uh
+@B 0c:1ym=bq:95+60|main|->0b:0v,0b:22,0c:1yc,0c:1yi
 @B 0c:1yn=br:1+15|compilerOptions+11|-
 @B 0c:1yo=bs:1+14|webmcp-context.py:head|N
 @B 0c:1yp=bs:15+63|main#0|NAX>0b:0v,0d:u1,0c:1hy,0c:12x#hdr=def main():
@@ -6705,7 +6705,7 @@
 @B 0c:3qo=xb:208+38|quick-setup.sh#2|X#hdr=#!/usr/bin/env bash
 @B 0c:3qp=xc:1+89|refresh-tool-index.sh#0|X>0c:2cu#hdr=#!/usr/bin/env bash
 @B 0c:3qq=xc:90+113|refresh-tool-index.sh#1|NX>0c:63g#hdr=#!/usr/bin/env bash
-@B 0c:3qr=xd:1+46|test-pwntools-discovery.sh:head|AT>0b:3j,0c:1xm
+@B 0c:3qr=xd:1+46|test-pwntools-discovery.sh:head|AT>0b:3k,0c:1xm
 @B 0c:3qs=xd:47+120|catalog_bounds#0|TX>0c:5vs,0c:5un,0c:2b,0c:68l#hdr=def catalog_bounds(catalog_lines, label):
 @B 0c:3qt=xd:167+111|catalog_bounds#1|EATX>0c:2b,0c:68l,0c:63g,0d:1mw#hdr=def catalog_bounds(catalog_lines, label):
 @B 0c:3qu=xd:278+10|catalog_bounds#2|TX#hdr=def catalog_bounds(catalog_lines, label):
@@ -6827,13 +6827,13 @@
 @B 0c:3u2=yd:137+53|parse_scope|A>0c:3tz,0c:6b7,0c:2b,0c:68l
 @B 0c:3u3=yd:190+12|report_sections|->0c:1gj,0c:1ps,0c:68l
 @B 0c:3u4=yd:202+50|parse_reports+1|->0c:3tz,0c:3u3,0c:2b
-@B 0c:3u5=yd:252+34|is_within+2|W>0b:3j,0c:1j9,0c:3tz,0c:1hy
+@B 0c:3u5=yd:252+34|is_within+2|W>0b:3k,0c:1j9,0c:3tz,0c:1hy
 @B 0c:3u6=yd:286+50|parse_evidence|->0c:3tz,0c:6b7,0c:68l,0c:3u4
 @B 0c:3u7=yd:336+66|build_traceability+1|->0c:1hy,0c:3tz,0c:3u0,0c:3u1
 @B 0c:3u8=yd:402+37|render_markdown|->0c:y2
 @B 0c:3u9=yd:439+18|main|->0b:0v,0d:u1,0c:3u7,0c:68l
 @B 0c:3ua=ye:1+13|test_review_case.py:head|T>0c:1hy
-@B 0c:3ub=ye:14+123|ReviewCaseTests#0|NATX>0d:1mw,0b:3j,0c:3u7#hdr=class ReviewCaseTests(unittest.TestCase):
+@B 0c:3ub=ye:14+123|ReviewCaseTests#0|NATX>0d:1mw,0b:3k,0c:3u7#hdr=class ReviewCaseTests(unittest.TestCase):
 @B 0c:3uc=ye:137+62|ReviewCaseTests#1|TX>0c:3u7,0c:3u8,0d:1mw,0b:0v#hdr=class ReviewCaseTests(unittest.TestCase):
 @B 0c:3ud=yf:1+100|Cloud / Container / Kubernetes Security+12|A
 @B 0c:3ue=yg:1+16|Cloud / K8s 检查清单（精简）+3|A
@@ -6886,7 +6886,7 @@
 @B 0c:3vp=yz:81+69|2. Detect（检测混淆器）+4|N
 @B 0c:3vq=yz:150+44|触发场景路由+4|-~>0c:3vu,0c:3vr,0c:3vx
 @B 0c:3vr=z0:1+71|.NET 逆向通用工作流+4|A>0c:7w
-@B 0c:3vs=z0:72+72|字符串解密器提取+3|A>0b:1r
+@B 0c:3vs=z0:72+72|字符串解密器提取+3|A>0b:1s
 @B 0c:3vt=z0:144+29|提取配置 / C2 / Key 的通用模式+2|A
 @B 0c:3vu=z1:1+61|.NET 混淆器脱混淆详解+5|A
 @B 0c:3vv=z1:62+76|anti-tamper 绕过（新版 ConfuserEx 常见）+5|A
@@ -7001,7 +7001,7 @@
 @B 0c:3yw=zz:326+41|Web 代理 / BurpSuite — 已执行操作|ENAU
 @B 0c:3yx=zz:367+53|框架 / CMS — 已执行操作|ENAU
 @B 0c:3yy=zz:420+34|凭据提取 / 后渗透 — 已执行操作|A
-@B 0c:3yz=zz:454+36|反弹 Shell / C2 — 已执行操作|EU>0b:40,0b:1r,0c:70,0c:6q0
+@B 0c:3yz=zz:454+36|反弹 Shell / C2 — 已执行操作|EU>0b:41,0b:1s,0c:70,0c:6q0
 @B 0c:3z0=zz:490+18|报告 / 输出 — 已执行操作|A
 @B 0c:3z1=100:1+44|逆向工程操作先例库+1|NA
 @B 0c:3z2=100:45+31|IDA Pro / Ghidra — 已执行操作|ENAU
@@ -7384,7 +7384,7 @@
 @B 0c:49j=13c:879+70|计算机枚举  computer-enum|T
 @B 0c:49k=13d:1+73|免杀与规避+1|NT
 @B 0c:49l=13d:74+54|AMSI绕过  amsi-bypass|T
-@B 0c:49m=13d:128+54|ETW Patch绕过  etw-patch|T>0b:5a
+@B 0c:49m=13d:128+54|ETW Patch绕过  etw-patch|T>0b:5b
 @B 0c:49n=13d:182+49|API Unhooking  api-unhooking|T
 @B 0c:49o=13d:231+55|进程注入  process-injection|T
 @B 0c:49p=13d:286+52|AppLocker绕过  applocker-bypass|NT
@@ -7445,7 +7445,7 @@
 @B 0c:4b8=13g:553+44|Cron提权  cron-exploit|T
 @B 0c:4b9=13g:597+45|内核漏洞提权  kernel-exploit|T
 @B 0c:4ba=13g:642+98|Potato系列提权攻击  potato-attack#0|NATX#hdr=权限提升 > Potato系列提权攻击  potato-attack
-@B 0c:4bb=13g:740+81|Potato系列提权攻击  potato-attack#1|NATX>0b:5a#hdr=权限提升 > Potato系列提权攻击  potato-attack
+@B 0c:4bb=13g:740+81|Potato系列提权攻击  potato-attack#1|NATX>0b:5b#hdr=权限提升 > Potato系列提权攻击  potato-attack
 @B 0c:4bc=13h:1+69|权限维持+1|T
 @B 0c:4bd=13h:70+41|WMI持久化  persistence-wmi|T
 @B 0c:4be=13h:111+34|启动文件夹持久化  persistence-startup|T
@@ -7600,7 +7600,7 @@
 @B 0c:4fj=13s:109+107|FreeMarker模板注入  ssti-freemarker|T>0c:y0,0c:1ps
 @B 0c:4fk=13s:216+123|Velocity模板注入  ssti-velocity|T>0c:y0
 @B 0c:4fl=13s:339+118|Thymeleaf模板注入  ssti-thymeleaf|T>0c:y0,0c:1ps
-@B 0c:4fm=13s:457+127|Smarty模板注入  ssti-smarty|WT>0c:y0,0b:68
+@B 0c:4fm=13s:457+127|Smarty模板注入  ssti-smarty|WT>0c:y0,0b:69
 @B 0c:4fn=13s:584+114|Mako模板注入  ssti-mako|T>0c:1j9
 @B 0c:4fo=13s:698+118|Tornado模板注入  ssti-tornado|NAT>0c:1j9
 @B 0c:4fp=13s:816+110|Django模板注入  ssti-django|NAT
@@ -7775,7 +7775,7 @@
 @B 0c:4ke=147:1554+39|commands+5|T
 @B 0c:4kf=147:1593+39|commands+5|T
 @B 0c:4kg=147:1632+27|commands+5|T>0c:70,0c:6q0
-@B 0c:4kh=147:1659+27|commands+5|NT>0b:40,0b:1r
+@B 0c:4kh=147:1659+27|commands+5|NT>0b:41,0b:1s
 @B 0c:4ki=147:1686+33|commands+5|T
 @B 0c:4kj=147:1719+51|commands+5|WNT
 @B 0c:4kk=147:1770+57|commands+5|WT
@@ -7960,7 +7960,7 @@
 @B 0c:4pj=14l:2933+99|XSS过滤器绕过  xss-filter-bypass+3|NT
 @B 0c:4pk=14l:3032+91|XSS键盘记录  xss-keylogger+4|NT>0c:zz,0c:y0
 @B 0c:4pl=14l:3123+64|Velocity模板注入  ssti-velocity+1|T>0c:y0
-@B 0c:4pm=14l:3187+41|Smarty模板注入  ssti-smarty|WT>0b:68
+@B 0c:4pm=14l:3187+41|Smarty模板注入  ssti-smarty|WT>0b:69
 @B 0c:4pn=14l:3228+34|Mako模板注入  ssti-mako|T>0c:1j9
 @B 0c:4po=14l:3262+102|Tornado模板注入  ssti-tornado+2|AT>0c:1j9
 @B 0c:4pp=14l:3364+37|Pug/Jade模板注入  ssti-pug+1|T
@@ -8114,10 +8114,10 @@
 @B 0c:4tt=14u:1461+152|Linux权限提升  linux-privesc+4|T
 @B 0c:4tu=14u:1613+157|Juicy Potato提权  juicy-potato+5|T
 @B 0c:4tv=14u:1770+31|内核漏洞提权  kernel-exploit|T
-@B 0c:4tw=14u:1801+133|Potato系列提权攻击  potato-attack|NAT>0b:5a
+@B 0c:4tw=14u:1801+133|Potato系列提权攻击  potato-attack|NAT>0b:5b
 @B 0c:4tx=14u:1934+48|免杀与规避+1|NT
 @B 0c:4ty=14u:1982+35|AMSI绕过  amsi-bypass|T
-@B 0c:4tz=14u:2017+38|ETW Patch绕过  etw-patch|T>0b:5a
+@B 0c:4tz=14u:2017+38|ETW Patch绕过  etw-patch|T>0b:5b
 @B 0c:4u0=14u:2055+36|API Unhooking  api-unhooking|T
 @B 0c:4u1=14u:2091+38|进程注入  process-injection|T
 @B 0c:4u2=14u:2129+38|AppLocker绕过  applocker-bypass|NT
@@ -8259,7 +8259,7 @@
 @B 0c:4xu=151:109+29|3.3 Log4Shell 通用探针（每个输入点都试）|AT
 @B 0c:4xv=151:138+53|3.4 反序列化探针+2|NAT>0c:68l
 @B 0c:4xw=151:191+40|3.7 OGNL（Struts2）探针+3|T>0c:13p,0d:4j0,0c:1ps,0c:1yi
-@B 0c:4xx=151:231+85|5.1 反弹 shell+5|NT>0c:70,0c:6q0,0c:y0,0b:40
+@B 0c:4xx=151:231+85|5.1 反弹 shell+5|NT>0c:70,0c:6q0,0c:y0,0b:41
 @B 0c:4xy=151:316+23|6.3 Fastjson 反序列化|T
 @B 0c:4xz=151:339+104|6.4 Struts2 系列+9|NT>0c:y0
 @B 0c:4y0=151:443+40|7.3 命令输出样式+2|NT
@@ -8299,7 +8299,7 @@
 @B 0c:4yy=151:3048+65|FreeMarker模板注入  ssti-freemarker|T>0c:y0,0c:1ps
 @B 0c:4yz=151:3113+76|Velocity模板注入  ssti-velocity|T>0c:y0
 @B 0c:4z0=151:3189+72|Thymeleaf模板注入  ssti-thymeleaf|T>0c:y0,0c:1ps
-@B 0c:4z1=151:3261+83|Smarty模板注入  ssti-smarty|WT>0c:y0,0b:68
+@B 0c:4z1=151:3261+83|Smarty模板注入  ssti-smarty|WT>0c:y0,0b:69
 @B 0c:4z2=151:3344+74|Mako模板注入  ssti-mako|T>0c:1j9
 @B 0c:4z3=151:3418+77|Tornado模板注入  ssti-tornado|T>0c:1j9
 @B 0c:4z4=151:3495+71|Django模板注入  ssti-django|AT
@@ -8697,7 +8697,7 @@
 @B 0c:5a0=16e:220+87|Frida Memoization for Recursive Function Speedup (hxp CTF 2017)+3|->0c:68l
 @B 0c:5a1=16e:307+75|Symbolic Input with Constraints+2|->0c:1yi,0c:68l,0c:1xm
 @B 0c:5a2=16e:382+30|Common Patterns and Tips|->0c:1gj
-@B 0c:5a3=16e:412+25|Dealing with Path Explosion|->0c:1yi,0c:3z,0b:3j
+@B 0c:5a3=16e:412+25|Dealing with Path Explosion|->0c:1yi,0c:3z,0b:3k
 @B 0c:5a4=16e:437+28|angr CFG Recovery+1|->0c:68l,0c:y2,0c:66c
 @B 0c:5a5=16e:465+19|Basic Commands|->0b:0v,0c:5ut,0c:1gj
 @B 0c:5a6=16e:484+97|Scripting (Python)+7|N>0c:68l
@@ -8735,7 +8735,7 @@
 @B 0c:5b2=16h:289+14|路由未命中时的处理|-
 @B 0c:5b3=16h:303+73|路径交叉（跨模块场景）|A
 @B 0c:5b4=16i:1+65|ConvertTo+2|ENU>0c:1q
-@B 0c:5b5=16i:66+136|Read|W>0b:1r
+@B 0c:5b5=16i:66+136|Read|W>0b:1s
 @B 0c:5b6=16j:1+11|bootstrapDependencies+3|-
 @B 0c:5b7=16j:12+112|capabilities#0|NAX>0a:1f#hdr="capabilities"
 @B 0c:5b8=16j:124+111|capabilities#1|NAX#hdr="capabilities"
@@ -8752,7 +8752,7 @@
 @B 0c:5bj=16k:414+38|Expand+1|EU
 @B 0c:5bk=16k:452+36|Ensure|ENU
 @B 0c:5bl=16k:488+79|Ensure+3|ENU
-@B 0c:5bm=16k:567+55|ConvertTo+1|EU>0b:41
+@B 0c:5bm=16k:567+55|ConvertTo+1|EU>0b:42
 @B 0c:5bn=16k:622+80|Set|EWAU
 @B 0c:5bo=16k:702+72|Ensure+2|EAU
 @B 0c:5bp=16k:774+80|Start+2|EAU
@@ -8782,7 +8782,7 @@
 @B 0c:5cd=16p:113+97|case-init.sh#1|NAX#hdr=#!/usr/bin/env bash
 @B 0c:5ce=16p:210+138|case-init.sh#2|WNAX>0c:2d6,0c:6ak#hdr=#!/usr/bin/env bash
 @B 0c:5cf=16p:348+20|case-init.sh#3|WNAX>0c:6ak#hdr=#!/usr/bin/env bash
-@B 0c:5cg=16q:1+74|consolidate-evidence.ps1|E>0b:41
+@B 0c:5cg=16q:1+74|consolidate-evidence.ps1|E>0b:42
 @B 0c:5ch=16r:1+29|mark_superseded+2|->0c:6b7
 @B 0c:5ci=16r:30+53|main|->0b:0v,0d:u1,0c:2b,0c:63g
 @B 0c:5cj=16s:1+125|extract-summaries.ps1|EWU
@@ -8800,11 +8800,11 @@
 @B 0c:5cv=16w:261+79|Get#3|X#hdr=function Get-ReverseToolCatalog {
 @B 0c:5cw=16w:340+96|Get#4|AX#hdr=function Get-ReverseToolCatalog {
 @B 0c:5cx=16w:436+92|Get#5|AX>0c:2gt#hdr=function Get-ReverseToolCatalog {
-@B 0c:5cy=16w:528+34|Get+1|EU>0b:41
+@B 0c:5cy=16w:528+34|Get+1|EU>0b:42
 @B 0c:5cz=16w:562+60|ConvertTo+2|EU
 @B 0c:5d0=16w:622+79|Get+2|EU
 @B 0c:5d1=16w:701+87|Get+4|EU
-@B 0c:5d2=16w:788+59|Test+1|ENU>0b:1r
+@B 0c:5d2=16w:788+59|Test+1|ENU>0b:1s
 @B 0c:5d3=16w:847+27|Resolve|EU
 @B 0c:5d4=16w:874+90|Get|ENU
 @B 0c:5d5=16w:964+24|Get|EU
@@ -8819,7 +8819,7 @@
 @B 0c:5de=16z:1+84|master-route.sh:head|->0c:1hy,0c:68l
 @B 0c:5df=16z:85+85|matches|->0c:6b7,0c:y2,0c:68l,0d:1mw
 @B 0c:5dg=170:1+91|refresh-tool-index.ps1#0|EXU#hdr=[CmdletBinding()]
-@B 0c:5dh=170:92+93|refresh-tool-index.ps1#1|NX>0b:41#hdr=[CmdletBinding()]
+@B 0c:5dh=170:92+93|refresh-tool-index.ps1#1|NX>0b:42#hdr=[CmdletBinding()]
 @B 0c:5di=171:1+97|refresh-tool-index.sh:head#0|NX>0c:7k#hdr=#!/usr/bin/env bash / # refresh-tool-index.sh — generic Linux/macOS tool index refresh / #
 @B 0c:5dj=171:98+46|refresh-tool-index.sh:head#1|NAX#hdr=#!/usr/bin/env bash / # refresh-tool-index.sh — generic Linux/macOS tool index refresh / #
 @B 0c:5dk=171:144+118|refresh-tool-index.sh:head#2|WX#hdr=#!/usr/bin/env bash / # refresh-tool-index.sh — generic Linux/macOS tool index refresh / #
@@ -8845,7 +8845,7 @@
 @B 0c:5e4=177:97+58|Write#1|ETX#hdr=function Write-UnixExecutable {
 @B 0c:5e5=177:155+39|Write#2|EATX#hdr=function Write-UnixExecutable {
 @B 0c:5e6=178:1+64|test-client-neutral-bootstrap.ps1|T
-@B 0c:5e7=179:1+124|test-client-neutral-bootstrap.sh#0|ETX>0c:6qm,0c:5vs,0d:1mw,0b:3j#hdr=#!/usr/bin/env bash
+@B 0c:5e7=179:1+124|test-client-neutral-bootstrap.sh#0|ETX>0c:6qm,0c:5vs,0d:1mw,0b:3k#hdr=#!/usr/bin/env bash
 @B 0c:5e8=179:125+103|test-client-neutral-bootstrap.sh#1|TX>0c:2b,0c:63g,0c:3z,0c:y2#hdr=#!/usr/bin/env bash
 @B 0c:5e9=179:228+51|test-client-neutral-bootstrap.sh#2|TX>0c:3z#hdr=#!/usr/bin/env bash
 @B 0c:5ea=17a:1+9|test-consolidate-evidence.ps1:head|WT
@@ -8949,11 +8949,11 @@
 @B 0c:5h0=187:338+50|formatErrorEntry|NA>0c:5gz
 @B 0c:5h1=187:388+93|handleSessionEndSweep+1|W>0c:5gz,0c:1m,0c:5gy,0c:5h0
 @B 0c:5h2=187:481+85|handleBootstrap+1|EA>0c:5gx,0c:5h1,0c:1m
-@B 0c:5h3=188:1+69|makeBootstrapEvent+4|WT>0c:5gu,0b:68
-@B 0c:5h4=188:70+84|errorsFile#0|WATX>0c:1ps,0c:5h3,0c:5h2,0b:68#hdr=const errorsFile = () => path.join(workspaceDir, '.learnings', 'ERRORS.md');
+@B 0c:5h3=188:1+69|makeBootstrapEvent+4|WT>0c:5gu,0b:69
+@B 0c:5h4=188:70+84|errorsFile#0|WATX>0c:1ps,0c:5h3,0c:5h2,0b:69#hdr=const errorsFile = () => path.join(workspaceDir, '.learnings', 'ERRORS.md');
 @B 0c:5h5=188:154+87|errorsFile#1|WATX>0c:1ps,0c:5h3,0c:5h2,0c:5h4#hdr=const errorsFile = () => path.join(workspaceDir, '.learnings', 'ERRORS.md');
 @B 0c:5h6=188:241+33|errorsFile#2|ATX>0c:5h3,0c:5h2,0c:5h4,0c:1ps#hdr=const errorsFile = () => path.join(workspaceDir, '.learnings', 'ERRORS.md');
-@B 0c:5h7=188:274+73|runRuntimeSweep#0|EWATX>0b:68,0c:5h3,0c:11x,0c:61y#hdr=async function runRuntimeSweep({ marker = true, optIn = true, mode = 'pages', legacyText } = {}) {
+@B 0c:5h7=188:274+73|runRuntimeSweep#0|EWATX>0b:69,0c:5h3,0c:11x,0c:61y#hdr=async function runRuntimeSweep({ marker = true, optIn = true, mode = 'pages', legacyText } = {}) {
 @B 0c:5h8=188:347+77|runRuntimeSweep#1|ATX>0c:5h7,0c:63g,0c:1ps,0c:5h3#hdr=async function runRuntimeSweep({ marker = true, optIn = true, mode = 'pages', legacyText } = {}) {
 @B 0c:5h9=189:1+84|handler.ts:head|A
 @B 0c:5ha=189:85+42|SweepExcerpt+4|->0c:1m
@@ -10844,7 +10844,7 @@
 @B 0c:6xn=1hu:388+29|lintRead#3|X>0a:1a,0c:1ps,0c:17r,0c:6xj#hdr=function lintRead(R, isHtml) {
 @B 0c:6xo=1hu:417+48|crossFile|->0c:1hy,0c:63g,0c:1ps,0a:1a
 @B 0c:6xp=1hv:1+59|effects.mjs:head|N>0c:5wl,0c:6za,0c:68k,0c:1m
-@B 0c:6xq=1hv:60+49|parseArgs+3|->0b:21,0c:1ps,0c:1gd,0c:6b5
+@B 0c:6xq=1hv:60+49|parseArgs+3|->0b:22,0c:1ps,0c:1gd,0c:6b5
 @B 0c:6xr=1hv:109+62|buildIndex+2|EWU>0c:6el,0c:12x,0c:6xq,0c:63g
 @B 0c:6xs=1hv:171+23|list+1|->0c:1gj,0c:5o0,0c:6xr,0c:5wm
 @B 0c:6xt=1hv:194+44|pick|W>0c:5wn,0c:5o0,0c:626,0c:5xt
@@ -10855,7 +10855,7 @@
 @B 0c:6xy=1hv:416+8|inProject|->0c:1hy
 @B 0c:6xz=1hv:424+66|launch|N>0c:1q3,0c:61p,0c:1hy,0c:5ni
 @B 0c:6y0=1hv:490+41|shot|W>0c:64f,0c:1q3,0c:13c,0c:5ni
-@B 0c:6y1=1hv:531+32|perf|->0c:1q3,0c:5ni,0c:3o1,0b:21
+@B 0c:6y1=1hv:531+32|perf|->0c:1q3,0c:5ni,0c:3o1,0b:22
 @B 0c:6y2=1hw:1+46|gate.mjs:head#0|WNX>0c:625,0c:5np,0d:498,0c:1m#hdr=#!/usr/bin/env node / /* /   taste-skill gate.mjs - the finish gate: a build may not end while fixab
 @B 0c:6y3=1hw:47+47|gate.mjs:head#1|X>0c:62c,0c:17r,0c:1ps,0c:61y#hdr=#!/usr/bin/env node / /* /   taste-skill gate.mjs - the finish gate: a build may not end while fixab
 @B 0c:6y4=1hw:94+8|gate.mjs:head#2|X#hdr=#!/usr/bin/env node / /* /   taste-skill gate.mjs - the finish gate: a build may not end while fixab
@@ -10902,7 +10902,7 @@
 @B 0c:6z9=1hx:597+14|here|->0c:6z2,0c:6z8,0c:6z4,0c:6z5
 @B 0c:6za=1hy:1+43|moments.mjs:head#0|ENXU>0c:68k,0c:61z,0c:1ms,0c:5np#hdr=#!/usr/bin/env node / /* /   moments.mjs - the creative moments command line (taste-skill, reference
 @B 0c:6zb=1hy:44+33|moments.mjs:head#1|NX>0c:3ds,0c:1i1,0c:1hy,0c:66y#hdr=#!/usr/bin/env node / /* /   moments.mjs - the creative moments command line (taste-skill, reference
-@B 0c:6zc=1hy:77+38|parseArgs+4|EU>0b:21,0c:63g,0c:41,0c:62q
+@B 0c:6zc=1hy:77+38|parseArgs+4|EU>0b:22,0c:63g,0c:41,0c:62q
 @B 0c:6zd=1hy:115+48|buildIndex+3|W>0c:6el,0c:12x,0c:41,0c:5o0
 @B 0c:6ze=1hy:163+30|readHistory+3|EU>0c:6xs,0c:12x,0c:6vo,0c:5np
 @B 0c:6zf=1hy:193+60|deal|EU>0c:5ny,0d:4rp,0c:11x,0c:13p
@@ -10915,7 +10915,7 @@
 @B 0c:6zm=1hy:459+20|cmdSheet|W>0c:1hy,0c:1ps,0c:63g
 @B 0c:6zn=1hy:479+24|auditPage|EU>0c:y0,0c:1ps
 @B 0c:6zo=1hy:503+51|cmdCheck|->0c:1hy,0c:5o0,0c:6vo,0c:6zn
-@B 0c:6zp=1hy:554+17|realOf|->0c:1hy,0c:5o0,0b:21,0c:6el
+@B 0c:6zp=1hy:554+17|realOf|->0c:1hy,0c:5o0,0b:22,0c:6el
 @B 0c:6zq=1hz:1+39|die+1|N>0c:6ep,0c:68k,0c:1n
 @B 0c:6zr=1hz:40+38|val+7|->0c:1hy,0c:5ni,0c:17r
 @B 0c:6zs=1hz:78+12|findChrome|->0c:5nl,0c:2gt,0c:11x
