@@ -40,7 +40,7 @@ Classify every UI surface before choosing layout, density, or motion. Never appl
 | **Drag & Drop / Kanban** | `dnd-kit` | Pointer drag spring (`living-ui`) | Accessible keyboard sorting + drag overlay. |
 | **Command Palette (`Cmd+K`)** | `cmdk` | Native `<dialog>` command modal | **Zero open/close animation** (`100+/day` tool). |
 | **Toasts / Notifications** | `Sonner` | ARIA `role="status"` toast stack | `400ms ease` documented exception. |
-| **Animated Numbers** | `NumberFlow` | `tabular-nums` + odometer pulse | Prevents horizontal jitter during live updates. |
+| **Animated Numbers** | `NumberFlow` (React/Vue/Svelte) · `pqina/flip` (split-flap) · `number-flow-react-native` (RN/Expo) | `NumberFlow` Web Component / `tabular-nums` + odometer pulse | Skip archived `react-countup` & unlicensed `react-slot-counter`. |
 | **Data Charts** | `Recharts` (standard KPI/admin/finance) | `web-data-visualization` (D3 / Vega-Lite / Canvas2D) | Pick one library per charting surface. |
 | **Isolated State Preview** | `Storybook` | Dedicated multi-state fixture page | Cover `default | loading | empty | error | disabled`. |
 | **Automated A11y Audit** | `axe-core` (`@axe-core/playwright`) | `@axe-core/playwright` / Chrome DevTools `a11y-debugging` | Catch contrast, ARIA, labels & keyboard traps early. |
@@ -71,6 +71,13 @@ Classify every UI surface before choosing layout, density, or motion. Never appl
 - **Never `transition: all`**; list exact compositor properties (`transform`, `opacity`, `clip-path`, bounded `blur() <= 20px`).
 - Never write per-frame animation updates to React state (use `ref.current.style` or `motion` `14.2+` GPU transforms).
 - **`prefers-reduced-motion`**: Provide an intentional fallback that preserves state changes and hierarchy (do not blindly apply a global `0.01ms` wipe that erases useful feedback).
+
+### 4. Numeric Motion Guardrails (Zero-CLS, Interruptible & Accessible)
+- Match surface mode: `Operate` uses `NumberFlow` / Delta badges / Stepper / Gauge; `Persuade` may use 1-shot Count-Up, Price Drop strike, or `pqina/flip` countdown/scoreboard; `Read` keeps prose numbers static (`tabular-nums`).
+- **Zero-CLS width**: enforce `font-variant-numeric: tabular-nums` (or `NumberFlow` width interpolation) so `$99 -> $100` never shifts neighboring controls.
+- **Interruptible catch-up**: rapid stepper taps (`+` clicked 5×) update state immediately and retarget live — never queue 5 back-to-back animations.
+- **Screen-reader clarity**: mark split animated digit reels `aria-hidden="true"` and expose a single `sr-only` / `aria-live="polite"` node with the whole formatted value.
+- **Reduced motion**: swap straight to the new value while preserving color/Delta semantic feedback.
 
 ---
 
