@@ -19,8 +19,8 @@
 @B sk:00d=03:84+17|4. Numeric Motion Guardrails (Zero-CLS, Interruptible & Accessible)+2|R|tok=398#hdr=All-Scenario UI Playbook (Surface Modes, Stack Matrix, Motion Physics & Hardening) > Part 3: Micro-Interaction, Frequenc
 @B sk:00e=03:101+8|2. Worst-Case Data & i18n Resilience|R|tok=254#hdr=All-Scenario UI Playbook (Surface Modes, Stack Matrix, Motion Physics & Hardening) > Part 4: Zero-CLS, Worst-Case Data/i
 @B sk:00f=03:109+7|3. 5-Dimension Verification Loop (Closing Gate 2)|R|tok=257#hdr=All-Scenario UI Playbook (Surface Modes, Stack Matrix, Motion Physics & Hardening) > Part 4: Zero-CLS, Worst-Case Data/i
-@B sk:00g=03:116+6|4. OKLCH Color, Optical Finish & Product-Shot Stagecraft|R|tok=379#hdr=All-Scenario UI Playbook (Surface Modes, Stack Matrix, Motion Physics & Hardening) > Part 4: Zero-CLS, Worst-Case Data/i
-@B sk:00h=03:122+6|5. Spatial Rhythm & Canonical Responsive Layouts|R|tok=290#hdr=All-Scenario UI Playbook (Surface Modes, Stack Matrix, Motion Physics & Hardening) > Part 4: Zero-CLS, Worst-Case Data/i
+@B sk:00g=03:116+8|4. OKLCH Color, Optical Finish & Product-Shot Stagecraft|R|tok=831#hdr=All-Scenario UI Playbook (Surface Modes, Stack Matrix, Motion Physics & Hardening) > Part 4: Zero-CLS, Worst-Case Data/i
+@B sk:00h=03:124+6|5. Spatial Rhythm & Canonical Responsive Layouts|R|tok=290#hdr=All-Scenario UI Playbook (Surface Modes, Stack Matrix, Motion Physics & Hardening) > Part 4: Zero-CLS, Worst-Case Data/i
 @F 04=skills/design/ui-ux-pro-max/references/design-md-and-anti-slop.md
 @B sk:00i=04:1+26|DESIGN.md Specification, Reverse Extraction & Anti-AI-Slop Frontend Craft+2|R|tok=290#hdr=DESIGN.md Specification, Reverse Extraction & Anti-AI-Slop Frontend Craft
 @B sk:00j=04:27+74|Core YAML Token Schema+3|R|tok=690#hdr=DESIGN.md Specification, Reverse Extraction & Anti-AI-Slop Frontend Craft > Part 1: DESIGN.md Open Specification > Core

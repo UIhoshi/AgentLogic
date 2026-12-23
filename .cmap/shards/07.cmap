@@ -33,9 +33,10 @@
 @B 07:0b=11:1+11|gh-pr-ci-sop.cmap|WNA>0c:5vu
 @B 07:0c=12:1+10|media-storyboard-core.cmap|W
 @B 07:0d=13:1+9|novel-story-craft.cmap|WNA
-@B 07:0e=14:1+10|office-doc-qa.cmap|WA
+@B 07:0e=14:1+11|office-doc-qa.cmap|EWAU>0c:1m
 @B 07:0f=15:1+12|ui-craft-hardening.cmap|WN>0c:6rt,0c:1l3,0c:3z,0c:5vv
 @B 07:0g=16:1+13|ui-motion-interaction.cmap|EWAU>0c:13c,0c:5vw,0c:32q,0c:5ns
 @B 07:0h=17:1+12|ui-stack-components.cmap|WA>0c:6ho,0c:3p6,0c:32q,0c:22h
 @B 07:0i=18:1+8|ui-visual-concept.cmap#0|WAX>04:09,0c:626,0c:5vr,0c:620#hdr=@cmap/1 kind=exp-pack tier=L2 id=ui-visual-concept role=2 subrole=visual-concept tags=ui,ux,design,m
-@B 07:0j=18:9+10|ui-visual-concept.cmap#1|AX>0d:3eo,04:43#hdr=@cmap/1 kind=exp-pack tier=L2 id=ui-visual-concept role=2 subrole=visual-concept tags=ui,ux,design,m
+@B 07:0j=18:9+5|ui-visual-concept.cmap#1|EWAXU>0c:13f,0a:17,0c:5vu,0d:3eo#hdr=@cmap/1 kind=exp-pack tier=L2 id=ui-visual-concept role=2 subrole=visual-concept tags=ui,ux,design,m
+@B 07:0k=18:14+7|ui-visual-concept.cmap#2|AX>04:43#hdr=@cmap/1 kind=exp-pack tier=L2 id=ui-visual-concept role=2 subrole=visual-concept tags=ui,ux,design,m

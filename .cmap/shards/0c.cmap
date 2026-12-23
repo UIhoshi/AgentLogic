@@ -4957,8 +4957,8 @@
 @B 0c:2e4=ig:84+17|4. Numeric Motion Guardrails (Zero-CLS, Interruptible & Accessible)+2|W>0d:m1
 @B 0c:2e5=ig:101+8|2. Worst-Case Data & i18n Resilience|->0c:67e,0c:6rt
 @B 0c:2e6=ig:109+7|3. 5-Dimension Verification Loop (Closing Gate 2)|->0c:2cr,0c:5vw
-@B 0c:2e7=ig:116+6|4. OKLCH Color, Optical Finish & Product-Shot Stagecraft|->0c:5vv
-@B 0c:2e8=ig:122+6|5. Spatial Rhythm & Canonical Responsive Layouts|-
+@B 0c:2e7=ig:116+8|4. OKLCH Color, Optical Finish & Product-Shot Stagecraft|EWU>0c:5vv,0c:13f,0a:17
+@B 0c:2e8=ig:124+6|5. Spatial Rhythm & Canonical Responsive Layouts|-
 @B 0c:2e9=ih:1+26|DESIGN.md Specification, Reverse Extraction & Anti-AI-Slop Frontend Craft+2|A>0d:1yy
 @B 0c:2ea=ih:27+74|Core YAML Token Schema+3|A>0c:621,0a:1d,0c:6an,0a:17
 @B 0c:2eb=ih:101+15|Mode B — From a Permitted Live URL+2|->0c:1gj
