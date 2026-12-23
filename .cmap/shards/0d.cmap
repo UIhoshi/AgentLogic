@@ -1073,13 +1073,13 @@
 @B 0d:0d=1ib:182+25|Changed+1|WT>0c:1m,01:01,0c:rk,0c:5o6
 @B 0d:0e=1ib:207+25|Changed+1|WT>0c:1ps,0c:62r,04:44,0c:1xr
 @B 0d:0f=1ib:232+25|Changed+1|WAT>0d:13s,0c:1yn,0c:5x5,04:0o
-@B 0d:0g=1ib:257+25|Changed+1|WT>0a:1c,0d:si,0c:1ir,0a:18
+@B 0d:0g=1ib:257+25|Changed+1|WT>0a:17,0d:si,0c:1ir,0a:13
 @B 0d:0h=1ib:282+25|Changed+1|WAT>0c:bm,0d:pc
 @B 0d:0i=1ib:307+25|Changed+1|WT>0c:470,0c:6et,0c:67f
 @B 0d:0j=1ib:332+25|Changed+1|WNAT>0c:67f,0c:1k5
 @B 0d:0k=1ib:357+25|Changed+1|WAT>04:04,0c:24n,0d:89,0d:498
 @B 0d:0l=1ib:382+25|Changed+1|WNAT>0c:1n,0d:1gu
-@B 0d:0m=1ib:407+25|Changed+1|WT>0d:93,0c:6bc,0a:1c
+@B 0d:0m=1ib:407+25|Changed+1|WT>0d:93,0c:6bc,0a:17
 @B 0d:0n=1ib:432+25|Changed+1|WAT>0c:5tt,0c:4k0
 @B 0d:0o=1ib:457+25|Changed+1|WT>04:43,0d:4u3,0c:6yn,0c:1n
 @B 0d:0p=1ib:482+25|Changed+1|WNT>0c:4k0,04:43
@@ -1087,7 +1087,7 @@
 @B 0d:0r=1ib:532+25|Changed+1|WAT>0c:1ir,0c:24n,0c:3o5,01:01
 @B 0d:0s=1ib:557+25|Changed+1|WAT>0c:3q8,0d:si,0c:64p,0c:67f
 @B 0d:0t=1ib:582+25|Changed+1|WAT>0d:8u,04:04,0c:62a,0d:o7
-@B 0d:0u=1ib:607+25|Changed+1|WNT>0c:1ir,0a:1d,0c:1ps
+@B 0d:0u=1ib:607+25|Changed+1|WNT>0c:1ir,0a:18,0c:1ps
 @B 0d:0v=1ib:632+25|Changed+1|WAT>0c:1j0
 @B 0d:0w=1ib:657+25|Changed+1|WT>0c:5nt,0c:62r,0c:5fk,0c:1py
 @B 0d:0x=1ib:682+25|Changed+1|WAT>0d:1oz,0c:6ys,0d:v8,0d:15a
@@ -1104,11 +1104,11 @@
 @B 0d:18=1ib:971+31|Changed+1|WAT>0c:10c,0c:6bc,0c:6bb,0c:6pm
 @B 0d:19=1ib:1002+25|Changed+1|WNAT>0c:4k0,0c:2b,0d:14o,0c:co
 @B 0d:1a=1ib:1027+25|Changed+1|WAT>0c:64i,0c:1xl,0c:622,0d:19f
-@B 0d:1b=1ib:1052+25|Changed+1|WNT>0c:5qb,0a:1e,0c:1ir,0c:6iw
-@B 0d:1c=1ib:1077+25|Changed+1|WAT>0c:66g,0d:190,0a:1e,0a:18
+@B 0d:1b=1ib:1052+25|Changed+1|WNT>0c:5qb,0a:19,0c:1ir,0c:6iw
+@B 0d:1c=1ib:1077+25|Changed+1|WAT>0c:66g,0d:190,0a:19,0a:13
 @B 0d:1d=1ib:1102+20|Changed+1|WAT>0c:62r,0d:si
 @B 0d:1e=1ib:1122+20|Changed+1|WNAT>0d:r9
-@B 0d:1f=1ib:1142+15|Changed+1|T>0c:6yz,0a:18,0d:8u,0c:41
+@B 0d:1f=1ib:1142+15|Changed+1|T>0c:6yz,0a:13,0d:8u,0c:41
 @B 0d:1g=1ib:1157+30|Changed+3|WAT>0c:24n,0c:5nt
 @B 0d:1h=1ib:1187+15|Changed+1|WNAT>01:01
 @B 0d:1i=1ib:1202+15|Changed+1|WT>0c:1n,0c:62r
@@ -1118,26 +1118,26 @@
 @B 0d:1m=1ib:1278+30|Changed+3|AT>0c:3q8,0c:2cu
 @B 0d:1n=1ib:1308+15|Changed+1|WT>04:04,0d:e9
 @B 0d:1o=1ib:1323+45|Changed+5|WNT>0d:vg,0c:12x,04:04,0c:25
-@B 0d:1p=1ib:1368+15|Changed+1|T>0a:1c,0c:3q8
+@B 0d:1p=1ib:1368+15|Changed+1|T>0a:17,0c:3q8
 @B 0d:1q=1ib:1383+15|Changed+1|T>0d:si
 @B 0d:1r=1ib:1398+16|Changed+1|AT>0c:1m
 @B 0d:1s=1ib:1414+16|Changed+1|WT>0c:6as
 @B 0d:1t=1ib:1430+15|Changed+1|T>0c:1m,0c:1gj
 @B 0d:1u=1ib:1445+15|Changed+1|WT>0c:41
 @B 0d:1v=1ib:1460+16|Changed+1|WAT>0c:1ir
-@B 0d:1w=1ib:1476+48|Changed+5|WAT>0c:1xm,0d:89,0d:6w,0a:1d
+@B 0d:1w=1ib:1476+48|Changed+5|WAT>0c:1xm,0d:89,0d:6w,0a:18
 @B 0d:1x=1ib:1524+60|Changed+7|WAT>0c:470,0d:f1,0d:13r,0c:5sx
 @B 0d:1y=1ib:1584+61|Changed+7|WAT>0c:62u,0d:si,0c:1ir,0c:1yn
 @B 0d:1z=1ib:1645+58|Changed+7|WNAT>0c:rk,0d:6w,0c:24n,0c:1ps
 @B 0d:20=1ib:1703+56|Changed+7|WT>0c:24n,0d:la,0d:ro,0c:1m
-@B 0d:21=1ib:1759+56|Changed+7|WAT>0d:8u,0a:18,04:04,0c:24n
-@B 0d:22=1ib:1815+56|Changed+7|WAT>0c:6iw,0c:1gj,0a:1d,0c:25
+@B 0d:21=1ib:1759+56|Changed+7|WAT>0d:8u,0a:13,04:04,0c:24n
+@B 0d:22=1ib:1815+56|Changed+7|WAT>0c:6iw,0c:1gj,0a:18,0c:25
 @B 0d:23=1ib:1871+46|Changed+5|WT>01:01,0c:6as,0d:si,0d:4u3
 @B 0d:24=1ib:1917+17|Changed+1|WT>0c:5tt,0c:24n,0c:5sx,0d:ol
 @B 0d:25=1ib:1934+63|Changed+7|WAT>0c:24n,0d:3eo,0d:14n,0c:1gj
 @B 0d:26=1ib:1997+30|Changed+3|WAT>0d:si,0c:4k0
 @B 0d:27=1ib:2027+15|Changed+1|WAT>0c:6bb
-@B 0d:28=1ib:2042+28|Changed+3|WT>0d:1os,0c:470,0a:1e,0d:zt
+@B 0d:28=1ib:2042+28|Changed+3|WT>0d:1os,0c:470,0a:19,0d:zt
 @B 0d:29=1ib:2070+48|Changed+5|WAT>0d:la,0c:24n,0c:1xr,04:43
 @B 0d:2a=1ib:2118+52|Changed+7|WT>0c:6yz,0c:24n,0c:5o6
 @B 0d:2b=1ib:2170+29|Changed+3|T>0c:4k0,01:01
@@ -1147,7 +1147,7 @@
 @B 0d:2f=1ib:2326+16|Changed+1|WT>0c:1m,0d:8u,0d:eg,0d:si
 @B 0d:2g=1ib:2342+20|Changed+1|WT>0c:5up,0c:24n,0c:5vs
 @B 0d:2h=1ib:2362+19|Changed+1|WNT>01:01,0c:1ir
-@B 0d:2i=1ib:2381+27|Changed+3|WNT>0c:64m,0c:1m,0a:1d
+@B 0d:2i=1ib:2381+27|Changed+3|WNT>0c:64m,0c:1m,0a:18
 @B 0d:2j=1ib:2408+87|Changed+17|WT>0d:la,0d:4u5,0d:si,0b:0v
 @B 0d:2k=1ib:2495+128|Changed+37|WT>01:01
 @B 0d:2l=1ib:2623+65|Changed+13|WT
@@ -1404,7 +1404,7 @@
 @B 0d:9k=1jl:150+53|Enable / Disable an Extension+3|AT>0c:62a~>0d:9a
 @B 0d:9l=1jl:203+34|Add a Catalog+2|T~>0d:9w,0d:9a,0d:8v,0d:9m,0d:a6,0d:7u
 @B 0d:9m=1jm:1+122|Developing extensions+6|NAT~>0d:du
-@B 0d:9n=1jm:123+101|6. Verify Installation+3|AT>0c:25,0a:1e,0c:6jf,0a:18
+@B 0d:9n=1jm:123+101|6. Verify Installation+3|AT>0c:25,0a:19,0c:6jf,0a:13
 @B 0d:9o=1jm:224+89|Optional Fields+2|WT>0c:5os~>0d:8v
 @B 0d:9p=1jm:313+89|Body (Markdown)+3|WAT>0c:130~>0d:da
 @B 0d:9q=1jm:402+55|Config Template+2|NAT>0d:v8,0c:1k5,0d:1j0,04:04
@@ -1604,12 +1604,12 @@
 @B 0d:f4=1lo:101+94|6. Scaffold a Built-In Integration+7|NT>0d:187,0c:68p
 @B 0d:f5=1lo:195+6|14. Next Steps|WNT
 @B 0d:f6=1lp:1+8|Artifacts|T
-@B 0d:f7=1lp:9+69|List Artifacts|WT>0c:5xt,0a:18,0c:1ux
-@B 0d:f8=1lp:78+52|Artifact Info|WT>0a:18
+@B 0d:f7=1lp:9+69|List Artifacts|WT>0c:5xt,0a:13,0c:1ux
+@B 0d:f8=1lp:78+52|Artifact Info|WT>0a:13
 @B 0d:f9=1lp:130+37|Stack semantics|T
 @B 0d:fa=1lp:167+22|Contribution Lookup|AT
 @B 0d:fb=1lp:189+37|Hook artifacts|NT
-@B 0d:fc=1lp:226+17|JSON Errors|T>0a:18
+@B 0d:fc=1lp:226+17|JSON Errors|T>0a:13
 @B 0d:fd=1lq:1+50|Catalogs+1|T~>0d:88,0d:7u,0d:8a,0d:8l,0d:8f,0d:7t
 @B 0d:fe=1lq:51+39|Inspect and manage catalog sources|AT~>0d:da,0d:9a,0d:g6,0d:ia,0d:hf,0d:71
 @B 0d:ff=1lq:90+24|Discovery and trust|NT
@@ -1689,7 +1689,7 @@
 @B 0d:hh=1m4:62+48|Step releases|NT
 @B 0d:hi=1m4:110+24|Resolution and failures|T
 @B 0d:hj=1m4:134+24|Cache and private sources+1|AT~>0d:hk,0d:hq,0d:8f,0d:ia,0d:fd
-@B 0d:hk=1m5:1+70|Workflow step CLI reference+4|NAT>0d:nn,0a:1e~>0d:hm,0d:8f,0d:hf
+@B 0d:hk=1m5:1+70|Workflow step CLI reference+4|NAT>0d:nn,0a:19~>0d:hm,0d:8f,0d:hf
 @B 0d:hl=1m5:71+75|Replacement and force+6|NT~>0d:hp,0d:hr,0d:hm,0d:ha,0d:hf,0d:ie
 @B 0d:hm=1m6:1+40|Developing workflow steps+1|AT>0d:1zn
 @B 0d:hn=1m6:41+27|Package validation|AT
@@ -1702,7 +1702,7 @@
 @B 0d:hu=1m9:198+30|Shell step|WNAT>0c:6ys~>0d:io
 @B 0d:hv=1m9:228+29|Shell Step Environment Variables|AT>0c:24n
 @B 0d:hw=1m9:257+33|Reviewing shell execution|WAT~>0d:fd
-@B 0d:hx=1m9:290+67|GitHub step+2|AT>0c:67f,0a:18~>0d:it
+@B 0d:hx=1m9:290+67|GitHub step+2|AT>0c:67f,0a:13~>0d:it
 @B 0d:hy=1m9:357+91|Gate Steps+2|T
 @B 0d:hz=1m9:448+82|Switch Steps+4|T
 @B 0d:i0=1m9:530+52|Workflow composition|NT
@@ -1722,7 +1722,7 @@
 @B 0d:ie=1mc:1+4|Workflow CLI reference|T
 @B 0d:if=1mc:5+66|Run a Workflow|T>0c:1jd,0c:68p~>0d:i3
 @B 0d:ig=1mc:71+39|Resume a Workflow+1|WT>0d:ro
-@B 0d:ih=1mc:110+35|Workflow Definition|NAT>0c:5w2,0a:18,0c:5x5~>0d:i3,0d:hr
+@B 0d:ih=1mc:110+35|Workflow Definition|NAT>0c:5w2,0a:13,0c:5x5~>0d:i3,0d:hr
 @B 0d:ii=1mc:145+23|Matching a gate to its definition+2|NAT>0d:4p8
 @B 0d:ij=1mc:168+92|Install a Workflow+8|WNAT>0c:22o~>0d:ia
 @B 0d:ik=1mc:260+74|List Overlays+8|T~>0d:iw,0d:i3,0d:hk,0d:hr,0d:it,0d:ia
@@ -1760,12 +1760,12 @@
 @B 0d:jg=1mq:282+71|ExtensionCatalog|NAT>0d:92,0c:6bb,0c:1m
 @B 0d:jh=1mq:353+170|HookExecutor+7|T>0d:93,0c:1hl
 @B 0d:ji=1mq:523+55|Config Layers+3|AT
-@B 0d:jj=1mq:578+123|Hook Events+8|WNT>0a:18
+@B 0d:jj=1mq:578+123|Hook Events+8|WNT>0a:13
 @B 0d:jk=1mq:701+123|extension remove+11|WAT>0d:8y,0c:68p,0d:98
 @B 0d:jl=1mq:824+36|File System Layout|WT
 @B 0d:jm=1mr:1+68|Extension Development Guide+4|NAT
 @B 0d:jn=1mr:69+51|4. Create Command File+3|T
-@B 0d:jo=1mr:120+139|Commands: 1   Hooks: 1   Status: Enabled|WAT>0c:25,0a:1e,0c:5os,0a:18
+@B 0d:jo=1mr:120+139|Commands: 1   Hooks: 1   Status: Enabled|WAT>0c:25,0a:19,0c:5os,0a:13
 @B 0d:jp=1mr:259+76|Steps+4|NT>0d:v8,0c:1k5
 @B 0d:jq=1mr:335+45|Apply env overrides+3|NAT>04:04,0c:5vs
 @B 0d:jr=1mr:380+89|Documentation source (keep only the built README)|T>04:00,0c:24n
@@ -1778,7 +1778,7 @@
 @B 0d:jy=1ms:224+89|Documentation+12|WNAT>0c:2b
 @B 0d:jz=1ms:313+55|Complete Catalog Entry Schema+1|WAT>0c:1gj
 @B 0d:k0=1mt:1+142|Extension User Guide+16|AT>04:44,0d:qt,0c:106
-@B 0d:k1=1mt:143+124|Install from Catalog+9|NT>0a:18,0d:6w
+@B 0d:k1=1mt:143+124|Install from Catalog+9|NT>0a:13,0d:6w
 @B 0d:k2=1mt:267+123|List Installed Extensions+8|EWT>0d:6w,0c:24n,0c:1k5,0c:2fm
 @B 0d:k3=1mt:390+29|Project-Wide Extension Settings|T
 @B 0d:k4=1mt:419+51|Core Environment Variables+2|ENAT>0c:622
@@ -2091,11 +2091,11 @@
 @B 0d:sn=1ni:1+24|Git Branching Workflow Extension+2|T>0c:4k0
 @B 0d:so=1ni:25+23|Hooks|WT
 @B 0d:sp=1ni:48+73|Configuration+4|AT>0c:1ir,0c:24n,0d:3eo
-@B 0d:sq=1nj:1+26|Auto-Commit Changes+3|WNAT>0d:4rp,0a:1e,0c:6it
+@B 0d:sq=1nj:1+26|Auto-Commit Changes+3|WNAT>0d:4rp,0a:19,0c:6it
 @B 0d:sr=1nj:27+38|Execution+2|T>0c:bm
 @B 0d:ss=1nk:1+37|Create Feature Branch+5|NT
 @B 0d:st=1nk:38+13|Branch Name Template|AT>0c:5ia
-@B 0d:su=1nk:51+33|Execution+2|AT>0a:18,0c:6yz
+@B 0d:su=1nk:51+33|Execution+2|AT>0a:13,0c:6yz
 @B 0d:sv=1nl:1+50|Initialize Git Repository+5|T
 @B 0d:sw=1nm:1+46|Detect Git Remote URL+5|NT>0c:1k2
 @B 0d:sx=1nn:1+29|Validate Feature Branch+3|T
@@ -2110,7 +2110,7 @@
 @B 0d:t6=1nr:1+109|auto-commit.sh#0|TX>0d:8u,0d:tx,0d:sz#hdr=#!/usr/bin/env bash
 @B 0d:t7=1nr:110+94|auto-commit.sh#1|TX#hdr=#!/usr/bin/env bash
 @B 0d:t8=1nr:204+9|auto-commit.sh#2|TX#hdr=#!/usr/bin/env bash
-@B 0d:t9=1ns:1+104|create-new-feature-branch.sh#0|ATX>0a:18,0c:1k5#hdr=#!/usr/bin/env bash
+@B 0d:t9=1ns:1+104|create-new-feature-branch.sh#0|ATX>0a:13,0c:1k5#hdr=#!/usr/bin/env bash
 @B 0d:ta=1ns:105+110|create-new-feature-branch.sh#1|NTX>0d:u2,0d:u3,0c:67f,0d:u4#hdr=#!/usr/bin/env bash
 @B 0d:tb=1ns:215+109|create-new-feature-branch.sh#2|WATX>0d:u4,0d:498,0c:6it,0d:tx#hdr=#!/usr/bin/env bash
 @B 0d:tc=1ns:324+132|create-new-feature-branch.sh#3|ATX>0d:u5,0d:u6#hdr=#!/usr/bin/env bash
@@ -2121,7 +2121,7 @@
 @B 0d:th=1nv:1+46|auto-commit.ps1:head|ET>0d:8u
 @B 0d:ti=1nv:47+116|Find#0|ETX>0d:sz#hdr=function Find-ProjectRoot {
 @B 0d:tj=1nv:163+69|Find#1|TX#hdr=function Find-ProjectRoot {
-@B 0d:tk=1nw:1+65|create-new-feature-branch.ps1:head|EAT>0a:18,0c:1k5
+@B 0d:tk=1nw:1+65|create-new-feature-branch.ps1:head|EAT>0a:13,0c:1k5
 @B 0d:tl=1nw:66+61|Get+2|ET
 @B 0d:tm=1nw:127+26|Get|ET
 @B 0d:tn=1nw:153+40|Get+1|ET>0d:498,0c:6it
@@ -2137,7 +2137,7 @@
 @B 0d:tx=1nz:1+48|_find_project_root+3|T>0c:2b
 @B 0d:ty=1nz:49+68|_parse_auto_commit_config|T>0d:tx,0c:6bb
 @B 0d:tz=1nz:117+80|main|T>0b:0v,0c:68p,0c:1hy,0d:tx
-@B 0d:u0=1o0:1+79|_err+2|EAT>0c:1hy,0a:18,0c:1k5,0c:63k
+@B 0d:u0=1o0:1+79|_err+2|EAT>0c:1hy,0a:13,0c:1k5,0c:63k
 @B 0d:u1=1o0:80+79|_int64_from_digits+3|T>0d:lp,0c:68p,0d:tx
 @B 0d:u2=1o0:159+58|_load_core_common+2|T>0c:68p
 @B 0d:u3=1o0:217+61|_extract_highest_number+3|T>0c:68p
@@ -2197,7 +2197,7 @@
 @B 0d:vl=1ok:366+30|zed+2|NAT
 @B 0d:vm=1ol:1+14|Spec Kit - April 2026 Newsletter+1|WNT>0c:1lj,0c:1o
 @B 0d:vn=1ol:15+20|Releases Overview#0|NATX>0d:vg,0c:5re#hdr=Spec Kit - April 2026 Newsletter > Spec Kit Project Updates > Releases Overview
-@B 0d:vo=1ol:35+16|Releases Overview#1|WNATX>0d:cp,0d:8u,0a:1e,0c:6yz#hdr=Spec Kit - April 2026 Newsletter > Spec Kit Project Updates > Releases Overview
+@B 0d:vo=1ol:35+16|Releases Overview#1|WNATX>0d:cp,0d:8u,0a:19,0c:6yz#hdr=Spec Kit - April 2026 Newsletter > Spec Kit Project Updates > Releases Overview
 @B 0d:vp=1ol:51+12|Architecture & Infrastructure Highlights|T
 @B 0d:vq=1ol:63+6|Bug Fixes and Security|NAT>04:04,0c:1k5
 @B 0d:vr=1ol:69+22|The Extension & Preset Ecosystem+2|NAT>0d:6w,0d:r5,0d:vg,0d:e6
@@ -2228,9 +2228,9 @@
 @B 0d:wg=1on:45+11|Roadmap|NT>0c:1m,0d:vg
 @B 0d:wh=1oo:1+12|Spec Kit - July 2026 Newsletter|WNAT>0c:1lj,0c:24n
 @B 0d:wi=1oo:13+2|Spec Kit Project Updates|WT
-@B 0d:wj=1oo:15+10|Releases Overview|WNAT>0c:624,0c:1o,0d:v8,0a:1d
+@B 0d:wj=1oo:15+10|Releases Overview|WNAT>0c:624,0c:1o,0d:v8,0a:18
 @B 0d:wk=1oo:25+8|The Idea Assessment Pipeline: assess|NT
-@B 0d:wl=1oo:33+6|The Python Migration: the py Script Type|WNT>0a:1d,0c:6iw
+@B 0d:wl=1oo:33+6|The Python Migration: the py Script Type|WNT>0a:18,0c:6iw
 @B 0d:wm=1oo:39+4|Agent-Native Runtime Events|NAT>0c:71r,0d:la
 @B 0d:wn=1oo:43+6|The Security-Hardening Wave|NAT
 @B 0d:wo=1oo:49+6|The Workflow Engine & Bundles Mature|NAT>0c:40
@@ -2297,12 +2297,12 @@
 @B 0d:yd=1ot:31+6|The Security-and-Robustness Campaign Continues|NAT
 @B 0d:ye=1ot:37+4|Agent Integrations|NAT>0c:6bc
 @B 0d:yf=1ot:41+15|The Extension, Preset & Bundle Ecosystem|NT>0c:24n,0d:10b,0c:40
-@B 0d:yg=1ot:56+6|Documentation & Docs Site+1|NAT>0a:1c,0c:3o5
+@B 0d:yg=1ot:56+6|Documentation & Docs Site+1|NAT>0a:17,0c:3o5
 @B 0d:yh=1ot:62+8|Press and Industry Coverage|NT
 @B 0d:yi=1ot:70+15|Developer Articles and Field Reports|NAT>0d:89
 @B 0d:yj=1ot:85+21|Community Growth by the Numbers+2|NT>0d:vg,0d:qp
 @B 0d:yk=1ot:106+4|Competitive Landscape|NAT
-@B 0d:yl=1ot:110+10|Roadmap|NAT>0a:18
+@B 0d:yl=1ot:110+10|Roadmap|NAT>0a:13
 @B 0d:ym=1ou:1+43|Preset System Architecture+1|T>0d:8u,0d:12k~>0d:yx
 @B 0d:yn=1ou:44+18|Composition Strategies|T>0d:8u,0d:12p
 @B 0d:yo=1ou:62+48|Command Registration+3|WT>0c:4k0
@@ -2403,7 +2403,7 @@
 @B 0d:11b=1pp:660+90|priority#2|TX>0c:3z,0c:3uq,0c:y2,0c:68p#hdr=def priority(value):
 @B 0d:11c=1pp:750+94|priority#3|TX>0c:68p#hdr=def priority(value):
 @B 0d:11d=1pp:844+100|priority#4|WATX>0c:3uq,0c:6as,0b:42#hdr=def priority(value):
-@B 0d:11e=1pq:1+113|create-new-feature.sh#0|ATX>0a:18,0c:1k5,0d:u2#hdr=#!/usr/bin/env bash
+@B 0d:11e=1pq:1+113|create-new-feature.sh#0|ATX>0a:13,0c:1k5,0d:u2#hdr=#!/usr/bin/env bash
 @B 0d:11f=1pq:114+114|create-new-feature.sh#1|TX>0c:1j9,0c:1xm,0c:12x,0d:u4#hdr=#!/usr/bin/env bash
 @B 0d:11g=1pq:228+102|create-new-feature.sh#2|NTX>0d:u5,0c:6ru#hdr=#!/usr/bin/env bash
 @B 0d:11h=1pq:330+90|create-new-feature.sh#3|ATX#hdr=#!/usr/bin/env bash
@@ -2426,7 +2426,7 @@
 @B 0d:11y=1pv:624+80|Resolve#1|TX>0c:68p#hdr=function Resolve-TemplateContent {
 @B 0d:11z=1pv:704+104|Resolve#2|TX>0c:3uq,0b:42#hdr=function Resolve-TemplateContent {
 @B 0d:120=1pv:808+7|Resolve#3|TX#hdr=function Resolve-TemplateContent {
-@B 0d:121=1pw:1+70|Get+1|EAT>0a:18,0c:1k5
+@B 0d:121=1pw:1+70|Get+1|EAT>0a:13,0c:1k5
 @B 0d:122=1pw:71+43|Test+3|ET>0b:42
 @B 0d:123=1pw:114+36|Get|ET
 @B 0d:124=1pw:150+85|Get#0|EATX>0c:1py,0c:5cv#hdr=function Get-BranchName {
@@ -2453,7 +2453,7 @@
 @B 0d:12p=1q1:612+73|resolve_template_content|NT>0d:12h,0c:1xm,0d:12k,0d:12i
 @B 0d:12q=1q1:685+38|get_invoke_separator+1|T>04:03
 @B 0d:12r=1q2:1+83|_json_line+4|EWT>0c:1hy,0d:12a,0c:63k,0d:u1
-@B 0d:12s=1q2:84+30|_help_text+1|AT>0d:12r,0a:18,0c:1k5
+@B 0d:12s=1q2:84+30|_help_text+1|AT>0d:12r,0a:13,0c:1k5
 @B 0d:12t=1q2:114+71|_parse_args+2|T>0d:12b,0c:68p,0d:12s,0c:2b
 @B 0d:12u=1q2:185+81|_generate_branch_name+4|T>0d:12t,0c:63k,0c:6bb,0d:u1
 @B 0d:12v=1q2:266+98|main#0|ATX>0b:0v,0d:12b,0c:1gj,0d:12f#hdr=def main(argv: list[str]   None = None) -> int:
@@ -2515,7 +2515,7 @@
 @B 0d:14f=1qb:1070+97|safe_extract_tar#0|TX>0d:144,0c:1hy,0d:148#hdr=def safe_extract_tar(
 @B 0d:14g=1qb:1167+78|safe_extract_tar#1|TX>0d:144,0c:y2,0c:1j9#hdr=def safe_extract_tar(
 @B 0d:14h=1qb:1245+32|safe_extract_archive|T>0d:140
-@B 0d:14i=1qc:1+31|ProjectPolicyError+3|T>0a:1e
+@B 0d:14i=1qc:1+31|ProjectPolicyError+3|T>0a:19
 @B 0d:14j=1qc:32+35|read_project_options+1|T>0d:1l5,0d:14i
 @B 0d:14k=1qc:67+75|save_project_options+3|T>0d:14i,0d:1l5,0d:1mw,0d:1l4
 @B 0d:14l=1qc:142+14|prepare_init_root|T>0c:1hy,0d:14k,0d:1l5
@@ -2574,11 +2574,11 @@
 @B 0d:162=1qo:338+95|CommandRegistrar#3|ATX>0c:6aw#hdr=class CommandRegistrar:
 @B 0d:163=1qo:433+106|CommandRegistrar#4|ATX>0d:14p#hdr=class CommandRegistrar:
 @B 0d:164=1qo:539+98|CommandRegistrar#5|TX>0d:8z,0c:1hy,0b:3k,0d:14p#hdr=class CommandRegistrar:
-@B 0d:165=1qo:637+85|CommandRegistrar#6|NATX>0d:14p,0a:18,04:00,0c:24n#hdr=class CommandRegistrar:
+@B 0d:165=1qo:637+85|CommandRegistrar#6|NATX>0d:14p,0a:13,04:00,0c:24n#hdr=class CommandRegistrar:
 @B 0d:166=1qo:722+92|CommandRegistrar#7|ATX>0d:14y,0d:156,0d:1bx,0c:1hy#hdr=class CommandRegistrar:
 @B 0d:167=1qo:814+82|CommandRegistrar#8|ATX>0d:la,0d:1lv#hdr=class CommandRegistrar:
 @B 0d:168=1qo:896+88|CommandRegistrar#9|ATX#hdr=class CommandRegistrar:
-@B 0d:169=1qo:984+97|CommandRegistrar#10|TX>0d:1mw,0d:3va,0a:18,0d:156#hdr=class CommandRegistrar:
+@B 0d:169=1qo:984+97|CommandRegistrar#10|TX>0d:1mw,0d:3va,0a:13,0d:156#hdr=class CommandRegistrar:
 @B 0d:16a=1qo:1081+88|CommandRegistrar#11|ATX>04:00,04:43,0c:y2#hdr=class CommandRegistrar:
 @B 0d:16b=1qo:1169+88|CommandRegistrar#12|ATX>0d:13l#hdr=class CommandRegistrar:
 @B 0d:16c=1qo:1257+94|CommandRegistrar#13|TX>0d:la,0c:y2#hdr=class CommandRegistrar:
@@ -2586,9 +2586,9 @@
 @B 0d:16e=1qp:1+38|__init__.py|T
 @B 0d:16f=1qq:1+82|_resolve_project_root+2|T>0d:13n,0d:17y,0d:1lx,0c:68p
 @B 0d:16g=1qq:83+28|_require_json_flag+1|T>0c:68p,0c:5ux
-@B 0d:16h=1qr:1+45|IdentifierComponentError+3|T>0c:5ur,0a:1e
+@B 0d:16h=1qr:1+45|IdentifierComponentError+3|T>0c:5ur,0a:19
 @B 0d:16i=1qr:46+56|derive_lookup_id+3|T>0d:16h,0d:16j
-@B 0d:16j=1qr:102+62|parse_lookup_id+2|T>0d:16h,0c:63k,0d:16i,0a:1e
+@B 0d:16j=1qr:102+62|parse_lookup_id+2|T>0d:16h,0c:63k,0d:16i,0a:19
 @B 0d:16k=1qs:1+30|_mcp.py:head|T
 @B 0d:16l=1qs:31+69|ArtifactToolInventory+1|AT>0c:5ux
 @B 0d:16m=1qt:1+61|ArtifactInfoRequest+2|T
@@ -2657,7 +2657,7 @@
 @B 0d:18d=1r6:14+66|BitbucketAuth|NAT>0c:1n,0c:1xl,0c:12x,0c:1xm
 @B 0d:18e=1r7:1+42|AuthConfigEntry+2|AT
 @B 0d:18f=1r7:43+41|_is_valid_host_pattern+2|NT>0c:2b
-@B 0d:18g=1r7:84+93|load_auth_config#0|NATX>0d:18e,0a:1e,0c:2b,0c:6gq#hdr=def load_auth_config(
+@B 0d:18g=1r7:84+93|load_auth_config#0|NATX>0d:18e,0a:19,0c:2b,0c:6gq#hdr=def load_auth_config(
 @B 0d:18h=1r7:177+65|load_auth_config#1|ATX>0c:1gj,0c:2b,0d:18e,0d:18f#hdr=def load_auth_config(
 @B 0d:18i=1r7:242+23|find_entries_for_url|NAT>0d:18f
 @B 0d:18j=1r8:1+37|_is_safe_cli_hostname+2|AT>0c:63k
@@ -2706,13 +2706,13 @@
 @B 0d:19q=1rn:65+33|_validate_remote_url|NAT>0d:18v
 @B 0d:19r=1rn:98+44|make_catalog_fetcher|NT>0d:3va,0d:18v,0d:19p,0d:198
 @B 0d:19s=1rn:142+32|_http_get_json|NAT>0d:19q,0d:18u,0c:1j9,0c:1xm
-@B 0d:19t=1rn:174+35|DefaultPrimitiveInstaller|T>0a:1d,0d:1a7
+@B 0d:19t=1rn:174+35|DefaultPrimitiveInstaller|T>0a:18,0d:1a7
 @B 0d:19u=1ro:1+34|ResolvedBundle+1|T>0c:1j0
 @B 0d:19v=1ro:35+77|CatalogStack|AT>0c:3z,0d:19f,0c:1gj,0d:18v
 @B 0d:19w=1ro:112+12|_matches|T
 @B 0d:19x=1rp:1+26|ConflictReport+1|T>0c:17n
 @B 0d:19y=1rp:27+29|detect_conflicts|T>0d:19x
-@B 0d:19z=1rq:1+55|PrimitiveInstaller+2|T>0a:1d
+@B 0d:19z=1rq:1+55|PrimitiveInstaller+2|T>0a:18
 @B 0d:1a0=1rq:56+121|install_bundle|WNT>0c:1k5,0d:19m,0d:19y,0d:18v
 @B 0d:1a1=1rq:177+79|remove_bundle+2|NT>0d:19m,0c:1ps,0d:18v,0d:19z
 @B 0d:1a2=1rr:1+33|BuildResult+1|AT>0c:24n
@@ -2720,11 +2720,11 @@
 @B 0d:1a4=1rr:103+44|_is_within+1|T>0d:197,0c:168
 @B 0d:1a5=1rs:1+32|primitives.py:head|NT
 @B 0d:1a6=1rs:33+30|_assert_pinned_version|WT>04:00,0c:2b,0c:7l,0d:18v
-@B 0d:1a7=1rs:63+76|_bundled_manifest_version+4|T>0c:2b,0a:1d,0d:1a8,0d:1a9
-@B 0d:1a8=1rs:139+73|_PresetKindManager|T>0d:1uo,0a:1d,0d:13s,0c:622
-@B 0d:1a9=1rs:212+79|_ExtensionKindManager|T>0d:90,0a:1d,0d:13s,0d:13r
-@B 0d:1aa=1rs:291+61|_WorkflowKindManager|T>0d:1zr,0a:1d,0d:18v,0d:1a6
-@B 0d:1ab=1rs:352+38|_StepKindManager|T>0d:20i,0a:1d,0d:18v,0d:1a7
+@B 0d:1a7=1rs:63+76|_bundled_manifest_version+4|T>0c:2b,0a:18,0d:1a8,0d:1a9
+@B 0d:1a8=1rs:139+73|_PresetKindManager|T>0d:1uo,0a:18,0d:13s,0c:622
+@B 0d:1a9=1rs:212+79|_ExtensionKindManager|T>0d:90,0a:18,0d:13s,0d:13r
+@B 0d:1aa=1rs:291+61|_WorkflowKindManager|T>0d:1zr,0a:18,0d:18v,0d:1a6
+@B 0d:1ab=1rs:352+38|_StepKindManager|T>0d:20i,0a:18,0d:18v,0d:1a7
 @B 0d:1ac=1rt:1+50|_resolved_locally+1|T>0d:13s,0d:1uo,0d:13r,0d:90
 @B 0d:1ad=1rt:51+25|_resolved_in_catalog|T>0d:1u4,0d:92,0d:1zu,0d:20j
 @B 0d:1ae=1rt:76+40|make_reference_checker|T>0c:rk,0d:1ac,0d:1ad
@@ -2736,7 +2736,7 @@
 @B 0d:1ak=1rw:1+6|bundler.py|T
 @B 0d:1al=1rx:1+21|BundlerError+1|T>0c:6jf,0d:18v
 @B 0d:1am=1ry:1+82|_fail+6|NAT>0c:68p,0d:10z,0d:186,0d:19r
-@B 0d:1an=1ry:83+66|_trust_level+4|AT>0a:18,0c:1ps,0d:18v,0d:qt
+@B 0d:1an=1ry:83+66|_trust_level+4|AT>0a:13,0c:1ps,0d:18v,0d:qt
 @B 0d:1ao=1ry:149+51|_expand_manifest+1|NT>0d:186,0d:1du,0d:1c7,0d:19y
 @B 0d:1ap=1ry:200+21|register|WT>0c:5ux
 @B 0d:1aq=1rz:1+78|_CatalogUnavailable+2|NAT>0c:5ur,0d:19p
@@ -2799,14 +2799,14 @@
 @B 0d:1cb=1sk:423+92|_declare_own+8|T>0d:1c3,0d:1c9,0d:1c5,0d:1c6
 @B 0d:1cc=1sk:515+29|_display_value+3|T>0d:1c3,0d:1c6
 @B 0d:1cd=1sk:544+59|_format_warnings+2|T>0d:1c6,0d:1c3,0d:1cc,0c:1gj
-@B 0d:1ce=1sl:1+54|PrimitiveInstaller+1|T>0d:19z,0a:1d
+@B 0d:1ce=1sl:1+54|PrimitiveInstaller+1|T>0d:19z,0a:18
 @B 0d:1cf=1sl:55+18|InstallResult|WT>0c:1k5
 @B 0d:1cg=1sl:73+86|install_bundle#0|WNTX>0d:1a0,0c:1k5,0d:19m,0d:19y#hdr=def install_bundle(
-@B 0d:1ch=1sl:159+79|install_bundle#1|WTX>0d:1ck,0c:40,0d:1a1,0a:1d#hdr=def install_bundle(
+@B 0d:1ch=1sl:159+79|install_bundle#1|WTX>0d:1ck,0c:40,0d:1a1,0a:18#hdr=def install_bundle(
 @B 0d:1ci=1sl:238+40|install_bundle#2|WTX>0d:1a1,0d:18v,0d:1cm,0d:19m#hdr=def install_bundle(
 @B 0d:1cj=1sl:278+54|remove_bundle|T>0d:1a1,0d:19m,0c:1ps,0d:18v
 @B 0d:1ck=1sl:332+88|_check_installed_pins|T>0d:1c2,0d:18v,0d:1e3
-@B 0d:1cl=1sl:420+27|_refresh_component+1|NT>0d:1a1,0a:1d
+@B 0d:1cl=1sl:420+27|_refresh_component+1|NT>0d:1a1,0a:18
 @B 0d:1cm=1sm:1+79|ComponentRef+5|AT>0c:1o,0c:5ur,0c:6ao
 @B 0d:1cn=1sm:80+92|BundleManifest#0|NATX>0c:1k5,0d:197,0d:18v,0d:1cq#hdr=class BundleManifest:
 @B 0d:1co=1sm:172+91|BundleManifest#1|ATX>0d:19j,0d:1cr,0c:y2,0d:196#hdr=class BundleManifest:
@@ -2821,13 +2821,13 @@
 @B 0d:1cx=1so:76+44|_select_pinned_release+1|WNT>0c:2b,0d:1b9,0d:18v,0c:25
 @B 0d:1cy=1so:120+31|_selected_catalog_info|T>0d:1c0,0d:18v,0d:1cx,0d:1c1
 @B 0d:1cz=1so:151+30|_bundled_pin_warning|T>0d:1e4,0c:2b,0d:1cv,0d:1a6
-@B 0d:1d0=1so:181+78|_bundled_manifest_version+3|T>0d:1a7,0c:2b,0a:1d
+@B 0d:1d0=1so:181+78|_bundled_manifest_version+3|T>0d:1a7,0c:2b,0a:18
 @B 0d:1d1=1so:259+44|primitive_manager+2|T>0d:1a7,0d:1a8,0d:1a9,0d:1aa
-@B 0d:1d2=1so:303+91|_PresetKindManager|T>0d:1uo,0d:1d0,0a:1d,0d:13s
-@B 0d:1d3=1so:394+95|_ExtensionKindManager|T>0d:90,0d:1d0,0a:1d,0d:13s
-@B 0d:1d4=1so:489+96|_WorkflowKindManager|T>0d:1zr,0d:1d0,0a:1d,0d:13r
-@B 0d:1d5=1so:585+93|_StepKindManager#0|NTX>0d:20i,0d:1d0,0a:1d,0d:18v#hdr=class _StepKindManager:
-@B 0d:1d6=1so:678+74|_StepKindManager#1|WTX>0d:1a7,0d:263,0d:18v,0a:1d#hdr=class _StepKindManager:
+@B 0d:1d2=1so:303+91|_PresetKindManager|T>0d:1uo,0d:1d0,0a:18,0d:13s
+@B 0d:1d3=1so:394+95|_ExtensionKindManager|T>0d:90,0d:1d0,0a:18,0d:13s
+@B 0d:1d4=1so:489+96|_WorkflowKindManager|T>0d:1zr,0d:1d0,0a:18,0d:13r
+@B 0d:1d5=1so:585+93|_StepKindManager#0|NTX>0d:20i,0d:1d0,0a:18,0d:18v#hdr=class _StepKindManager:
+@B 0d:1d6=1so:678+74|_StepKindManager#1|WTX>0d:1a7,0d:263,0d:18v,0a:18#hdr=class _StepKindManager:
 @B 0d:1d7=1so:752+50|_StepKindManager#2|WNTX>0d:26z,0d:275,0d:26w,0c:1bn#hdr=class _StepKindManager:
 @B 0d:1d8=1sp:1+67|find_project_root+2|T>0d:193,0d:151,0d:18v,0d:152
 @B 0d:1d9=1sp:68+17|require_project_root|T>0d:193,0d:qt,0d:18v
@@ -2868,7 +2868,7 @@
 @B 0d:1e8=1sw:136+78|dump_json+1|AT>0d:198,0d:197,0c:3o5,0d:18v
 @B 0d:1e9=1sx:1+28|CatalogEntry+1|T
 @B 0d:1ea=1sx:29+95|CatalogStackBase#0|NTX>0d:2xg,0c:5fk#hdr=class CatalogStackBase:
-@B 0d:1eb=1sx:124+78|CatalogStackBase#1|TX>0a:1e,0c:2b,0c:623,0d:2xg#hdr=class CatalogStackBase:
+@B 0d:1eb=1sx:124+78|CatalogStackBase#1|TX>0a:19,0c:2b,0c:623,0d:2xg#hdr=class CatalogStackBase:
 @B 0d:1ec=1sy:1+43|_check_external_tools+1|T>0d:1lv,0d:1rv,0c:1gj
 @B 0d:1ed=1sy:44+74|check+1|T>0c:rk,0d:152,0d:151,0d:1lx
 @B 0d:1ee=1sz:1+55|_stdin_is_interactive+3|NT
@@ -2925,22 +2925,22 @@
 @B 0d:1ft=1t5:1+111|__init__.py:head|WAT>0c:6aw,0c:67f
 @B 0d:1fu=1t5:112+15|_script_under_base|AT>0c:1hy
 @B 0d:1fv=1t5:127+76|_find_command_template|T>0c:y2,0c:1m,0c:2b,0c:63k
-@B 0d:1fw=1t5:203+37|_script_variant+1|T>0a:1e,0c:68p,0c:2b
+@B 0d:1fw=1t5:203+37|_script_variant+1|T>0a:19,0c:68p,0c:2b
 @B 0d:1fx=1t5:240+52|_resolve_argv|AT>0d:1fw,0c:2b,0c:63k,0d:1fu
 @B 0d:1fy=1t5:292+39|_run_inline|T>0c:6bc,0d:1fv,0d:1fx,0c:1j0
 @B 0d:1fz=1t5:331+47|_emit|NT>0c:5w2
 @B 0d:1g0=1t5:378+82|main|T>0b:0v,0c:1j9,0c:68p,0c:1xm
 @B 0d:1g1=1t5:460+29|canImportSpecifyCli+1|T
 @B 0d:1g2=1t5:489+43|runEvent|EWT>0c:1k5,0c:11x,0c:4iv,0d:1g1
-@B 0d:1g3=1t5:532+78|_find_command_template|NAT>0d:1fv,0a:18,0c:1m,0d:1gc
+@B 0d:1g3=1t5:532+78|_find_command_template|NAT>0d:1fv,0a:13,0c:1m,0d:1gc
 @B 0d:1g4=1t5:610+24|_confine_event_script_path|AT>0c:1xl,0c:1hy
 @B 0d:1g5=1t5:634+108|_resolve_event_command_argv|NAT>0c:68p,0d:1g6,0c:2b,0c:63k
-@B 0d:1g6=1t5:742+20|_load_project_script_type|T>0a:1e,0d:14p
+@B 0d:1g6=1t5:742+20|_load_project_script_type|T>0a:19,0d:14p
 @B 0d:1g7=1t5:762+70|resolve_and_run_event_command|NT>0c:1gj,0d:1fv,0d:1g5,0b:0v
 @B 0d:1g8=1t5:832+45|_emit_event_stdout|T>0c:1gj
 @B 0d:1g9=1t5:877+21|_normalize_handlers|T>0c:5h6
 @B 0d:1ga=1t5:898+36|_validate_resolved_event|T>0d:98,0c:2b,0c:1gj
-@B 0d:1gb=1t5:934+115|resolve_events|T>0c:y2,0d:1g9,0d:1gd,0a:18
+@B 0d:1gb=1t5:934+115|resolve_events|T>0c:y2,0d:1g9,0d:1gd,0a:13
 @B 0d:1gc=1t5:1049+26|_disabled_extension_ids|T>0d:8z
 @B 0d:1gd=1t5:1075+91|collect_extension_events|T>0c:5h6,0c:6yz,0d:90,0d:1gc
 @B 0d:1ge=1t5:1166+46|_resolve_interpreter+2|T>0c:4k0,0c:68o
@@ -2974,19 +2974,19 @@
 @B 0d:1h6=1t5:2493+40|_load_user_json+1|T>0c:1m,0d:1h7
 @B 0d:1h7=1t5:2533+27|_ensure_safe_destination|NT>0d:qt,0d:3q0
 @B 0d:1h8=1t5:2560+74|_remove_json_entries+3|WAT>0d:1h7,0d:1h6,0c:y2,0d:1h5
-@B 0d:1h9=1t6:1+65|event_run+1|NT>0c:1ir,0a:18,0c:1j9,0c:1xm
+@B 0d:1h9=1t6:1+65|event_run+1|NT>0c:1ir,0a:13,0c:1j9,0c:1xm
 @B 0d:1ha=1t7:1+87|__init__.py:head|NAT>0c:5ur
 @B 0d:1hb=1t7:88+58|_load_core_command_names+1|NT>0c:5sx,0d:13r
 @B 0d:1hc=1t7:146+85|_fsync_directory+6|T>0d:1hb,0c:3o5,0d:98,0c:1q0
-@B 0d:1hd=1t7:231+85|ExtensionManifest#0|ATX>0d:30k,0d:1bx,0d:98,0a:1e#hdr=class ExtensionManifest:
-@B 0d:1he=1t7:316+83|ExtensionManifest#1|TX>0d:98,0a:1e,0c:3w,0c:2b#hdr=class ExtensionManifest:
+@B 0d:1hd=1t7:231+85|ExtensionManifest#0|ATX>0d:30k,0d:1bx,0d:98,0a:19#hdr=class ExtensionManifest:
+@B 0d:1he=1t7:316+83|ExtensionManifest#1|TX>0d:98,0a:19,0c:3w,0c:2b#hdr=class ExtensionManifest:
 @B 0d:1hf=1t7:399+78|ExtensionManifest#2|TX>0d:98,0d:1gt,0c:y2,0d:1hc#hdr=class ExtensionManifest:
 @B 0d:1hg=1t7:477+74|ExtensionManifest#3|WATX>0d:156,0d:98,0c:y2,0d:1hc#hdr=class ExtensionManifest:
-@B 0d:1hh=1t7:551+77|ExtensionManifest#4|WATX>0c:y2,0c:63k,0a:18,0d:98#hdr=class ExtensionManifest:
-@B 0d:1hi=1t7:628+99|ExtensionManifest#5|ATX>0d:98,0c:63k,0a:18,0c:25#hdr=class ExtensionManifest:
+@B 0d:1hh=1t7:551+77|ExtensionManifest#4|WATX>0c:y2,0c:63k,0a:13,0d:98#hdr=class ExtensionManifest:
+@B 0d:1hi=1t7:628+99|ExtensionManifest#5|ATX>0d:98,0c:63k,0a:13,0c:25#hdr=class ExtensionManifest:
 @B 0d:1hj=1t7:727+24|ExtensionManifest#6|WTX>0c:25,0c:1k5,0b:3k,0c:1j9#hdr=class ExtensionManifest:
 @B 0d:1hk=1t7:751+83|ExtensionRegistry#0|TX>0c:5xt,0c:3z#hdr=class ExtensionRegistry:
-@B 0d:1hl=1t7:834+95|ExtensionRegistry#1|WTX>0d:1mw,0c:470,0c:1m,0a:18#hdr=class ExtensionRegistry:
+@B 0d:1hl=1t7:834+95|ExtensionRegistry#1|WTX>0d:1mw,0c:470,0c:1m,0a:13#hdr=class ExtensionRegistry:
 @B 0d:1hm=1t7:929+102|ExtensionRegistry#2|NTX>0c:1gj,0c:470,0c:y2,0d:1hc#hdr=class ExtensionRegistry:
 @B 0d:1hn=1t7:1031+90|ExtensionManager#0|WNTX>0d:8z,0b:3k,0c:12x,0c:5xt#hdr=class ExtensionManager:
 @B 0d:1ho=1t7:1121+100|ExtensionManager#1|TX>0d:98,0d:156,0c:68p,0d:vg#hdr=class ExtensionManager:
@@ -2995,14 +2995,14 @@
 @B 0d:1hr=1t7:1413+96|ExtensionManager#4|TX>0d:13k,0c:y2,0d:93,0c:1ps#hdr=class ExtensionManager:
 @B 0d:1hs=1t7:1509+93|ExtensionManager#5|NATX>0d:13k,0d:14p,0d:93,0d:1lv#hdr=class ExtensionManager:
 @B 0d:1ht=1t7:1602+76|ExtensionManager#6|TX>0c:1hy,0c:1hl#hdr=class ExtensionManager:
-@B 0d:1hu=1t7:1678+92|ExtensionManager#7|WATX>0d:156,0a:1e,0d:1mw,0d:3va#hdr=class ExtensionManager:
+@B 0d:1hu=1t7:1678+92|ExtensionManager#7|WATX>0d:156,0a:19,0d:1mw,0d:3va#hdr=class ExtensionManager:
 @B 0d:1hv=1t7:1770+91|ExtensionManager#8|TX>0c:y2,0d:1xk,0c:1hy,0c:1hl#hdr=class ExtensionManager:
 @B 0d:1hw=1t7:1861+95|ExtensionManager#9|TX>0d:1lh,0d:1lj,0d:1ri,0c:y2#hdr=class ExtensionManager:
 @B 0d:1hx=1t7:1956+85|ExtensionManager#10|WTX>0d:1xk,0c:1hy,0b:3k,0c:y2#hdr=class ExtensionManager:
 @B 0d:1hy=1t7:2041+96|ExtensionManager#11|WTX>0d:98,0d:1ri,0c:1hy,0d:1xk#hdr=class ExtensionManager:
 @B 0d:1hz=1t7:2137+97|ExtensionManager#12|TX>0d:1xk,0c:1hy,0b:3k,0d:1mw#hdr=class ExtensionManager:
 @B 0d:1i0=1t7:2234+80|ExtensionManager#13|TX>0c:24n,0c:y2,0d:1xk,0c:1hy#hdr=class ExtensionManager:
-@B 0d:1i1=1t7:2314+101|ExtensionManager#14|TX>0d:4j0,0d:98,0a:1e,0c:3uq#hdr=class ExtensionManager:
+@B 0d:1i1=1t7:2314+101|ExtensionManager#14|TX>0d:4j0,0d:98,0a:19,0c:3uq#hdr=class ExtensionManager:
 @B 0d:1i2=1t7:2415+77|ExtensionManager#15|TX>0d:14p,0d:1lh,0d:98,0d:1lj#hdr=class ExtensionManager:
 @B 0d:1i3=1t7:2492+76|ExtensionManager#16|WATX>0d:98,0c:1hy,0d:1mw,0c:24n#hdr=class ExtensionManager:
 @B 0d:1i4=1t7:2568+71|ExtensionManager#17|WTX#hdr=class ExtensionManager:
@@ -3016,7 +3016,7 @@
 @B 0d:1ic=1t7:3182+89|ExtensionManager#25|WNATX>0d:1mw,0d:1hc,0c:6zd,0c:2cu#hdr=class ExtensionManager:
 @B 0d:1id=1t7:3271+96|ExtensionManager#26|WTX>0d:98,0d:8y,0c:3w,0c:1hy#hdr=class ExtensionManager:
 @B 0d:1ie=1t7:3367+85|ExtensionManager#27|TX>0c:1hy#hdr=class ExtensionManager:
-@B 0d:1if=1t7:3452+94|ExtensionManager#28|WTX>04:04,0d:93,0d:1mw,0a:1d#hdr=class ExtensionManager:
+@B 0d:1if=1t7:3452+94|ExtensionManager#28|WTX>04:04,0d:93,0d:1mw,0a:18#hdr=class ExtensionManager:
 @B 0d:1ig=1t7:3546+78|ExtensionManager#29|WTX>0c:1gj,0d:93,0d:98,0d:1ri#hdr=class ExtensionManager:
 @B 0d:1ih=1t7:3624+92|ExtensionManager#30|WTX>0c:1m,0d:98,0c:24n,0d:93#hdr=class ExtensionManager:
 @B 0d:1ii=1t7:3716+69|ExtensionManager#31|WTX>0c:67f#hdr=class ExtensionManager:
@@ -3039,11 +3039,11 @@
 @B 0d:1iz=1t7:5189+73|ExtensionCatalog#8|WTX>0d:145,0d:1xh,0d:140,0d:13z#hdr=class ExtensionCatalog(CatalogStackBase):
 @B 0d:1j0=1t7:5262+90|ConfigManager#0|ATX>0c:1k5,0d:498,0c:y2,0d:8y#hdr=class ConfigManager:
 @B 0d:1j1=1t7:5352+82|ConfigManager#1|TX>0c:1k5,0c:1gj,0d:8z#hdr=class ConfigManager:
-@B 0d:1j2=1t7:5434+100|ConfigManager#2|WTX>0c:y2,0a:18,0c:63k#hdr=class ConfigManager:
+@B 0d:1j2=1t7:5434+100|ConfigManager#2|WTX>0c:y2,0a:13,0c:63k#hdr=class ConfigManager:
 @B 0d:1j3=1t7:5534+43|ConfigManager#3|TX>0d:1j0,0c:63k#hdr=class ConfigManager:
 @B 0d:1j4=1t7:5577+104|HookExecutor#0|TX>0d:14p,0c:2b,0d:14y,0d:1pq#hdr=class HookExecutor:
 @B 0d:1j5=1t7:5681+106|HookExecutor#1|TX>0c:1gj,0d:1mw,0c:1k5,0c:5ur#hdr=class HookExecutor:
-@B 0d:1j6=1t7:5787+97|HookExecutor#2|WTX>0c:64m,0c:2b,0a:18,0c:1gj#hdr=class HookExecutor:
+@B 0d:1j6=1t7:5787+97|HookExecutor#2|WTX>0c:64m,0c:2b,0a:13,0c:1gj#hdr=class HookExecutor:
 @B 0d:1j7=1t7:5884+105|HookExecutor#3|WTX>0d:1hc,0c:y2,0c:1gj#hdr=class HookExecutor:
 @B 0d:1j8=1t7:5989+112|HookExecutor#4|TX>0c:2b,0c:68p,0d:1j0#hdr=class HookExecutor:
 @B 0d:1j9=1t7:6101+106|HookExecutor#5|TX>0c:2b,0c:1k5#hdr=class HookExecutor:
@@ -3058,7 +3058,7 @@
 @B 0d:1ji=1tb:1+23|_command_update_transaction.py:head|WT
 @B 0d:1jj=1tb:24+100|run_update_command#0|WTX>0d:13n,0d:90,0d:92,0d:13s#hdr=def run_update_command(extension: str   None) -> None:
 @B 0d:1jk=1tb:124+82|run_update_command#1|WTX>0d:1mw,0d:3va#hdr=def run_update_command(extension: str   None) -> None:
-@B 0d:1jl=1tb:206+77|run_update_command#2|WTX>0a:18,0d:14p,0a:1d,0c:1gj#hdr=def run_update_command(extension: str   None) -> None:
+@B 0d:1jl=1tb:206+77|run_update_command#2|WTX>0a:13,0d:14p,0a:18,0c:1gj#hdr=def run_update_command(extension: str   None) -> None:
 @B 0d:1jm=1tb:283+80|run_update_command#3|TX#hdr=def run_update_command(extension: str   None) -> None:
 @B 0d:1jn=1tb:363+72|run_update_command#4|WTX>0c:y2,0c:22o,0d:1je,0d:1jf#hdr=def run_update_command(extension: str   None) -> None:
 @B 0d:1jo=1tb:435+77|run_update_command#5|WTX>0c:1gj,0d:13k,0d:14p#hdr=def run_update_command(extension: str   None) -> None:
@@ -3067,7 +3067,7 @@
 @B 0d:1jr=1tb:658+73|run_update_command#8|WTX>0c:68p,0d:1mw,0c:y2#hdr=def run_update_command(extension: str   None) -> None:
 @B 0d:1js=1tb:731+66|run_update_command#9|WTX>0d:1mw,0c:y2,0c:1gj#hdr=def run_update_command(extension: str   None) -> None:
 @B 0d:1jt=1tb:797+77|run_update_command#10|WTX>0c:1gj,0c:y2#hdr=def run_update_command(extension: str   None) -> None:
-@B 0d:1ju=1tb:874+55|run_update_command#11|WTX>0a:18,0c:1m,0c:5xt,0c:68p#hdr=def run_update_command(extension: str   None) -> None:
+@B 0d:1ju=1tb:874+55|run_update_command#11|WTX>0a:13,0c:1m,0c:5xt,0c:68p#hdr=def run_update_command(extension: str   None) -> None:
 @B 0d:1jv=1tc:1+58|_require_specify_project+4|NAT>0d:13n,0d:13r,0d:14p,0d:15b
 @B 0d:1jw=1tc:59+41|_command_safe_id+2|WT>0d:1jg,0d:1je
 @B 0d:1jx=1tc:100+24|_refresh_events_and_warn|WT>0d:1gr,0c:68p
@@ -3113,7 +3113,7 @@
 @B 0d:1l1=1to:18+95|extension_search|AT>0d:13n,0d:92,0c:68p,0c:6bb
 @B 0d:1l2=1tp:1+67|extension_set_priority+1|WT>0c:5ux,0c:1ir,0c:3uq,0d:13n
 @B 0d:1l3=1tq:1+26|extension_update+1|WT>0c:5ux,0c:1ir,0c:24n,0d:1jj
-@B 0d:1l4=1tr:1+42|_strip_extended_length_prefix+5|AT>0a:1e
+@B 0d:1l4=1tr:1+42|_strip_extended_length_prefix+5|AT>0a:19
 @B 0d:1l5=1tr:43+94|FileHelper#0|TX>0c:1hy,0d:1l4#hdr=class FileHelper:
 @B 0d:1l6=1tr:137+92|FileHelper#1|TX>0d:1l4,0c:1xm,0c:12x,0d:1mw#hdr=class FileHelper:
 @B 0d:1l7=1tr:229+47|FileHelper#2|WTX>0d:1l4,0d:1mw#hdr=class FileHelper:
@@ -3125,7 +3125,7 @@
 @B 0d:1ld=1tt:172+31|_assert_safe_scaffold_target|NT>0c:24n,0c:1hy
 @B 0d:1le=1tt:203+80|scaffold_integration|T>0d:1lb,0c:2b,0d:1lc,0d:1ld
 @B 0d:1lf=1tu:1+34|IntegrationReadError+1|T
-@B 0d:1lg=1tu:35+55|_read_integration_json_data|AT>0d:1l5,0d:1lf,0a:1e
+@B 0d:1lg=1tu:35+55|_read_integration_json_data|AT>0d:1l5,0d:1lf,0a:19
 @B 0d:1lh=1tu:90+54|try_read_integration_json+3|T>0d:1lg,0d:1lj,0c:2b
 @B 0d:1li=1tu:144+39|normalize_integration_settings+1|T>0c:y2,0c:2b
 @B 0d:1lj=1tu:183+52|normalize_integration_state+4|WT>0d:1lh,0d:1li
@@ -3148,12 +3148,12 @@
 @B 0d:1m0=1tw:335+81|IntegrationCatalog#1|WNATX>0d:3va,0c:y2,0d:1ly,0d:1mw#hdr=class IntegrationCatalog(CatalogStackBase):
 @B 0d:1m1=1tw:416+98|IntegrationCatalog#2|ATX>0c:68p,0c:y2,0d:1lx,0c:1gj#hdr=class IntegrationCatalog(CatalogStackBase):
 @B 0d:1m2=1tw:514+97|IntegrationCatalog#3|TX>0d:1b9,0d:1mw,0c:2b,0d:1lx#hdr=class IntegrationCatalog(CatalogStackBase):
-@B 0d:1m3=1tw:611+86|IntegrationCatalog#4|TX>0d:1lx,0a:1e,0c:2b,0c:623#hdr=class IntegrationCatalog(CatalogStackBase):
+@B 0d:1m3=1tw:611+86|IntegrationCatalog#4|TX>0d:1lx,0a:19,0c:2b,0c:623#hdr=class IntegrationCatalog(CatalogStackBase):
 @B 0d:1m4=1tw:697+92|IntegrationCatalog#5|WTX>0d:1lx,0c:6zd,0c:2b,0c:623#hdr=class IntegrationCatalog(CatalogStackBase):
 @B 0d:1m5=1tw:789+33|IntegrationCatalog#6|WTX>0d:1mw,0d:1lx,0c:2b,0d:1m6#hdr=class IntegrationCatalog(CatalogStackBase):
-@B 0d:1m6=1tw:822+97|IntegrationDescriptor#0|ATX>0d:1bx,0d:1lx,0c:5un,0a:1e#hdr=class IntegrationDescriptor:
+@B 0d:1m6=1tw:822+97|IntegrationDescriptor#0|ATX>0d:1bx,0d:1lx,0c:5un,0a:19#hdr=class IntegrationDescriptor:
 @B 0d:1m7=1tw:919+92|IntegrationDescriptor#1|TX>0d:1lx,0c:3w,0c:2b#hdr=class IntegrationDescriptor:
-@B 0d:1m8=1tw:1011+70|IntegrationDescriptor#2|WTX>0d:1lx,0c:2b,0a:18,0c:25#hdr=class IntegrationDescriptor:
+@B 0d:1m8=1tw:1011+70|IntegrationDescriptor#2|WTX>0d:1lx,0c:2b,0a:13,0c:25#hdr=class IntegrationDescriptor:
 @B 0d:1m9=1tx:1+42|capture_max_bytes_is_valid+1|T
 @B 0d:1ma=1tx:43+74|CapturedProcess+2|T>0d:3eq,0c:3o5
 @B 0d:1mb=1tx:117+33|_join|T
@@ -3194,7 +3194,7 @@
 @B 0d:1na=1u3:627+33|_unregister_presets_for_agent|T>0d:1uo,0d:13m
 @B 0d:1nb=1u3:660+36|_unregister_enabled_extension_commands_for_agent+2|T>0d:1n5,0d:13l,0c:2b
 @B 0d:1nc=1u4:1+38|_install_commands.py:head|WT>0c:1ir
-@B 0d:1nd=1u4:39+84|integration_install#0|TX>0a:1d,0d:13n,0d:1lv,0c:68p#hdr=def integration_install(
+@B 0d:1nd=1u4:39+84|integration_install#0|TX>0a:18,0d:13n,0d:1lv,0c:68p#hdr=def integration_install(
 @B 0d:1ne=1u4:123+75|integration_install#1|WTX>0d:1n2,0d:13i,0d:13j,0d:1sy#hdr=def integration_install(
 @B 0d:1nf=1u4:198+113|integration_uninstall|WT>0d:13n,0d:1my,0c:68p,0d:1lv
 @B 0d:1ng=1u5:1+86|lifecycle_owns_rollback+5|T>0c:68p,0d:1rv
@@ -3233,26 +3233,26 @@
 @B 0d:1od=1uc:1+55|AmpIntegration+1|NT>04:43
 @B 0d:1oe=1ud:1+22|AuggieIntegration+1|NT
 @B 0d:1of=1ue:1+88|yaml_quote+2|T>0d:vg,01:01,0c:2b
-@B 0d:1og=1ue:89+23|IntegrationOption|T>0a:18
+@B 0d:1og=1ue:89+23|IntegrationOption|T>0a:13
 @B 0d:1oh=1ue:112+92|IntegrationBase#0|ATX>0c:1yn,0d:1og#hdr=class IntegrationBase(ABC):
 @B 0d:1oi=1ue:204+90|IntegrationBase#1|NATX>0c:1xr,0c:5tt#hdr=class IntegrationBase(ABC):
 @B 0d:1oj=1ue:294+87|IntegrationBase#2|ATX>0c:2b,0c:63k#hdr=class IntegrationBase(ABC):
 @B 0d:1ok=1ue:381+90|IntegrationBase#3|NTX>0d:vg#hdr=class IntegrationBase(ABC):
 @B 0d:1ol=1ue:471+110|IntegrationBase#4|TX>0d:1mi,0c:1hy#hdr=class IntegrationBase(ABC):
 @B 0d:1om=1ue:581+103|IntegrationBase#5|WNTX>0c:1hy,0c:5xt,04:04,0d:1gq#hdr=class IntegrationBase(ABC):
-@B 0d:1on=1ue:684+103|IntegrationBase#6|WTX>0d:1mw,0c:12x,0c:1hy,0a:1e#hdr=class IntegrationBase(ABC):
+@B 0d:1on=1ue:684+103|IntegrationBase#6|WTX>0d:1mw,0c:12x,0c:1hy,0a:19#hdr=class IntegrationBase(ABC):
 @B 0d:1oo=1ue:787+94|IntegrationBase#7|NTX>0c:68p#hdr=class IntegrationBase(ABC):
 @B 0d:1op=1ue:881+105|IntegrationBase#8|TX>0c:5ur,0c:68p,0c:2b#hdr=class IntegrationBase(ABC):
 @B 0d:1oq=1ue:986+111|IntegrationBase#9|TX>0d:14y,0c:1hy#hdr=class IntegrationBase(ABC):
-@B 0d:1or=1ue:1097+77|IntegrationBase#10|NATX>0c:zr,0d:1gi,0d:1gp,0a:1d#hdr=class IntegrationBase(ABC):
+@B 0d:1or=1ue:1097+77|IntegrationBase#10|NATX>0c:zr,0d:1gi,0d:1gp,0a:18#hdr=class IntegrationBase(ABC):
 @B 0d:1os=1ue:1174+95|MarkdownIntegration|T>0c:1hy,0d:la
 @B 0d:1ot=1ue:1269+105|TomlIntegration#0|NTX>0c:64m#hdr=class TomlIntegration(IntegrationBase):
 @B 0d:1ou=1ue:1374+102|TomlIntegration#1|TX>0c:1hy#hdr=class TomlIntegration(IntegrationBase):
 @B 0d:1ov=1ue:1476+21|TomlIntegration#2|TX>0d:la,0c:5ur#hdr=class TomlIntegration(IntegrationBase):
-@B 0d:1ow=1ue:1497+111|YamlIntegration#0|NATX>0c:64m,0a:1e#hdr=class YamlIntegration(IntegrationBase):
+@B 0d:1ow=1ue:1497+111|YamlIntegration#0|NATX>0c:64m,0a:19#hdr=class YamlIntegration(IntegrationBase):
 @B 0d:1ox=1ue:1608+101|YamlIntegration#1|TX>0c:2b,0c:6bb,0c:63k,0c:1hy#hdr=class YamlIntegration(IntegrationBase):
 @B 0d:1oy=1ue:1709+21|YamlIntegration#2|TX>0d:la#hdr=class YamlIntegration(IntegrationBase):
-@B 0d:1oz=1ue:1730+101|SkillsIntegration#0|WNTX>0a:1e,0d:14y,0c:68p,0c:1ps#hdr=class SkillsIntegration(IntegrationBase):
+@B 0d:1oz=1ue:1730+101|SkillsIntegration#0|WNTX>0a:19,0d:14y,0c:68p,0c:1ps#hdr=class SkillsIntegration(IntegrationBase):
 @B 0d:1p0=1ue:1831+100|SkillsIntegration#1|TX>0c:68p,0d:14y,0c:1hy,0c:63k#hdr=class SkillsIntegration(IntegrationBase):
 @B 0d:1p1=1ue:1931+80|SkillsIntegration#2|NATX>0c:63k,0c:1ps,0c:68o,0d:1of#hdr=class SkillsIntegration(IntegrationBase):
 @B 0d:1p2=1uf:1+65|_validate_mode_options+2|NT>0c:5tt,0d:4u8,0c:68p,04:43
@@ -3269,20 +3269,20 @@
 @B 0d:1pd=1uk:56+98|IntegrationCatalog#0|NTX>0d:1lz,0d:v8,0c:2b,0c:68p#hdr=class IntegrationCatalog(CatalogStackBase):
 @B 0d:1pe=1uk:154+94|IntegrationCatalog#1|WNATX>0d:1mw,0d:18u,0c:1j9,0d:1lx#hdr=class IntegrationCatalog(CatalogStackBase):
 @B 0d:1pf=1uk:248+102|IntegrationCatalog#2|ATX>0d:1lx,0c:1gj,0c:6bb,0d:1mw#hdr=class IntegrationCatalog(CatalogStackBase):
-@B 0d:1pg=1uk:350+87|IntegrationCatalog#3|TX>0c:2b,0d:1lx,0a:1e#hdr=class IntegrationCatalog(CatalogStackBase):
+@B 0d:1pg=1uk:350+87|IntegrationCatalog#3|TX>0c:2b,0d:1lx,0a:19#hdr=class IntegrationCatalog(CatalogStackBase):
 @B 0d:1ph=1uk:437+94|IntegrationCatalog#4|WTX>0c:2b,0d:1lx,0c:6zd#hdr=class IntegrationCatalog(CatalogStackBase):
 @B 0d:1pi=1uk:531+74|IntegrationCatalog#5|WTX>0d:1lx,0d:1mw,0c:2b,0d:1m6#hdr=class IntegrationCatalog(CatalogStackBase):
-@B 0d:1pj=1uk:605+106|IntegrationDescriptor#0|ATX>0d:1bx,0d:1lx,0a:1e,0c:3w#hdr=class IntegrationDescriptor:
-@B 0d:1pk=1uk:711+95|IntegrationDescriptor#1|TX>0d:1lx,0c:2b,0a:18,0c:25#hdr=class IntegrationDescriptor:
+@B 0d:1pj=1uk:605+106|IntegrationDescriptor#0|ATX>0d:1bx,0d:1lx,0a:19,0c:3w#hdr=class IntegrationDescriptor:
+@B 0d:1pk=1uk:711+95|IntegrationDescriptor#1|TX>0d:1lx,0c:2b,0a:13,0c:25#hdr=class IntegrationDescriptor:
 @B 0d:1pl=1uk:806+11|IntegrationDescriptor#2|TX>04:44,0b:3k,0c:1j9#hdr=class IntegrationDescriptor:
 @B 0d:1pm=1ul:1+38|__init__.py:head|NT
 @B 0d:1pn=1ul:39+112|ClaudeIntegration#0|WNTX>0c:jk,0d:1og,0c:5vy,0c:1gj#hdr=class ClaudeIntegration(SkillsIntegration):
 @B 0d:1po=1ul:151+93|ClaudeIntegration#1|WTX>0c:1k5,0d:156,0c:2b#hdr=class ClaudeIntegration(SkillsIntegration):
 @B 0d:1pp=1ul:244+57|ClaudeIntegration#2|WTX>0c:2b,0c:jk,0c:y2#hdr=class ClaudeIntegration(SkillsIntegration):
-@B 0d:1pq=1um:1+68|format_cline_command_name+2|T>0c:67f,0c:64m,0a:18,0c:5ur
+@B 0d:1pq=1um:1+68|format_cline_command_name+2|T>0c:67f,0c:64m,0a:13,0c:5ur
 @B 0d:1pr=1um:69+43|_ends_directory+1|T>0c:68p,0c:2gx,0d:1pq,0c:6bb
-@B 0d:1ps=1um:112+45|_hyphenate_ref_match+2|AT>0a:18,0c:2gx,0c:68p,0c:1ps
-@B 0d:1pt=1um:157+90|ClineIntegration#0|WNTX>0d:1pq,0a:18,0c:jk,0c:68p#hdr=class ClineIntegration(MarkdownIntegration):
+@B 0d:1ps=1um:112+45|_hyphenate_ref_match+2|AT>0a:13,0c:2gx,0c:68p,0c:1ps
+@B 0d:1pt=1um:157+90|ClineIntegration#0|WNTX>0d:1pq,0a:13,0c:jk,0c:68p#hdr=class ClineIntegration(MarkdownIntegration):
 @B 0d:1pu=1um:247+77|ClineIntegration#1|WNTX>0c:68p,0d:1pq,0c:4k0,0d:1ps#hdr=class ClineIntegration(MarkdownIntegration):
 @B 0d:1pv=1un:1+22|CodebuddyIntegration+1|NT
 @B 0d:1pw=1uo:1+81|CodexIntegration+1|NT>0c:jk,0d:1og,01:01
@@ -3291,7 +3291,7 @@
 @B 0d:1pz=1uq:17+93|integration_info#0|ATX>0d:1o3,0d:13n,0d:1lz,0d:1my#hdr=def integration_info(
 @B 0d:1q0=1uq:110+58|integration_info#1|TX>0c:68p,0c:2b#hdr=def integration_info(
 @B 0d:1q1=1ur:1+27|command_install.py:head|WT>0c:1ir,0d:1nm
-@B 0d:1q2=1ur:28+82|integration_install#0|ATX>0d:1nd,0a:1d,0d:13n,0d:1lv#hdr=def integration_install(
+@B 0d:1q2=1ur:28+82|integration_install#0|ATX>0d:1nd,0a:18,0d:13n,0d:1lv#hdr=def integration_install(
 @B 0d:1q3=1ur:110+98|integration_install#1|WTX>0d:1lv,0d:1n2,0d:13i,0d:13j#hdr=def integration_install(
 @B 0d:1q4=1us:1+19|command_list.py:head|T>0c:1ir
 @B 0d:1q5=1us:20+98|integration_list|T>0d:1ny,0d:13n,0d:1my,0d:1lz
@@ -3339,7 +3339,7 @@
 @B 0d:1rb=1v5:1+25|__init__.py:head|NAT
 @B 0d:1rc=1v5:26+48|DshIntegration|NAT
 @B 0d:1rd=1v6:1+33|FirebenderIntegration+1|NT>0d:e5
-@B 0d:1re=1v7:1+65|format_forge_command_name+1|T>0c:64m,0a:18
+@B 0d:1re=1v7:1+65|format_forge_command_name+1|T>0c:64m,0a:13
 @B 0d:1rf=1v7:66+99|ForgeIntegration#0|NTX>0d:e6,0d:1re,0c:1hy#hdr=class ForgeIntegration(MarkdownIntegration):
 @B 0d:1rg=1v7:165+85|ForgeIntegration#1|WTX>0c:63k,0c:2b,0d:1re#hdr=class ForgeIntegration(MarkdownIntegration):
 @B 0d:1rh=1v8:1+50|GeminiIntegration+1|NT>0d:1ge
@@ -3356,7 +3356,7 @@
 @B 0d:1rs=1vc:219+95|HermesIntegration#2|TX>0d:1mw,0c:24n,04:04#hdr=class HermesIntegration(SkillsIntegration):
 @B 0d:1rt=1vc:314+15|HermesIntegration#3|TX#hdr=class HermesIntegration(SkillsIntegration):
 @B 0d:1ru=1vd:1+53|installer.py:head|NAT
-@B 0d:1rv=1vd:54+60|_EventRecoveryUpdate+4|WT>0c:5vw,0c:5h6,0a:1e,0c:63k
+@B 0d:1rv=1vd:54+60|_EventRecoveryUpdate+4|WT>0c:5vw,0c:5h6,0a:19,0c:63k
 @B 0d:1rw=1vd:114+50|project_integrations+2|WAT>0d:1lx,0d:1rv,0c:zr,0c:5h6
 @B 0d:1rx=1vd:164+42|_VerifiedSourceFinder+1|T>0c:y2,0d:1rw,0d:1ry,0d:1rv
 @B 0d:1ry=1vd:206+25|safe_project_path|T>0c:63k,0d:1rv,0d:148
@@ -3369,7 +3369,7 @@
 @B 0d:1s5=1vd:467+35|recovery_metadata|AT>0d:1s4,0d:1s2,0d:1s1,0d:1ry
 @B 0d:1s6=1vd:502+22|update_event_recovery_ownership|WT>0c:1hy,0d:1s0,0d:1lv,0d:1rv
 @B 0d:1s7=1vd:524+54|_commit_event_recovery_updates+1|WAT>0d:1s1,0d:1xl,0d:1s2,0d:1s0
-@B 0d:1s8=1vd:578+27|_refresh_configs+1|WT>0c:13p,0d:13p,0d:15y,0a:1e
+@B 0d:1s8=1vd:578+27|_refresh_configs+1|WT>0c:13p,0d:13p,0d:15y,0a:19
 @B 0d:1s9=1vd:605+43|_descriptor+2|AT>0d:1lx,0d:1rv,0d:1m6,0d:1rx
 @B 0d:1sa=1vd:648+19|_validate_output_paths|T>0d:1rv,0d:1ry,0d:1s9
 @B 0d:1sb=1vd:667+24|_validate_registrar_config|T>0d:1rv,0c:2b
@@ -3379,8 +3379,8 @@
 @B 0d:1sf=1vd:874+100|catalog_package|NAT>0d:1rx,0d:1rv,0d:1lz,0d:144
 @B 0d:1sg=1vd:974+46|persist_package+1|T>0d:1ry,0d:1rz,0d:1rv,0d:1mw
 @B 0d:1sh=1vd:1020+21|prepared_adapter|T>0d:1s2,0d:1s1,0d:1s9,0d:1sd
-@B 0d:1si=1ve:1+51|format_junie_command_name+1|T>0c:67f,0c:64m,0a:18
-@B 0d:1sj=1ve:52+102|JunieIntegration#0|WNTX>0d:1si,0a:18,0c:jk,0c:68p#hdr=class JunieIntegration(MarkdownIntegration):
+@B 0d:1si=1ve:1+51|format_junie_command_name+1|T>0c:67f,0c:64m,0a:13
+@B 0d:1sj=1ve:52+102|JunieIntegration#0|WNTX>0d:1si,0a:13,0c:jk,0c:68p#hdr=class JunieIntegration(MarkdownIntegration):
 @B 0d:1sk=1ve:154+57|JunieIntegration#1|WTX>0c:jk,0c:1hy,0c:1xm,0d:1mw#hdr=class JunieIntegration(MarkdownIntegration):
 @B 0d:1sl=1vf:1+23|KilocodeIntegration+1|T
 @B 0d:1sm=1vg:1+22|__init__.py:head|T
@@ -3399,7 +3399,7 @@
 @B 0d:1sz=1vj:239+87|IntegrationManifest#1|WNATX>0d:1sw,0d:1mw,04:04#hdr=class IntegrationManifest:
 @B 0d:1t0=1vj:326+94|IntegrationManifest#2|WATX>0d:1sw,0c:y2,0c:5xt,0c:1hy#hdr=class IntegrationManifest:
 @B 0d:1t1=1vj:420+89|IntegrationManifest#3|TX>0d:1sw,0d:1mw,0d:1sx,0d:30k#hdr=class IntegrationManifest:
-@B 0d:1t2=1vj:509+85|IntegrationManifest#4|TX>0d:1sx,0d:1mw,0c:3z,0a:1e#hdr=class IntegrationManifest:
+@B 0d:1t2=1vj:509+85|IntegrationManifest#4|TX>0d:1sx,0d:1mw,0c:3z,0a:19#hdr=class IntegrationManifest:
 @B 0d:1t3=1vk:1+75|McodeIntegration+1|NAT>0c:jk,0d:1og,01:01
 @B 0d:1t4=1vl:1+72|MuseIntegration+1|NT>0d:1og,01:01
 @B 0d:1t5=1vm:1+30|NoneIntegration+1|T
@@ -3409,7 +3409,7 @@
 @B 0d:1t9=1vq:1+29|QodercliIntegration+1|NT
 @B 0d:1ta=1vr:1+45|QwenIntegration+1|NT
 @B 0d:1tb=1vs:1+20|__init__.py:head|T
-@B 0d:1tc=1vs:21+107|RovodevIntegration#0|NTX>0c:5tt,0c:2b,0a:18#hdr=class RovodevIntegration(SkillsIntegration):
+@B 0d:1tc=1vs:21+107|RovodevIntegration#0|NTX>0c:5tt,0c:2b,0a:13#hdr=class RovodevIntegration(SkillsIntegration):
 @B 0d:1td=1vs:128+105|RovodevIntegration#1|TX#hdr=class RovodevIntegration(SkillsIntegration):
 @B 0d:1te=1vs:233+33|RovodevIntegration#2|TX>0c:jk#hdr=class RovodevIntegration(SkillsIntegration):
 @B 0d:1tf=1vt:1+51|ShaiIntegration+1|NT>0c:1ir
@@ -3439,7 +3439,7 @@
 @B 0d:1u3=1w6:1+85|PresetCatalogValidationError+4|NAT>0d:1b9
 @B 0d:1u4=1w6:86+92|PresetCatalog#0|NATX>0d:1vz,0c:5fk,0d:18t,0d:18u#hdr=class PresetCatalog:
 @B 0d:1u5=1w6:178+92|PresetCatalog#1|NATX>0d:14o,0d:18t,0d:1u3,0d:1vz#hdr=class PresetCatalog:
-@B 0d:1u6=1w6:270+81|PresetCatalog#2|NTX>0d:1vz,0a:1e,0c:2b,0c:623#hdr=class PresetCatalog:
+@B 0d:1u6=1w6:270+81|PresetCatalog#2|NTX>0d:1vz,0a:19,0c:2b,0c:623#hdr=class PresetCatalog:
 @B 0d:1u7=1w6:351+91|PresetCatalog#3|TX>0c:71r,0c:3uq,0c:2b,0c:68p#hdr=class PresetCatalog:
 @B 0d:1u8=1w6:442+83|PresetCatalog#4|NATX>0c:5xt,0d:1u3,0d:145#hdr=class PresetCatalog:
 @B 0d:1u9=1w6:525+87|PresetCatalog#5|NATX>0d:1mw,0d:1vz,0c:y2,0d:1u3#hdr=class PresetCatalog:
@@ -3468,12 +3468,12 @@
 @B 0d:1uw=1w9:880+95|PresetManager#8|ATX>0c:1gj,0c:y2,0d:1w0,0d:1hc#hdr=class PresetManager(_PresetCommandMethods, _PresetSkillMethods):
 @B 0d:1ux=1w9:975+37|PresetManager#9|ATX>0d:1hc,0d:1w0#hdr=class PresetManager(_PresetCommandMethods, _PresetSkillMethods):
 @B 0d:1uy=1wa:1+22|_manager_commands.py:head|T
-@B 0d:1uz=1wa:23+69|_substitute_core_template|T>0a:18,0d:1wa,0c:10c,0c:5re
+@B 0d:1uz=1wa:23+69|_substitute_core_template|T>0a:13,0d:1wa,0c:10c,0c:5re
 @B 0d:1v0=1wa:92+79|_PresetCommandMethods#0|NTX>0d:1x9,0c:67f,0c:622,0d:1wa#hdr=class _PresetCommandMethods:
 @B 0d:1v1=1wa:171+78|_PresetCommandMethods#1|TX>0c:5xt,0c:1k5,0d:14q,0d:14p#hdr=class _PresetCommandMethods:
 @B 0d:1v2=1wa:249+91|_PresetCommandMethods#2|TX>0d:la,0d:14p,0d:1wa,0c:1gj#hdr=class _PresetCommandMethods:
 @B 0d:1v3=1wa:340+72|_PresetCommandMethods#3|WTX>0d:1x9#hdr=class _PresetCommandMethods:
-@B 0d:1v4=1wa:412+68|_PresetCommandMethods#4|TX>0a:18,0d:13k,0d:1x9#hdr=class _PresetCommandMethods:
+@B 0d:1v4=1wa:412+68|_PresetCommandMethods#4|TX>0a:13,0d:13k,0d:1x9#hdr=class _PresetCommandMethods:
 @B 0d:1v5=1wa:480+76|_PresetCommandMethods#5|WNTX>0c:1k5,0c:4k0,01:01,0d:13m#hdr=class _PresetCommandMethods:
 @B 0d:1v6=1wa:556+103|_PresetCommandMethods#6|WTX>0c:y2,0c:5sx#hdr=class _PresetCommandMethods:
 @B 0d:1v7=1wa:659+84|_PresetCommandMethods#7|WNTX>0c:1gj,0c:y2,0d:la,0d:1x9#hdr=class _PresetCommandMethods:
@@ -3500,37 +3500,37 @@
 @B 0d:1vs=1wb:1044+82|_PresetSkillMethods#12|WNTX>04:03,0d:1xj,0d:1xk,0d:8u#hdr=class _PresetSkillMethods:
 @B 0d:1vt=1wb:1126+89|_PresetSkillMethods#13|TX>0d:14p,0c:24n,0c:y2,0d:13k#hdr=class _PresetSkillMethods:
 @B 0d:1vu=1wb:1215+99|_PresetSkillMethods#14|WTX>0d:1wa,0c:1hl,0d:1mw#hdr=class _PresetSkillMethods:
-@B 0d:1vv=1wb:1314+79|_PresetSkillMethods#15|WNTX>0d:1lv,0a:18,0c:1hl#hdr=class _PresetSkillMethods:
+@B 0d:1vv=1wb:1314+79|_PresetSkillMethods#15|WNTX>0d:1lv,0a:13,0c:1hl#hdr=class _PresetSkillMethods:
 @B 0d:1vw=1wb:1393+77|_PresetSkillMethods#16|WNTX>0c:1m,0d:13r,0c:1hl#hdr=class _PresetSkillMethods:
 @B 0d:1vx=1wb:1470+79|_PresetSkillMethods#17|WATX>0d:156,0d:1xm,0c:1hl,0d:1mw#hdr=class _PresetSkillMethods:
 @B 0d:1vy=1wb:1549+5|_PresetSkillMethods#18|TX>0d:1mw#hdr=class _PresetSkillMethods:
 @B 0d:1vz=1wc:1+34|PresetError+3|T>0c:5tq
-@B 0d:1w0=1wc:35+95|PresetManifest#0|ATX>0d:30k,0d:1bx,0d:1vz,0a:1e#hdr=class PresetManifest:
-@B 0d:1w1=1wc:130+76|PresetManifest#1|TX>0d:1vz,0d:4j0,0c:2b,0a:1e#hdr=class PresetManifest:
-@B 0d:1w2=1wc:206+86|PresetManifest#2|TX>0d:156,0d:1vz,0a:1e,0c:25#hdr=class PresetManifest:
+@B 0d:1w0=1wc:35+95|PresetManifest#0|ATX>0d:30k,0d:1bx,0d:1vz,0a:19#hdr=class PresetManifest:
+@B 0d:1w1=1wc:130+76|PresetManifest#1|TX>0d:1vz,0d:4j0,0c:2b,0a:19#hdr=class PresetManifest:
+@B 0d:1w2=1wc:206+86|PresetManifest#2|TX>0d:156,0d:1vz,0a:19,0c:25#hdr=class PresetManifest:
 @B 0d:1w3=1wc:292+97|PresetManifest#3|ATX>0c:25,04:03,0c:5ia,0d:1vz#hdr=class PresetManifest:
 @B 0d:1w4=1wc:389+51|PresetManifest#4|WTX>0c:1xm,0b:3k,0c:1j9#hdr=class PresetManifest:
 @B 0d:1w5=1wd:1+11|_registry.py:head|T
 @B 0d:1w6=1wd:12+107|PresetRegistry#0|WTX>0c:3z,0d:1mw,0c:470#hdr=class PresetRegistry:
-@B 0d:1w7=1wd:119+103|PresetRegistry#1|NTX>0c:1m,0a:18,0c:1gj,0c:470#hdr=class PresetRegistry:
+@B 0d:1w7=1wd:119+103|PresetRegistry#1|NTX>0c:1m,0a:13,0c:1gj,0c:470#hdr=class PresetRegistry:
 @B 0d:1w8=1wd:222+29|PresetRegistry#2|TX>0c:y2,0d:1hc#hdr=class PresetRegistry:
 @B 0d:1w9=1we:1+14|_resolver.py:head|T
 @B 0d:1wa=1we:15+86|PresetResolver#0|ATX>0d:1w0,0d:1w6,0c:5xt,0d:8u#hdr=class PresetResolver:
 @B 0d:1wb=1we:101+79|PresetResolver#1|ATX>0c:1hy,0d:8y,0d:8z,0d:1vz#hdr=class PresetResolver:
 @B 0d:1wc=1we:180+92|PresetResolver#2|ATX>0c:1m,0d:1hc,0c:6vm,0c:1hy#hdr=class PresetResolver:
 @B 0d:1wd=1we:272+81|PresetResolver#3|ATX>0c:1hy,0d:8u,0d:13r#hdr=class PresetResolver:
-@B 0d:1we=1we:353+86|PresetResolver#4|ATX>0d:13r,0c:5re,0c:1hy,0a:18#hdr=class PresetResolver:
-@B 0d:1wf=1we:439+108|PresetResolver#5|TX>0c:1hy,0a:18,0a:1e,0c:3uq#hdr=class PresetResolver:
+@B 0d:1we=1we:353+86|PresetResolver#4|ATX>0d:13r,0c:5re,0c:1hy,0a:13#hdr=class PresetResolver:
+@B 0d:1wf=1we:439+108|PresetResolver#5|TX>0c:1hy,0a:13,0a:19,0c:3uq#hdr=class PresetResolver:
 @B 0d:1wg=1we:547+71|PresetResolver#6|ATX>0c:5re,0c:1hy#hdr=class PresetResolver:
 @B 0d:1wh=1we:618+100|PresetResolver#7|ATX>0c:1hy,0d:13r#hdr=class PresetResolver:
-@B 0d:1wi=1we:718+89|PresetResolver#8|WTX>0d:13r,0d:8u,0a:18,0a:1e#hdr=class PresetResolver:
+@B 0d:1wi=1we:718+89|PresetResolver#8|WTX>0d:13r,0d:8u,0a:13,0a:19#hdr=class PresetResolver:
 @B 0d:1wj=1we:807+93|PresetResolver#9|TX>0c:6as,0d:1vz#hdr=class PresetResolver:
 @B 0d:1wk=1we:900+54|PresetResolver#10|WTX>0c:6ys,0c:5vy,0d:156#hdr=class PresetResolver:
 @B 0d:1wl=1wf:1+26|register+1|T>0c:5ux
 @B 0d:1wm=1wg:1+13|command_add.py:head|T>0c:1ir
 @B 0d:1wn=1wg:14+112|preset_catalog_add|NT>0d:13n,0d:1u4,0c:68p,0d:15b
 @B 0d:1wo=1wh:1+79|preset_catalog_list+1|T>0c:1ir,0d:13n,0d:1u4,0c:68p
-@B 0d:1wp=1wi:1+77|preset_catalog_remove+1|T>0c:1ir,0d:13n,0c:68p,0a:1e
+@B 0d:1wp=1wi:1+77|preset_catalog_remove+1|T>0c:1ir,0d:13n,0c:68p,0a:19
 @B 0d:1wq=1wj:1+24|command_add.py:head|NAT
 @B 0d:1wr=1wj:25+111|_warn_unmet_extension_dependencies|WNT>0d:1ui,0c:68p,0d:1jw,0c:1ir
 @B 0d:1ws=1wj:136+109|preset_add#0|NATX>0d:1ui,0c:24n,0c:3uq,0d:13n#hdr=def preset_add(
@@ -3591,9 +3591,9 @@
 @B 0d:1yb=1x1:376+52|_StagedWorkflowFile|T>0d:18y,0d:1mw,0c:3o5
 @B 0d:1yc=1x1:428+69|_stage_workflow_file+1|WT>0c:3o5,0d:1mw,0c:68p,0d:1yb
 @B 0d:1yd=1x1:497+93|_commit_workflow_file|NT>0c:3o5,0d:si,0d:1mw,0c:5xt
-@B 0d:1ye=1x1:590+31|_discard_staged_workflow_file|WT>0a:1d,0c:3o5,0d:1mw
+@B 0d:1ye=1x1:590+31|_discard_staged_workflow_file|WT>0a:18,0c:3o5,0d:1mw
 @B 0d:1yf=1x1:621+57|_rollback_committed_workflow_file+2|WT>0c:24n,0d:1mw,0d:1ye,0c:68p
-@B 0d:1yg=1x1:678+64|_discard_committed_backup_file+3|T>0d:1yd,0a:1d,0d:1mw,0c:68p
+@B 0d:1yg=1x1:678+64|_discard_committed_backup_file+3|T>0d:1yd,0a:18,0d:1mw,0c:68p
 @B 0d:1yh=1x1:742+102|_install_workflow_package#0|TX>0d:1yg,0c:1xm,0c:68p,0d:21p#hdr=def _install_workflow_package(
 @B 0d:1yi=1x1:844+100|_install_workflow_package#1|WTX>0c:68p#hdr=def _install_workflow_package(
 @B 0d:1yj=1x1:944+1|_install_workflow_package#2|TX#hdr=def _install_workflow_package(
@@ -3615,9 +3615,9 @@
 @B 0d:1yz=1x2:64+46|steps_of+3|T
 @B 0d:1z0=1x2:110+41|walk_execution|T>0d:1yz,0d:1z5
 @B 0d:1z1=1x2:151+28|check_sequence|T>0d:1yz,0d:1z2
-@B 0d:1z2=1x2:179+105|check_node|T>0a:1e,0d:1yz,0d:1z3
+@B 0d:1z2=1x2:179+105|check_node|T>0a:19,0d:1yz,0d:1z3
 @B 0d:1z3=1x2:284+19|check_sequence_shape|T>0d:1yz
-@B 0d:1z4=1x2:303+42|validate_execution+2|T>0a:1e,0d:1z1,0d:1yz,0d:1z0
+@B 0d:1z4=1x2:303+42|validate_execution+2|T>0a:19,0d:1z1,0d:1yz,0d:1z0
 @B 0d:1z5=1x2:345+63|scope_summaries+4|T>0d:1z4,0d:1zn
 @B 0d:1z6=1x2:408+49|_shutdown_workers+3|T>0c:1gj,0d:1md
 @B 0d:1z7=1x2:457+86|Execution#0|WTX>0d:qt,0c:634,0d:1yy,0c:5x5#hdr=class Execution:
@@ -3633,7 +3633,7 @@
 @B 0d:1zh=1x3:335+62|WorkflowToolInventory#3|TX>0d:1ze#hdr=class WorkflowToolInventory:
 @B 0d:1zi=1x3:397+10|register|T>0c:5ux,0c:1ps
 @B 0d:1zj=1x4:1+83|WorkflowListRequest+6|T>0c:jk
-@B 0d:1zk=1x4:84+67|list_workflows|AT>0d:1zj,0a:1e,0d:qt,0d:14j
+@B 0d:1zk=1x4:84+67|list_workflows|AT>0d:1zj,0a:19,0d:qt,0d:14j
 @B 0d:1zl=1x5:1+23|WorkflowStorageError+2|T
 @B 0d:1zm=1x6:1+39|StepStatus+2|T
 @B 0d:1zn=1x6:40+64|StepContext+1|T>0d:4u0
@@ -3644,7 +3644,7 @@
 @B 0d:1zs=1x8:162+90|WorkflowRegistry#1|WNATX>0c:1bn,0d:1mw,0c:3o5#hdr=class WorkflowRegistry:
 @B 0d:1zt=1x8:252+52|WorkflowRegistry#2|WTX>0c:1bn,0c:1gj#hdr=class WorkflowRegistry:
 @B 0d:1zu=1x8:304+87|WorkflowCatalog#0|NATX>0d:v8,0c:5h6,0d:1zq#hdr=class WorkflowCatalog:
-@B 0d:1zv=1x8:391+85|WorkflowCatalog#1|TX>0d:1zq,0a:1e,0c:1gj,0c:2b#hdr=class WorkflowCatalog:
+@B 0d:1zv=1x8:391+85|WorkflowCatalog#1|TX>0d:1zq,0a:19,0c:1gj,0c:2b#hdr=class WorkflowCatalog:
 @B 0d:1zw=1x8:476+95|WorkflowCatalog#2|NATX>0c:2b,0d:1zq,0d:4u3,0b:3k#hdr=class WorkflowCatalog:
 @B 0d:1zx=1x8:571+93|WorkflowCatalog#3|NTX>0d:1zq,0d:145,0c:1xm,0d:1y0#hdr=class WorkflowCatalog:
 @B 0d:1zy=1x8:664+98|WorkflowCatalog#4|ATX>0c:y2,0d:1zq,0c:6bb,0d:1b9#hdr=class WorkflowCatalog:
@@ -3660,7 +3660,7 @@
 @B 0d:208=1xd:60+88|WorkflowRegistry#0|WNTX>0d:20i,0c:3z,0c:1bn#hdr=class WorkflowRegistry:
 @B 0d:209=1xd:148+91|WorkflowRegistry#1|WNATX>0c:3o5,0d:1mw,0c:1bn#hdr=class WorkflowRegistry:
 @B 0d:20a=1xd:239+32|WorkflowRegistry#2|TX>0c:1bn,0c:1gj#hdr=class WorkflowRegistry:
-@B 0d:20b=1xd:271+95|WorkflowCatalog#0|NATX>0d:v8,0c:5h6,0d:1zq,0a:1e#hdr=class WorkflowCatalog:
+@B 0d:20b=1xd:271+95|WorkflowCatalog#0|NATX>0d:v8,0c:5h6,0d:1zq,0a:19#hdr=class WorkflowCatalog:
 @B 0d:20c=1xd:366+100|WorkflowCatalog#1|TX>0d:1zq,0c:2b,0d:4u3,0b:3k#hdr=class WorkflowCatalog:
 @B 0d:20d=1xd:466+92|WorkflowCatalog#2|NATX>0c:2b,0c:3z,0d:1zq,0c:1j9#hdr=class WorkflowCatalog:
 @B 0d:20e=1xd:558+99|WorkflowCatalog#3|ATX>0c:y2,0d:1zq,0c:6bb#hdr=class WorkflowCatalog:
@@ -3668,8 +3668,8 @@
 @B 0d:20g=1xd:754+13|WorkflowCatalog#5|TX#hdr=class WorkflowCatalog:
 @B 0d:20h=1xd:767+29|StepCatalogError+2|T
 @B 0d:20i=1xd:796+111|StepRegistry|WNAT>0c:3z,0c:1bn,0d:20h,0c:1gj
-@B 0d:20j=1xd:907+97|StepCatalog#0|NATX>0d:v8,0c:5h6,0d:20h,0a:1e#hdr=class StepCatalog:
-@B 0d:20k=1xd:1004+102|StepCatalog#1|TX>0a:1e,0c:2b,0d:20h,0c:1yn#hdr=class StepCatalog:
+@B 0d:20j=1xd:907+97|StepCatalog#0|NATX>0d:v8,0c:5h6,0d:20h,0a:19#hdr=class StepCatalog:
+@B 0d:20k=1xd:1004+102|StepCatalog#1|TX>0a:19,0c:2b,0d:20h,0c:1yn#hdr=class StepCatalog:
 @B 0d:20l=1xd:1106+93|StepCatalog#2|NATX>0c:3z,0c:623,0c:2b,0d:20h#hdr=class StepCatalog:
 @B 0d:20m=1xd:1199+98|StepCatalog#3|TX>0c:y2,0c:2b,0d:20h,0c:6bb#hdr=class StepCatalog:
 @B 0d:20n=1xd:1297+97|StepCatalog#4|TX>0d:20h,0c:3uq#hdr=class StepCatalog:
@@ -3707,14 +3707,14 @@
 @B 0d:21j=1xr:92+39|resolve_target|T>0d:21g,0d:1zr,0d:24w,0c:1hy
 @B 0d:21k=1xr:131+47|bind_inputs+1|T>0d:21g,0d:228,0c:y2,0d:21i
 @B 0d:21l=1xs:1+63|_safe_yaml_load+2|T>0c:3z
-@B 0d:21m=1xs:64+77|WorkflowDefinition|AT>0c:6ys,0d:21l,0a:1e
+@B 0d:21m=1xs:64+77|WorkflowDefinition|AT>0c:6ys,0d:21l,0a:19
 @B 0d:21n=1xs:141+41|workflow_dir_for+2|AT>0c:1hy,0c:5ur,0d:4u3,0c:1yn
-@B 0d:21o=1xs:182+34|_dispatch_default_errors|T>0a:1e
-@B 0d:21p=1xs:216+84|validate_workflow#0|ATX>0d:21i,0a:1e,0d:21n,0d:21o#hdr=def validate_workflow(definition: WorkflowDefinition) -> list[str]:
-@B 0d:21q=1xs:300+69|validate_workflow#1|NATX>0a:1e,0c:622,0c:y2#hdr=def validate_workflow(definition: WorkflowDefinition) -> list[str]:
+@B 0d:21o=1xs:182+34|_dispatch_default_errors|T>0a:19
+@B 0d:21p=1xs:216+84|validate_workflow#0|ATX>0d:21i,0a:19,0d:21n,0d:21o#hdr=def validate_workflow(definition: WorkflowDefinition) -> list[str]:
+@B 0d:21q=1xs:300+69|validate_workflow#1|NATX>0a:19,0c:622,0c:y2#hdr=def validate_workflow(definition: WorkflowDefinition) -> list[str]:
 @B 0d:21r=1xs:369+36|validate_workflow#2|ATX>0d:21s#hdr=def validate_workflow(definition: WorkflowDefinition) -> list[str]:
-@B 0d:21s=1xs:405+93|_validate_steps#0|NATX>0a:1e,0d:21n,0c:41#hdr=def _validate_steps(
-@B 0d:21t=1xs:498+69|_validate_steps#1|NTX>0a:18,0a:1e,0c:41#hdr=def _validate_steps(
+@B 0d:21s=1xs:405+93|_validate_steps#0|NATX>0a:19,0d:21n,0c:41#hdr=def _validate_steps(
+@B 0d:21t=1xs:498+69|_validate_steps#1|NTX>0a:13,0a:19,0c:41#hdr=def _validate_steps(
 @B 0d:21u=1xs:567+63|_validate_steps#2|TX>0d:21s,0c:y2,0c:5x5#hdr=def _validate_steps(
 @B 0d:21v=1xs:630+86|RunState#0|TX>0c:1bn,0c:3z,0c:5ur,0c:6bc#hdr=class RunState:
 @B 0d:21w=1xs:716+81|RunState#1|WTX>0d:si,0c:1bn,0d:1z4#hdr=class RunState:
@@ -3725,7 +3725,7 @@
 @B 0d:221=1xs:1149+101|WorkflowEngine#1|WNTX>0d:21o,0c:2b,0d:21v,0d:21n#hdr=class WorkflowEngine:
 @B 0d:222=1xs:1250+103|WorkflowEngine#2|NTX>04:00,0c:3z,0c:5x5,0d:1z4#hdr=class WorkflowEngine:
 @B 0d:223=1xs:1353+81|WorkflowEngine#3|TX>0d:1yy,0c:1bn,0d:lb,0d:1z4#hdr=class WorkflowEngine:
-@B 0d:224=1xs:1434+85|WorkflowEngine#4|WATX>0d:1lh,0d:1lj,0a:1e,0c:623#hdr=class WorkflowEngine:
+@B 0d:224=1xs:1434+85|WorkflowEngine#4|WATX>0d:1lh,0d:1lj,0a:19,0c:623#hdr=class WorkflowEngine:
 @B 0d:225=1xs:1519+60|WorkflowEngine#5|ATX>0c:3z#hdr=class WorkflowEngine:
 @B 0d:226=1xs:1579+3|WorkflowAbortError|T
 @B 0d:227=1xt:1+61|__init__.py|T
@@ -3752,17 +3752,17 @@
 @B 0d:22s=1xw:402+71|_eval+1|T>0d:22t,0d:238,0d:22r,0d:23a
 @B 0d:22t=1xw:473+51|_interpolate_expressions+2|NT>0d:23d,0d:22s,0c:2b,0d:23c
 @B 0d:22u=1xw:524+70|_visit+2|AT>0c:67f,0d:22t,0d:23g,0d:22p
-@B 0d:22v=1xw:594+34|_evaluator_rejects|AT>0d:23g,0d:22p,0d:22u,0a:18
+@B 0d:22v=1xw:594+34|_evaluator_rejects|AT>0d:23g,0d:22p,0d:22u,0a:13
 @B 0d:22w=1xw:628+29|_has_incomplete_operand|AT>0c:2b,0d:22p,0d:23g
 @B 0d:22x=1xx:1+25|_filter_default+1|T
-@B 0d:22y=1xx:26+19|_filter_join|AT>0a:1e
-@B 0d:22z=1xx:45+34|_filter_map|AT>0c:63k,0a:1e
-@B 0d:230=1xx:79+47|_filter_contains+2|NAT>0d:4j0,0a:1e,0d:14i
-@B 0d:231=1xx:126+29|_filter_upper+1|AT>0a:1e
-@B 0d:232=1xx:155+27|_filter_split|AT>0c:63k,0a:1e
-@B 0d:233=1xx:182+19|_filter_length|NAT>0c:1yn,0a:1e
+@B 0d:22y=1xx:26+19|_filter_join|AT>0a:19
+@B 0d:22z=1xx:45+34|_filter_map|AT>0c:63k,0a:19
+@B 0d:230=1xx:79+47|_filter_contains+2|NAT>0d:4j0,0a:19,0d:14i
+@B 0d:231=1xx:126+29|_filter_upper+1|AT>0a:19
+@B 0d:232=1xx:155+27|_filter_split|AT>0c:63k,0a:19
+@B 0d:233=1xx:182+19|_filter_length|NAT>0c:1yn,0a:19
 @B 0d:234=1xx:201+37|_filter_to_json|WNAT>0d:235
-@B 0d:235=1xx:238+40|_check_json_keys|T>0c:y2,0a:1e
+@B 0d:235=1xx:238+40|_check_json_keys|T>0c:y2,0a:19
 @B 0d:236=1xx:278+49|FilterSpec|T>0c:4iv,0d:4j0,0c:63k,0c:6aw
 @B 0d:237=1xy:1+23|namespace.py:head|T>0c:5ur
 @B 0d:238=1xy:24+30|_resolve_dot_path|T>0c:63k,0c:68p
@@ -3838,7 +3838,7 @@
 @B 0d:256=1yk:81+89|StepRegistry#0|NATX>0c:3z,0c:1bn,0d:20h#hdr=class StepRegistry:
 @B 0d:257=1yk:170+82|StepRegistry#1|WTX>0c:3o5,0d:20h,0d:1mw,0c:1bn#hdr=class StepRegistry:
 @B 0d:258=1yk:252+90|StepCatalog#0|NATX>0d:v8,0c:5h6,0d:20h#hdr=class StepCatalog:
-@B 0d:259=1yk:342+97|StepCatalog#1|TX>0d:20h,0a:1e,0c:2b,0c:623#hdr=class StepCatalog:
+@B 0d:259=1yk:342+97|StepCatalog#1|TX>0d:20h,0a:19,0c:2b,0c:623#hdr=class StepCatalog:
 @B 0d:25a=1yk:439+95|StepCatalog#2|NATX>0d:20h,0c:1yn,0b:3k,0c:12x#hdr=class StepCatalog:
 @B 0d:25b=1yk:534+93|StepCatalog#3|NTX>0d:145,0d:1zq,0c:1xm,0d:1y0#hdr=class StepCatalog:
 @B 0d:25c=1yk:627+102|StepCatalog#4|TX>0d:20h,0c:6bb,0c:y2,0d:1b9#hdr=class StepCatalog:
@@ -3850,12 +3850,12 @@
 @B 0d:25i=1yn:1+39|workflow_step_catalog_list+1|T>0c:1ir,0d:13n,0d:20j,0c:68p
 @B 0d:25j=1yo:1+28|workflow_step_catalog_remove+1|T>0c:1ir,0d:13n,0d:20j,0c:68p
 @B 0d:25k=1yp:1+23|__init__.py:head|T
-@B 0d:25l=1yp:24+78|CommandStep#0|NTX>04:04,0a:18,0c:62r,0c:41#hdr=class CommandStep(StepBase):
-@B 0d:25m=1yp:102+78|CommandStep#1|WTX>0d:228,0d:1lv,0d:1zn,0a:1e#hdr=class CommandStep(StepBase):
+@B 0d:25l=1yp:24+78|CommandStep#0|NTX>04:04,0a:13,0c:62r,0c:41#hdr=class CommandStep(StepBase):
+@B 0d:25m=1yp:102+78|CommandStep#1|WTX>0d:228,0d:1lv,0d:1zn,0a:19#hdr=class CommandStep(StepBase):
 @B 0d:25n=1yp:180+99|CommandStep#2|NTX>0d:1zn,0d:252#hdr=class CommandStep(StepBase):
-@B 0d:25o=1yp:279+97|CommandStep#3|NTX>0d:1lv,0c:zr,0d:228,0a:1e#hdr=class CommandStep(StepBase):
+@B 0d:25o=1yp:279+97|CommandStep#3|NTX>0d:1lv,0c:zr,0d:228,0a:19#hdr=class CommandStep(StepBase):
 @B 0d:25p=1yp:376+81|CommandStep#4|WTX>0d:228,0c:y2,0c:41,0c:jk#hdr=class CommandStep(StepBase):
-@B 0d:25q=1yp:457+21|CommandStep#5|TX>0a:1e,0d:251,0d:252#hdr=class CommandStep(StepBase):
+@B 0d:25q=1yp:457+21|CommandStep#5|TX>0a:19,0d:251,0d:252#hdr=class CommandStep(StepBase):
 @B 0d:25r=1yq:1+74|_cleanup_download_tmp_path+3|T>0d:20o,0d:1mw,0c:68p,0d:26w
 @B 0d:25s=1yq:75+106|_install_from_url#0|NATX>0d:26w,0d:144,0d:276,0c:68p#hdr=def _install_from_url(
 @B 0d:25t=1yq:181+80|_install_from_url#1|WTX>0d:26w,0d:145,0d:13z,0d:14h#hdr=def _install_from_url(
@@ -3872,17 +3872,17 @@
 @B 0d:264=1yt:101+30|workflow_step_remove|T>0d:1yw,0d:13n,0d:253,0d:26x
 @B 0d:265=1yu:1+48|workflow_step_search+1|T>0c:1ir,0d:13n,0d:20j,0c:6bb
 @B 0d:266=1yv:1+15|__init__.py:head|T
-@B 0d:267=1yv:16+83|DoWhileStep#0|ATX>0c:1k5,0d:1zn,0a:1e,0c:41#hdr=class DoWhileStep(StepBase):
+@B 0d:267=1yv:16+83|DoWhileStep#0|ATX>0c:1k5,0d:1zn,0a:19,0c:41#hdr=class DoWhileStep(StepBase):
 @B 0d:268=1yv:99+62|DoWhileStep#1|ATX>0d:228,0d:22j,0d:22d,0c:4iv#hdr=class DoWhileStep(StepBase):
 @B 0d:269=1yv:161+4|DoWhileStep#2|TX#hdr=class DoWhileStep(StepBase):
 @B 0d:26a=1yw:1+10|__init__.py:head|T
-@B 0d:26b=1yw:11+75|FanInStep#0|ATX>0c:41,0d:1zn,0a:1e#hdr=class FanInStep(StepBase):
+@B 0d:26b=1yw:11+75|FanInStep#0|ATX>0c:41,0d:1zn,0a:19#hdr=class FanInStep(StepBase):
 @B 0d:26c=1yw:86+67|FanInStep#1|ATX>0c:1k5,0d:1zn,0c:y2,0d:228#hdr=class FanInStep(StepBase):
 @B 0d:26d=1yx:1+10|__init__.py:head|T
-@B 0d:26e=1yx:11+96|FanOutStep|AT>0d:228,0c:1k5,0d:1zn,0a:1e
+@B 0d:26e=1yx:11+96|FanOutStep|AT>0d:228,0c:1k5,0d:1zn,0a:19
 @B 0d:26f=1yy:1+20|__init__.py:head|T>0c:5ur
-@B 0d:26g=1yy:21+80|GateStep#0|NTX>0d:228,0d:1zn,0a:1e#hdr=class GateStep(StepBase):
-@B 0d:26h=1yy:101+94|GateStep#1|TX>0d:1zn,0d:228,0a:1e,0c:1ps#hdr=class GateStep(StepBase):
+@B 0d:26g=1yy:21+80|GateStep#0|NTX>0d:228,0d:1zn,0a:19#hdr=class GateStep(StepBase):
+@B 0d:26h=1yy:101+94|GateStep#1|TX>0d:1zn,0d:228,0a:19,0c:1ps#hdr=class GateStep(StepBase):
 @B 0d:26i=1yy:195+76|GateStep#2|NATX>0d:1zn,0c:5vy,0c:68p,0c:63k#hdr=class GateStep(StepBase):
 @B 0d:26j=1yy:271+78|GateStep#3|TX>0c:68p,0c:1ps,0c:41,0c:jk#hdr=class GateStep(StepBase):
 @B 0d:26k=1yy:349+28|GateStep#4|TX#hdr=class GateStep(StepBase):
@@ -3890,13 +3890,13 @@
 @B 0d:26m=1yz:91+9|_label_names|T
 @B 0d:26n=1yz:100+88|GitHubStep|NAT>0c:41,0c:jk,0d:26l,0c:1hy
 @B 0d:26o=1z0:1+16|__init__.py:head|T
-@B 0d:26p=1z0:17+80|IfThenStep#0|ATX>0d:229,0c:1k5,0d:1zn,0a:1e#hdr=class IfThenStep(StepBase):
+@B 0d:26p=1z0:17+80|IfThenStep#0|ATX>0d:229,0c:1k5,0d:1zn,0a:19#hdr=class IfThenStep(StepBase):
 @B 0d:26q=1z0:97+50|IfThenStep#1|ATX>0d:22j,0d:22d,0c:4iv,0d:22c#hdr=class IfThenStep(StepBase):
 @B 0d:26r=1z1:1+30|__init__.py:head|T
 @B 0d:26s=1z1:31+92|InitStep#0|TX>0c:6jf,0d:4hh,0d:13q#hdr=class InitStep(StepBase):
 @B 0d:26t=1z1:123+92|InitStep#1|TX>0d:1zn,0d:1an#hdr=class InitStep(StepBase):
 @B 0d:26u=1z1:215+98|InitStep#2|NTX>0d:1zn,0c:2b,0d:4hh,0d:228#hdr=class InitStep(StepBase):
-@B 0d:26v=1z1:313+35|InitStep#3|NTX>0a:1e,0c:2b,0c:41,0c:jk#hdr=class InitStep(StepBase):
+@B 0d:26v=1z1:313+35|InitStep#3|NTX>0a:19,0c:2b,0c:41,0c:jk#hdr=class InitStep(StepBase):
 @B 0d:26w=1z2:1+82|StepInstallError+1|T>04:43
 @B 0d:26x=1z2:83+25|_step_install_transaction|T>0d:1xl,0d:26w
 @B 0d:26y=1z2:108+30|validate_step_id|T>0c:63k,0c:2b,0d:26w
@@ -3914,33 +3914,33 @@
 @B 0d:27a=1z2:661+69|_replace_install|WT>0d:26w
 @B 0d:27b=1z2:730+124|install_step_package|WT>0d:26w,0d:26y,0d:26z,0c:1hy
 @B 0d:27c=1z3:1+21|__init__.py:head|T
-@B 0d:27d=1z3:22+82|PromptStep#0|NATX>0a:18,0d:228,0c:1o,0d:1lv#hdr=class PromptStep(StepBase):
+@B 0d:27d=1z3:22+82|PromptStep#0|NATX>0a:13,0d:228,0c:1o,0d:1lv#hdr=class PromptStep(StepBase):
 @B 0d:27e=1z3:104+96|PromptStep#1|TX>0d:1zn,0d:251,0d:252,0c:41#hdr=class PromptStep(StepBase):
 @B 0d:27f=1z3:200+105|PromptStep#2|NTX>0c:623,0d:1lv,0d:1mi#hdr=class PromptStep(StepBase):
-@B 0d:27g=1z3:305+56|PromptStep#3|TX>0c:41,0c:jk,0a:1e,0d:1lv#hdr=class PromptStep(StepBase):
+@B 0d:27g=1z3:305+56|PromptStep#3|TX>0c:41,0c:jk,0a:19,0d:1lv#hdr=class PromptStep(StepBase):
 @B 0d:27h=1z4:1+49|_read_text+2|T>0c:1j9,04:43,0c:10c
 @B 0d:27i=1z4:50+84|ShellStep#0|NATX>0c:1ir,0d:1zn,0d:228,0c:41#hdr=class ShellStep(StepBase):
-@B 0d:27j=1z4:134+87|ShellStep#1|NTX>0d:1zn,0a:1e,0c:y2#hdr=class ShellStep(StepBase):
-@B 0d:27k=1z4:221+66|ShellStep#2|TX>0c:41,0c:623,0c:jk,0a:1e#hdr=class ShellStep(StepBase):
+@B 0d:27j=1z4:134+87|ShellStep#1|NTX>0d:1zn,0a:19,0c:y2#hdr=class ShellStep(StepBase):
+@B 0d:27k=1z4:221+66|ShellStep#2|TX>0c:41,0c:623,0c:jk,0a:19#hdr=class ShellStep(StepBase):
 @B 0d:27l=1z5:1+33|__init__.py:head|T
 @B 0d:27m=1z5:34+35|SlotStep|T>0d:1zn,0c:41,0c:jk,0c:2b
 @B 0d:27n=1z6:1+10|__init__.py:head|T
 @B 0d:27o=1z6:11+83|SwitchStep#0|NATX>0d:228,0c:2b,0c:y2,0d:1zn#hdr=class SwitchStep(StepBase):
-@B 0d:27p=1z6:94+49|SwitchStep#1|TX>0d:1zn,0a:1e,0c:41,0c:jk#hdr=class SwitchStep(StepBase):
+@B 0d:27p=1z6:94+49|SwitchStep#1|TX>0d:1zn,0a:19,0c:41,0c:jk#hdr=class SwitchStep(StepBase):
 @B 0d:27q=1z7:1+16|__init__.py:head|T
-@B 0d:27r=1z7:17+87|WhileStep#0|ATX>0d:229,0c:1k5,0d:1zn,0a:1e#hdr=class WhileStep(StepBase):
-@B 0d:27s=1z7:104+61|WhileStep#1|ATX>0a:1e,0d:22b,0d:228,0d:22j#hdr=class WhileStep(StepBase):
+@B 0d:27r=1z7:17+87|WhileStep#0|ATX>0d:229,0c:1k5,0d:1zn,0a:19#hdr=class WhileStep(StepBase):
+@B 0d:27s=1z7:104+61|WhileStep#1|ATX>0a:19,0d:22b,0d:228,0d:22j#hdr=class WhileStep(StepBase):
 @B 0d:27t=1z7:165+13|WhileStep#2|TX#hdr=class WhileStep(StepBase):
 @B 0d:27u=1z8:1+18|WorkflowStep+1|T>0c:41,0c:jk,0d:21h,0d:1zn
 @B 0d:27v=1z9:1+2|__init__.py|T
 @B 0d:27w=1za:1+12|__init__.py:head|T
-@B 0d:27x=1za:13+90|CommandStep#0|WTX>0d:25l,04:04,0a:18,0c:62r#hdr=class CommandStep(StepBase):
+@B 0d:27x=1za:13+90|CommandStep#0|WTX>0d:25l,04:04,0a:13,0c:62r#hdr=class CommandStep(StepBase):
 @B 0d:27y=1za:103+93|CommandStep#1|WNTX>0d:1zn,0d:1lv,0c:41,0c:jk#hdr=class CommandStep(StepBase):
 @B 0d:27z=1zb:1+9|__init__.py:head|T
-@B 0d:280=1zb:10+80|DoWhileStep|AT>0d:267,0c:1k5,0d:1zn,0a:1e
+@B 0d:280=1zb:10+80|DoWhileStep|AT>0d:267,0c:1k5,0d:1zn,0a:19
 @B 0d:281=1zc:1+10|__init__.py:head|T
-@B 0d:282=1zc:11+79|FanInStep|AT>0d:26b,0d:1zn,0a:1e,0c:y2
-@B 0d:283=1zd:1+75|FanOutStep+1|T>0d:26e,0d:228,0d:1zn,0a:1e
+@B 0d:282=1zc:11+79|FanInStep|AT>0d:26b,0d:1zn,0a:19,0c:y2
+@B 0d:283=1zd:1+75|FanOutStep+1|T>0d:26e,0d:228,0d:1zn,0a:19
 @B 0d:284=1ze:1+19|__init__.py:head|T>0c:5ur
 @B 0d:285=1ze:20+86|GateStep#0|NATX>0d:26g,0d:228,0d:1zn#hdr=class GateStep(StepBase):
 @B 0d:286=1ze:106+84|GateStep#1|TX>0c:5vy,0c:68p,0c:63k,0c:2b#hdr=class GateStep(StepBase):
@@ -3951,10 +3951,10 @@
 @B 0d:28b=1zg:125+99|InitStep#1|TX>0d:1zn,0d:1an,0c:2b#hdr=class InitStep(StepBase):
 @B 0d:28c=1zg:224+87|InitStep#2|TX>0d:1zn,0d:4hh,0d:228,0c:2b#hdr=class InitStep(StepBase):
 @B 0d:28d=1zh:1+12|__init__.py:head|T
-@B 0d:28e=1zh:13+152|PromptStep|NAT>0d:27d,0a:18,0d:228,0d:1zn
+@B 0d:28e=1zh:13+152|PromptStep|NAT>0d:27d,0a:13,0d:228,0d:1zn
 @B 0d:28f=1zi:1+14|__init__.py:head|T
 @B 0d:28g=1zi:15+93|ShellStep#0|ATX>0d:27i,0c:1ir,0d:228,0c:41#hdr=class ShellStep(StepBase):
-@B 0d:28h=1zi:108+55|ShellStep#1|TX>0c:41,0c:jk,0a:1e#hdr=class ShellStep(StepBase):
+@B 0d:28h=1zi:108+55|ShellStep#1|TX>0c:41,0c:jk,0a:19#hdr=class ShellStep(StepBase):
 @B 0d:28i=1zj:1+10|__init__.py:head|T
 @B 0d:28j=1zj:11+75|SwitchStep|NAT>0d:27o,0d:228,0c:y2,0d:1zn
 @B 0d:28k=1zk:1+10|__init__.py:head|T
@@ -3990,7 +3990,7 @@
 @B 0d:29e=1zq:57+14|Goal|T
 @B 0d:29f=1zq:71+34|Operating Constraints+2|WAT
 @B 0d:29g=1zq:105+40|2. Load Artifacts (Progressive Disclosure)+1|T>0d:f6,0c:1n7,0c:5hu,0c:1o
-@B 0d:29h=1zq:145+57|4. Assess the Codebase and Classify Findings+3|WNT>0a:1e
+@B 0d:29h=1zq:145+57|4. Assess the Codebase and Classify Findings+3|WNT>0a:19
 @B 0d:29i=1zq:202+40|7. Append Convergence Tasks (or report converged)+1|NT>0d:10p
 @B 0d:29j=1zq:242+39|9. Check for extension hooks|T>0c:1j9,0c:1m
 @B 0d:29k=1zr:1+51|User Input+2|T>0c:1k5,0c:1j9,0c:1m
@@ -4002,7 +4002,7 @@
 @B 0d:29q=1zs:74+63|Mandatory Post-Execution Hooks+3|T>0c:1j9,0c:1m
 @B 0d:29r=1zs:137+35|Phase 1: Design & Contracts+2|T
 @B 0d:29s=1zt:1+59|User Input+2|WT>0c:1k5,0c:1j9,0c:1m
-@B 0d:29t=1zt:60+53|Outline#0|NATX>0a:18,0c:4k0#hdr=Outline
+@B 0d:29t=1zt:60+53|Outline#0|NATX>0a:13,0c:4k0#hdr=Outline
 @B 0d:29u=1zt:113+82|Outline#1|WATX>04:03#hdr=Outline
 @B 0d:29v=1zt:195+45|Outline#2|WATX>0b:0o#hdr=Outline
 @B 0d:29w=1zt:240+57|Mandatory Post-Execution Hooks+3|T>0c:1j9,0c:1m
@@ -4030,7 +4030,7 @@
 @B 0d:2ai=201:1+2|__init__.py|T
 @B 0d:2aj=202:1+22|make_github_auth_entry+2|NAT>0d:18e
 @B 0d:2ak=203:1+94|valid_manifest_dict+6|WAT>0d:1mw
-@B 0d:2al=203:95+32|FakeInstaller|T>0a:1d,0d:18v
+@B 0d:2al=203:95+32|FakeInstaller|T>0a:18,0d:18v
 @B 0d:2am=204:1+69|_has_working_bash+1|T>0c:5ur,0c:2b
 @B 0d:2an=204:70+74|install_preset+1|AT>0d:1mw,0d:1w6
 @B 0d:2ao=204:144+75|_isolate_auth_config+5|NAT>0c:1gj,0d:1mw
@@ -4199,8 +4199,8 @@
 @B 0d:2f7=20t:328+45|test_python_mtime_fallback_finds_nested_plan_matching_bash|ET>0d:2f2,0d:1mw,0d:2f1
 @B 0d:2f8=20t:373+63|test_mtime_fallback_selects_only_in_project_files|WT>0d:2ak,0d:1mw,0d:4ht,0c:12x
 @B 0d:2f9=20t:436+39|mtime_resolver+1|T>0c:1hs,0c:5ur,0c:1hy,0d:4rp
-@B 0d:2fa=20t:475+74|_patch_candidate_io+2|T>0c:1hy,0d:2f9,0a:1e
-@B 0d:2fb=20t:549+30|test_mtime_fallback_skips_missing_candidate_at_precheck+1|ET>0d:2fa,0d:2f9,0a:1e
+@B 0d:2fa=20t:475+74|_patch_candidate_io+2|T>0c:1hy,0d:2f9,0a:19
+@B 0d:2fb=20t:549+30|test_mtime_fallback_skips_missing_candidate_at_precheck+1|ET>0d:2fa,0d:2f9,0a:19
 @B 0d:2fc=20t:579+48|test_mtime_fallback_skips_inaccessible_external_symlink|WAT>0d:2ak,0d:1mw,0d:4ht,0c:12x
 @B 0d:2fd=20t:627+32|test_python_mtime_fallback_skips_plan_reached_through_escaping_symlink|NT>0d:2f2,0d:1mw,0d:2f1
 @B 0d:2fe=20t:659+72|test_python_prefers_feature_json_over_mtime_matching_bash+3|WT>0d:2f2,0c:2b,0d:1mw,0d:2f1
@@ -4231,7 +4231,7 @@
 @B 0d:2g3=211:441+28|test_update_uninstalls_components_dropped_by_new_version|WT>0d:2ak,0d:2al,0d:2g2,0d:1a0
 @B 0d:2g4=211:469+26|test_update_keeps_component_still_needed_by_sibling_bundle|WT>0d:2ak,0d:2al,0d:2g2,0d:1a0
 @B 0d:2g5=212:1+62|test_local_source_none_for_non_path+5|T>0d:1dt,0d:2ak,0d:1mw,0c:1ps
-@B 0d:2g6=212:63+72|test_install_bundled_extension_from_zip_offline+1|NAT>0a:1d,0d:2ak,0d:1mw,0c:1ps
+@B 0d:2g6=212:63+72|test_install_bundled_extension_from_zip_offline+1|NAT>0a:18,0d:2ak,0d:1mw,0c:1ps
 @B 0d:2g7=212:135+40|test_download_manifest_rejects_bare_path+2|NT>0d:2ak,0d:1dw,0d:1dt
 @B 0d:2g8=213:1+73|_src+7|NAT>0d:19c,0d:19b,0d:19r,0d:19v
 @B 0d:2g9=213:74+6|test_remote_url_without_host_rejected|NT>0d:19r,0d:19v,0d:2g8,0c:1hy
@@ -4248,7 +4248,7 @@
 @B 0d:2gk=216:1+1|__init__.py|T
 @B 0d:2gl=217:1+59|_redirect_home+4|T
 @B 0d:2gm=218:1+44|TestIntegrationOption+1|T>0d:1og
-@B 0d:2gn=218:45+148|TestIntegrationBase|T>0d:2gl,0c:y2,0c:zr,0a:1e
+@B 0d:2gn=218:45+148|TestIntegrationBase|T>0d:2gl,0c:y2,0c:zr,0a:19
 @B 0d:2go=218:193+8|TestMarkdownIntegration|T>0d:2gl
 @B 0d:2gp=218:201+73|TestBasePrimitives|T>0d:2gl,0d:1mw,0d:1sy
 @B 0d:2gq=218:274+87|TestBuildCommandInvocation|T>0d:2gl,0d:1lv,0c:5vw,0c:6ju
@@ -4261,7 +4261,7 @@
 @B 0d:2gx=219:65+100|TestRunCaptured#0|TX>0d:1mi,0d:2gw,0c:68p,0d:1ma#hdr=class TestRunCaptured:
 @B 0d:2gy=219:165+95|TestRunCaptured#1|TX>0c:jk,0c:6fs,0d:1mi,0d:2gw#hdr=class TestRunCaptured:
 @B 0d:2gz=219:260+91|TestRunCaptured#2|TX>0b:0o,0d:1mi,0d:2gw,0c:68p#hdr=class TestRunCaptured:
-@B 0d:2h0=219:351+81|TestDispatchCommandCapture|T>0d:la,0d:1lv,0a:1e,0d:2gw
+@B 0d:2h0=219:351+81|TestDispatchCommandCapture|T>0d:la,0d:1lv,0a:19,0d:2gw
 @B 0d:2h1=219:432+59|TestCopilotDispatchCapture|T>0c:1gj,0d:1ma,0d:1lv
 @B 0d:2h2=219:491+86|TestCancelCaptures|T>0d:1mi,0c:1ps,0d:2gw,0c:5nm
 @B 0d:2h3=21a:1+46|_NoopConsole+3|T>0c:5o6,0c:68p,0d:2an,0c:63k
@@ -4328,7 +4328,7 @@
 @B 0d:2is=21g:1+11|TestAuggieIntegration+1|T
 @B 0d:2it=21h:1+14|test_integration_base_markdown.py:head|T
 @B 0d:2iu=21h:15+93|MarkdownIntegrationTests#0|TX>0d:1lv,0d:1sy,0c:1hy#hdr=class MarkdownIntegrationTests:
-@B 0d:2iv=21h:108+97|MarkdownIntegrationTests#1|ATX>0d:1lv,0d:1sy,0c:1hy,0a:1d#hdr=class MarkdownIntegrationTests:
+@B 0d:2iv=21h:108+97|MarkdownIntegrationTests#1|ATX>0d:1lv,0d:1sy,0c:1hy,0a:18#hdr=class MarkdownIntegrationTests:
 @B 0d:2iw=21h:205+95|MarkdownIntegrationTests#2|TX>0d:1lv#hdr=class MarkdownIntegrationTests:
 @B 0d:2ix=21h:300+17|MarkdownIntegrationTests#3|TX#hdr=class MarkdownIntegrationTests:
 @B 0d:2iy=21i:1+19|test_integration_base_skills.py:head|T
@@ -4348,20 +4348,20 @@
 @B 0d:2jc=21k:1+19|test_integration_base_yaml.py:head|T
 @B 0d:2jd=21k:20+97|YamlIntegrationTests#0|TX>0d:1lv,0d:1sy,0c:1hy#hdr=class YamlIntegrationTests:
 @B 0d:2je=21k:117+87|YamlIntegrationTests#1|TX>0d:1sy,0d:1lv,0c:63k,0d:1mw#hdr=class YamlIntegrationTests:
-@B 0d:2jf=21k:204+87|YamlIntegrationTests#2|TX>0d:1lv,0d:1sy,0c:1hy,0a:1d#hdr=class YamlIntegrationTests:
+@B 0d:2jf=21k:204+87|YamlIntegrationTests#2|TX>0d:1lv,0d:1sy,0c:1hy,0a:18#hdr=class YamlIntegrationTests:
 @B 0d:2jg=21k:291+113|YamlIntegrationTests#3|ATX>0d:1lv,0d:1sy,0d:1mw,0c:1bn#hdr=class YamlIntegrationTests:
 @B 0d:2jh=21k:404+112|YamlIntegrationTests#4|TX#hdr=class YamlIntegrationTests:
 @B 0d:2ji=21l:1+55|TestBobIntegrationRegistration+1|T>0d:1lv,0c:4iv
 @B 0d:2jj=21l:56+27|TestBobOptionsFlag|T>0d:1lv
-@B 0d:2jk=21l:83+122|TestBobIsSkillsModeHook|AT>0d:1lv,0d:qt,0d:1mw,0a:1d
+@B 0d:2jk=21l:83+122|TestBobIsSkillsModeHook|AT>0d:1lv,0d:qt,0d:1mw,0a:18
 @B 0d:2jl=21l:205+109|TestBobDefaultSkillsMode|AT>0d:1lv,0d:1sy,0c:63k,0c:1hy
-@B 0d:2jm=21l:314+63|TestBobLegacyCommandsMode|T>0d:1p5,0d:1sy,0c:1hy,0a:1d
+@B 0d:2jm=21l:314+63|TestBobLegacyCommandsMode|T>0d:1p5,0d:1sy,0c:1hy,0a:18
 @B 0d:2jn=21l:377+45|TestBobInitFlowDefault|T
 @B 0d:2jo=21l:422+45|TestBobInitFlowLegacy|WT>0d:14p
 @B 0d:2jp=21l:467+114|TestBobRegistrarConfig|T>0c:5tt,0d:93,0d:1mw,0d:10z
 @B 0d:2jq=21l:581+126|TestBobUseFlowPreservesLegacyLayout|WT>0d:qt,0d:1mw,0d:1lv,0d:1n3
 @B 0d:2jr=21l:707+120|TestBobCommandRefScopedToActiveAgent|T>0d:1mw,0d:14p,0d:93,0c:1gj
-@B 0d:2js=21l:827+77|TestBobSetupPreservesLegacyOnUpgrade|T>0a:1d,0d:1mw,0d:1p5,0d:1sy
+@B 0d:2js=21l:827+77|TestBobSetupPreservesLegacyOnUpgrade|T>0a:18,0d:1mw,0d:1p5,0d:1sy
 @B 0d:2jt=21l:904+33|TestBobPostProcessSkillContent|T>0d:1lv,0d:1p3
 @B 0d:2ju=21l:937+89|TestBobCliDispatch#0|NTX>0d:1mw,0d:1lv#hdr=class TestBobCliDispatch:
 @B 0d:2jv=21l:1026+98|TestBobCliDispatch#1|TX>0d:1lv#hdr=class TestBobCliDispatch:
@@ -4383,7 +4383,7 @@
 @B 0d:2kb=21m:1396+108|TestCatalogSourceManagement#7|WNTX>0d:1mw,0d:1lz#hdr=class TestCatalogSourceManagement:
 @B 0d:2kc=21m:1504+58|TestCatalogSourceManagement#8|NTX>0d:1mw,0d:1lz#hdr=class TestCatalogSourceManagement:
 @B 0d:2kd=21n:1+91|test_integration_characterization.py:head|T
-@B 0d:2ke=21n:92+90|test_installed_names_invocations_and_rendered_references_stay_aligned+1|T>0a:1e,0d:1lv,0d:1sy
+@B 0d:2ke=21n:92+90|test_installed_names_invocations_and_rendered_references_stay_aligned+1|T>0a:19,0d:1lv,0d:1sy
 @B 0d:2kf=21o:1+33|_reset_claude_model_invocation+2|T>0c:1hy,0d:1lv,0c:63k
 @B 0d:2kg=21o:34+93|TestClaudeIntegration#0|ATX>0d:1lv,0d:1sy,0c:63k,0d:1mw#hdr=class TestClaudeIntegration:
 @B 0d:2kh=21o:127+111|TestClaudeIntegration#1|TX>0c:536#hdr=class TestClaudeIntegration:
@@ -4421,11 +4421,11 @@
 @B 0d:2ld=21t:519+101|TestCopilotSkillsMode#1|TX>0d:1mw,0c:1hy,0c:1gj#hdr=class TestCopilotSkillsMode:
 @B 0d:2le=21t:620+88|TestCopilotSkillsMode#2|WATX>0c:63k#hdr=class TestCopilotSkillsMode:
 @B 0d:2lf=21t:708+78|TestCopilotSkillsMode#3|TX>0c:1xr,0c:63k,0c:2b#hdr=class TestCopilotSkillsMode:
-@B 0d:2lg=21t:786+89|TestCopilotSkillsMode#4|TX>0c:1hy,0d:1sy,0a:1d,0c:1bn#hdr=class TestCopilotSkillsMode:
+@B 0d:2lg=21t:786+89|TestCopilotSkillsMode#4|TX>0c:1hy,0d:1sy,0a:18,0c:1bn#hdr=class TestCopilotSkillsMode:
 @B 0d:2lh=21t:875+87|TestCopilotSkillsMode#5|TX>04:04,0d:sp,04:43,0d:1sy#hdr=class TestCopilotSkillsMode:
 @B 0d:2li=21t:962+43|TestCopilotSkillsMode#6|TX>0d:1mw,0c:536#hdr=class TestCopilotSkillsMode:
 @B 0d:2lj=21t:1005+88|TestCopilotNoModelInvocationOption#0|TX>0d:1lv,0d:1sy,0d:2kf,0c:5vw#hdr=class TestCopilotNoModelInvocationOption:
-@B 0d:2lk=21t:1093+92|TestCopilotNoModelInvocationOption#1|TX>0d:1sy,0d:1lv,0a:1e,0c:6f6#hdr=class TestCopilotNoModelInvocationOption:
+@B 0d:2lk=21t:1093+92|TestCopilotNoModelInvocationOption#1|TX>0d:1sy,0d:1lv,0a:19,0c:6f6#hdr=class TestCopilotNoModelInvocationOption:
 @B 0d:2ll=21t:1185+72|TestCopilotNoModelInvocationOption#2|WTX>0d:1lv,0d:2pt,0d:2kf,0c:1k5#hdr=class TestCopilotNoModelInvocationOption:
 @B 0d:2lm=21t:1257+4|TestCopilotNoModelInvocationOption#3|TX>0d:2kf#hdr=class TestCopilotNoModelInvocationOption:
 @B 0d:2ln=21u:1+32|TestCursorAgentIntegration+2|T
@@ -4433,10 +4433,10 @@
 @B 0d:2lp=21u:118+75|TestCursorAgentCliDispatch#1|WNATX>0d:1lv#hdr=class TestCursorAgentCliDispatch:
 @B 0d:2lq=21u:193+42|TestCursorAgentCliDispatch#2|TX>0d:1lv,0c:536#hdr=class TestCursorAgentCliDispatch:
 @B 0d:2lr=21v:1+75|TestDevinIntegration+3|T>0d:1r3
-@B 0d:2ls=21w:1+71|TestDockerAgentIntegration+2|T>0d:1r5,0d:14y,0d:93,0a:1e
+@B 0d:2ls=21w:1+71|TestDockerAgentIntegration+2|T>0d:1r5,0d:14y,0d:93,0a:19
 @B 0d:2lt=21w:72+112|test_per_step_runtime_config_builds_ordered_argv+4|T>0d:1r5,0c:5vw
-@B 0d:2lu=21w:184+85|test_per_step_runtime_options_are_validated+7|AT>0d:1r5,0a:1e
-@B 0d:2lv=21w:269+35|test_standalone_executable_has_priority+2|T>0d:1r5,0a:1e
+@B 0d:2lu=21w:184+85|test_per_step_runtime_options_are_validated+7|AT>0d:1r5,0a:19
+@B 0d:2lv=21w:269+35|test_standalone_executable_has_priority+2|T>0d:1r5,0a:19
 @B 0d:2lw=21x:1+36|_reset_droid_model_invocation+2|T>0d:1r8,0c:1hy,0d:1lv,0d:2kf
 @B 0d:2lx=21x:37+56|TestDroidIntegration|T>0d:1lv,0d:14y
 @B 0d:2ly=21x:93+30|TestDroidInitFlow|T
@@ -4512,9 +4512,9 @@
 @B 0d:2nw=222:2094+62|test_generic_disable_registry_failure_restores_artifacts_and_metadata|T>0d:2mk,0d:90,0d:1lk
 @B 0d:2nx=222:2156+20|test_generic_preset_registration_remains_outside_extension_scope|T>0d:2mk,0d:1uo,0d:3io
 @B 0d:2ny=222:2176+89|TestGenericIntegration#0|TX>0d:1lv,0c:1ps,0d:1sy,0c:2b#hdr=class TestGenericIntegration:
-@B 0d:2nz=222:2265+87|TestGenericIntegration#1|TX>0d:1lv,0d:1sy,0c:1hy,0a:1d#hdr=class TestGenericIntegration:
-@B 0d:2o0=222:2352+91|TestGenericIntegration#2|TX>0d:1lv,0d:1sy,0a:1d,0c:1bn#hdr=class TestGenericIntegration:
-@B 0d:2o1=222:2443+85|TestGenericIntegration#3|TX>0d:1sy,0d:1lv,0c:1hy,0a:1d#hdr=class TestGenericIntegration:
+@B 0d:2nz=222:2265+87|TestGenericIntegration#1|TX>0d:1lv,0d:1sy,0c:1hy,0a:18#hdr=class TestGenericIntegration:
+@B 0d:2o0=222:2352+91|TestGenericIntegration#2|TX>0d:1lv,0d:1sy,0a:18,0c:1bn#hdr=class TestGenericIntegration:
+@B 0d:2o1=222:2443+85|TestGenericIntegration#3|TX>0d:1sy,0d:1lv,0c:1hy,0a:18#hdr=class TestGenericIntegration:
 @B 0d:2o2=222:2528+90|TestGenericIntegration#4|TX>0d:1lv,0d:1sy#hdr=class TestGenericIntegration:
 @B 0d:2o3=222:2618+92|TestGenericIntegration#5|TX>0d:1lv,0d:1lk#hdr=class TestGenericIntegration:
 @B 0d:2o4=222:2710+69|TestGenericIntegration#6|TX>0d:14p,0d:13l#hdr=class TestGenericIntegration:
@@ -4563,7 +4563,7 @@
 @B 0d:2pb=22i:1+11|TestQwenIntegration+1|T
 @B 0d:2pc=22j:1+48|_run_init+2|T>0d:1an
 @B 0d:2pd=22j:49+87|TestRovodevIntegration#0|ATX>0d:1lv,0d:1sy,0c:1gj#hdr=class TestRovodevIntegration:
-@B 0d:2pe=22j:136+92|TestRovodevIntegration#1|TX>0d:1lv,0d:1sy,0d:1mw,0a:1d#hdr=class TestRovodevIntegration:
+@B 0d:2pe=22j:136+92|TestRovodevIntegration#1|TX>0d:1lv,0d:1sy,0d:1mw,0a:18#hdr=class TestRovodevIntegration:
 @B 0d:2pf=22j:228+90|TestRovodevIntegration#2|TX>0d:1lv,0c:2b#hdr=class TestRovodevIntegration:
 @B 0d:2pg=22j:318+18|TestRovodevIntegration#3|TX>0d:1an#hdr=class TestRovodevIntegration:
 @B 0d:2ph=22k:1+28|_repo_root+1|T>0d:13r,0d:1mw
@@ -4607,7 +4607,7 @@
 @B 0d:2qj=22n:2226+16|TestIntegrationSwitch#6|TX#hdr=class TestIntegrationSwitch:
 @B 0d:2qk=22n:2242+96|TestIntegrationUpgrade#0|WTX>0d:2pt,0d:1mw#hdr=class TestIntegrationUpgrade:
 @B 0d:2ql=22n:2338+79|TestIntegrationUpgrade#1|TX>0d:2pt,0d:1mw,0c:1xr,0c:y2#hdr=class TestIntegrationUpgrade:
-@B 0d:2qm=22n:2417+86|TestIntegrationUpgrade#2|WTX>0d:2pt,0d:1mw,0a:1d#hdr=class TestIntegrationUpgrade:
+@B 0d:2qm=22n:2417+86|TestIntegrationUpgrade#2|WTX>0d:2pt,0d:1mw,0a:18#hdr=class TestIntegrationUpgrade:
 @B 0d:2qn=22n:2503+80|TestIntegrationUpgrade#3|WNTX>0d:2pt,0d:1mw,0c:4k0#hdr=class TestIntegrationUpgrade:
 @B 0d:2qo=22n:2583+3|TestIntegrationUpgrade#4|TX#hdr=class TestIntegrationUpgrade:
 @B 0d:2qp=22n:2586+41|TestIntegrationLifecycle|T>0d:1mw
@@ -4663,7 +4663,7 @@
 @B 0d:2s3=22v:162+47|TestHermesSkillFrontmatterQuoting|T>0d:1lv,0d:2s0,0d:1sy,0d:2s1
 @B 0d:2s4=22v:209+36|TestKimiGeneratedSkillDetection|AT>0d:1mw,0d:1ss
 @B 0d:2s5=22w:1+68|watch_lock_attempt+2|T>0c:2e,0c:1m,0c:5nm
-@B 0d:2s6=22x:1+33|make_repo+1|T>0c:1hy,0a:18
+@B 0d:2s6=22x:1+33|make_repo+1|T>0c:1hy,0a:13
 @B 0d:2s7=22x:34+68|install_scripts+5|T>0c:1gj
 @B 0d:2s8=22x:102+24|make_yaml_less_venv|T>0d:2s7
 @B 0d:2s9=22x:126+30|_bash_posix_path|T>0d:2ej,0c:1hy,0c:2b
@@ -4822,8 +4822,8 @@
 @B 0d:2wi=23m:1+13|project+1|T>0d:qt
 @B 0d:2wj=23n:1+65|valid_manifest_dict+2|WAT>0d:2ak
 @B 0d:2wk=23n:66+83|bundled_extension_version+6|WNAT>0d:13r,0d:2ak,0d:1mw,0c:3z
-@B 0d:2wl=23n:149+46|FakeInstaller|T>0a:1d,0d:18v
-@B 0d:2wm=23o:1+53|_source+2|NAT>0a:1c,0d:2fm,0d:19c,0c:1j9
+@B 0d:2wl=23n:149+46|FakeInstaller|T>0a:18,0d:18v
+@B 0d:2wm=23o:1+53|_source+2|NAT>0a:17,0d:2fm,0d:19c,0c:1j9
 @B 0d:2wn=23o:54+60|test_http_fetch_uses_shared_client_and_rejects_redirect_downgrade+3|NAT>0d:2wm,0d:19r,0d:2fm,0d:19s
 @B 0d:2wo=23o:114+56|test_http_get_json_marks_server_error_unavailable+4|NAT>0d:19s,0d:2wm
 @B 0d:2wp=23o:170+41|test_http_get_json_preserves_oversized_response+2|NAT>0d:2wm,0d:19s,0d:19r,0d:2fm
@@ -4891,7 +4891,7 @@
 @B 0d:2yf=23v:1258+31|test_override_marker_agrees_with_component_setting_differences|T>0d:19g,0d:1c2,0d:2xs,0c:63k
 @B 0d:2yg=23v:1289+38|test_format_override_agrees_with_component_differences|T>0d:19g,0d:1c3,0d:1bn
 @B 0d:2yh=23v:1327+51|test_info_strips_redundant_v_prefix_from_reference_label|NT>0d:2wj,0d:1mw,0d:2ak,0d:2an
-@B 0d:2yi=23w:1+43|_make_project+2|T>0d:2b8,0a:18,0d:1bo
+@B 0d:2yi=23w:1+43|_make_project+2|T>0d:2b8,0a:13,0d:1bo
 @B 0d:2yj=23w:44+26|test_bundle_init_preserves_workflow_unless_explicitly_refreshed|T>0d:1mw
 @B 0d:2yk=23w:70+21|test_bundle_init_rejects_changed_manifest_without_refresh|T>0d:1mw,0d:2ak
 @B 0d:2yl=23w:91+23|test_override_symlinked_specify_errors_bundle_init_no_fallback|T
@@ -4911,10 +4911,10 @@
 @B 0d:2yz=23x:589+25|test_install_refuses_discovery_only_source|T>0d:2aw,0d:2ak,0d:1mw
 @B 0d:2z0=23x:614+41|test_version_rejects_local_bundle_source_before_reading+1|T>0d:1mw,0c:536
 @B 0d:2z1=23x:655+22|test_install_integration_override_cannot_bypass_clash_guard|AT>0d:2b1,0c:1m,0d:1mw,0d:2ak
-@B 0d:2z2=23x:677+59|test_install_bundled_extension_from_zip_offline|AT>0d:2g6,0a:1d,0d:2ak,0d:1mw
-@B 0d:2z3=23x:736+53|test_malformed_manifest_yaml_fails_alike_for_every_local_source+1|AT>0d:1mw,0a:1e,0d:2ak,0c:536
+@B 0d:2z2=23x:677+59|test_install_bundled_extension_from_zip_offline|AT>0d:2g6,0a:18,0d:2ak,0d:1mw
+@B 0d:2z3=23x:736+53|test_malformed_manifest_yaml_fails_alike_for_every_local_source+1|AT>0d:1mw,0a:19,0d:2ak,0c:536
 @B 0d:2z4=23x:789+26|test_incompatible_local_manifest_is_rejected_before_project_init|T>0d:2ak,0c:536
-@B 0d:2z5=23x:815+80|test_local_install_refresh_updates_owned_components|WT>0d:2ak,0a:1d,0c:jk,0d:19m
+@B 0d:2z5=23x:815+80|test_local_install_refresh_updates_owned_components|WT>0d:2ak,0a:18,0c:jk,0d:19m
 @B 0d:2z6=23x:895+122|test_local_refresh_catalog_extension_requires_network|T>0d:2ak,0d:19k,0c:63k,0d:19m
 @B 0d:2z7=23x:1017+87|_manifest+6|AT>0d:2fp,0d:2ak,0d:2fq,0d:1mw
 @B 0d:2z8=23y:1+48|_manifest_bytes+3|NT>0d:2ak,0c:12x,0b:3k,0c:jk
@@ -4925,10 +4925,10 @@
 @B 0d:2zd=23y:241+38|test_historical_digest_mismatch_fails_without_record+1|T>0d:2z9,0d:2za,0d:19k,0d:2z8
 @B 0d:2ze=23y:279+46|test_discovery_only_winner_refuses_version_without_using_lower_source+1|T>0d:2ak,0d:2z8,0d:2za,0d:2z9
 @B 0d:2zf=23y:325+65|test_version_for_already_installed_bundle_keeps_existing_rules+3|WNT>0d:2za,0d:2z9,0d:19m,0c:63k
-@B 0d:2zg=23z:1+37|_make_project+3|T>0d:2b8,0a:18,0d:2aq
+@B 0d:2zg=23z:1+37|_make_project+3|T>0d:2b8,0a:13,0d:2aq
 @B 0d:2zh=23z:38+33|test_list_escapes_markup_in_records|T>0d:1mw,0d:2an
 @B 0d:2zi=23z:71+30|test_list_json_includes_bundle_references|T>0d:1mw
-@B 0d:2zj=23z:101+62|test_list_counts_required_components+3|T>0a:1e,0d:1mw,0d:2an,0d:2b8
+@B 0d:2zj=23z:101+62|test_list_counts_required_components+3|T>0a:19,0d:1mw,0d:2an,0d:2b8
 @B 0d:2zk=240:1+56|test_remove_reports_clean_error_when_primitive_raises_raw_exception+1|NT>0d:2ar,0d:2z9,0d:2ak,0d:1ag
 @B 0d:2zl=241:1+52|test_search_works_without_a_project+2|T>0d:2ar,0d:qt,0c:2b,0d:2an
 @B 0d:2zm=241:53+27|test_search_json_offline|T>0d:2az,0d:2ak,0d:1mw,0c:6jf
@@ -4992,7 +4992,7 @@
 @B 0d:318=246:953+80|test_agreeing_declarations_do_not_change_origin_or_order+1|T>0d:30k,0d:1c7,0d:2wk,0c:5tu
 @B 0d:319=246:1033+11|test_layered_agreeing_intermediate_keeps_override_records_bounded|T>0d:318,0d:30k,0d:1c7,0d:2wk
 @B 0d:31a=247:1+58|_plan+2|T>0c:5up,0d:2fr,0d:1ag,0d:2wj
-@B 0d:31b=247:59+71|test_install_returns_structured_patch_warnings_without_printing+2|T>0a:1d,0c:jk,0d:1cz,0d:2ak
+@B 0d:31b=247:59+71|test_install_returns_structured_patch_warnings_without_printing+2|T>0a:18,0c:jk,0d:1cz,0d:2ak
 @B 0d:31c=247:130+63|test_refresh_drops_components_removed_from_expanded_plan+2|WT>0d:2ak,0d:2al,0d:31a,0d:2g2
 @B 0d:31d=247:193+62|test_standalone_and_referencing_installs_share_expanded_components+3|T>0d:2ak,0d:2al,0d:2g2,0d:1a0
 @B 0d:31e=247:255+39|test_second_bundle_cannot_claim_different_pin_before_mutation+1|T>0d:2ak,0d:2al,0d:2g2,0d:1a0
@@ -5043,26 +5043,26 @@
 @B 0d:32n=24a:222+42|test_prior_semver_artifact_is_excluded+2|T>0d:32i,0d:1a3,0d:1mw
 @B 0d:32o=24a:264+26|test_toctou_stat_read_consistency|T>0c:1j9,0d:32i,0d:1mw,0d:1a3
 @B 0d:32p=24b:1+41|_component+2|T>0d:19g
-@B 0d:32q=24b:42+70|_patch_catalog_sources+7|NT>0d:3va,0d:1a7,0a:1d,0d:32p
-@B 0d:32r=24b:112+39|test_step_manager_delegates_catalog_install_from_bundle_root+1|T>0d:32p,0d:1ab,0a:1d,0b:0o
-@B 0d:32s=24b:151+46|test_catalog_workflow_and_step_pins_delegate_exact_release|T>0d:32q,0d:19g,0d:1a7,0a:1d
-@B 0d:32t=24b:197+56|test_catalog_component_installs_preselected_release_without_second_lookup|T>0d:32q,0b:0o,0d:1a7,0a:1d
-@B 0d:32u=24b:253+30|test_explicit_source_cannot_bypass_winning_catalog|T>0d:32q,0d:19g,0d:1a7,0a:1d
-@B 0d:32v=24b:283+36|test_primitive_install_rejects_ambiguous_catalog_source|NT>0b:0o,0d:1a7,0a:1d,0d:19g
-@B 0d:32w=24b:319+32|test_missing_exact_release_never_delegates_install|T>0d:32p,0d:1a7,0a:1d,0d:19g
+@B 0d:32q=24b:42+70|_patch_catalog_sources+7|NT>0d:3va,0d:1a7,0a:18,0d:32p
+@B 0d:32r=24b:112+39|test_step_manager_delegates_catalog_install_from_bundle_root+1|T>0d:32p,0d:1ab,0a:18,0b:0o
+@B 0d:32s=24b:151+46|test_catalog_workflow_and_step_pins_delegate_exact_release|T>0d:32q,0d:19g,0d:1a7,0a:18
+@B 0d:32t=24b:197+56|test_catalog_component_installs_preselected_release_without_second_lookup|T>0d:32q,0b:0o,0d:1a7,0a:18
+@B 0d:32u=24b:253+30|test_explicit_source_cannot_bypass_winning_catalog|T>0d:32q,0d:19g,0d:1a7,0a:18
+@B 0d:32v=24b:283+36|test_primitive_install_rejects_ambiguous_catalog_source|NT>0b:0o,0d:1a7,0a:18,0d:19g
+@B 0d:32w=24b:319+32|test_missing_exact_release_never_delegates_install|T>0d:32p,0d:1a7,0a:18,0d:19g
 @B 0d:32x=24b:351+58|test_bundled_workflow_with_older_pin_uses_catalog_release+2|T>0d:331,0d:32p,0d:32q,0d:1a7
 @B 0d:32y=24b:409+28|test_offline_refresh_explains_component_needs_network+1|T>0d:19t,0d:32p,0d:8z,0d:1w6
-@B 0d:32z=24b:437+77|test_offline_workflow_allows_bundled+4|T>0d:1mw,0d:1a7,0a:1d,0d:32p
+@B 0d:32z=24b:437+77|test_offline_workflow_allows_bundled+4|T>0d:1mw,0d:1a7,0a:18,0d:32p
 @B 0d:330=24b:514+38|test_catalog_preset_install_and_refresh_forward_catalog_name|T>0d:1mw,0d:32p,0d:1a7,0d:19g
 @B 0d:331=24b:552+56|test_catalog_extension_install_and_refresh_forward_catalog_and_scaffolding+1|T>0d:1mw,0d:32p,0d:1a7,0d:19g
-@B 0d:332=24b:608+59|test_bundled_newer_patch_warns+1|T>0d:331,0a:1d,0d:1a7,0d:19g
-@B 0d:333=24b:667+50|test_catalog_extension_newer_patch_still_refuses+2|T>0d:32p,0d:1a7,0a:1d,0d:19g
-@B 0d:334=24b:717+20|test_bundled_extension_pin_mismatch_refuses|T>0d:331,0d:1a7,0a:1d,0d:19g
-@B 0d:335=24b:737+21|test_bundled_extension_pin_match_installs|T>0d:331,0d:1a7,0a:1d,0d:19g
+@B 0d:332=24b:608+59|test_bundled_newer_patch_warns+1|T>0d:331,0a:18,0d:1a7,0d:19g
+@B 0d:333=24b:667+50|test_catalog_extension_newer_patch_still_refuses+2|T>0d:32p,0d:1a7,0a:18,0d:19g
+@B 0d:334=24b:717+20|test_bundled_extension_pin_mismatch_refuses|T>0d:331,0d:1a7,0a:18,0d:19g
+@B 0d:335=24b:737+21|test_bundled_extension_pin_match_installs|T>0d:331,0d:1a7,0a:18,0d:19g
 @B 0d:336=24b:758+29|_write_extension_with_config|T>0d:1mw
-@B 0d:337=24b:787+19|test_bundled_extension_install_scaffolds_config|T>0d:336,0d:1a7,0a:1d,0d:19g
-@B 0d:338=24b:806+53|test_catalog_extension_install_scaffolds_config+1|T>0d:336,0d:32p,0d:1a7,0a:1d
-@B 0d:339=24b:859+19|test_bundled_preset_pin_match_installs|T>0d:331,0d:1a7,0a:1d,0d:19g
+@B 0d:337=24b:787+19|test_bundled_extension_install_scaffolds_config|T>0d:336,0d:1a7,0a:18,0d:19g
+@B 0d:338=24b:806+53|test_catalog_extension_install_scaffolds_config+1|T>0d:336,0d:32p,0d:1a7,0a:18
+@B 0d:339=24b:859+19|test_bundled_preset_pin_match_installs|T>0d:331,0d:1a7,0a:18,0d:19g
 @B 0d:33a=24b:878+21|test_extension_refresh_calls_install_with_force|T>0d:331,0d:1a7,0d:19g
 @B 0d:33b=24b:899+19|test_preset_refresh_calls_install_with_force|T>0d:331,0d:1a7,0d:19g
 @B 0d:33c=24b:918+21|test_default_installer_refresh_dispatches_to_kind_manager|T>0d:1a1,0d:331,0d:19t,0d:32p
@@ -5085,9 +5085,9 @@
 @B 0d:33t=24b:1996+37|test_step_refresh_rollback_refuses_symlinked_step_directory|WNAT>0d:33r,0d:33h,0d:1mw,0d:18v
 @B 0d:33u=24b:2033+79|test_step_refresh_rollback_refuses_symlinked_registry+1|NT>0d:33r,0d:33h,0d:1mw,0d:18v
 @B 0d:33v=24b:2112+36|_patch_extension_catalog+1|T>0d:32p,0b:0o
-@B 0d:33w=24b:2148+31|test_extension_pin_selects_historical_catalog_release|T>0c:22o,0a:1d,0d:1mw,0d:33v
+@B 0d:33w=24b:2148+31|test_extension_pin_selects_historical_catalog_release|T>0c:22o,0a:18,0d:1mw,0d:33v
 @B 0d:33x=24b:2179+25|test_preset_pin_selects_historical_catalog_release|T>0d:1mw,0d:33v,0d:33u,0d:1a7
-@B 0d:33y=24b:2204+21|test_pin_missing_from_catalog_releases_refuses_before_download|T>0c:536,0d:33u,0d:1a7,0a:1d
+@B 0d:33y=24b:2204+21|test_pin_missing_from_catalog_releases_refuses_before_download|T>0c:536,0d:33u,0d:1a7,0a:18
 @B 0d:33z=24b:2225+26|test_unpinned_component_installs_advertised_release_unverified|T>0d:1mw,0c:536,0d:33u,0d:1a7
 @B 0d:340=24b:2251+27|test_extension_pin_refuses_archive_declaring_another_version|T>0d:336,0d:33u,0d:33v,0d:1a7
 @B 0d:341=24c:1+81|_record+4|T>0d:2xg,0d:19g,0d:19m,0d:1cm
@@ -5118,18 +5118,18 @@
 @B 0d:34q=24d:669+51|test_online_validation_rejects_malformed_current_component_metadata+2|T>0d:348,0d:1ae,0c:rk
 @B 0d:34r=24d:720+24|test_online_validation_rejects_malformed_extension_catalog|NT>0d:91,0d:1ae,0c:rk,0d:348
 @B 0d:34s=24d:744+29|test_online_validation_rejects_malformed_winning_extension_catalog|NT>0d:91,0d:3va,0d:1ae,0c:rk
-@B 0d:34t=24d:773+37|test_online_validation_rejects_malformed_workflow_catalogs|NAT>0a:18,0c:6j,0d:1ae,0c:rk
-@B 0d:34u=24d:810+38|test_online_validation_warns_for_unreachable_workflow_catalogs|NAT>0a:18,0d:1ae,0c:rk,0d:348
-@B 0d:34v=24d:848+36|test_online_validation_rejects_unsafe_catalog_redirect|NAT>0a:18,0d:18r,0d:1ae,0c:rk
-@B 0d:34w=24d:884+61|test_online_validation_does_not_skip_unsafe_higher_priority_catalog|NAT>0a:18,0c:6j,0c:jk,0d:18u
+@B 0d:34t=24d:773+37|test_online_validation_rejects_malformed_workflow_catalogs|NAT>0a:13,0c:6j,0d:1ae,0c:rk
+@B 0d:34u=24d:810+38|test_online_validation_warns_for_unreachable_workflow_catalogs|NAT>0a:13,0d:1ae,0c:rk,0d:348
+@B 0d:34v=24d:848+36|test_online_validation_rejects_unsafe_catalog_redirect|NAT>0a:13,0d:18r,0d:1ae,0c:rk
+@B 0d:34w=24d:884+61|test_online_validation_does_not_skip_unsafe_higher_priority_catalog|NAT>0a:13,0c:6j,0c:jk,0d:18u
 @B 0d:34x=24d:945+23|test_bundle_invalid_utf8_catalog_is_validation_error|NT>0c:6j,0d:348,0d:1ae,0c:rk
 @B 0d:34y=24d:968+42|test_online_validation_does_not_skip_invalid_utf8_extension_catalog|NT>0d:91,0c:6j,0c:jk,0d:18u
 @B 0d:34z=24d:1010+29|test_bundle_catalog_http_errors_preserve_failure_type|NT>0d:348,0d:1ae,0c:rk
-@B 0d:350=24d:1039+61|test_online_validation_does_not_skip_malformed_higher_priority_catalog|NAT>0a:18,0d:1mw,0c:6j,0c:jk
-@B 0d:351=24d:1100+49|test_valid_empty_higher_priority_catalog_allows_lower_source|NAT>0a:18,0c:6j,0c:jk,0d:18u
+@B 0d:350=24d:1039+61|test_online_validation_does_not_skip_malformed_higher_priority_catalog|NAT>0a:13,0d:1mw,0c:6j,0c:jk
+@B 0d:351=24d:1100+49|test_valid_empty_higher_priority_catalog_allows_lower_source|NAT>0a:13,0c:6j,0c:jk,0d:18u
 @B 0d:352=24d:1149+34|test_bundle_catalog_handles_recursion_without_fallback|NT>0d:348,0d:3va,0d:1ae,0c:rk
 @B 0d:353=24d:1183+17|test_bundle_catalog_handles_cache_write_recursion|NT>0d:348,0d:3va,0d:1ae,0c:rk
-@B 0d:354=24d:1200+40|test_targeted_lookup_stops_before_lower_priority_catalog|NT>0a:18,0d:3va,0b:0o,0d:1ae
+@B 0d:354=24d:1200+40|test_targeted_lookup_stops_before_lower_priority_catalog|NT>0a:13,0d:3va,0b:0o,0d:1ae
 @B 0d:355=24d:1240+42|test_bundle_rejects_malformed_higher_source_before_lower_match|NT>0d:3va,0d:1ae,0c:rk,0d:348
 @B 0d:356=24d:1282+44|test_bundle_rejects_conflicting_declared_catalog_id+1|T>0d:348,0d:1ae,0c:rk,0d:19g
 @B 0d:357=24d:1326+41|test_bundle_rejects_duplicate_list_ids_before_lower_source|NT>0d:3va,0b:0o,0d:1ae,0c:rk
@@ -5181,7 +5181,7 @@
 @B 0d:36h=24m:284+48|TestCanonicalEventMapping|T>0d:1pn,0d:1r1,0d:1t7,0d:1qt
 @B 0d:36i=24m:332+44|TestEventCapableOptionsComposition|T>0c:jk,0d:1qt,0d:1r3,0d:1r1
 @B 0d:36j=24m:376+74|TestValidateEvents|T>0d:1gt
-@B 0d:36k=24m:450+41|test_native_event_formats_install_update_and_remove_owned_handlers|WT>0a:1e,0d:1lv,0d:1sy,0d:1gi
+@B 0d:36k=24m:450+41|test_native_event_formats_install_update_and_remove_owned_handlers|WT>0a:19,0d:1lv,0d:1sy,0d:1gi
 @B 0d:36l=24m:491+143|TestClaudeJsonMerging|T>0d:1pn,0d:1gi,0d:1mw,0d:1gp
 @B 0d:36m=24m:634+47|TestCopilotJsonWriting|WAT>0d:1qt,0d:1gi,0c:1gj
 @B 0d:36n=24m:681+85|TestCursorJsonWriting|T>0d:1r1,0d:1gi,0d:1mw,0d:1pn
@@ -5215,10 +5215,10 @@
 @B 0d:37f=24m:2740+89|TestSafeWriteDestination|NT>0d:1pn,0d:3va,0d:1gi,0d:379
 @B 0d:37g=24m:2829+60|TestValidateEventsCommandType+1|T>0d:1gt,0d:1mw,0d:8z,0d:1gd
 @B 0d:37h=24m:2889+137|TestRefreshIntegrationEvents|WT>0d:1pn,0d:1sy,0d:1gi,0d:14p
-@B 0d:37i=24m:3026+115|TestOverridePreserveLayers|T>0d:1mw,0d:1gb,0c:5h6,0a:18
+@B 0d:37i=24m:3026+115|TestOverridePreserveLayers|T>0d:1mw,0d:1gb,0c:5h6,0a:13
 @B 0d:37j=24m:3141+34|TestMatcherValidation|T>0d:1gt,0d:1mw,0d:1gb
 @B 0d:37k=24m:3175+24|TestTimeoutValidation|T>0d:1gt
-@B 0d:37l=24m:3199+40|TestEventCommandRefCanonicalization|T>0a:18,0d:1mw,0d:8y
+@B 0d:37l=24m:3199+40|TestEventCommandRefCanonicalization|T>0a:13,0d:1mw,0d:8y
 @B 0d:37m=24m:3239+31|TestSkippedMergeNotTracked|WT>0d:1pn,0d:1mw,0d:1gi
 @B 0d:37n=24m:3270+83|TestDispatcherManifestClaimDroppedOnRetain#0|WTX>0d:1pn,0d:1pw,0d:1sy,0d:1gi#hdr=class TestDispatcherManifestClaimDroppedOnRetain:
 @B 0d:37o=24m:3353+82|TestDispatcherManifestClaimDroppedOnRetain#1|WTX>0d:1gi,0c:1bn,0d:30k,0d:1pn#hdr=class TestDispatcherManifestClaimDroppedOnRetain:
@@ -5259,13 +5259,13 @@
 @B 0d:38n=24v:1+39|test_command_add.py:head|T
 @B 0d:38o=24v:40+94|TestExtensionAddCLI#0|EATX>0d:1mw,0c:6f6,0d:2an,0d:8z#hdr=class TestExtensionAddCLI:
 @B 0d:38p=24v:134+108|TestExtensionAddCLI#1|TX>0c:24n,0d:1mw,0c:6f6,0d:37w#hdr=class TestExtensionAddCLI:
-@B 0d:38q=24v:242+105|TestExtensionAddCLI#2|WTX>0c:6f6,0a:1d,0d:98,0c:536#hdr=class TestExtensionAddCLI:
+@B 0d:38q=24v:242+105|TestExtensionAddCLI#2|WTX>0c:6f6,0a:18,0d:98,0c:536#hdr=class TestExtensionAddCLI:
 @B 0d:38r=24v:347+91|TestExtensionAddCLI#3|ATX>0c:6f6,0c:536,0c:63k#hdr=class TestExtensionAddCLI:
 @B 0d:38s=24v:438+92|TestExtensionAddCLI#4|NTX>0d:1jw,0c:536,0c:6f6,0d:ro#hdr=class TestExtensionAddCLI:
 @B 0d:38t=24v:530+102|TestExtensionAddCLI#5|NATX>0c:6f6,0d:2an,0c:536,0d:1zp#hdr=class TestExtensionAddCLI:
 @B 0d:38u=24v:632+104|TestExtensionAddCLI#6|NATX>0c:6f6,0d:2an,0c:536#hdr=class TestExtensionAddCLI:
 @B 0d:38v=24v:736+103|TestExtensionAddCLI#7|NATX>0c:6f6,0c:536,0c:5nt#hdr=class TestExtensionAddCLI:
-@B 0d:38w=24v:839+94|TestExtensionAddCLI#8|NATX>0d:98,0c:6f6,0c:536,0a:18#hdr=class TestExtensionAddCLI:
+@B 0d:38w=24v:839+94|TestExtensionAddCLI#8|NATX>0d:98,0c:6f6,0c:536,0a:13#hdr=class TestExtensionAddCLI:
 @B 0d:38x=24v:933+99|TestExtensionAddCLI#9|NATX>0d:2an,0c:12x,0c:6f6,0c:536#hdr=class TestExtensionAddCLI:
 @B 0d:38y=24v:1032+72|TestExtensionAddCLI#10|NATX>0c:1j9,0c:6f6,0c:536,0c:1hy#hdr=class TestExtensionAddCLI:
 @B 0d:38z=24v:1104+21|TestExtensionAddPriorityCLI|T>0c:6f6,0d:90
@@ -5431,8 +5431,8 @@
 @B 0d:3df=25q:668+83|TestIntegrationSwitch#7|WTX>0d:2pt,0d:1mw,0b:3k#hdr=class TestIntegrationSwitch:
 @B 0d:3dg=25q:751+88|TestIntegrationSwitch#8|WTX>0d:00,0d:2pt,0d:1mw#hdr=class TestIntegrationSwitch:
 @B 0d:3dh=25q:839+99|TestIntegrationSwitch#9|NTX>0b:3k,0d:1mw,0d:2pt#hdr=class TestIntegrationSwitch:
-@B 0d:3di=25q:938+76|TestIntegrationSwitch#10|TX>0d:2pt,0c:3z,0d:1mw,0a:1e#hdr=class TestIntegrationSwitch:
-@B 0d:3dj=25q:1014+81|TestIntegrationSwitch#11|TX>0d:2pt,0d:1mw,0a:1e,0d:1lv#hdr=class TestIntegrationSwitch:
+@B 0d:3di=25q:938+76|TestIntegrationSwitch#10|TX>0d:2pt,0c:3z,0d:1mw,0a:19#hdr=class TestIntegrationSwitch:
+@B 0d:3dj=25q:1014+81|TestIntegrationSwitch#11|TX>0d:2pt,0d:1mw,0a:19,0d:1lv#hdr=class TestIntegrationSwitch:
 @B 0d:3dk=25q:1095+22|TestIntegrationSwitch#12|TX#hdr=class TestIntegrationSwitch:
 @B 0d:3dl=25q:1117+31|TestSwitchClearsMetadataAfterTeardown|WT>0d:2pt
 @B 0d:3dm=25q:1148+44|TestIntegrationSwitchDiagnostics|T>0d:2b8,0d:1mw,0d:3x2,0d:2h3
@@ -5450,13 +5450,13 @@
 @B 0d:3dy=25s:302+84|TestIntegrationUpgradeDetailed#3|WTX>0c:y2,0d:1mw,0d:2pt,0d:3b7#hdr=class TestIntegrationUpgradeDetailed:
 @B 0d:3dz=25s:386+88|TestIntegrationUpgradeDetailed#4|TX>0d:1mw,0d:2pt,0d:3b7,0d:2an#hdr=class TestIntegrationUpgradeDetailed:
 @B 0d:3e0=25s:474+88|TestIntegrationUpgradeDetailed#5|TX>0d:2pt,0d:3b7,0d:1mw#hdr=class TestIntegrationUpgradeDetailed:
-@B 0d:3e1=25s:562+87|TestIntegrationUpgradeDetailed#6|WTX>0d:3b7,0d:1mw,0d:2pt,0a:1d#hdr=class TestIntegrationUpgradeDetailed:
+@B 0d:3e1=25s:562+87|TestIntegrationUpgradeDetailed#6|WTX>0d:3b7,0d:1mw,0d:2pt,0a:18#hdr=class TestIntegrationUpgradeDetailed:
 @B 0d:3e2=25s:649+88|TestIntegrationUpgradeDetailed#7|WTX>0d:2pt,0c:1gj#hdr=class TestIntegrationUpgradeDetailed:
 @B 0d:3e3=25s:737+94|TestIntegrationUpgradeDetailed#8|WTX>0c:24n,0d:2pt,0d:1mw,0c:1ps#hdr=class TestIntegrationUpgradeDetailed:
 @B 0d:3e4=25s:831+96|TestIntegrationUpgradeDetailed#9|WTX>0d:1mw,0d:2pt,0c:1ps#hdr=class TestIntegrationUpgradeDetailed:
 @B 0d:3e5=25s:927+91|TestIntegrationUpgradeDetailed#10|WATX>0d:2pt,0d:1mw#hdr=class TestIntegrationUpgradeDetailed:
 @B 0d:3e6=25s:1018+86|TestIntegrationUpgradeDetailed#11|WTX>0d:2pt,0d:1mw#hdr=class TestIntegrationUpgradeDetailed:
-@B 0d:3e7=25s:1104+87|TestIntegrationUpgradeDetailed#12|WTX>0d:2pt,0d:1mw,0a:1d#hdr=class TestIntegrationUpgradeDetailed:
+@B 0d:3e7=25s:1104+87|TestIntegrationUpgradeDetailed#12|WTX>0d:2pt,0d:1mw,0a:18#hdr=class TestIntegrationUpgradeDetailed:
 @B 0d:3e8=25s:1191+88|TestIntegrationUpgradeDetailed#13|NTX>0d:2pt,0d:vg,0d:1mw,0d:1nu#hdr=class TestIntegrationUpgradeDetailed:
 @B 0d:3e9=25s:1279+102|TestIntegrationUpgradeDetailed#14|TX>0d:2pt,0d:1mw,0c:1bn#hdr=class TestIntegrationUpgradeDetailed:
 @B 0d:3ea=25s:1381+95|TestIntegrationUpgradeDetailed#15|ATX>0d:1mw,0d:2pt,0b:3k,0d:1sy#hdr=class TestIntegrationUpgradeDetailed:
@@ -5466,7 +5466,7 @@
 @B 0d:3ee=25s:1743+55|TestIntegrationUpgradeDiagnostics|T>0d:2b8,0d:1mw,0d:3x2,0d:2h3
 @B 0d:3ef=25s:1798+154|TestIntegrationUpgradeBasic|T>0d:2pt,0c:1ps,0d:1mw
 @B 0d:3eg=25t:1+7|test_command_upgrade_layout.py:head|T
-@B 0d:3eh=25t:8+114|TestIntegrationUpgradeLayout|T>0c:1gj,0d:1ms,0d:1mw,0a:18
+@B 0d:3eh=25t:8+114|TestIntegrationUpgradeLayout|T>0c:1gj,0d:1ms,0d:1mw,0a:13
 @B 0d:3ei=25u:1+24|test_command_use.py:head|T
 @B 0d:3ej=25u:25+78|TestIntegrationUse#0|TX>0d:2pt,0c:3z,0d:1mw,0b:3k#hdr=class TestIntegrationUse:
 @B 0d:3ek=25u:103+86|TestIntegrationUse#1|TX>0d:2pt,0d:1lv,0d:1mw#hdr=class TestIntegrationUse:
@@ -5477,14 +5477,14 @@
 @B 0d:3ep=25v:93+89|server+5|NT>0c:6et,0c:jk,0c:1ps,0c:6y0
 @B 0d:3eq=25v:182+11|snapshot|WT
 @B 0d:3er=25v:193+60|test_round9_pending_write_preserves_unattributed_changes|WT>0d:1mw,0c:1ps,0c:6y0,0d:3eo
-@B 0d:3es=25v:253+47|test_registered_package_force_replacement_restores_sources_and_config_on_rollback|AT>0c:6y0,0d:3ep,0a:1d,0d:1mw
+@B 0d:3es=25v:253+47|test_registered_package_force_replacement_restores_sources_and_config_on_rollback|AT>0c:6y0,0d:3ep,0a:18,0d:1mw
 @B 0d:3et=25v:300+24|test_round9_optional_metadata_rejects_invalid_values_before_import|T>0d:3eo,0d:1mw,0c:6y0,0d:3ep
-@B 0d:3eu=25v:324+20|test_round9_optional_metadata_preserves_valid_install_and_reload|WNAT>0d:3eo,0c:6y0,0d:3ep,0a:1d
+@B 0d:3eu=25v:324+20|test_round9_optional_metadata_preserves_valid_install_and_reload|WNAT>0d:3eo,0c:6y0,0d:3ep,0a:18
 @B 0d:3ev=25v:344+62|test_round9_workflow_runtime_io_keeps_run_context|T>0d:1mw,0c:1bn,0c:3z
 @B 0d:3ew=25v:406+45|test_round9_execution_state_is_context_local_and_cleared_before_loading|T>0d:220,0c:6fs,0d:4rp,0d:1rv
-@B 0d:3ex=25v:451+40|test_round8_upgrade_persists_only_after_regenerating_files|T>0c:6y0,0d:3ep,0a:1d,0d:1mw
-@B 0d:3ey=25v:491+39|test_round8_recovery_retains_effective_registrar_settings|T>0c:6y0,0d:3eo,0d:3ep,0a:1d
-@B 0d:3ez=25v:530+31|test_round7_noop_lifecycle_does_not_copy_output_roots_or_package_store|T>0c:6y0,0d:3ep,0a:1d,0d:1mw
+@B 0d:3ex=25v:451+40|test_round8_upgrade_persists_only_after_regenerating_files|T>0c:6y0,0d:3ep,0a:18,0d:1mw
+@B 0d:3ey=25v:491+39|test_round8_recovery_retains_effective_registrar_settings|T>0c:6y0,0d:3eo,0d:3ep,0a:18
+@B 0d:3ez=25v:530+31|test_round7_noop_lifecycle_does_not_copy_output_roots_or_package_store|T>0c:6y0,0d:3ep,0a:18,0d:1mw
 @B 0d:3f0=25v:561+41|test_round7_failed_candidate_cache_refresh_cleans_pending_state|T>0c:6y0,0d:3ep,0d:3eq,0c:1py
 @B 0d:3f1=25v:602+30|test_round7_snapshot_budget_is_checked_before_overwriting_existing_output|T>0c:6y0,0d:3eo,0d:3ep,0d:1mw
 @B 0d:3f2=25v:632+23|test_round7_recording_unchanged_existing_output_needs_no_content_snapshot|T>0c:6y0,0d:3eo,0d:3ep,0d:1mw
@@ -5493,92 +5493,92 @@
 @B 0d:3f5=25v:731+27|test_round6_invalid_local_trust_state_fails_before_candidate_import|T>0c:6y0,0c:67k,0d:3eo,0d:3ep
 @B 0d:3f6=25v:758+37|test_round6_overlapping_own_output_roots_fail_before_setup+1|T>0c:67k,0c:6y0,0d:3eo,0d:3ep
 @B 0d:3f7=25v:795+48|test_round6_failed_install_preserves_original_empty_output_directories|T>0d:1mw,0c:6y0,0d:3eo,0d:3ep
-@B 0d:3f8=25v:843+32|test_round6_failed_switch_preserves_directory_ownership_outside_adapter_root|T>0c:6y0,0d:3ep,0a:1d,0d:3eq
-@B 0d:3f9=25v:875+40|test_round4_workflow_metadata_does_not_load_adapter|T>0c:6y0,0d:3ep,0a:1d,0d:21v
-@B 0d:3fa=25v:915+38|test_round4_failed_switch_restores_builtin_settings+1|T>0c:6y0,0d:3ep,0a:1d,0d:1mw
-@B 0d:3fb=25v:953+46|test_round4_failed_switch_restores_builtin_global_and_legacy_outputs|AT>0c:6y0,0d:3ep,0a:1d,0d:1mw
+@B 0d:3f8=25v:843+32|test_round6_failed_switch_preserves_directory_ownership_outside_adapter_root|T>0c:6y0,0d:3ep,0a:18,0d:3eq
+@B 0d:3f9=25v:875+40|test_round4_workflow_metadata_does_not_load_adapter|T>0c:6y0,0d:3ep,0a:18,0d:21v
+@B 0d:3fa=25v:915+38|test_round4_failed_switch_restores_builtin_settings+1|T>0c:6y0,0d:3ep,0a:18,0d:1mw
+@B 0d:3fb=25v:953+46|test_round4_failed_switch_restores_builtin_global_and_legacy_outputs|AT>0c:6y0,0d:3ep,0a:18,0d:1mw
 @B 0d:3fc=25v:999+40|test_round4_failed_switch_restores_native_event_merges|T>0d:1mw,0c:6y0,0d:3eo,0d:3ep
-@B 0d:3fd=25v:1039+41|test_round4_failed_switch_restores_preset_composition_cache|T>0c:6y0,0d:3ep,0a:1d,0d:1mw
-@B 0d:3fe=25v:1080+17|test_round4_successful_switch_retains_settings_ownership_rules|T>0c:6y0,0d:3ep,0a:1d,0d:1mw
-@B 0d:3ff=25v:1097+49|test_round4_failed_settings_merge_preserves_concurrent_user_edit+1|T>0c:6y0,0d:3ep,0a:1d,0d:1mw
-@B 0d:3fg=25v:1146+19|test_round5_valid_public_attributes_propagate_to_rendering_and_recovery|T>0c:6y0,0d:3eo,0d:3ep,0a:1d
-@B 0d:3fh=25v:1165+43|test_round5_recovery_checks_local_package_identity+1|T>0c:6y0,0d:3ep,0a:1d,0d:1s2
-@B 0d:3fi=25v:1208+64|test_round5_revoked_package_grant_preserves_generated_files_on_forced_cleanup+4|T>0c:6y0,0d:3ep,0a:1d,0d:1mw
-@B 0d:3fj=25v:1272+53|test_catalog_install_renders_host_templates_and_fresh_process+2|T>0c:6y0,0d:3ep,0a:1d,0d:1s0
+@B 0d:3fd=25v:1039+41|test_round4_failed_switch_restores_preset_composition_cache|T>0c:6y0,0d:3ep,0a:18,0d:1mw
+@B 0d:3fe=25v:1080+17|test_round4_successful_switch_retains_settings_ownership_rules|T>0c:6y0,0d:3ep,0a:18,0d:1mw
+@B 0d:3ff=25v:1097+49|test_round4_failed_settings_merge_preserves_concurrent_user_edit+1|T>0c:6y0,0d:3ep,0a:18,0d:1mw
+@B 0d:3fg=25v:1146+19|test_round5_valid_public_attributes_propagate_to_rendering_and_recovery|T>0c:6y0,0d:3eo,0d:3ep,0a:18
+@B 0d:3fh=25v:1165+43|test_round5_recovery_checks_local_package_identity+1|T>0c:6y0,0d:3ep,0a:18,0d:1s2
+@B 0d:3fi=25v:1208+64|test_round5_revoked_package_grant_preserves_generated_files_on_forced_cleanup+4|T>0c:6y0,0d:3ep,0a:18,0d:1mw
+@B 0d:3fj=25v:1272+53|test_catalog_install_renders_host_templates_and_fresh_process+2|T>0c:6y0,0d:3ep,0a:18,0d:1s0
 @B 0d:3fk=25v:1325+25|test_trust_decline_does_not_download_or_import|NT>0c:6y0,0c:67k,0d:3eo,0d:3ep
 @B 0d:3fl=25v:1350+61|test_invalid_packages_fail_explicitly_without_install|NT>0d:3eo,0c:6y0,0d:3ep,0c:63k
 @B 0d:3fm=25v:1411+22|test_malicious_archive_paths_rejected+1|T>0c:6y0,0d:3ep,0b:3k
-@B 0d:3fn=25v:1433+25|test_upgrade_and_uninstall_preserve_edits_and_remove_package|T>0c:6y0,0d:3ep,0a:1d,0d:1mw
-@B 0d:3fo=25v:1458+25|test_setup_failure_rolls_back_code_metadata_and_generated_files|T>0c:6y0,0d:3ep,0a:1d,0d:3eq
-@B 0d:3fp=25v:1483+18|test_missing_or_modified_code_is_loud_and_json_status_is_parseable|T>0c:6y0,0d:3ep,0a:1d,0d:1mw
-@B 0d:3fq=25v:1501+56|test_cross_project_registry_module_and_cache_isolation+3|T>0c:6y0,0d:3eo,0d:3ep,0a:1d
-@B 0d:3fr=25v:1557+69|test_extension_and_preset_contributions_follow_active_external_adapter|T>0c:6y0,0d:3ep,0a:1d,0d:1mw
-@B 0d:3fs=25v:1626+42|test_uninstall_cleans_up_contributions_of_stale_adapter_record|WT>0c:6y0,0d:3ep,0a:1d,0d:1mw
+@B 0d:3fn=25v:1433+25|test_upgrade_and_uninstall_preserve_edits_and_remove_package|T>0c:6y0,0d:3ep,0a:18,0d:1mw
+@B 0d:3fo=25v:1458+25|test_setup_failure_rolls_back_code_metadata_and_generated_files|T>0c:6y0,0d:3ep,0a:18,0d:3eq
+@B 0d:3fp=25v:1483+18|test_missing_or_modified_code_is_loud_and_json_status_is_parseable|T>0c:6y0,0d:3ep,0a:18,0d:1mw
+@B 0d:3fq=25v:1501+56|test_cross_project_registry_module_and_cache_isolation+3|T>0c:6y0,0d:3eo,0d:3ep,0a:18
+@B 0d:3fr=25v:1557+69|test_extension_and_preset_contributions_follow_active_external_adapter|T>0c:6y0,0d:3ep,0a:18,0d:1mw
+@B 0d:3fs=25v:1626+42|test_uninstall_cleans_up_contributions_of_stale_adapter_record|WT>0c:6y0,0d:3ep,0a:18,0d:1mw
 @B 0d:3ft=25v:1668+17|test_builtin_generic_can_coexist_with_external_adapter|T>0c:6y0,0d:3ep
 @B 0d:3fu=25v:1685+16|test_switch_to_and_from_external_adapter_removes_durable_code|T>0c:6y0,0d:3ep,0d:1s0
 @B 0d:3fv=25v:1701+26|test_legacy_remove_events_adapter_lifecycle|T>0d:1mw,0c:6y0,0d:3eo,0d:3ep
-@B 0d:3fw=25v:1727+49|test_public_workflow_dispatch_loads_adapter_and_uses_process_double|T>0c:6y0,0d:3eo,0d:3ep,0a:1d
-@B 0d:3fx=25v:1776+62|test_upgrade_candidate_failure_restores_old_adapter+3|T>0c:6y0,0d:3ep,0a:1d,0d:3eq
+@B 0d:3fw=25v:1727+49|test_public_workflow_dispatch_loads_adapter_and_uses_process_double|T>0c:6y0,0d:3eo,0d:3ep,0a:18
+@B 0d:3fx=25v:1776+62|test_upgrade_candidate_failure_restores_old_adapter+3|T>0c:6y0,0d:3ep,0a:18,0d:3eq
 @B 0d:3fy=25v:1838+46|test_builtin_collision_rejected_before_import+3|T>0c:6y0,0c:67k,0d:3eo,0d:3ep
 @B 0d:3fz=25v:1884+25|test_cached_bytecode_cannot_replace_verified_source|T>0c:6y0,0d:3eo,0c:12x,0d:3ep
-@B 0d:3g0=25v:1909+21|test_lazy_relative_import_verifies_the_bytes_it_executes|T>0c:6y0,0d:3eo,0d:3ep,0a:1d
-@B 0d:3g1=25v:1930+16|test_workflow_adapter_load_errors_are_json_envelopes|T>0c:6y0,0d:3ep,0a:1d,0d:1mw
+@B 0d:3g0=25v:1909+21|test_lazy_relative_import_verifies_the_bytes_it_executes|T>0c:6y0,0d:3eo,0d:3ep,0a:18
+@B 0d:3g1=25v:1930+16|test_workflow_adapter_load_errors_are_json_envelopes|T>0c:6y0,0d:3ep,0a:18,0d:1mw
 @B 0d:3g2=25v:1946+17|test_output_paths_are_validated_against_selected_project|T>0c:6y0,0d:3ep,0c:62n,0c:1gj
-@B 0d:3g3=25v:1963+82|test_failed_filesystem_recovery_retains_and_reports_snapshots+4|T>0c:6y0,0d:3ep,0a:1d,0c:1gj
-@B 0d:3g4=25v:2045+19|test_same_adapter_key_in_different_projects_uses_its_own_paths|T>0c:6y0,0d:3eo,0d:3ep,0a:1d
-@B 0d:3g5=25v:2064+45|test_reused_workflow_engine_reloads_its_own_project|T>0c:6y0,0d:3eo,0d:3ep,0a:1d
-@B 0d:3g6=25v:2109+47|test_concurrent_package_registry_changes_are_not_overwritten+1|WT>0c:6y0,0d:3ep,0a:1d,0d:3eq
+@B 0d:3g3=25v:1963+82|test_failed_filesystem_recovery_retains_and_reports_snapshots+4|T>0c:6y0,0d:3ep,0a:18,0c:1gj
+@B 0d:3g4=25v:2045+19|test_same_adapter_key_in_different_projects_uses_its_own_paths|T>0c:6y0,0d:3eo,0d:3ep,0a:18
+@B 0d:3g5=25v:2064+45|test_reused_workflow_engine_reloads_its_own_project|T>0c:6y0,0d:3eo,0d:3ep,0a:18
+@B 0d:3g6=25v:2109+47|test_concurrent_package_registry_changes_are_not_overwritten+1|WT>0c:6y0,0d:3ep,0a:18,0d:3eq
 @B 0d:3g7=25v:2156+53|test_rollback_never_follows_a_replaced_metadata_symlink+1|T>0d:1mw,0c:jk,0c:6y0,0d:3eo
-@B 0d:3g8=25v:2209+21|test_incomplete_package_metadata_is_an_explicit_cli_failure|T>0c:6y0,0d:3ep,0a:1d,0d:1mw
+@B 0d:3g8=25v:2209+21|test_incomplete_package_metadata_is_an_explicit_cli_failure|T>0c:6y0,0d:3ep,0a:18,0d:1mw
 @B 0d:3g9=25v:2230+18|test_metadata_commands_never_import_an_installed_adapter|T>0d:3eo,0d:1mw,0c:6y0,0d:3ep
-@B 0d:3ga=25v:2248+57|test_force_recovery_does_not_require_a_loadable_old_adapter+1|T>0c:6y0,0d:3ep,0a:1d,0d:1mw
+@B 0d:3ga=25v:2248+57|test_force_recovery_does_not_require_a_loadable_old_adapter+1|T>0c:6y0,0d:3ep,0a:18,0d:1mw
 @B 0d:3gb=25v:2305+47|test_review_portable_output_paths_rejected_without_project_changes+2|T>0c:6y0,0d:3eo,0d:3ep,0d:3eq
-@B 0d:3gc=25v:2352+19|test_review_consent_is_bound_to_verified_package_digest|T>0c:6y0,0d:3ep,0a:1d,0d:1mw
+@B 0d:3gc=25v:2352+19|test_review_consent_is_bound_to_verified_package_digest|T>0c:6y0,0d:3ep,0a:18,0d:1mw
 @B 0d:3gd=25v:2371+73|test_review_artifact_fresh_process_loads_adapter_and_preserves_json_errors|T>0c:6y0,0d:3eo,0c:67k,0d:3ep
 @B 0d:3ge=25v:2444+36|test_review_failed_init_removes_only_new_scaffolding+1|T>0c:6y0,0d:3eo,0d:1mw,0d:3eq
-@B 0d:3gf=25v:2480+28|test_review_local_trust_store_cannot_be_bypassed|T>0c:6y0,0d:3ep,0a:1d,0d:1mw
-@B 0d:3gg=25v:2508+22|test_review_package_removal_does_not_suppress_permission_errors|AT>0c:6y0,0d:3ep,0a:1d,0d:3eq
+@B 0d:3gf=25v:2480+28|test_review_local_trust_store_cannot_be_bypassed|T>0c:6y0,0d:3ep,0a:18,0d:1mw
+@B 0d:3gg=25v:2508+22|test_review_package_removal_does_not_suppress_permission_errors|AT>0c:6y0,0d:3ep,0a:18,0d:3eq
 @B 0d:3gh=25v:2530+22|test_review_failed_init_preserves_new_unowned_scaffolding_content|T>0d:1mw,0c:6y0,0d:3eo,0d:1s0
 @B 0d:3gi=25v:2552+58|test_round2_leaf_symlink_never_redirects_transaction_writes+1|T>0d:1mw,0d:2s7,0c:6y0,0d:3eo
-@B 0d:3gj=25v:2610+52|test_round2_forced_removal_unlinks_owned_leaf_without_following_it+1|T>0c:6y0,0d:3ep,0a:1d,0d:1mw
-@B 0d:3gk=25v:2662+30|test_round2_recovery_rejects_unverified_ownership_before_deleting_files|T>0c:6y0,0d:3ep,0a:1d,0d:1mw
-@B 0d:3gl=25v:2692+40|test_round2_recovery_without_local_ownership_preserves_old_outputs|T>0c:6y0,0d:3ep,0a:1d,0d:1mw
-@B 0d:3gm=25v:2732+23|test_round2_recovery_rejects_even_locally_recorded_overlap|T>0c:6y0,0d:3eo,0d:3ep,0a:1d
-@B 0d:3gn=25v:2755+29|test_round2_failed_durable_upgrade_retains_previous_recovery_ownership|WT>0c:6y0,0d:3ep,0a:1d,0d:3eq
-@B 0d:3go=25v:2784+41|test_round2_workflow_reload_oserror_uses_single_json_envelope|AT>0c:6y0,0d:3ep,0a:1d,0d:1mw
-@B 0d:3gp=25v:2825+38|test_round2_concurrent_load_waits_for_its_requested_project|T>0c:6y0,0d:3eo,0d:3ep,0a:1d
-@B 0d:3gq=25v:2863+39|test_round2_workflow_dispatch_keeps_project_adapter_after_registry_switch|T>0c:6y0,0d:3eo,0d:3ep,0a:1d
+@B 0d:3gj=25v:2610+52|test_round2_forced_removal_unlinks_owned_leaf_without_following_it+1|T>0c:6y0,0d:3ep,0a:18,0d:1mw
+@B 0d:3gk=25v:2662+30|test_round2_recovery_rejects_unverified_ownership_before_deleting_files|T>0c:6y0,0d:3ep,0a:18,0d:1mw
+@B 0d:3gl=25v:2692+40|test_round2_recovery_without_local_ownership_preserves_old_outputs|T>0c:6y0,0d:3ep,0a:18,0d:1mw
+@B 0d:3gm=25v:2732+23|test_round2_recovery_rejects_even_locally_recorded_overlap|T>0c:6y0,0d:3eo,0d:3ep,0a:18
+@B 0d:3gn=25v:2755+29|test_round2_failed_durable_upgrade_retains_previous_recovery_ownership|WT>0c:6y0,0d:3ep,0a:18,0d:3eq
+@B 0d:3go=25v:2784+41|test_round2_workflow_reload_oserror_uses_single_json_envelope|AT>0c:6y0,0d:3ep,0a:18,0d:1mw
+@B 0d:3gp=25v:2825+38|test_round2_concurrent_load_waits_for_its_requested_project|T>0c:6y0,0d:3eo,0d:3ep,0a:18
+@B 0d:3gq=25v:2863+39|test_round2_workflow_dispatch_keeps_project_adapter_after_registry_switch|T>0c:6y0,0d:3eo,0d:3ep,0a:18
 @B 0d:3gr=25v:2902+84|test_round2_overlapping_dispatch_pins_lazy_imports_and_project_lookup|T>0d:1lv,0c:6y0,0d:3eo,0d:3ep
 @B 0d:3gs=25v:2986+27|test_round3_invalid_legacy_destination_is_rejected_before_setup+1|T>0c:67k,0c:6y0,0d:3eo,0d:3ep
 @B 0d:3gt=25v:3013+18|test_round3_home_relative_output_cannot_escape_project_contract|T>0c:6y0,0d:3eo,0d:3ep,0d:3eq
 @B 0d:3gu=25v:3031+17|test_round3_multi_install_overlap_uses_portable_casefolded_paths|T>0c:6y0,0d:3eo,0d:3ep,0d:3eq
-@B 0d:3gv=25v:3048+41|test_round3_managers_snapshot_the_requested_project_atomically|T>0c:6y0,0d:3eo,0d:3ep,0a:1d
-@B 0d:3gw=25v:3089+63|test_round3_extension_event_refresh_loads_adapter_in_fresh_process+1|T>0c:6y0,0d:3eo,0d:3ep,0a:1d
-@B 0d:3gx=25v:3152+25|test_round3_resume_disappearing_run_has_specific_missing_run_error|T>0c:6y0,0d:3ep,0a:1d,0d:21v
-@B 0d:3gy=25v:3177+30|test_round3_resume_adapter_file_disappearance_is_not_a_missing_run|T>0c:6y0,0d:3ep,0a:1d,0d:21v
-@B 0d:3gz=25v:3207+31|test_failed_operation_preserves_independent_workflow_and_unowned_output_edits|T>0c:6y0,0d:3ep,0a:1d,0d:1mw
-@B 0d:3h0=25v:3238+32|test_failed_operation_preserves_concurrent_edits_to_a_managed_file|T>0c:6y0,0d:3ep,0a:1d,0d:1mw
+@B 0d:3gv=25v:3048+41|test_round3_managers_snapshot_the_requested_project_atomically|T>0c:6y0,0d:3eo,0d:3ep,0a:18
+@B 0d:3gw=25v:3089+63|test_round3_extension_event_refresh_loads_adapter_in_fresh_process+1|T>0c:6y0,0d:3eo,0d:3ep,0a:18
+@B 0d:3gx=25v:3152+25|test_round3_resume_disappearing_run_has_specific_missing_run_error|T>0c:6y0,0d:3ep,0a:18,0d:21v
+@B 0d:3gy=25v:3177+30|test_round3_resume_adapter_file_disappearance_is_not_a_missing_run|T>0c:6y0,0d:3ep,0a:18,0d:21v
+@B 0d:3gz=25v:3207+31|test_failed_operation_preserves_independent_workflow_and_unowned_output_edits|T>0c:6y0,0d:3ep,0a:18,0d:1mw
+@B 0d:3h0=25v:3238+32|test_failed_operation_preserves_concurrent_edits_to_a_managed_file|T>0c:6y0,0d:3ep,0a:18,0d:1mw
 @B 0d:3h1=25v:3270+51|test_catalog_init_checks_required_tools_and_scaffolds_host_skills+1|T>0d:3eo,0c:6y0,0d:3ep,0d:3eq
 @B 0d:3h2=25v:3321+41|test_adapter_cannot_overwrite_a_concurrent_managed_edit_with_a_second_write|WT>0c:jk,0d:1mw,0c:1ps,0c:6y0
 @B 0d:3h3=25v:3362+56|test_failed_setup_preserves_pending_tracked_changes|T>0d:1mw,0c:1ps,0c:6y0,0d:3eo
 @B 0d:3h4=25v:3418+28|test_failed_setup_restores_completed_writes_and_original_directories|T>0c:6y0,0d:3eo,0d:3ep,0d:3eq
-@B 0d:3h5=25v:3446+51|test_trust_grant_respects_reader_limit_before_replacement|T>0c:6y0,0d:3ep,0a:1d,0d:1sy
-@B 0d:3h6=25v:3497+35|test_install_trust_limit_failure_rolls_back_without_disabling_existing_adapter|T>0c:6y0,0d:3ep,0a:1d,0d:1s0
+@B 0d:3h5=25v:3446+51|test_trust_grant_respects_reader_limit_before_replacement|T>0c:6y0,0d:3ep,0a:18,0d:1sy
+@B 0d:3h6=25v:3497+35|test_install_trust_limit_failure_rolls_back_without_disabling_existing_adapter|T>0c:6y0,0d:3ep,0a:18,0d:1s0
 @B 0d:3h7=25v:3532+53|test_registration_keeps_requested_project_hooks|T>0d:3eo,0c:6y0,0c:12x,0d:3ep
-@B 0d:3h8=25v:3585+24|test_skill_directory_uses_pinned_project_configuration|T>0c:6y0,0d:3ep,0a:1d,0d:3eo
+@B 0d:3h8=25v:3585+24|test_skill_directory_uses_pinned_project_configuration|T>0c:6y0,0d:3ep,0a:18,0d:3eo
 @B 0d:3h9=25v:3609+58|test_registration_pins_hooks_and_lazy_imports_during_another_thread_load|T>0d:13g,0d:1lv,0c:6y0,0d:3eo
-@B 0d:3ha=25v:3667+24|test_retained_registrar_rechecks_revoked_local_consent_before_rendering|T>0c:6y0,0d:3eo,0d:3ep,0a:1d
+@B 0d:3ha=25v:3667+24|test_retained_registrar_rechecks_revoked_local_consent_before_rendering|T>0c:6y0,0d:3eo,0d:3ep,0a:18
 @B 0d:3hb=25v:3691+35|test_manifest_setup_rejects_project_local_symlink_targets|T>0c:6y0,0d:3eo,0d:3ep,0d:1mw
-@B 0d:3hc=25v:3726+60|test_check_probes_external_adapter_tools_not_catalog_ids|T>0d:3eo,0c:6y0,0d:3ep,0a:1d
-@B 0d:3hd=25v:3786+28|test_check_reports_missing_external_auxiliary_requirements|T>0d:3eo,0c:6y0,0d:3ep,0a:1d
-@B 0d:3he=25v:3814+23|test_check_skips_optional_tools_for_external_ide_adapter|T>0d:3eo,0c:6y0,0d:3ep,0a:1d
-@B 0d:3hf=25v:3837+36|test_check_external_executable_resolution_errors_are_explicit+1|T>0d:3eo,0c:6y0,0d:3ep,0a:1d
-@B 0d:3hg=25v:3873+18|test_check_renders_external_adapter_names_as_literal_text|T>0d:3eo,0c:6y0,0d:3ep,0a:1d
-@B 0d:3hh=25v:3891+52|test_kimi_legacy_parent_removal_obeys_lifecycle_rollback|AT>0c:6y0,0d:3ep,0a:1d,0d:1mw
+@B 0d:3hc=25v:3726+60|test_check_probes_external_adapter_tools_not_catalog_ids|T>0d:3eo,0c:6y0,0d:3ep,0a:18
+@B 0d:3hd=25v:3786+28|test_check_reports_missing_external_auxiliary_requirements|T>0d:3eo,0c:6y0,0d:3ep,0a:18
+@B 0d:3he=25v:3814+23|test_check_skips_optional_tools_for_external_ide_adapter|T>0d:3eo,0c:6y0,0d:3ep,0a:18
+@B 0d:3hf=25v:3837+36|test_check_external_executable_resolution_errors_are_explicit+1|T>0d:3eo,0c:6y0,0d:3ep,0a:18
+@B 0d:3hg=25v:3873+18|test_check_renders_external_adapter_names_as_literal_text|T>0d:3eo,0c:6y0,0d:3ep,0a:18
+@B 0d:3hh=25v:3891+52|test_kimi_legacy_parent_removal_obeys_lifecycle_rollback|AT>0c:6y0,0d:3ep,0a:18,0d:1mw
 @B 0d:3hi=25v:3943+94|test_workflow_dispatch_adapter_failures_keep_persisted_context|T>0d:1mw,0c:6y0,0d:3eo,0d:3ep
 @B 0d:3hj=25v:4037+29|test_adapter_rejects_mandatory_host_execution_keywords|T>0c:y2,0c:6y0,0d:3eo,0d:3ep
-@B 0d:3hk=25v:4066+20|test_adapter_optional_execution_keywords_support_host_call_subsets|T>0c:6y0,0d:3eo,0d:3ep,0a:1d
-@B 0d:3hl=25v:4086+37|test_failed_package_registry_serialization_leaves_no_temporary_files|T>0c:6y0,0d:3ep,0a:1d,0d:3eq
+@B 0d:3hk=25v:4066+20|test_adapter_optional_execution_keywords_support_host_call_subsets|T>0c:6y0,0d:3eo,0d:3ep,0a:18
+@B 0d:3hl=25v:4086+37|test_failed_package_registry_serialization_leaves_no_temporary_files|T>0c:6y0,0d:3ep,0a:18,0d:3eq
 @B 0d:3hm=25v:4123+38|event_recovery_project|T>0c:6y0,0d:3eo,0d:3ep,0d:1mw
 @B 0d:3hn=25v:4161+30|test_damaged_event_adapter_recovery_preserves_shared_and_user_files|T>0d:3hm,0d:1mw,0d:1s0
 @B 0d:3ho=25v:4191+18|test_event_refresh_updates_local_recovery_paths_and_revokes_removed_claims|WT>0d:3hm,0d:1s1,0d:1s2,0c:3z
@@ -5591,10 +5591,10 @@
 @B 0d:3hv=25v:4350+33|test_external_names_render_literally_without_breaking_committed_operations|T>0d:3eo,0c:6y0,0d:3ep,0d:1s0
 @B 0d:3hw=25v:4383+30|test_builtin_manifest_cleanup_does_not_follow_symlinked_stale_parent|T>0d:3ep,0d:1s0,0c:3z,0c:1bn
 @B 0d:3hx=25v:4413+108|test_external_init_package_directories_follow_late_commit_rollback|T>0c:6y0,0d:1mw,0d:3eq,0d:1s0
-@B 0d:3hy=25v:4521+91|test_package_post_copy_failure_restores_original_state|T>0c:6y0,0d:3ep,0a:1d,0d:1mw
-@B 0d:3hz=25v:4612+52|test_forced_adapter_recovery_handles_owned_package_leaves_without_following|T>0c:6y0,0d:3ep,0a:1d,0d:1mw
+@B 0d:3hy=25v:4521+91|test_package_post_copy_failure_restores_original_state|T>0c:6y0,0d:3ep,0a:18,0d:1mw
+@B 0d:3hz=25v:4612+52|test_forced_adapter_recovery_handles_owned_package_leaves_without_following|T>0c:6y0,0d:3ep,0a:18,0d:1mw
 @B 0d:3i0=25v:4664+28|test_builtin_init_keeps_optional_install_failures_best_effort|T>0d:1mw,0c:63k
-@B 0d:3i1=25v:4692+25|test_forced_package_recovery_still_rejects_symlinked_ancestors|T>0c:6y0,0d:3ep,0a:1d,0d:3eq
+@B 0d:3i1=25v:4692+25|test_forced_package_recovery_still_rejects_symlinked_ancestors|T>0c:6y0,0d:3ep,0a:18,0d:3eq
 @B 0d:3i2=25v:4717+42|test_extension_info_lists_registered_names_without_loading_adapter|T>0d:1mw,0c:6y0,0d:3eo,0d:3ep
 @B 0d:3i3=25w:1+62|TestIntegrationLifecycle+1|WT>0d:1mw
 @B 0d:3i4=25w:63+21|test_directory_identity_ignores_only_new_empty_destination_parents|WT>0d:1mw,0d:1ng,0d:1nh
@@ -5619,13 +5619,13 @@
 @B 0d:3in=266:1+35|_helpers.py:head|T
 @B 0d:3io=266:36+61|seed_catalog+3|WT>0d:1u4,0d:1mw,0d:1u3
 @B 0d:3ip=266:97+34|make_convention_constitution_preset|T>0d:1mw
-@B 0d:3iq=266:131+125|PresetArtifactTestHelpers|T>0d:14p,0d:1mw,0c:5xt,0a:18
+@B 0d:3iq=266:131+125|PresetArtifactTestHelpers|T>0d:14p,0d:1mw,0c:5xt,0a:13
 @B 0d:3ir=267:1+2|__init__.py|T
 @B 0d:3is=268:1+8|test_command_add.py:head|T
 @B 0d:3it=268:9+95|TestPresetCatalogAdd|NT>0c:6f6,0d:1mw
 @B 0d:3iu=269:1+39|TestPresetCatalogList+1|NT>0d:1u3,0c:6f6
 @B 0d:3iv=26a:1+8|test_command_remove.py:head|T
-@B 0d:3iw=26a:9+134|TestPresetCatalogRemove|EWNT>0d:1mw,0c:6f6,0a:1e
+@B 0d:3iw=26a:9+134|TestPresetCatalogRemove|EWNT>0d:1mw,0c:6f6,0a:19
 @B 0d:3ix=26b:1+11|conftest.py|T
 @B 0d:3iy=26c:1+22|test_catalog.py:head|T
 @B 0d:3iz=26c:23+103|TestPresetCatalog#0|NATX>0d:3sc,0d:2aj,0d:1u4,0d:1mw#hdr=class TestPresetCatalog:
@@ -5724,7 +5724,7 @@
 @B 0d:3lk=26p:1174+94|TestSelfTestPreset#3|ATX>0d:1uo,0d:3io,0d:1mw,0d:1ei#hdr=class TestSelfTestPreset:
 @B 0d:3ll=26p:1268+104|TestSelfTestPreset#4|NTX>0d:1mw,0d:1uo,0d:3io#hdr=class TestSelfTestPreset:
 @B 0d:3lm=26p:1372+3|TestSelfTestPreset#5|TX#hdr=class TestSelfTestPreset:
-@B 0d:3ln=26p:1375+80|TestPresetSkills#0|WNTX>04:43,0d:1uo,0d:1mw,0a:18#hdr=class TestPresetSkills(PresetArtifactTestHelpers):
+@B 0d:3ln=26p:1375+80|TestPresetSkills#0|WNTX>04:43,0d:1uo,0d:1mw,0a:13#hdr=class TestPresetSkills(PresetArtifactTestHelpers):
 @B 0d:3lo=26p:1455+84|TestPresetSkills#1|WTX>0d:1uo,0d:1mw,0d:10b#hdr=class TestPresetSkills(PresetArtifactTestHelpers):
 @B 0d:3lp=26p:1539+21|TestPresetPriorityBackwardsCompatibility|T>0d:1uo
 @B 0d:3lq=26p:1560+96|TestRemoveReconciliation#0|TX>0d:1mw,0d:1uo,0c:1gj#hdr=class TestRemoveReconciliation:
@@ -5786,7 +5786,7 @@
 @B 0d:3na=26r:1290+98|TestPresetSkills#14|TX>0d:1uo,0d:1mw,0d:3io#hdr=class TestPresetSkills(PresetArtifactTestHelpers):
 @B 0d:3nb=26r:1388+102|TestPresetSkills#15|TX>0d:1uo,0c:6f6#hdr=class TestPresetSkills(PresetArtifactTestHelpers):
 @B 0d:3nc=26r:1490+79|TestPresetSkills#16|TX>0d:1mw,0d:1uo,04:01#hdr=class TestPresetSkills(PresetArtifactTestHelpers):
-@B 0d:3nd=26r:1569+97|TestPresetSkills#17|WTX>0a:18,0d:1mw,0d:1uo#hdr=class TestPresetSkills(PresetArtifactTestHelpers):
+@B 0d:3nd=26r:1569+97|TestPresetSkills#17|WTX>0a:13,0d:1mw,0d:1uo#hdr=class TestPresetSkills(PresetArtifactTestHelpers):
 @B 0d:3ne=26r:1666+77|TestPresetSkills#18|WNTX>0c:24n,0d:13k,0d:1mw,0d:1uo#hdr=class TestPresetSkills(PresetArtifactTestHelpers):
 @B 0d:3nf=26r:1743+82|TestPresetSkills#19|NTX>0d:1uo,0d:1mw,0d:498,0c:24n#hdr=class TestPresetSkills(PresetArtifactTestHelpers):
 @B 0d:3ng=26r:1825+97|TestPresetSkills#20|NTX>0d:1uo,0d:1mw,0d:cp#hdr=class TestPresetSkills(PresetArtifactTestHelpers):
@@ -5803,7 +5803,7 @@
 @B 0d:3nr=26r:2751+58|TestWrapStrategy|T>0d:1mw,0d:1uo,0d:3io,0d:93
 @B 0d:3ns=26s:1+12|test_manifest.py:head|T
 @B 0d:3nt=26s:13+86|TestPresetManifest#0|ATX>0d:1w0,0d:1mw,0c:12x#hdr=class TestPresetManifest:
-@B 0d:3nu=26s:99+80|TestPresetManifest#1|NATX>0d:1mw,0d:1w0,0d:156,0a:18#hdr=class TestPresetManifest:
+@B 0d:3nu=26s:99+80|TestPresetManifest#1|NATX>0d:1mw,0d:1w0,0d:156,0a:13#hdr=class TestPresetManifest:
 @B 0d:3nv=26s:179+82|TestPresetManifest#2|ATX>0d:1w0,0d:1mw#hdr=class TestPresetManifest:
 @B 0d:3nw=26s:261+80|TestPresetManifest#3|TX>0d:4j0,0d:1w0,0b:3k#hdr=class TestPresetManifest:
 @B 0d:3nx=26s:341+75|TestPresetManifest#4|TX>0c:25,0d:1w0,0c:1gj#hdr=class TestPresetManifest:
@@ -5870,12 +5870,12 @@
 @B 0d:3pm=273:1+44|test_no_cli_requirement_is_not_classified_as_ide+1|T>0d:13u,0c:536,0d:1ec,0c:1o
 @B 0d:3pn=273:45+27|TestCheckTip|T>0c:536,0d:2an
 @B 0d:3po=274:1+98|test_command_init_importable+6|T>0c:27,0c:5ur,0c:6bb
-@B 0d:3pp=274:99+74|test_reinit_preserves_feature_numbering+3|WT>0d:3po,0d:1mw,0d:1eh,0a:1e
+@B 0d:3pp=274:99+74|test_reinit_preserves_feature_numbering+3|WT>0d:3po,0d:1mw,0d:1eh,0a:19
 @B 0d:3pq=274:173+36|_cd_argument+2|T>0d:3po,0c:63k,0d:1eh
 @B 0d:3pr=274:209+36|test_printed_cd_command_actually_changes_directory+1|T>0d:3po,0d:3pq,0c:2b,0d:1eh
 @B 0d:3ps=274:245+62|test_output_free_init_recommends_switching_integrations+2|T>0d:3po
 @B 0d:3pt=274:307+47|test_init_force_syncs_manifest_hash_for_preset_override|T>04:04,0d:1mw,0c:3z,0b:3k
-@B 0d:3pu=274:354+26|test_init_force_keeps_recovered_markers|T>0a:1e,0d:1lv,0c:3z
+@B 0d:3pu=274:354+26|test_init_force_keeps_recovered_markers|T>0a:19,0d:1lv,0c:3z
 @B 0d:3pv=275:1+36|test_mcp_command_registered_in_root_help+3|T>0c:536
 @B 0d:3pw=276:1+30|test_command_version.py:head|T
 @B 0d:3px=276:31+101|TestVersionCommand#0|TX>0c:536,0d:14z#hdr=class TestVersionCommand:
@@ -5902,7 +5902,7 @@
 @B 0d:3qi=277:617+53|test_new_init_target_preserves_evidence_before_project_reads+1|T>0d:3q0,0d:14k,0d:1nm,0c:5h6
 @B 0d:3qj=277:670+74|test_init_normalized_traversal_fails_before_project_reads+2|T>0d:3q0,0d:14k,0d:1mw,0c:1hy
 @B 0d:3qk=277:744+17|test_init_linked_parent_traversal_root_remains_trusted|AT>0d:3q0,0d:14k,0d:14l,0d:14j
-@B 0d:3ql=277:761+20|test_init_parent_traversal_io_failures_are_explicit|T>0d:3q0,0a:1e
+@B 0d:3ql=277:761+20|test_init_parent_traversal_io_failures_are_explicit|T>0d:3q0,0a:19
 @B 0d:3qm=277:781+26|test_check_policy_optional_project_and_override|T>0d:3qa,0d:1mw,0c:536
 @B 0d:3qn=277:807+23|test_check_policy_failure_precedes_adapters_and_tools|T>0d:3qa,0c:536
 @B 0d:3qo=277:830+23|test_artifact_operation_policy_failure_precedes_catalog|T>0d:3qa,0d:16v,0d:16m,0c:6q4
@@ -6119,7 +6119,7 @@
 @B 0d:3wj=28b:1461+96|TestWorkflowCliAlignment#7|NATX>0d:2wm,0d:1mw,0c:64m,0c:6f6#hdr=class TestWorkflowCliAlignment:
 @B 0d:3wk=28b:1557+88|TestWorkflowCliAlignment#8|NATX>0c:63k,0d:1zr,0c:64m,0c:12x#hdr=class TestWorkflowCliAlignment:
 @B 0d:3wl=28b:1645+91|TestWorkflowCliAlignment#9|NATX>0c:64m,0c:12x,0c:536,0d:2wm#hdr=class TestWorkflowCliAlignment:
-@B 0d:3wm=28b:1736+88|TestWorkflowCliAlignment#10|WNATX>0d:2wm,0d:1zr,0d:1yc,0a:1d#hdr=class TestWorkflowCliAlignment:
+@B 0d:3wm=28b:1736+88|TestWorkflowCliAlignment#10|WNATX>0d:2wm,0d:1zr,0d:1yc,0a:18#hdr=class TestWorkflowCliAlignment:
 @B 0d:3wn=28b:1824+103|TestWorkflowCliAlignment#11|NATX>0c:2b,0d:1zr,0d:1mw,0c:64m#hdr=class TestWorkflowCliAlignment:
 @B 0d:3wo=28b:1927+93|TestWorkflowCliAlignment#12|WTX>0d:4rp,0d:1zr#hdr=class TestWorkflowCliAlignment:
 @B 0d:3wp=28b:2020+88|TestWorkflowCliAlignment#13|ATX>0d:1mw,0c:64m,0d:4rp,0c:2b#hdr=class TestWorkflowCliAlignment:
@@ -6252,7 +6252,7 @@
 @B 0d:408=28t:215+57|test_operation_has_no_writes_network_execution_or_rendering+1|NAT>0d:403,0b:0o,0d:1zk,0d:1zj
 @B 0d:409=28t:272+72|test_list_rejects_junction_at_registry_read_boundary+2|AT>0d:1mw,0c:6fs,0d:1zk,0d:1zj
 @B 0d:40a=28u:1+110|_issue_template+7|T>0c:1hy,0c:63k,0c:2b
-@B 0d:40b=28u:111+97|TestAgentConfigConsistency#0|TX>0a:1e,0c:5vw,0d:40a#hdr=class TestAgentConfigConsistency:
+@B 0d:40b=28u:111+97|TestAgentConfigConsistency#0|TX>0a:19,0c:5vw,0d:40a#hdr=class TestAgentConfigConsistency:
 @B 0d:40c=28u:208+93|TestAgentConfigConsistency#1|TX#hdr=class TestAgentConfigConsistency:
 @B 0d:40d=28u:301+91|TestAgentConfigConsistency#2|ATX>0d:vg,0d:15y,0c:y2,0c:1hy#hdr=class TestAgentConfigConsistency:
 @B 0d:40e=28u:392+79|TestAgentConfigConsistency#3|TX>0c:6bb#hdr=class TestAgentConfigConsistency:
@@ -6417,7 +6417,7 @@
 @B 0d:44t=29d:411+88|TestExtensionRegistration#4|ATX>0d:93,0d:1mw,0d:8y#hdr=class TestExtensionRegistration:
 @B 0d:44u=29e:1+59|_create_init_options+2|T>0d:1mw,0d:13k
 @B 0d:44v=29e:60+62|_create_extension_dir|T>0d:1mw
-@B 0d:44w=29e:122+56|_create_extension_dir_with_aliases|T>0c:1gj,0d:1mw,0a:1e
+@B 0d:44w=29e:122+56|_create_extension_dir_with_aliases|T>0c:1gj,0d:1mw,0a:19
 @B 0d:44x=29e:178+44|_create_unicode_extension_dir|T>0d:1mw
 @B 0d:44y=29e:222+102|_create_dashed_description_extension_dir+5|T>0c:63k,0d:1mw,0d:3va,0d:387
 @B 0d:44z=29e:324+8|no_skills_project|T>0d:44u
@@ -6613,7 +6613,7 @@
 @B 0d:4a9=29j:544+75|test_community_submission_automation_is_wired_to_allowed_files+4|T>0d:49z
 @B 0d:4aa=29j:619+97|test_workflow_step_submission_form_has_valid_complete_field_contract|AT
 @B 0d:4ab=29j:716+38|test_workflow_step_submission_form_documents_maintainer_triggered_validation+1|T
-@B 0d:4ac=29j:754+32|test_community_submission_title_mismatch_reports_stop|T>0d:49z,0c:63k,0a:1e
+@B 0d:4ac=29j:754+32|test_community_submission_title_mismatch_reports_stop|T>0d:49z,0c:63k,0a:19
 @B 0d:4ad=29j:786+41|test_community_upgrade_uses_established_runtime_defaults|T>0d:49z,0c:68p,0c:6bb
 @B 0d:4ae=29j:827+56|test_community_upgrade_preserves_activation_and_permission_guards|AT>0d:49z,0c:63k
 @B 0d:4af=29j:883+104|test_community_upgrade_preserves_scoped_draft_pr_contract|NT>0d:49z,0c:63k
@@ -6744,10 +6744,10 @@
 @B 0d:4dw=29v:768+46|test_all_variants_prefer_speckit_python_executable_when_both_set+1|T>0d:42s,0d:2s8,0d:2s7,0d:2sb
 @B 0d:4dx=29v:814+15|test_clean_env_strips_speckit_python|T>0d:2s7
 @B 0d:4dy=29v:829+39|test_bash_honors_speckit_python_path_containing_spaces|NT>0d:3va,0d:42s,0d:1mw,0d:2s8
-@B 0d:4dz=29v:868+30|test_python_variant_delegates_manifest_with_non_json_native_yaml_value|T>0a:1e,0d:42s,0d:1mw,0d:2s8
-@B 0d:4e0=29v:898+33|test_python_variant_rejects_delegated_manifest_with_non_string_validated_field|T>0a:1e,0c:rk,0d:42s,0d:1mw
+@B 0d:4dz=29v:868+30|test_python_variant_delegates_manifest_with_non_json_native_yaml_value|T>0a:19,0d:42s,0d:1mw,0d:2s8
+@B 0d:4e0=29v:898+33|test_python_variant_rejects_delegated_manifest_with_non_string_validated_field|T>0a:19,0c:rk,0d:42s,0d:1mw
 @B 0d:4e1=29v:931+35|test_python_variant_delegates_manifest_with_non_ascii_metadata_under_ascii_locale|T>0d:42s,0d:1mw,0d:2s8,0d:2s7
-@B 0d:4e2=29v:966+31|test_python_variant_delegates_manifest_with_non_json_native_mapping_key|T>0a:1e,0d:42s,0d:1mw,0d:2s8
+@B 0d:4e2=29v:966+31|test_python_variant_delegates_manifest_with_non_json_native_mapping_key|T>0a:19,0d:42s,0d:1mw,0d:2s8
 @B 0d:4e3=29v:997+34|test_python_variant_delegates_manifest_with_omap_metadata|NT>0c:470,0d:42s,0d:1mw,0d:2s8
 @B 0d:4e4=29v:1031+32|test_python_variant_delegates_manifest_with_recursive_yaml_alias|T>0d:42s,0d:1mw,0d:2s8,0d:2s7
 @B 0d:4e5=29v:1063+41|test_python_variant_delegates_manifest_with_shared_non_recursive_alias|NT>0d:42s,0d:1mw,0d:2s8,0d:2s7
@@ -6963,7 +6963,7 @@
 @B 0d:4jz=2ak:747+77|TestExpressions#7|TX>0d:1zn,0d:228,0c:63k#hdr=class TestExpressions:
 @B 0d:4k0=2ak:824+74|TestExpressions#8|WTX>0d:228,0d:1zn,0c:63k,0d:229#hdr=class TestExpressions:
 @B 0d:4k1=2ak:898+85|TestExpressions#9|ATX>0d:228,0d:1zn,0c:6f6,0c:623#hdr=class TestExpressions:
-@B 0d:4k2=2ak:983+79|TestExpressions#10|NATX>0d:228,0c:63k,0d:1zn,0a:18#hdr=class TestExpressions:
+@B 0d:4k2=2ak:983+79|TestExpressions#10|NATX>0d:228,0c:63k,0d:1zn,0a:13#hdr=class TestExpressions:
 @B 0d:4k3=2ak:1062+85|TestExpressions#11|TX>0d:1zn,0d:228,0d:4j0,0c:4iv#hdr=class TestExpressions:
 @B 0d:4k4=2ak:1147+82|TestExpressions#12|ATX>0d:228,0c:12x,0c:4iv,0d:1zn#hdr=class TestExpressions:
 @B 0d:4k5=2ak:1229+76|TestExpressions#13|ATX>0d:228,0c:4iv,0d:1zn,0c:622#hdr=class TestExpressions:
@@ -6973,12 +6973,12 @@
 @B 0d:4k9=2ak:1557+76|TestExpressions#17|TX>0d:1zn,0d:228#hdr=class TestExpressions:
 @B 0d:4ka=2ak:1633+80|TestExpressions#18|NTX>0d:1zn,0d:228,0d:22u,0c:4iv#hdr=class TestExpressions:
 @B 0d:4kb=2ak:1713+73|TestExpressions#19|NTX>0d:228,0d:1zn,0c:4iv,0c:623#hdr=class TestExpressions:
-@B 0d:4kc=2ak:1786+76|TestExpressions#20|TX>0d:1zn,0d:228,0a:1e,0c:623#hdr=class TestExpressions:
+@B 0d:4kc=2ak:1786+76|TestExpressions#20|TX>0d:1zn,0d:228,0a:19,0c:623#hdr=class TestExpressions:
 @B 0d:4kd=2ak:1862+72|TestExpressions#21|TX>0d:228,0d:1zn,0d:4j0#hdr=class TestExpressions:
 @B 0d:4ke=2ak:1934+40|TestExpressions#22|ATX>0d:228,0d:1zn,0d:229,0c:4iv#hdr=class TestExpressions:
 @B 0d:4kf=2ak:1974+104|TestBuildExecArgs|AT>0d:1pn,0d:1rh,0d:1pw,0d:1qt
-@B 0d:4kg=2ak:2078+121|TestCommandStep#0|TX>0d:25l,0d:1zn,0c:536,0a:1e#hdr=class TestCommandStep:
-@B 0d:4kh=2ak:2199+118|TestCommandStep#1|ATX>0a:1e,0d:25l,0d:1zn,0c:5vw#hdr=class TestCommandStep:
+@B 0d:4kg=2ak:2078+121|TestCommandStep#0|TX>0d:25l,0d:1zn,0c:536,0a:19#hdr=class TestCommandStep:
+@B 0d:4kh=2ak:2199+118|TestCommandStep#1|ATX>0a:19,0d:25l,0d:1zn,0c:5vw#hdr=class TestCommandStep:
 @B 0d:4ki=2ak:2317+80|TestCommandStep#2|WTX>0c:536,0d:25l,0c:41,0c:y2#hdr=class TestCommandStep:
 @B 0d:4kj=2ak:2397+74|TestCommandStep#3|TX>0d:25l,0c:41,0c:1ir,0d:1zn#hdr=class TestCommandStep:
 @B 0d:4kk=2ak:2471+97|TestCommandStep#4|ATX>0d:25l,0d:1zn,0c:536#hdr=class TestCommandStep:
@@ -6993,7 +6993,7 @@
 @B 0d:4kt=2ak:3271+98|TestShellStep#1|NTX>0d:27i,0d:1zn,0d:4st,0c:68p#hdr=class TestShellStep:
 @B 0d:4ku=2ak:3369+79|TestShellStep#2|TX>0d:27i,0c:623,0d:1zn,0c:41#hdr=class TestShellStep:
 @B 0d:4kv=2ak:3448+38|TestShellStep#3|TX>0d:21p,0d:27i,0d:1zn,0c:41#hdr=class TestShellStep:
-@B 0d:4kw=2ak:3486+38|_StubStdin+2|NT>0a:18,0d:3st,0d:1zp
+@B 0d:4kw=2ak:3486+38|_StubStdin+2|NT>0a:13,0d:3st,0d:1zp
 @B 0d:4kx=2ak:3524+100|TestInitStep#0|TX>0c:41,0d:26s,0d:1zn#hdr=class TestInitStep:
 @B 0d:4ky=2ak:3624+93|TestInitStep#1|NTX>0c:5o6,0d:26s,0d:1zn,0c:2b#hdr=class TestInitStep:
 @B 0d:4kz=2ak:3717+108|TestInitStep#2|TX>0d:26s,0d:1an,0d:1zn,0d:1zm#hdr=class TestInitStep:
@@ -7018,17 +7018,17 @@
 @B 0d:4li=2ak:5243+52|TestDoWhileStep#1|TX>0d:267,0c:41,0d:1zn#hdr=class TestDoWhileStep:
 @B 0d:4lj=2ak:5295+109|TestFanOutStep|AT>0d:26e,0d:1zn,0c:41
 @B 0d:4lk=2ak:5404+94|TestFanInStep#0|ATX>0d:26b,0d:1zn#hdr=class TestFanInStep:
-@B 0d:4ll=2ak:5498+83|TestFanInStep#1|TX>0d:26b,0d:1zn,0c:5tq,0a:18#hdr=class TestFanInStep:
+@B 0d:4ll=2ak:5498+83|TestFanInStep#1|TX>0d:26b,0d:1zn,0c:5tq,0a:13#hdr=class TestFanInStep:
 @B 0d:4lm=2ak:5581+5|TestFanInStep#2|TX>0c:41#hdr=class TestFanInStep:
 @B 0d:4ln=2ak:5586+92|TestFanOutConcurrency#0|NTX>0d:26l,0d:1zn,0d:220,0d:21m#hdr=class TestFanOutConcurrency:
 @B 0d:4lo=2ak:5678+96|TestFanOutConcurrency#1|TX>0c:6fs,0d:26l,0c:1gj,0c:623#hdr=class TestFanOutConcurrency:
 @B 0d:4lp=2ak:5774+94|TestFanOutConcurrency#2|TX>0d:26l,0c:1gj,0d:1zn#hdr=class TestFanOutConcurrency:
 @B 0d:4lq=2ak:5868+10|TestFanOutConcurrency#3|TX>0d:26l,0c:1gj#hdr=class TestFanOutConcurrency:
-@B 0d:4lr=2ak:5878+144|TestFanInWaitForValidation|T>0c:5x5,0d:32b,0d:21p,0a:18
-@B 0d:4ls=2ak:6022+78|TestWorkflowDefinition|T>0c:6ys,0c:y2,0d:220,0a:18
+@B 0d:4lr=2ak:5878+144|TestFanInWaitForValidation|T>0c:5x5,0d:32b,0d:21p,0a:13
+@B 0d:4ls=2ak:6022+78|TestWorkflowDefinition|T>0c:6ys,0c:y2,0d:220,0a:13
 @B 0d:4lt=2ak:6100+132|TestWorkflowValidation#0|TX>0d:21p#hdr=class TestWorkflowValidation:
-@B 0d:4lu=2ak:6232+114|TestWorkflowValidation#1|ATX>0d:21p,0d:21m,0a:1e#hdr=class TestWorkflowValidation:
-@B 0d:4lv=2ak:6346+144|TestWorkflowValidation#2|TX>0d:21p,0d:21m,0a:1e#hdr=class TestWorkflowValidation:
+@B 0d:4lu=2ak:6232+114|TestWorkflowValidation#1|ATX>0d:21p,0d:21m,0a:19#hdr=class TestWorkflowValidation:
+@B 0d:4lv=2ak:6346+144|TestWorkflowValidation#2|TX>0d:21p,0d:21m,0a:19#hdr=class TestWorkflowValidation:
 @B 0d:4lw=2ak:6490+113|TestWorkflowValidation#3|ATX>0d:21p#hdr=class TestWorkflowValidation:
 @B 0d:4lx=2ak:6603+146|TestGateVerdictInputValidation#0|NTX>0d:32b,0d:21p,0c:41#hdr=class TestGateVerdictInputValidation:
 @B 0d:4ly=2ak:6749+128|TestGateVerdictInputValidation#1|TX>0d:32b,0d:1mw,0d:220#hdr=class TestGateVerdictInputValidation:
@@ -7038,7 +7038,7 @@
 @B 0d:4m2=2ak:7251+107|TestWorkflowEngine#2|NTX>0d:220,0d:1mw#hdr=class TestWorkflowEngine:
 @B 0d:4m3=2ak:7358+111|TestWorkflowEngine#3|NTX>0d:1mw,0d:220#hdr=class TestWorkflowEngine:
 @B 0d:4m4=2ak:7469+127|TestWorkflowEngine#4|ATX>0d:220,0d:21p,0c:623#hdr=class TestWorkflowEngine:
-@B 0d:4m5=2ak:7596+84|TestWorkflowEngine#5|TX>0a:1e,0c:623,0c:1gj#hdr=class TestWorkflowEngine:
+@B 0d:4m5=2ak:7596+84|TestWorkflowEngine#5|TX>0a:19,0c:623,0c:1gj#hdr=class TestWorkflowEngine:
 @B 0d:4m6=2ak:7680+122|TestWorkflowEngine#6|NATX>0d:21p,0d:220,0c:4iv#hdr=class TestWorkflowEngine:
 @B 0d:4m7=2ak:7802+104|TestWorkflowEngine#7|WNTX>0d:1mw,0c:68p,0d:220,0c:2b#hdr=class TestWorkflowEngine:
 @B 0d:4m8=2ak:7906+105|TestWorkflowEngine#8|NTX>0d:1mw,0c:68p,0d:220,0c:2b#hdr=class TestWorkflowEngine:
@@ -7062,7 +7062,7 @@
 @B 0d:4mq=2ak:9571+96|TestRunState#5|NTX>0d:21v,0c:3z,0c:2b,0c:63k#hdr=class TestRunState:
 @B 0d:4mr=2ak:9667+18|TestRunState#6|TX>0c:1bn,0c:3z#hdr=class TestRunState:
 @B 0d:4ms=2ak:9685+187|TestListRuns|AT>0d:220,0d:1mw
-@B 0d:4mt=2ak:9872+99|TestWorkflowRegistry#0|TX>0d:1zr,0c:1bn,0a:18,0c:1gj#hdr=class TestWorkflowRegistry:
+@B 0d:4mt=2ak:9872+99|TestWorkflowRegistry#0|TX>0d:1zr,0c:1bn,0a:13,0c:1gj#hdr=class TestWorkflowRegistry:
 @B 0d:4mu=2ak:9971+62|TestWorkflowRegistry#1|WTX>0d:1zr,0c:1bn,0d:1mw#hdr=class TestWorkflowRegistry:
 @B 0d:4mv=2ak:10033+81|TestWorkflowCatalog#0|NTX>0d:1mw#hdr=class TestWorkflowCatalog:
 @B 0d:4mw=2ak:10114+112|TestWorkflowCatalog#1|NATX>0d:1mw,0d:1zu,0d:2wm,0c:12x#hdr=class TestWorkflowCatalog:
@@ -7087,13 +7087,13 @@
 @B 0d:4nf=2ak:11805+101|TestCustomStep|T>0d:1zn,0d:1mw,0d:1xx
 @B 0d:4ng=2ak:11906+37|HyphenStep|T>0d:1zn,0d:1mw,0d:1xx,0b:3k
 @B 0d:4nh=2ak:11943+52|PkgStep|T>0d:1zn,0d:1mw,0d:1xx,0b:3k
-@B 0d:4ni=2ak:11995+155|TestResumeWithInputs#0|WTX>0d:220,0a:1e,0c:1ps#hdr=class TestResumeWithInputs:
-@B 0d:4nj=2ak:12150+104|TestResumeWithInputs#1|TX>0a:1e#hdr=class TestResumeWithInputs:
+@B 0d:4ni=2ak:11995+155|TestResumeWithInputs#0|WTX>0d:220,0a:19,0c:1ps#hdr=class TestResumeWithInputs:
+@B 0d:4nj=2ak:12150+104|TestResumeWithInputs#1|TX>0a:19#hdr=class TestResumeWithInputs:
 @B 0d:4nk=2ak:12254+80|TestResumeWithInputs#2|ATX>0d:1mw,0c:3z#hdr=class TestResumeWithInputs:
 @B 0d:4nl=2ak:12334+95|TestWorkflowCliAlignment#0|TX>0c:4k0,0d:1zr,0d:20i,0d:1mw#hdr=class TestWorkflowCliAlignment:
 @B 0d:4nm=2ak:12429+97|TestWorkflowCliAlignment#1|TX>0d:1zr,0c:5xt,0d:1mw#hdr=class TestWorkflowCliAlignment:
 @B 0d:4nn=2ak:12526+33|TestWorkflowCliAlignment#2|TX>0d:1zr,0c:1bn,0c:1gj#hdr=class TestWorkflowCliAlignment:
-@B 0d:4no=2al:1+37|_source+2|AT>0a:1c,0d:2fm,0d:19c,0c:1j9
+@B 0d:4no=2al:1+37|_source+2|AT>0a:17,0d:2fm,0d:19c,0c:1j9
 @B 0d:4np=2al:38+24|test_http_fetch_uses_shared_client_and_rejects_redirect_downgrade|NAT>0d:2wn,0d:2wm,0d:19r,0d:2fm
 @B 0d:4nq=2al:62+56|test_http_fetch_rejects_non_https_final_url+3|NAT>0d:2wn,0d:2wm,0d:19r,0d:2fm
 @B 0d:4nr=2am:1+71|test_derive_id_incorporates_path_stem_for_same_host+7|NT>0d:2x0,0d:18z,0d:1mw,0c:1hy
@@ -7107,10 +7107,10 @@
 @B 0d:4nz=2ao:101+60|test_symlinked_directory_is_not_followed+4|AT>0d:32m,0d:1mw,0d:32i,0d:1a3
 @B 0d:4o0=2ao:161+34|test_prior_artifact_with_prerelease_and_build_is_excluded+1|T>0d:32n,0d:32i,0d:1a3,0d:1mw
 @B 0d:4o1=2ap:1+70|_component+8|T>0d:32p,0d:19g,0d:32q,0d:1a7
-@B 0d:4o2=2ap:71+73|test_offline_workflow_allows_bundled+5|T>0d:32z,0d:1a7,0a:1d,0d:32p
-@B 0d:4o3=2ap:144+20|test_bundled_extension_pin_mismatch_refuses|T>0d:334,0d:331,0d:1a7,0a:1d
-@B 0d:4o4=2ap:164+37|test_bundled_extension_pin_match_installs+1|T>0d:335,0d:331,0d:1a7,0a:1d
-@B 0d:4o5=2ap:201+18|test_bundled_preset_pin_match_installs|T>0d:339,0d:331,0d:1a7,0a:1d
+@B 0d:4o2=2ap:71+73|test_offline_workflow_allows_bundled+5|T>0d:32z,0d:1a7,0a:18,0d:32p
+@B 0d:4o3=2ap:144+20|test_bundled_extension_pin_mismatch_refuses|T>0d:334,0d:331,0d:1a7,0a:18
+@B 0d:4o4=2ap:164+37|test_bundled_extension_pin_match_installs+1|T>0d:335,0d:331,0d:1a7,0a:18
+@B 0d:4o5=2ap:201+18|test_bundled_preset_pin_match_installs|T>0d:339,0d:331,0d:1a7,0a:18
 @B 0d:4o6=2aq:1+83|_record+7|T>0d:2xg,0d:19g,0d:341,0d:19m
 @B 0d:4o7=2aq:84+78|test_save_records_refuses_symlinked_specify_escape+5|T>0d:345,0d:19m,0d:2xg,0d:19k
 @B 0d:4o8=2aq:162+30|test_load_records_rejects_unknown_schema_version+3|T>0d:346,0d:19k,0d:1mw,0d:19m
@@ -7149,24 +7149,24 @@
 @B 0d:4p5=2ax:51+44|test_assess_workflow_has_expected_steps+1|T>0d:4p4
 @B 0d:4p6=2ay:1+44|_documented_workflow+2|T>0c:1hy,0d:21p
 @B 0d:4p7=2ay:45+15|test_reference_doc_matches_the_shipped_workflow|T>0d:4p6
-@B 0d:4p8=2az:1+66|definition+4|T>0d:21m,0a:1d,0d:1mw,0d:1zr
-@B 0d:4p9=2az:67+44|test_declared_output_and_scope_isolation|AT>0d:4p8,0a:1d,0d:220,0c:6q4
+@B 0d:4p8=2az:1+66|definition+4|T>0d:21m,0a:18,0d:1mw,0d:1zr
+@B 0d:4p9=2az:67+44|test_declared_output_and_scope_isolation|AT>0d:4p8,0a:18,0d:220,0c:6q4
 @B 0d:4pa=2az:111+23|test_called_workflow_dir_resolves_definition_symlink|T>0d:4p8,0d:220,0c:6q4
-@B 0d:4pb=2az:134+59|test_concurrent_nested_calls_keep_downstream_aliases_local|T>0a:1d,0d:4p8,0c:6fs,0d:1zn
-@B 0d:4pc=2az:193+45|test_nested_resume_freezes_branch_binding_and_completed_prefix|T>0d:4p8,0a:1d,0c:6q4,0d:220
-@B 0d:4pd=2az:238+81|test_call_outcomes+3|T>0a:1d,0d:4p8,0d:220,0c:6q4
-@B 0d:4pe=2az:319+34|test_call_expression_errors_propagate_despite_continue_on_error|T>0d:4p8,0a:1d,0c:6q4,0d:220
-@B 0d:4pf=2az:353+30|test_output_failure_retries_only_finalization|T>0a:1d,0d:4p8,0d:21g,0d:220
-@B 0d:4pg=2az:383+60|test_output_expression_failure_retries_only_finalization+2|T>0a:1d,0d:4p8,0c:6q4,0d:220
+@B 0d:4pb=2az:134+59|test_concurrent_nested_calls_keep_downstream_aliases_local|T>0a:18,0d:4p8,0c:6fs,0d:1zn
+@B 0d:4pc=2az:193+45|test_nested_resume_freezes_branch_binding_and_completed_prefix|T>0d:4p8,0a:18,0c:6q4,0d:220
+@B 0d:4pd=2az:238+81|test_call_outcomes+3|T>0a:18,0d:4p8,0d:220,0c:6q4
+@B 0d:4pe=2az:319+34|test_call_expression_errors_propagate_despite_continue_on_error|T>0d:4p8,0a:18,0c:6q4,0d:220
+@B 0d:4pf=2az:353+30|test_output_failure_retries_only_finalization|T>0a:18,0d:4p8,0d:21g,0d:220
+@B 0d:4pg=2az:383+60|test_output_expression_failure_retries_only_finalization+2|T>0a:18,0d:4p8,0c:6q4,0d:220
 @B 0d:4ph=2az:443+21|test_legacy_resume_adapts_once|T>0d:4p8,0d:220,0d:1mw
 @B 0d:4pi=2az:464+34|test_version_one_tree_rejected_without_writes|WT>0d:220,0d:4p8,0d:1mw
-@B 0d:4pj=2az:498+27|test_bad_checkpoint_rejected_without_writes|T>0a:1d,0d:4p8,0d:220,0c:6q4
-@B 0d:4pk=2az:525+26|test_unbound_workflow_children_rejected_without_writes|T>0a:1d,0d:4p8,0d:220,0c:6q4
+@B 0d:4pj=2az:498+27|test_bad_checkpoint_rejected_without_writes|T>0a:18,0d:4p8,0d:220,0c:6q4
+@B 0d:4pk=2az:525+26|test_unbound_workflow_children_rejected_without_writes|T>0a:18,0d:4p8,0d:220,0c:6q4
 @B 0d:4pl=2az:551+32|test_completed_container_with_unfinished_child_rejected|T>0d:220,0d:4p8,0d:1mw
-@B 0d:4pm=2az:583+54|test_completed_workflow_call_with_unfinished_child_rejected+1|WT>0a:1d,0d:4p8,0d:220,0c:6q4
+@B 0d:4pm=2az:583+54|test_completed_workflow_call_with_unfinished_child_rejected+1|WT>0a:18,0d:4p8,0d:220,0c:6q4
 @B 0d:4pn=2az:637+27|test_bound_call_without_source_path_resumes_with_null_workflow_dir|T>0d:4p8,0d:220,0c:6q4
 @B 0d:4po=2az:664+57|test_checkpoint_failure_leaves_running_run_not_resumable+2|T>0c:1py,0d:220,0d:4p8,0c:6qx
-@B 0d:4pp=2az:721+26|test_interrupt_during_checkpoint_pauses_run|T>0a:1d,0d:4p8,0c:6q4,0d:4po
+@B 0d:4pp=2az:721+26|test_interrupt_during_checkpoint_pauses_run|T>0a:18,0d:4p8,0c:6q4,0d:4po
 @B 0d:4pq=2az:747+34|test_interrupt_during_resume_checkpoint_pauses_run|T>0d:4p8,0d:220,0d:4po,0c:3z
 @B 0d:4pr=2az:781+31|test_leave_failure_preserves_step_exception|T>0c:634,0d:220,0d:4p8,0d:4po
 @B 0d:4ps=2az:812+78|test_checkpoint_failure_stops_concurrent_fan_out_logging|T>0c:2e,0c:6fs,0d:1zn,0c:634
@@ -7181,60 +7181,60 @@
 @B 0d:4q1=2az:1230+51|test_replay_does_not_start_worker_threads+1|T>0d:220,0d:4p8
 @B 0d:4q2=2az:1281+33|test_replay_does_not_evaluate_completed_loop_condition|T>0d:220,0d:4p8,0b:0o
 @B 0d:4q3=2az:1314+30|test_replay_does_not_commit_completed_nodes|T>0d:220,0d:4p8,0c:634,0c:1py
-@B 0d:4q4=2az:1344+71|test_composed_fan_out_joins_container_results+2|T>0a:1d,0d:4p8,0d:220,0c:6q4
+@B 0d:4q4=2az:1344+71|test_composed_fan_out_joins_container_results+2|T>0a:18,0d:4p8,0d:220,0c:6q4
 @B 0d:4q5=2az:1415+52|test_fan_in_container_join_in_loop_sees_current_iteration|T>0d:1zn,0d:220,0d:4p8
 @B 0d:4q6=2az:1467+34|test_fan_out_in_later_loop_iteration_uses_qualified_aliases|T>0d:220,0d:4p8
 @B 0d:4q7=2az:1501+35|test_fan_out_events_and_callbacks_use_qualified_item_ids|T>0d:220,0d:4p8
 @B 0d:4q8=2az:1536+30|test_unnamed_fan_out_templates_use_item_id_for_results_and_events|T>0d:220,0d:4p8
 @B 0d:4q9=2az:1566+36|test_loop_events_and_callbacks_use_qualified_iteration_ids|T>0d:220,0d:4p8
-@B 0d:4qa=2az:1602+24|test_private_scope_events_include_execution_path_and_workflow_id|T>0d:220,0a:1d,0d:4p8,0c:6q4
-@B 0d:4qb=2az:1626+30|test_completed_workflow_call_replay_emits_no_events|T>0d:220,0a:1d,0d:4p8,0c:6q4
-@B 0d:4qc=2az:1656+43|test_unfinished_workflow_call_emits_events_on_resume|T>0d:220,0a:1d,0d:4p8,0c:6q4
-@B 0d:4qd=2az:1699+63|test_resumed_call_discards_status_of_previous_attempt|T>0d:1zn,0a:1d,0d:4p8,0c:6q4
+@B 0d:4qa=2az:1602+24|test_private_scope_events_include_execution_path_and_workflow_id|T>0d:220,0a:18,0d:4p8,0c:6q4
+@B 0d:4qb=2az:1626+30|test_completed_workflow_call_replay_emits_no_events|T>0d:220,0a:18,0d:4p8,0c:6q4
+@B 0d:4qc=2az:1656+43|test_unfinished_workflow_call_emits_events_on_resume|T>0d:220,0a:18,0d:4p8,0c:6q4
+@B 0d:4qd=2az:1699+63|test_resumed_call_discards_status_of_previous_attempt|T>0d:1zn,0a:18,0d:4p8,0c:6q4
 @B 0d:4qe=2az:1762+49|test_retried_unbound_call_discards_status_of_failed_binding|T>0d:1zn,0d:220,0d:4p8,0c:6q4
 @B 0d:4qf=2az:1811+31|test_retried_unbound_call_that_fails_again_records_new_failure|T>0d:220,0d:4p8,0c:6q4
 @B 0d:4qg=2az:1842+33|test_fan_out_failure_events_use_qualified_item_ids|T>0d:220,0d:4p8
-@B 0d:4qh=2az:1875+26|test_resolution_failures_are_call_failures|T>0d:4p8,0c:6q4,0a:1d,0d:1mw
-@B 0d:4qi=2az:1901+25|test_only_resolver_contract_errors_are_call_failures|T>0a:1d,0d:4p8,0c:1hy,0c:6q4
-@B 0d:4qj=2az:1926+65|test_unknown_child_step_is_a_reported_call_failure|T>0d:1zn,0a:1d,0d:4p8,0d:220
-@B 0d:4qk=2az:1991+39|test_unknown_child_step_at_bind_is_a_reported_call_failure|T>0a:1d,0d:4p8,0c:6q4,0d:220
-@B 0d:4ql=2az:2030+28|test_step_reported_unknown_type_error_is_handled_like_any_failure|T>0d:1zn,0a:1d,0d:4p8,0d:220
+@B 0d:4qh=2az:1875+26|test_resolution_failures_are_call_failures|T>0d:4p8,0c:6q4,0a:18,0d:1mw
+@B 0d:4qi=2az:1901+25|test_only_resolver_contract_errors_are_call_failures|T>0a:18,0d:4p8,0c:1hy,0c:6q4
+@B 0d:4qj=2az:1926+65|test_unknown_child_step_is_a_reported_call_failure|T>0d:1zn,0a:18,0d:4p8,0d:220
+@B 0d:4qk=2az:1991+39|test_unknown_child_step_at_bind_is_a_reported_call_failure|T>0a:18,0d:4p8,0c:6q4,0d:220
+@B 0d:4ql=2az:2030+28|test_step_reported_unknown_type_error_is_handled_like_any_failure|T>0d:1zn,0a:18,0d:4p8,0d:220
 @B 0d:4qm=2az:2058+25|test_unknown_step_type_resumes_after_reinstall|T>0d:1zn,0d:220,0d:4p8
 @B 0d:4qn=2az:2083+67|test_unknown_fan_out_template_step_always_fails_despite_continue_on_error|T>0d:220,0d:4p8,0c:3z,0d:1zn
-@B 0d:4qo=2az:2150+47|test_diamond_and_depth_limit+1|T>0a:1d,0d:4p8,0c:6q4,0d:220
-@B 0d:4qp=2az:2197+36|test_nested_gate_reporting_uses_active_occurrence|T>0a:1d,0d:4p8,0d:220,0c:6q4
-@B 0d:4qq=2az:2233+29|test_interrupted_bound_call_reports_run_outcome|T>0a:1d,0d:4p8,0d:220,0c:6q4
-@B 0d:4qr=2az:2262+41|test_rebind_failure_has_one_failed_caller_outcome|T>0a:1d,0d:4p8,0c:6q4,0d:220
-@B 0d:4qs=2az:2303+49|test_verdict_input_remains_forbidden_through_calls_in_fan_out|T>0d:4p8,0a:1d,0c:6q4,0d:220
-@B 0d:4qt=2az:2352+36|test_workflow_result_does_not_inherit_parent_defaults|T>0a:1d,0d:4p8,0d:220,0c:6q4
-@B 0d:4qu=2az:2388+27|test_child_context_does_not_inherit_item_or_fan_in|T>0a:1d,0d:4p8,0d:220,0c:6q4
-@B 0d:4qv=2az:2415+32|test_rebind_keeps_unmapped_auto_input|T>0d:1mw,0a:1d,0d:4p8,0c:6q4
-@B 0d:4qw=2az:2447+27|test_bound_call_uses_snapshot_after_target_changes|T>0d:4p8,0a:1d,0c:6q4,0d:220
-@B 0d:4qx=2az:2474+35|test_unbound_call_checks_target_when_resume_reaches_it|T>0d:4p8,0a:1d,0c:6q4,0d:220
+@B 0d:4qo=2az:2150+47|test_diamond_and_depth_limit+1|T>0a:18,0d:4p8,0c:6q4,0d:220
+@B 0d:4qp=2az:2197+36|test_nested_gate_reporting_uses_active_occurrence|T>0a:18,0d:4p8,0d:220,0c:6q4
+@B 0d:4qq=2az:2233+29|test_interrupted_bound_call_reports_run_outcome|T>0a:18,0d:4p8,0d:220,0c:6q4
+@B 0d:4qr=2az:2262+41|test_rebind_failure_has_one_failed_caller_outcome|T>0a:18,0d:4p8,0c:6q4,0d:220
+@B 0d:4qs=2az:2303+49|test_verdict_input_remains_forbidden_through_calls_in_fan_out|T>0d:4p8,0a:18,0c:6q4,0d:220
+@B 0d:4qt=2az:2352+36|test_workflow_result_does_not_inherit_parent_defaults|T>0a:18,0d:4p8,0d:220,0c:6q4
+@B 0d:4qu=2az:2388+27|test_child_context_does_not_inherit_item_or_fan_in|T>0a:18,0d:4p8,0d:220,0c:6q4
+@B 0d:4qv=2az:2415+32|test_rebind_keeps_unmapped_auto_input|T>0d:1mw,0a:18,0d:4p8,0c:6q4
+@B 0d:4qw=2az:2447+27|test_bound_call_uses_snapshot_after_target_changes|T>0d:4p8,0a:18,0c:6q4,0d:220
+@B 0d:4qx=2az:2474+35|test_unbound_call_checks_target_when_resume_reaches_it|T>0d:4p8,0a:18,0c:6q4,0d:220
 @B 0d:4qy=2az:2509+29|test_unsuccessful_expansion_never_executes_children|T>0c:5bn,0d:1zn,0d:1zm,0d:220
 @B 0d:4qz=2az:2538+43|test_custom_expansion_is_frozen_across_resume+1|T>0c:5bn,0d:1zn,0d:4p8,0d:220
-@B 0d:4r0=2az:2581+24|test_yaml_native_gate_template_survives_checkpoint_and_resume|T>0a:1d,0d:4p8,0c:6q4,0d:220
+@B 0d:4r0=2az:2581+24|test_yaml_native_gate_template_survives_checkpoint_and_resume|T>0a:18,0d:4p8,0c:6q4,0d:220
 @B 0d:4r1=2az:2605+20|test_resume_rejects_offset_skipping_blocked_step_without_writes|WT>0d:220,0d:4p8,0d:1mw
-@B 0d:4r2=2az:2625+42|test_lifecycle_start_is_tree_backed_and_replay_does_not_restart|WT>0a:1d,0d:4p8,0c:6q4,0d:220
+@B 0d:4r2=2az:2625+42|test_lifecycle_start_is_tree_backed_and_replay_does_not_restart|WT>0a:18,0d:4p8,0c:6q4,0d:220
 @B 0d:4r3=2az:2667+18|test_lifecycle_rejects_invalid_completed_fan_out_without_writes|T>0d:220,0d:4p8,0d:1mw
 @B 0d:4r4=2az:2685+18|test_non_fan_out_rejects_fan_out_fields|T>0d:220,0d:4p8,0d:1mw
 @B 0d:4r5=2az:2703+33|test_lifecycle_rejects_invalid_transitions_before_mutation|T>0d:220,0d:4p8,0d:1z6,0d:1zn
-@B 0d:4r6=2az:2736+59|test_execution_shares_workflow_fan_out_and_loop_sources|WT>0d:4p8,0a:1d,0d:220,0c:6q4
-@B 0d:4r7=2az:2795+38|test_shared_execution_sources_reject_local_copies|T>0d:4p8,0a:1d,0d:220,0c:6q4
+@B 0d:4r6=2az:2736+59|test_execution_shares_workflow_fan_out_and_loop_sources|WT>0d:4p8,0a:18,0d:220,0c:6q4
+@B 0d:4r7=2az:2795+38|test_shared_execution_sources_reject_local_copies|T>0d:4p8,0a:18,0d:220,0c:6q4
 @B 0d:4r8=2az:2833+31|test_fan_out_saves_once_per_item_transition|T>0c:1bn,0c:1py,0d:220,0d:4p8
 @B 0d:4r9=2az:2864+29|test_fan_out_snapshot_size_does_not_scale_with_template_length|T>0c:5vv,0d:220,0d:4p8,0c:1gj
 @B 0d:4ra=2az:2893+31|test_loop_snapshot_size_does_not_scale_with_body_length|T>0c:5vv,0d:220,0d:4p8
 @B 0d:4rb=2az:2924+50|test_loop_transition_validation_does_not_rewalk_prior_iterations+1|T>0c:12x,0c:1py,0d:220,0d:4p8
-@B 0d:4rc=2az:2974+30|test_exact_depth_limit_is_allowed|T>0a:1d,0d:4p8,0c:6q4,0d:220
-@B 0d:4rd=2az:3004+73|test_aborted_fanout_sibling_is_never_restarted|T>0c:6fs,0d:1zn,0a:1d,0d:4p8
-@B 0d:4re=2az:3077+62|test_resumed_fan_out_item_sees_its_uninterrupted_context|T>0d:1zn,0a:1d,0d:4p8,0d:220
+@B 0d:4rc=2az:2974+30|test_exact_depth_limit_is_allowed|T>0a:18,0d:4p8,0c:6q4,0d:220
+@B 0d:4rd=2az:3004+73|test_aborted_fanout_sibling_is_never_restarted|T>0c:6fs,0d:1zn,0a:18,0d:4p8
+@B 0d:4re=2az:3077+62|test_resumed_fan_out_item_sees_its_uninterrupted_context|T>0d:1zn,0a:18,0d:4p8,0d:220
 @B 0d:4rf=2az:3139+65|test_resumed_fan_out_items_do_not_see_partial_results|T>0c:6ow,0d:1zn,0d:4p8,0d:220
 @B 0d:4rg=2az:3204+33|test_resume_accepts_native_yaml_nan_in_snapshot+1|T>0d:220,0c:1gj,0c:y2,0d:1mw
 @B 0d:4rh=2az:3237+26|test_paused_fan_out_item_reports_qualified_current_step_id|T>0d:220,0d:4p8,0c:3z
 @B 0d:4ri=2az:3263+92|test_paused_later_loop_iteration_reports_qualified_current_step_id+1|T>0d:1zn,0d:220,0d:4p8,0c:3z
-@B 0d:4rj=2az:3355+42|_record_persisted_step_on_start+1|T>0a:1d,0d:4p8,0d:220,0c:6q4
-@B 0d:4rk=2az:3397+28|test_resumed_bound_workflow_call_is_persisted_before_it_starts|T>0a:1d,0d:4p8,0c:6q4,0d:220
-@B 0d:4rl=2az:3425+40|test_workflow_call_start_checkpoint_failure_logs_no_start|T>0a:1d,0d:4p8,0c:1py,0d:220
+@B 0d:4rj=2az:3355+42|_record_persisted_step_on_start+1|T>0a:18,0d:4p8,0d:220,0c:6q4
+@B 0d:4rk=2az:3397+28|test_resumed_bound_workflow_call_is_persisted_before_it_starts|T>0a:18,0d:4p8,0c:6q4,0d:220
+@B 0d:4rl=2az:3425+40|test_workflow_call_start_checkpoint_failure_logs_no_start|T>0a:18,0d:4p8,0c:1py,0d:220
 @B 0d:4rm=2az:3465+32|test_failed_fan_out_item_exception_reports_qualified_current_step_id|T>0d:220,0d:4p8,0c:3z
 @B 0d:4rn=2az:3497+54|test_paused_fan_out_gate_payload_reports_qualified_step_id+2|T>0d:220,0d:4p8,0d:1yk,0c:3z
 @B 0d:4ro=2az:3551+50|test_fan_out_worker_exception_stops_dispatch_before_earlier_items_finish|T>0c:2e,0c:jk,0c:6fs,0d:1zn
@@ -7300,14 +7300,14 @@
 @B 0d:4tc=2b7:126+35|test_unfilled_slot_is_persisted_and_does_not_halt_workflow|T>0d:4rw,0d:4ta,0d:220,0c:41
 @B 0d:4td=2b7:161+83|test_overlay_replaces_slot_and_attributes_it_to_the_overlay+2|T>0d:4rw,0d:4ta,0d:4sn,0d:220
 @B 0d:4te=2b8:1+39|_config+2|T>0d:1zn
-@B 0d:4tf=2b8:40+30|fake_cli|T>0c:64m,0a:1d,0d:1mw,0a:1e
+@B 0d:4tf=2b8:40+30|fake_cli|T>0c:64m,0a:18,0d:1mw,0a:19
 @B 0d:4tg=2b8:70+79|TestCaptureValidation+1|T>0c:41,0d:4te,0d:4tf,0c:68p
 @B 0d:4th=2b8:149+125|TestCaptureExecution|AT>0d:4tf,0c:68p,0d:4te,0c:12x
 @B 0d:4ti=2b8:274+80|TestCommandCaptureDispatch+2|WT>0d:4tf,0c:68p,0d:1ma,0d:4te
 @B 0d:4tj=2b8:354+113|TestCaptureInWorkflows|WAT>0d:4te,0d:4tf,0d:4ti,0c:2b
 @B 0d:4tk=2b8:467+48|test_ctrl_c_during_concurrent_fan_out_kills_the_captures|T>0d:4tf,0c:5nm,0d:4ti,0d:4te
-@B 0d:4tl=2b8:515+62|test_ctrl_c_while_fan_out_shuts_down_after_a_failure_kills_the_captures|T>0d:1mw,0c:5nm,0a:1e,0d:1lv
-@B 0d:4tm=2b8:577+71|test_ctrl_c_while_fan_out_submits_an_item_kills_the_running_captures|T>0d:1mw,0c:5nm,0a:1e,0d:1lv
+@B 0d:4tl=2b8:515+62|test_ctrl_c_while_fan_out_shuts_down_after_a_failure_kills_the_captures|T>0d:1mw,0c:5nm,0a:19,0d:1lv
+@B 0d:4tm=2b8:577+71|test_ctrl_c_while_fan_out_submits_an_item_kills_the_running_captures|T>0d:1mw,0c:5nm,0a:19,0d:1lv
 @B 0d:4tn=2b9:1+55|Workflow System Architecture+3|NT>0d:21p,0c:2d6~>0d:4tz
 @B 0d:4to=2b9:56+22|State Persistence and Resume|T>0c:5x5
 @B 0d:4tp=2b9:78+28|Step Types+1|T>0d:qt,0d:1xw,0d:25l,0d:26g
@@ -7316,7 +7316,7 @@
 @B 0d:4ts=2b9:176+13|State and Configuration Locations|T
 @B 0d:4tt=2b9:189+27|Module Structure|T>0d:1xw,0d:21p,0d:228,0d:229
 @B 0d:4tu=2ba:1+42|Workflow Publishing Guide+4|T>0c:5xt
-@B 0d:4tv=2ba:43+113|2. workflow.yml Validation+6|NAT>04:03,0c:1o,0a:1e,0d:4u3
+@B 0d:4tv=2ba:43+113|2. workflow.yml Validation+6|NAT>04:03,0c:1o,0a:19,0d:4u3
 @B 0d:4tw=2ba:156+35|2. Add Workflow to Community Catalog|WNAT
 @B 0d:4tx=2ba:191+78|3. Submit Pull Request+5|WNAT>0c:1m
 @B 0d:4ty=2ba:269+30|Shell Steps+2|WNAT>0c:6ys,0c:2b,0c:470,0c:24n

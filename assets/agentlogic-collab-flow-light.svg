@@ -1,0 +1,445 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-labelledby="collab-title collab-desc">
+  <title id="collab-title">AgentLogic V7.1.6 — 3-Act Live Co-Design &amp; Mockup Sign-Off (Porcelain Engineering Lab)</title>
+  <desc id="collab-desc">Animated 18-second simulation showing Act 1 Role Routing ([2] UI/UX Creative Director #1 LEAD and [9] Data Analytics &amp; Viz SQUAD), Act 2 single-question grilling with Option A selection, and Act 3 red UI CODE LOCK flipping to emerald DESIGN SIGNED OFF after approving a miniature booking dashboard mockup.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <radialGradient id="glowL" cx="18%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowR" cx="84%" cy="56%" r="44%">
+      <stop offset="0%" stop-color="#A7F3D0" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#A7F3D0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="scanGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#0284C7" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#4F46E5" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="bgGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#CBD5E1" opacity="0.55"/>
+  </pattern>
+    <filter id="panelShadow" x="-6%" y="-6%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <clipPath id="outerClip"><rect x="1" y="1" width="1198" height="658" rx="19"/></clipPath>
+    <clipPath id="miniMockupClip"><rect x="644" y="216" width="488" height="248" rx="12"/></clipPath>
+  </defs>
+
+  <style>
+    /* 18s 3-Act Choreography: Act1 0-28% (0-5s), Act2 28-61% (5-11s), Act3a 61-75% (11-13.5s), Act3b 75-100% (13.5-18s) */
+    .live-dot-ring { animation: ldRing 2s ease-in-out infinite; }
+    @keyframes ldRing { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.85; } }
+
+    /* Top 3-Act Progress Pills */
+    .act1-pill { animation: a1p 18s ease-in-out infinite; }
+    .act2-pill { animation: a2p 18s ease-in-out infinite; }
+    .act3-lock-pill { animation: a3lp 18s ease-in-out infinite; }
+    .act3-done-pill { animation: a3dp 18s ease-in-out infinite; }
+    @keyframes a1p { 0%, 26% { opacity: 1; } 30%, 98% { opacity: 0.35; } 100% { opacity: 1; } }
+    @keyframes a2p { 0%, 26% { opacity: 0.25; } 30%, 59% { opacity: 1; } 63%, 98% { opacity: 0.35; } 100% { opacity: 0.25; } }
+    @keyframes a3lp { 0%, 58% { opacity: 0; } 62%, 73% { opacity: 1; } 76%, 100% { opacity: 0; } }
+    @keyframes a3dp { 0%, 73% { opacity: 0; } 77%, 97% { opacity: 1; } 100% { opacity: 0; } }
+
+    /* Act 1: Role scanner and lock */
+    .prompt-in { animation: pIn 18s ease-out infinite; }
+    @keyframes pIn { 0% { opacity: 0.25; transform: translateY(5px); } 4%, 97% { opacity: 1; transform: translateY(0); } 100% { opacity: 0.25; } }
+
+    .role-scanner { animation: rScan 18s ease-in-out infinite; }
+    @keyframes rScan {
+      0%, 4% { opacity: 0; transform: translateY(0px); }
+      6% { opacity: 0.95; transform: translateY(0px); }
+      14% { opacity: 0.95; transform: translateY(102px); }
+      17%, 100% { opacity: 0; transform: translateY(102px); }
+    }
+
+    .lead-lock { animation: lLock 18s ease-in-out infinite; }
+    .squad-lock { animation: sLock 18s ease-in-out infinite; }
+    .role-dim { animation: rDim 18s ease-in-out infinite; }
+    @keyframes lLock { 0%, 10% { opacity: 0.15; } 14%, 97% { opacity: 1; } 100% { opacity: 0.15; } }
+    @keyframes sLock { 0%, 13% { opacity: 0.12; } 17%, 97% { opacity: 1; } 100% { opacity: 0.12; } }
+    @keyframes rDim { 0%, 14% { opacity: 0.95; } 19%, 97% { opacity: 0.38; } 100% { opacity: 0.95; } }
+
+    /* Act 2: Single-question grilling and Option A click */
+    .q-card { animation: qIn 18s ease-out infinite; }
+    @keyframes qIn {
+      0%, 25% { opacity: 0; transform: translateY(8px); }
+      30%, 97% { opacity: 1; transform: translateY(0px); }
+      100% { opacity: 0; transform: translateY(8px); }
+    }
+    .opt-a-on { animation: optA 18s ease-in-out infinite; }
+    .opt-b-dim { animation: optB 18s ease-in-out infinite; }
+    .opt-a-ripple { animation: optRip 18s ease-out infinite; }
+    .user-reply { animation: uRep 18s ease-out infinite; }
+    @keyframes optA { 0%, 38% { opacity: 0; } 42%, 97% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes optB { 0%, 40% { opacity: 0.92; } 44%, 97% { opacity: 0.42; } 100% { opacity: 0.92; } }
+    @keyframes optRip {
+      0%, 37% { opacity: 0; }
+      39% { opacity: 0.95; }
+      45%, 100% { opacity: 0; }
+    }
+    @keyframes uRep {
+      0%, 46% { opacity: 0; transform: translateY(6px); }
+      51%, 97% { opacity: 1; transform: translateY(0px); }
+      100% { opacity: 0; transform: translateY(6px); }
+    }
+
+    /* Act 3: Crimson Lock -> Mini Mockup -> Approve Click -> Emerald Unlock */
+    .banner-locked { animation: bLock 18s ease-in-out infinite; }
+    .banner-approved { animation: bAppr 18s ease-in-out infinite; }
+    @keyframes bLock {
+      0%, 73% { opacity: 1; }
+      76%, 97% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes bAppr {
+      0%, 73% { opacity: 0; }
+      77%, 97% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .stage-wait { animation: sWait 18s ease-in-out infinite; }
+    .stage-mockup { animation: sMock 18s ease-out infinite; }
+    @keyframes sWait {
+      0%, 55% { opacity: 1; }
+      59%, 97% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes sMock {
+      0%, 55% { opacity: 0; transform: translateY(10px); }
+      61%, 97% { opacity: 1; transform: translateY(0px); }
+      100% { opacity: 0; transform: translateY(10px); }
+    }
+
+    .btn-wrap { animation: btnShow 18s ease-out infinite; }
+    .btn-approve { animation: btnAppr 18s ease-in-out infinite; }
+    .btn-signed { animation: btnSign 18s ease-in-out infinite; }
+    .btn-ripple { animation: btnRip 18s ease-out infinite; }
+    @keyframes btnShow {
+      0%, 57% { opacity: 0; }
+      62%, 97% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    @keyframes btnAppr { 0%, 73% { opacity: 1; } 76%, 100% { opacity: 0; } }
+    @keyframes btnSign { 0%, 73% { opacity: 0; } 77%, 97% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes btnRip {
+      0%, 68% { opacity: 0; }
+      71% { opacity: 0.9; }
+      78%, 100% { opacity: 0; }
+    }
+
+    .code-locked { animation: cLock 18s ease-in-out infinite; }
+    .code-open { animation: cOpen 18s ease-out infinite; }
+    .code-line-2 { animation: cL2 18s ease-out infinite; }
+    @keyframes cLock { 0%, 73% { opacity: 1; } 76%, 97% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes cOpen { 0%, 74% { opacity: 0; } 78%, 97% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes cL2 { 0%, 79% { opacity: 0.2; } 84%, 97% { opacity: 1; } 100% { opacity: 0.2; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .live-dot-ring, .act1-pill, .act2-pill, .act3-lock-pill, .act3-done-pill,
+      .prompt-in, .role-scanner, .lead-lock, .squad-lock, .role-dim,
+      .q-card, .opt-a-on, .opt-b-dim, .opt-a-ripple, .user-reply,
+      .banner-locked, .banner-approved, .stage-wait, .stage-mockup,
+      .btn-wrap, .btn-approve, .btn-signed, .btn-ripple,
+      .code-locked, .code-open, .code-line-2 {
+        animation: none !important;
+      }
+      .role-scanner, .opt-a-ripple, .stage-wait, .banner-locked, .btn-approve,
+      .btn-ripple, .code-locked, .act3-lock-pill { opacity: 0 !important; }
+      .prompt-in, .lead-lock, .squad-lock, .q-card, .opt-a-on, .user-reply,
+      .banner-approved, .stage-mockup, .btn-wrap, .btn-signed, .code-open,
+      .code-line-2, .act3-done-pill { opacity: 1 !important; transform: none !important; }
+      .role-dim, .opt-b-dim { opacity: 0.42 !important; }
+      .act1-pill, .act2-pill { opacity: 0.55 !important; }
+    }
+  </style>
+
+  <!-- Outer Canvas & Background -->
+  <g clip-path="url(#outerClip)">
+    <rect width="1200" height="660" fill="url(#bgGrad)"/>
+    <rect width="1200" height="660" fill="url(#bgGrid)"/>
+    <rect width="1200" height="660" fill="url(#glowL)"/>
+    <rect width="1200" height="660" fill="url(#glowR)"/>
+    <!-- IDE Top Chrome -->
+    <rect width="1200" height="44" fill="#FFFFFF"/>
+    <line x1="0" y1="44" x2="1200" y2="44" stroke="#E2E8F0" stroke-width="1"/>
+  </g>
+  <rect x="0.75" y="0.75" width="1198.5" height="658.5" rx="19.25" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- IDE Dots, Title & Theme Badge -->
+  <circle cx="28" cy="22" r="5.6" fill="#FF5F56"/>
+  <circle cx="48" cy="22" r="5.6" fill="#FFBD2E"/>
+  <circle cx="68" cy="22" r="5.6" fill="#27C93F"/>
+  <text x="600" y="27" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="14" font-weight="700" fill="#0F172A">AgentLogic V7.1.6 · Live Co-Design Session</text>
+  <rect x="974" y="10" width="198" height="24" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="1073" y="25.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#334155">Dark / Light Auto · 18s Loop</text>
+
+  <!-- 3-Act Progress Strip -->
+  <g transform="translate(0, 56)">
+    <!-- Act 1 Pill -->
+    <g>
+      <rect x="292" y="4" width="150" height="30" rx="15" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+      <rect class="act1-pill" x="292" y="4" width="150" height="30" rx="15" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.4"/>
+      <circle cx="312" cy="19" r="4.5" fill="#0284C7"/>
+      <text x="325" y="23" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12" font-weight="700" fill="#0F172A">01 Pick Role</text>
+    </g>
+    <path d="M456 19h22m-5-4.5l5 4.5-5 4.5" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Act 2 Pill -->
+    <g>
+      <rect x="492" y="4" width="168" height="30" rx="15" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+      <rect class="act2-pill" x="492" y="4" width="168" height="30" rx="15" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.4"/>
+      <circle cx="512" cy="19" r="4.5" fill="#4F46E5"/>
+      <text x="525" y="23" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12" font-weight="700" fill="#0F172A">02 Grill &amp; Align</text>
+    </g>
+    <path d="M674 19h22m-5-4.5l5 4.5-5 4.5" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Act 3 Pill -->
+    <g>
+      <rect x="710" y="4" width="198" height="30" rx="15" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+      <rect class="act3-lock-pill" x="710" y="4" width="198" height="30" rx="15" fill="#FFE4E6" stroke="#BE123C" stroke-width="1.4"/>
+      <rect class="act3-done-pill" x="710" y="4" width="198" height="30" rx="15" fill="#D1FAE5" stroke="#059669" stroke-width="1.4"/>
+      <circle class="live-dot-ring" cx="730" cy="19" r="7" fill="#059669" opacity="0.25"/>
+      <circle cx="730" cy="19" r="4.2" fill="#059669"/>
+      <text x="744" y="23" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12" font-weight="700" fill="#0F172A">03 Mockup Sign-Off</text>
+    </g>
+  </g>
+
+  <!-- LEFT PANE: AI <-> You Collaboration Thread -->
+  <g filter="url(#panelShadow)">
+    <rect x="28" y="108" width="556" height="524" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <!-- Pane Header -->
+    <g transform="translate(48, 126)">
+      <path d="M2 3.5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7l-3.5 3v-3H4a2 2 0 0 1-2-2v-6z" fill="none" stroke="#0284C7" stroke-width="1.6"/>
+      <text x="24" y="13" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">AI ↔ You Collaboration Thread</text>
+    </g>
+
+    <!-- User Prompt Bubble -->
+    <g class="prompt-in">
+      <rect x="48" y="156" width="334" height="52" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+      <rect x="60" y="164" width="36" height="15" rx="7.5" fill="#EEF2FF" stroke="#818CF8" stroke-width="0.9"/>
+      <text x="78" y="174.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="8.2" font-weight="800" fill="#4F46E5">YOU</text>
+      <text x="60" y="198" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="13.5" font-weight="600" fill="#0F172A">&quot;Build a client booking dashboard&quot;</text>
+    </g>
+
+    <!-- Act 1: Gate 1 Role Picker -->
+    <g>
+      <rect x="48" y="222" width="516" height="168" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+      <path d="M64 242v-3a3 3 0 0 1 6 0v3m-4.5 0h7a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1z" fill="none" stroke="#0284C7" stroke-width="1.2"/>
+      <text x="80" y="246" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="0.6" fill="#0284C7">GATE 1 · ROLE LOCKED</text>
+
+      <!-- Row 1: [2] Lead Role -->
+      <rect x="60" y="256" width="492" height="28" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+      <rect class="lead-lock" x="60" y="256" width="492" height="28" rx="7" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.5"/>
+      <text x="72" y="274" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12" font-weight="700" fill="#0F172A">[2] UI/UX Creative Director</text>
+      <g class="lead-lock">
+        <rect x="482" y="261" width="60" height="18" rx="9" fill="#4F46E5"/>
+        <text x="512" y="273" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="8.8" font-weight="800" fill="#FFFFFF">#1 LEAD</text>
+      </g>
+
+      <!-- Row 2: [9] Squad Role -->
+      <rect x="60" y="290" width="492" height="28" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+      <rect class="squad-lock" x="60" y="290" width="492" height="28" rx="7" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="1.5"/>
+      <text x="72" y="308" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12" font-weight="700" fill="#0F172A">[9] Data Analytics &amp; Viz</text>
+      <g class="squad-lock">
+        <rect x="488" y="295" width="54" height="18" rx="9" fill="#0D9488"/>
+        <text x="515" y="307" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="8.8" font-weight="800" fill="#FFFFFF">SQUAD</text>
+      </g>
+
+      <!-- Row 3 & 4: Dimmed Unselected -->
+      <g class="role-dim">
+        <rect x="60" y="324" width="492" height="26" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+        <text x="72" y="341" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11.5" fill="#475569">[1] Principal Systems Architect</text>
+        <rect x="60" y="356" width="492" height="26" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+        <text x="72" y="373" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11.5" fill="#475569">[8] AppSec &amp; DevSecOps Guardian</text>
+      </g>
+
+      <!-- Animated Scanner Beam -->
+      <rect class="role-scanner" x="60" y="256" width="492" height="24" rx="6" fill="url(#scanGrad)" opacity="0"/>
+    </g>
+
+    <!-- Act 2: Single-Question Decision Card -->
+    <g class="q-card">
+      <rect x="48" y="404" width="516" height="162" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+      <rect x="62" y="416" width="132" height="19" rx="9.5" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/>
+      <text x="128" y="429" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#B45309">Q1 · SINGLE QUESTION</text>
+      <text x="62" y="456" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Which layout fits your client&apos;s workflow?</text>
+
+      <!-- Option A -->
+      <rect x="62" y="470" width="488" height="38" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+      <rect class="opt-a-on" x="62" y="470" width="488" height="38" rx="8" fill="#D1FAE5" stroke="#059669" stroke-width="1.6"/>
+      <circle cx="82" cy="489" r="7.5" fill="none" stroke="#64748B" stroke-width="1.4"/>
+      <circle class="opt-a-ripple" cx="82" cy="489" r="13" fill="none" stroke="#059669" stroke-width="2" opacity="0"/>
+      <circle class="opt-a-on" cx="82" cy="489" r="7.5" fill="none" stroke="#059669" stroke-width="1.8"/>
+      <circle class="opt-a-on" cx="82" cy="489" r="4" fill="#059669"/>
+      <text x="99" y="493.5" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12.2" font-weight="700" fill="#0F172A">(Recommended) Split Calendar + Live Slot Drawer</text>
+
+      <!-- Option B -->
+      <g class="opt-b-dim">
+        <rect x="62" y="516" width="488" height="36" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+        <circle cx="82" cy="534" r="7.5" fill="none" stroke="#64748B" stroke-width="1.4"/>
+        <text x="99" y="538.5" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12" fill="#475569">Multi-step full-page wizard</text>
+      </g>
+    </g>
+
+    <!-- User Reply Bubble -->
+    <g class="user-reply">
+      <rect x="242" y="580" width="322" height="38" rx="10" fill="#D1FAE5" stroke="#34D399" stroke-width="1.3"/>
+      <text x="403" y="603.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12" font-weight="700" fill="#047857">✓ Option A — show me the mockup first</text>
+    </g>
+  </g>
+
+  <!-- RIGHT PANE: Gate 2 Mockup-Before-Code Stage -->
+  <g filter="url(#panelShadow)">
+    <rect x="604" y="108" width="568" height="524" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <g transform="translate(624, 126)">
+      <rect x="2" y="2" width="14" height="12" rx="2.5" fill="none" stroke="#B45309" stroke-width="1.5"/>
+      <line x1="2" y1="6" x2="16" y2="6" stroke="#B45309" stroke-width="1.2"/>
+      <text x="24" y="13" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">Gate 2 · Mockup-Before-Code Stage</text>
+    </g>
+
+    <!-- Status Banner: CRIMSON HARD BLOCK -> EMERALD SIGNED OFF -->
+    <g class="banner-locked">
+      <rect x="624" y="154" width="528" height="48" rx="10" fill="#FFE4E6" stroke="#FB7185" stroke-width="1.6"/>
+      <text x="644" y="182.5" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12.6" font-weight="800" letter-spacing="0.3" fill="#881337">UI CODE LOCKED · WAITING FOR SIGN-OFF</text>
+      <rect x="1034" y="166" width="102" height="24" rx="12" fill="#E11D48"/>
+      <text x="1085" y="181.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.4" fill="#FFFFFF">HARD BLOCK</text>
+    </g>
+    <g class="banner-approved">
+      <rect x="624" y="154" width="528" height="48" rx="10" fill="#D1FAE5" stroke="#34D399" stroke-width="1.6"/>
+      <text x="644" y="182.5" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12.6" font-weight="800" letter-spacing="0.3" fill="#064E3B">DESIGN SIGNED OFF → WRITING UI CODE</text>
+      <rect x="1034" y="166" width="102" height="24" rx="12" fill="#059669"/>
+      <text x="1085" y="181.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.4" fill="#FFFFFF">APPROVED</text>
+    </g>
+
+    <!-- Center Stage: Waiting Placeholder -->
+    <g class="stage-wait">
+      <rect x="644" y="216" width="488" height="248" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="6 5"/>
+      <text x="888" y="328" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="14" font-weight="700" fill="#475569">Mockup Slot Locked Until Q1 Alignment</text>
+      <text x="888" y="352" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" fill="#64748B">Waiting to render .specify/mockups/booking-v1.png</text>
+    </g>
+
+    <!-- Center Stage: Pure Vector Mini Booking Mockup -->
+    <g class="stage-mockup">
+      <g clip-path="url(#miniMockupClip)">
+      <!-- Mini Window Frame -->
+      <rect x="644" y="216" width="488" height="248" rx="12" fill="#FFFFFF"/>
+      <!-- Mini Browser Chrome -->
+      <rect x="644" y="216" width="488" height="24" fill="#1E293B"/>
+      <circle cx="658" cy="228" r="3.4" fill="#FF5F56"/>
+      <circle cx="670" cy="228" r="3.4" fill="#FFBD2E"/>
+      <circle cx="682" cy="228" r="3.4" fill="#27C93F"/>
+      <text x="888" y="231.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#CBD5E1">.specify/mockups/booking-v1.png</text>
+
+      <!-- Dark Mini Sidebar -->
+      <rect x="644" y="240" width="72" height="224" fill="#0F172A"/>
+      <circle cx="660" cy="258" r="5.5" fill="#4F46E5"/>
+      <rect x="670" y="255" width="32" height="6" rx="3" fill="#E2E8F0" opacity="0.9"/>
+      <rect x="652" y="280" width="56" height="18" rx="4" fill="#1E293B"/>
+      <text x="660" y="292" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="7.6" font-weight="700" fill="#F8FAFC">Calendar</text>
+      <text x="660" y="317" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="7.4" fill="#94A3B8">Clients</text>
+      <text x="660" y="340" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="7.4" fill="#94A3B8">Services</text>
+      <text x="660" y="363" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="7.4" fill="#94A3B8">Payments</text>
+      <text x="660" y="386" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="7.4" fill="#94A3B8">Settings</text>
+
+      <!-- Top Bar + 3 KPI Pills -->
+      <text x="728" y="259" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.5" font-weight="800" fill="#0F172A">Client Booking</text>
+      <rect x="1056" y="248" width="66" height="18" rx="5" fill="#4F46E5"/>
+      <text x="1089" y="260" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="7.2" font-weight="700" fill="#FFFFFF">+ New Slot</text>
+
+      <rect x="728" y="267" width="88" height="22" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8"/>
+      <text x="735" y="281" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="7" fill="#64748B">Bookings</text>
+      <text x="809" y="281.5" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="9" font-weight="800" fill="#0F172A">24</text>
+
+      <rect x="824" y="267" width="92" height="22" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8"/>
+      <text x="831" y="281" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="7" fill="#64748B">Confirmed</text>
+      <text x="909" y="281.5" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="9" font-weight="800" fill="#059669">19</text>
+
+      <rect x="924" y="267" width="90" height="22" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8"/>
+      <text x="931" y="281" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="7" fill="#64748B">Fill Rate</text>
+      <text x="1007" y="281.5" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="9" font-weight="800" fill="#4F46E5">88%</text>
+
+      <!-- Calendar Grid -->
+      <text x="753" y="304" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="8.2" font-weight="600" fill="#64748B">Mon</text>
+      <text x="811" y="304" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="8.2" font-weight="600" fill="#64748B">Tue</text>
+      <text x="869" y="304" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="8.2" font-weight="600" fill="#4F46E5">Wed</text>
+      <text x="927" y="304" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="8.2" font-weight="600" fill="#64748B">Thu</text>
+      <text x="985" y="304" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="8.2" font-weight="600" fill="#64748B">Fri</text>
+      <line x1="726" y1="310" x2="726" y2="450" stroke="#E2E8F0" stroke-width="0.7"/><line x1="784" y1="310" x2="784" y2="450" stroke="#E2E8F0" stroke-width="0.7"/><line x1="842" y1="310" x2="842" y2="450" stroke="#E2E8F0" stroke-width="0.7"/><line x1="900" y1="310" x2="900" y2="450" stroke="#E2E8F0" stroke-width="0.7"/><line x1="958" y1="310" x2="958" y2="450" stroke="#E2E8F0" stroke-width="0.7"/><line x1="1016" y1="310" x2="1016" y2="450" stroke="#E2E8F0" stroke-width="0.7"/>
+      <line x1="726" y1="310" x2="1016" y2="310" stroke="#E2E8F0" stroke-width="0.7"/><line x1="726" y1="338" x2="1016" y2="338" stroke="#E2E8F0" stroke-width="0.7"/><line x1="726" y1="366" x2="1016" y2="366" stroke="#E2E8F0" stroke-width="0.7"/><line x1="726" y1="394" x2="1016" y2="394" stroke="#E2E8F0" stroke-width="0.7"/><line x1="726" y1="422" x2="1016" y2="422" stroke="#E2E8F0" stroke-width="0.7"/>
+      <rect x="729" y="313" width="52" height="38" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.9"/>
+      <rect x="733" y="318" width="30" height="4" rx="2" fill="#3B82F6" opacity="0.75"/>
+      <text x="733" y="332" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="6.8" font-weight="600" fill="#1E3A8A">09:00</text>
+      <rect x="729" y="374.6" width="52" height="40.800000000000004" rx="4" fill="#DCFCE7" stroke="#10B981" stroke-width="0.9"/>
+      <rect x="733" y="379.6" width="30" height="4" rx="2" fill="#10B981" opacity="0.75"/>
+      <text x="733" y="393.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="6.8" font-weight="600" fill="#065F46">13:00</text>
+      <rect x="787" y="332.6" width="52" height="46.4" rx="4" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="0.9"/>
+      <rect x="791" y="337.6" width="30" height="4" rx="2" fill="#8B5CF6" opacity="0.75"/>
+      <text x="791" y="351.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="6.8" font-weight="600" fill="#4C1D95">10:30</text>
+      <rect x="845" y="313" width="52" height="35.199999999999996" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/>
+      <rect x="849" y="318" width="30" height="4" rx="2" fill="#F59E0B" opacity="0.75"/>
+      <text x="849" y="332" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="6.8" font-weight="600" fill="#92400E">09:00</text>
+      <rect x="845" y="366.2" width="52" height="54.800000000000004" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="0.9"/>
+      <rect x="849" y="371.2" width="30" height="4" rx="2" fill="#2563EB" opacity="0.75"/>
+      <text x="849" y="385.2" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="6.8" font-weight="600" fill="#1E3A8A">12:30</text>
+      <rect x="903" y="327" width="52" height="43.6" rx="4" fill="#CCFBF1" stroke="#14B8A6" stroke-width="0.9"/>
+      <rect x="907" y="332" width="30" height="4" rx="2" fill="#14B8A6" opacity="0.75"/>
+      <text x="907" y="346" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="6.8" font-weight="600" fill="#115E59">10:00</text>
+      <rect x="961" y="352.2" width="52" height="49.199999999999996" rx="4" fill="#EDE9FE" stroke="#7C3AED" stroke-width="0.9"/>
+      <rect x="965" y="357.2" width="30" height="4" rx="2" fill="#7C3AED" opacity="0.75"/>
+      <text x="965" y="371.2" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="6.8" font-weight="600" fill="#4C1D95">11:30</text>
+
+      <!-- Right Drawer: Live Slots -->
+      <line x1="1020" y1="268" x2="1020" y2="452" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="1028" y="308" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="8.6" font-weight="700" fill="#0F172A">Live Slots</text>
+      <circle cx="1115" cy="305" r="3" fill="#10B981"/>
+      <rect x="1027" y="318" width="94" height="25" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8"/>
+      <text x="1034" y="333.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.6" font-weight="700" fill="#0F172A">09:00</text>
+      <rect x="1076" y="323" width="39" height="15" rx="7.5" fill="#DCFCE7"/>
+      <text x="1095.5" y="333" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="6.8" font-weight="700" fill="#047857">Open</text>
+      <rect x="1027" y="351" width="94" height="25" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8"/>
+      <text x="1034" y="366.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.6" font-weight="700" fill="#0F172A">11:30</text>
+      <rect x="1076" y="356" width="39" height="15" rx="7.5" fill="#E2E8F0"/>
+      <text x="1095.5" y="366" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="6.8" font-weight="700" fill="#475569">Booked</text>
+      <rect x="1027" y="384" width="94" height="25" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8"/>
+      <text x="1034" y="399.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.6" font-weight="700" fill="#0F172A">14:00</text>
+      <rect x="1076" y="389" width="39" height="15" rx="7.5" fill="#DCFCE7"/>
+      <text x="1095.5" y="399" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="6.8" font-weight="700" fill="#047857">Open</text>
+      <rect x="1027" y="417" width="94" height="25" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8"/>
+      <text x="1034" y="432.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.6" font-weight="700" fill="#0F172A">16:30</text>
+      <rect x="1076" y="422" width="39" height="15" rx="7.5" fill="#DCFCE7"/>
+      <text x="1095.5" y="432" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="6.8" font-weight="700" fill="#047857">Open</text>
+    </g>
+    <rect x="644" y="216" width="488" height="248" rx="12" fill="none" stroke="#94A3B8" stroke-width="1.2"/>
+    </g>
+
+    <!-- Approve Design Button + Click Ripple -->
+    <g class="btn-wrap">
+      <rect class="btn-ripple" x="782" y="471" width="212" height="54" rx="14" fill="none" stroke="#059669" stroke-width="2.2" opacity="0"/>
+      <g class="btn-approve">
+        <rect x="792" y="478" width="192" height="40" rx="10" fill="#059669"/>
+        <text x="888" y="502.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="13.5" font-weight="800" fill="#FFFFFF">Approve Design ✓</text>
+      </g>
+      <g class="btn-signed">
+        <rect x="792" y="478" width="192" height="40" rx="10" fill="#D1FAE5" stroke="#34D399" stroke-width="1.6"/>
+        <text x="888" y="502.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="13.5" font-weight="800" fill="#047857">Signed Off ✓</text>
+      </g>
+    </g>
+
+    <!-- Bottom Code-Gate Output Strip -->
+    <g class="code-locked">
+      <rect x="624" y="534" width="528" height="80" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="888" y="570" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#64748B">$ ui-codegen --status blocked</text>
+      <text x="888" y="591" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11.8" fill="#475569">Zero UI code written until mockup approval completes.</text>
+    </g>
+    <g class="code-open">
+      <rect x="624" y="534" width="528" height="80" rx="10" fill="#F8FAFC" stroke="#34D399" stroke-width="1.4"/>
+      <text x="646" y="566" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.6" font-weight="600" fill="#047857">✓ BookingGrid.tsx &amp; SlotDrawer.tsx  (Living UI enabled)</text>
+      <text class="code-line-2" x="646" y="591" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.6" font-weight="600" fill="#0F172A">✓ Browser QA PASS (1200px + 390px) · .cmap/causal.jsonl</text>
+    </g>
+  </g>
+</svg>
