@@ -41,7 +41,7 @@ Classify every UI surface before choosing layout, density, or motion. Never appl
 | **Command Palette (`Cmd+K`)** | `cmdk` | Native `<dialog>` command modal | **Zero open/close animation** (`100+/day` tool). |
 | **Toasts / Notifications** | `Sonner` | ARIA `role="status"` toast stack | `400ms ease` documented exception. |
 | **Animated Numbers** | `NumberFlow` (React/Vue/Svelte) · `pqina/flip` (split-flap) · `number-flow-react-native` (RN/Expo) | `NumberFlow` Web Component / `tabular-nums` + odometer pulse | Skip archived `react-countup` & unlicensed `react-slot-counter`. |
-| **Data Charts** | `Recharts` (standard KPI/admin/finance) | `web-data-visualization` (D3 / Vega-Lite / Canvas2D) | Pick one library per charting surface. |
+| **Data Charts** | `Recharts` (KPI/admin) · `Lightweight Charts`/`KLineChart` (OHLCV) · `uPlot` (100k+ ticks) · `ECharts` (heatmaps) | `web-data-visualization` (`D3` / `Vega-Lite` / `Plotly` / `3d-force-graph`) | Match renderer to data frequency & topology; one library per surface. |
 | **Isolated State Preview** | `Storybook` | Dedicated multi-state fixture page | Cover `default | loading | empty | error | disabled`. |
 | **Automated A11y Audit** | `axe-core` (`@axe-core/playwright`) | `@axe-core/playwright` / Chrome DevTools `a11y-debugging` | Catch contrast, ARIA, labels & keyboard traps early. |
 | **E2E & Visual QA** | `Playwright` | `Playwright` / `agent-browser` | Desktop + `390x844` mobile + `?t=` & interruption tests. |
@@ -118,3 +118,9 @@ Test real surfaces against ugly inputs rather than idealized short English strin
 - **Optical Polish & Hygiene**: Enforce concentric corner radius (`R_outer = R_inner + padding`), optical icon alignment with `>=44px` hit areas, stable button widths during state swaps (`Save` $\rightarrow$ `Saving...` never shifts `Cancel`), zero spinner flash on `<150ms` ops, `@media (hover: hover)` (no sticky mobile tap hover), `inert`/unmount on closed panels (prevent `Tab` leaks), and photo-edge separation in both light and dark modes.
 - **Real Wiring Only**: Never ship stub forms that flash `"Thanks!"` without validating/updating state, and never hide essential actions behind hover-only triggers unreachable by keyboard or touch.
 - **Product-Shot Stagecraft (Heroes / Bento Cards)**: When showing a miniature product UI preview, crop intentionally onto **one focal story** (avoid dense fake rows, bare wireframes, and boxed equal-margin screenshots), use real copy only on the focal element (quiet lines for context), and overlap a small satellite element (toast/popover/phone) across the frame edge for depth.
+
+### 5. Spatial Rhythm & Canonical Responsive Layouts
+- **4px Base Rhythm & Proximity**: Snap spacing to `4 / 8 / 12 / 16 / 24 / 32 / 48 / 64px` (`2px` only inside tight icon/chip clusters). Keep inner group padding `<= 0.5×` outer gap, and give headings **more space above than below** so ownership reads instantaneously.
+- **3 Canonical Pane Topologies**: Switch layout structure rather than shrinking uniformly — **`List–Detail`** (single-column drill-down $\rightarrow$ split pane), **`Supporting-Pane`** (main canvas + `280–360px` inspector collapsing to a bottom sheet on `<600px`), and **`Feed / Bento`** (responsive min-width grid with bounded ultrawide `max-width`).
+- **Viewport-Adapted Navigation & Safe Areas**: `<600px` thumb-reachable bottom bar/drawer with `env(safe-area-inset-*)` $\rightarrow$ tablet rail $\rightarrow$ desktop sidebar or single-line top bar. Never crush a desktop sidebar into `390px`.
+- **Container-Driven Components**: Prefer CSS `@container` queries on reusable cards/widgets; reserve strict `12/24`-column grids for dense enterprise forms and dashboards.

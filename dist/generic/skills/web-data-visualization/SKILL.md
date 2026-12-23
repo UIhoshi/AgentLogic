@@ -40,7 +40,8 @@ Automatically activate this skill whenever the user asks to design, critique, bu
    - **Vega-Lite / Observable Plot**: Default for rapid, declarative statistical, analytical, and faceted multi-view charts.
    - **D3 + Semantic SVG**: Bespoke editorial graphics, custom interactive layouts, scrollytelling, or crisp vector exports (`< 1,500` DOM nodes).
    - **Canvas2D**: High-density scatter/time-series/heatmaps (`1,000–100,000+` marks) or real-time streaming telemetry where SVG DOM overhead stalls frame pacing (pair with an accessible off-screen DOM/ARIA summary layer).
-   - **WebGL / Three.js**: Strictly for massive point clouds (`100k+`) or genuinely 3D spatial/terrain datasets.
+   - **Financial & High-Frequency Telemetry (Canvas2D)**: Use `TradingView Lightweight Charts` or `KLineChart` for OHLCV candlesticks and technical indicators; `uPlot` for `100k+` 60fps live tick streams; `Apache ECharts` for dense liquidity heatmaps and multi-axis enterprise telemetry.
+   - **WebGL / Three.js & 3D Analytical Surfaces**: Strictly for massive point clouds (`100k+`) or genuinely 3D analytical structures — e.g., `Plotly` for volatility/scientific surfaces and `3d-force-graph` / `Three.js` for network/wallet topology graphs.
    - **Accessibility & Color**: Enforce colorblind-safe palettes (Okabe-Ito / Viridis / ColorBrewer), redundant shape/pattern encodings, keyboard focus traversal across marks/controls, `aria-label` data summaries, and a downloadable/toggleable accessible data table fallback.
 
 ---
