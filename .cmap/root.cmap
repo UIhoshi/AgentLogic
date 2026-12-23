@@ -1,5 +1,5 @@
 @cmap/1 id=b36 span=dec(line+len) f=E:exp,W:write,N:net,A:auth,T:test,H:hot,X:big,U:untested op=>calls,~>contract,!>overlay,!inv
-@meta files=3028 blocks=16196 shards=15 tinySkip=false
+@meta files=3028 blocks=16197 shards=15 tinySkip=false
 @C 01=.agentlogic|blocks=4|hot=0|shard=shards/01.cmap
 @C 02=.learnings|blocks=13|hot=0|shard=shards/02.cmap
 @C 03=adapters|blocks=18|hot=0|shard=shards/03.cmap
@@ -11,7 +11,7 @@
 @C 09=profiles|blocks=1|hot=0|shard=shards/09.cmap
 @C 0a=root|blocks=51|hot=0|shard=shards/0a.cmap
 @C 0b=scripts|blocks=267|hot=0|shard=shards/0b.cmap
-@C 0c=skills|blocks=9144|hot=0|shard=shards/0c.cmap
+@C 0c=skills|blocks=9145|hot=0|shard=shards/0c.cmap
 @C 0d=spec-kit|blocks=6274|hot=0|shard=shards/0d.cmap
 @C 0e=templates|blocks=1|hot=0|shard=shards/0e.cmap
 @C 0f=versions|blocks=180|hot=0|shard=shards/0f.cmap

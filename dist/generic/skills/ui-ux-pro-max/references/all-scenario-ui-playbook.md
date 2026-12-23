@@ -50,6 +50,15 @@ Classify every UI surface before choosing layout, density, or motion. Never appl
 
 ## Part 3: Micro-Interaction, Frequency & Interruptible UI Standards
 
+### 0. 5-Medium Motion Decision Ladder
+| Level | Need / Surface | Preferred Medium | Notes |
+| :--- | :--- | :--- | :--- |
+| **1. UI State & Tactile Feedback** | Buttons, tabs, modals, drawers, Auto-FLIP reflow, drag springs | CSS/WAAPI · `Motion` (`14.2+`) · `living-ui` | Interruptible, `<300ms` (exceptions below), `0ms` on `100+/day` keyboard/`Cmd+K`. |
+| **2. Scroll Storytelling & Timelines** | Multi-stage pinned scroll scenes, choreographed intros | `GSAP` (`ScrollTrigger`) · `Anime.js` | Use when timeline sync exceeds simple state-to-state springs. |
+| **3. Pre-Baked Vector & 2D Canvas** | Designer onboarding/empty-state art, interactive node/board editors | `Lottie` · `Konva` / `Two.js` | Never hand-code complex SVG keyframes when a Lottie asset fits. |
+| **4. 3D & Shader Stage** | Immersive product stages, WebGL/WebGPU hero skies, particles | `Three.js` (`WebGPURenderer`+TSL) · `react-postprocessing` · `three.quarks` | Attach a **dev-only `Tweakpane` / `Leva` panel** to dial springs/bloom/grain live (strip/hide in prod). |
+| **5. Code-Video & GIF Export** | Launch promos, math/architecture explainers, shareable demos | `Remotion` / `HyperFrames` · `Motion Canvas` / `Manim` · `gifenc` / `FFmpeg` | Author deterministically from code rather than manual screen recording. |
+
 ### 1. Frequency Gate ("Should it animate?")
 | Daily Frequency | Decision | Examples |
 | :--- | :--- | :--- |
