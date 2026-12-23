@@ -1,12 +1,12 @@
-@cmap/1 kind=version-kernel ver=V7.1.5 entry=kernel/01_entry_and_gates.cmap profile=core-enhanced op=>next,!inv
-@V V7.1.5|prev=V7.1.4|status=active|hosts=antigravity,codex,generic|main=kernel/00_version_v7_1_5.cmap
-@mandate V7.1.5 codifies the `@rule_boundary` Rule-vs-Freedom charter (`kernel/01_entry_and_gates.cmap`), de-micromanages 10 first-party skills (keeping `@hard` truthfulness/trap/verification guardrails while unlocking full `@catalyst` aesthetic/template/style freedom), switches `modern-web-guidance` to on-demand local-first lookup, distills `chrome-extensions` into a lean 20-trap MV3 pitfall card, adds 5 new built-in `@hard`/`@catalyst` sub-role experience packs (`11 -> 16`: `career-resume-craft`, `office-doc-qa`, `chrome-mv3-pitfalls`, `diagram-clarity-core`, `media-storyboard-core`), and streamlines external references (`56 -> 51`) — retaining V7.1.4 machine-native `@cmap/1` layers, Error Ledger, CLI Tool Runtime, bidirectional subagent coordination, `MITNC-1.0` default license, Gates 1-4, M01-M55, 12 Lead Roles, 27 auto-routes, and 18 first-party / 165 registered portable skills (supported hosts: `antigravity`, `codex`, `generic`).
+@cmap/1 kind=version-kernel ver=V7.1.6 entry=kernel/01_entry_and_gates.cmap profile=core-enhanced op=>next,!inv
+@V V7.1.6|prev=V7.1.5|status=active|hosts=antigravity,codex,generic|main=kernel/00_version_v7_1_6.cmap
+@mandate V7.1.6 integrates All-Scenario UI engineering across any surface (synthesizing 17 OSS UI projects + `pbakaus/impeccable` Apache-2.0 + `emilkowalski/skills` MIT): adds 3 universal Surface Modes (`Persuade/Experience`, `Operate`, `Read`), `Refinement vs Redesign` discipline, `@motion_interrupt_hard` (frequency-gated motion, strong `ease-out`, `<300ms` transitions, no `scale(0)`, live interruptible UI), zero-CLS & worst-case data/i18n hardening, `@axe-core/playwright` + Storybook QA loop, completes all 5 Role `[2]` sub-role built-in experience packs (`16 -> 19`: adding `ui-motion-interaction`, `ui-stack-components`, `ui-craft-hardening` and upgrading `ui-visual-concept`), adds `references/all-scenario-ui-playbook.md` to `ui-ux-pro-max`, and grows external references (`51 -> 53`) — retaining V7.1.5 `@rule_boundary`, machine-native `@cmap/1` layers, Error Ledger, CLI Tool Runtime, bidirectional subagent coordination, `MITNC-1.0` default license, Gates 1-4, M01-M55, 12 Lead Roles, 27 auto-routes, and 18 first-party / 165 registered portable skills (supported hosts: `antigravity`, `codex`, `generic`).
 @arch src=kernel/*.cmap+contracts/*.json+exp/builtin/*.cmap+skills/**/SKILL.md -> compile=dist/kernel/{agentlogic,skills,rules}.cmap -> repo-mem=.cmap/{root.cmap,shards/*.cmap,overlay.jsonl,caps.jsonl,causal.jsonl,errors.jsonl} -> human-view=on-demand `node scripts/cmap.js render-md --kernel`
 
 @parity hosts=antigravity(.gemini/GEMINI.md+AGENTS_BUNDLE.md),codex(.codex/agentlogic/model_instructions.md+AGENTLOGIC_BUNDLE.md),generic(dist/generic/AGENTLOGIC.md)
 @parity_rules Turn1=Gate1(context-reset+12-role-menu+dual-axis-subagents) Gate2=grilling>ui-ux-pro-max>text2img-mockup>approval+mockup-revision>real-world-ref>design-qa Gate3=skill-radar-4state+3s-scan>read-skill>announce>closure(18-first-party) Gate4=.cmap-paged-memory+causal-ledger+render-md-on-demand
 
-@refs count=51
+@refs count=53
 @ref zhaoxuya520/reverse-skill|https://github.com/zhaoxuya520/reverse-skill|skills/reverse-skill/,kernel/04_skills_and_roles.cmap
 @ref github/spec-kit|https://github.com/github/spec-kit|spec-kit/,kernel/02_loop_sdd_sra.cmap
 @ref Leonxlnx/taste-skill|https://github.com/Leonxlnx/taste-skill|skills/taste-skill/,kernel/05_frontend_visual_3d.cmap
@@ -58,3 +58,5 @@
 @ref speedyapply/JobSpy|https://github.com/speedyapply/JobSpy|skills/productivity/career-job-search/references/platform-and-resume-playbooks.md
 @ref MiniMax-AI/MFlashKV|https://github.com/MiniMax-AI/MFlashKV|kernel/06_memory_and_maps.cmap,scripts/cmap.js
 @ref vercel-labs/skills|https://github.com/vercel-labs/skills|kernel/04_skills_and_roles.cmap,contracts/skill-provenance.json,scripts/skill-radar.js
+@ref pbakaus/impeccable|https://github.com/pbakaus/impeccable|kernel/05_frontend_visual_3d.cmap,exp/builtin/ui-craft-hardening.cmap,skills/design/ui-ux-pro-max/SKILL.md
+@ref emilkowalski/skills|https://github.com/emilkowalski/skills|kernel/05_frontend_visual_3d.cmap,exp/builtin/ui-motion-interaction.cmap,exp/builtin/ui-stack-components.cmap

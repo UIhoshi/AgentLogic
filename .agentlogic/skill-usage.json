@@ -1,6 +1,6 @@
 {
     "schema_version":  1,
-    "reviewed_commit":  "V7.1.5",
+    "reviewed_commit":  "V7.1.6",
     "skills":  [
                    {
                        "skill_id":  "role-persona-router",

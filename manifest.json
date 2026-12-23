@@ -3,15 +3,15 @@
     "role":  "primary-local-logic",
     "description":  "Machine-native @cmap/1 primary logic package intended to be pulled into local AI coding hosts as the default operating logic.",
     "entry":  "kernel/01_entry_and_gates.cmap",
-    "current_version":  "V7.1.5",
-    "main_logic_file":  "kernel/00_version_v7_1_5.cmap",
+    "current_version":  "V7.1.6",
+    "main_logic_file":  "kernel/00_version_v7_1_6.cmap",
     "default_profile":  "core-enhanced",
     "profiles":  {
                      "minimal":  {
                                      "description":  "Bootstrap entry set for hosts with tight context budgets; load core-enhanced before feature work, refactors, releases, or packaging.",
                                      "files":  [
                                                    "AGENTS.md",
-                                                   "kernel/00_version_v7_1_5.cmap",
+                                                   "kernel/00_version_v7_1_6.cmap",
                                                    "kernel/01_entry_and_gates.cmap",
                                                    "kernel/03_tools_safety_verify.cmap",
                                                    "kernel/04_skills_and_roles.cmap",
@@ -23,7 +23,7 @@
                                            "description":  "Lean default machine-native execution bundle: kernel/@cmap rules plus skill contracts. Use governance-reference for full audit/publishing artifacts.",
                                            "files":  [
                                                          "AGENTS.md",
-                                                         "kernel/00_version_v7_1_5.cmap",
+                                                         "kernel/00_version_v7_1_6.cmap",
                                                          "kernel/01_entry_and_gates.cmap",
                                                          "kernel/02_loop_sdd_sra.cmap",
                                                          "kernel/03_tools_safety_verify.cmap",
@@ -42,7 +42,7 @@
                                                "files":  [
                                                              "AGENTS.md",
                                                              "README.md",
-                                                             "kernel/00_version_v7_1_5.cmap",
+                                                             "kernel/00_version_v7_1_6.cmap",
                                                              "kernel/01_entry_and_gates.cmap",
                                                              "kernel/02_loop_sdd_sra.cmap",
                                                              "kernel/03_tools_safety_verify.cmap",
@@ -64,7 +64,7 @@
                                                   "files":  [
                                                                 "AGENTS.md",
                                                                 "README.md",
-                                                                "kernel/00_version_v7_1_5.cmap",
+                                                                "kernel/00_version_v7_1_6.cmap",
                                                                 "kernel/01_entry_and_gates.cmap",
                                                                 "kernel/02_loop_sdd_sra.cmap",
                                                                 "kernel/03_tools_safety_verify.cmap",
@@ -123,7 +123,7 @@
                                                                          "contracts/host-skill-capabilities.json"
                                                                      ],
                              "machine_native_kernel":  [
-                                                           "kernel/00_version_v7_1_5.cmap",
+                                                           "kernel/00_version_v7_1_6.cmap",
                                                            "kernel/06_memory_and_maps.cmap",
                                                            "dist/kernel/agentlogic.cmap",
                                                            "dist/kernel/rules.cmap"

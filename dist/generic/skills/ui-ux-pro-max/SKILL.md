@@ -7,7 +7,7 @@ description: Pure UI/UX design-system reasoning, DESIGN.md token recording, livi
 
 Guides UI/UX direction before frontend code is written: **protect Gate 2 mockup approval, accessibility, real-world reference grounding, and real browser QA (`@hard`), while keeping aesthetic archetypes, typography scales, copy lengths, and visual motifs completely free (`@catalyst`).**
 
-> For the optional `DESIGN.md` schema and reverse extraction from source/URL (with prompt-injection defense), read [references/design-md-and-anti-slop.md](references/design-md-and-anti-slop.md).
+> For the optional `DESIGN.md` schema and reverse extraction from source/URL (with prompt-injection defense), read [references/design-md-and-anti-slop.md](references/design-md-and-anti-slop.md). For all-scenario surface modes, stack selection, interruptible motion physics, and zero-CLS/i18n hardening, read [references/all-scenario-ui-playbook.md](references/all-scenario-ui-playbook.md).
 
 ## 1. `@hard` Guardrails (Non-Negotiable)
 
@@ -18,13 +18,19 @@ Guides UI/UX direction before frontend code is written: **protect Gate 2 mockup 
    - Maintain readable contrast (WCAG AA `>= 4.5:1` for body text), mobile tap targets `>= 44x44px` (`48x48px` for strict a11y audits), zero horizontal overflow at `320px`/`390px`, and `prefers-reduced-motion` fallbacks.
 3. **Real-World Visual & Motion Reference Grounding**:
    - For real-world existing subjects (animals, landmarks, anatomy, vehicles/mechanisms), inspect downloaded photos/GIFs/videos via `read_file` before coding SVG/Canvas/3D/animation—never draw from text priors alone.
-4. **Post-Implementation Static + Interactive Design QA**:
-   - Inspect desktop, scrolled sections, `390x844` mobile, and key interactive states via real browser captures. Classify defects as `P0`/`P1`/`P2` and fix actionable issues before claiming done.
+4. **Interruptible Motion & Zero-CLS Resilience**:
+   - Never use `transition: all`, `ease-in` on UI enter/exit, `scale(0)` entrances, or `onAnimationEnd` / `isAnimating` click locks. Animate compositor properties from current live state, update state immediately on click, keep `100+/day` keyboard/`Cmd+K` actions instant (0ms), and provide intentional `prefers-reduced-motion` fallbacks.
+   - Reserve final dimensions before load (intrinsic `width`/`height` on media, `Fontsource`/metric-matched fallback fonts, inline SVGs instead of icon fonts), handle worst-case CJK/RTL/emoji (`dir="auto"`, `Intl.Segmenter`, `overflow-wrap: anywhere`, `min-width: 0`, `>=16px` mobile inputs), and keep `default | loading | empty | error | disabled` states covered.
+5. **Post-Implementation Static + Interactive Design QA**:
+   - Inspect desktop, scrolled sections, `390x844` mobile, key interactive states, **30%/70% mid-flight animation interruptions + 5× rapid toggles**, and automated **`@axe-core/playwright`** (or DevTools `a11y-debugging`) scans via real browser captures. Classify defects as `P0`/`P1`/`P2` (present UI code reviews as `Before | After | Why`) and fix actionable issues before claiming done.
 
 ---
 
-## 2. `@catalyst` Freedom (Zero Aesthetic Straitjackets)
+## 2. `@catalyst` Freedom & All-Scenario Routing (Zero Aesthetic Straitjackets)
 
+- **3 Universal Surface Modes**: Match ambition to the task — **`Persuade / Experience`** (brand/landing/portfolio: world owns the page + clear above-the-fold action), **`Operate`** (SaaS/dashboard/tools/extensions: working shell & familiar controls first, world lends type/palette/density + 1 signature move), **`Read`** (docs/blogs/articles: expressive frame around a calm `65–75ch` reading column).
+- **Refinement vs. Redesign**: Refinement verbs (`polish`, `harden`, `distill`, `clarify`, `adapt`, `optimize`) preserve incumbent identity, copy, and out-of-scope components; Redesign (`bolder`, `quieter`, net-new) reopens Gate 2 and replaces `DESIGN.md` cleanly.
+- **Scenario Stack Selection (`package.json`-first)**: Check existing dependencies first (never churn working libraries unasked). Pair React apps with `Tailwind` / `shadcn/ui` (or `Base UI`) / `Lucide` / `Fontsource` / `Magic UI` / `Motion 14.2+` / `Embla Carousel` / `dnd-kit` / `cmdk` / `Sonner` / `NumberFlow` / `Recharts` / `Storybook` / `axe-core` / `Playwright`; keep vanilla apps & Chrome extensions lean with CSS custom properties + `living-ui` + native `<dialog>`/`popover`/Anchor Positioning.
 - **No Rigid Template Cages**: Choose whatever aesthetic archetype, layout composition, font pairing, color palette, numbering, section eyebrow, badge, or copy length best serves the product and user taste. Do NOT enforce blanket bans on `.eyebrow`, `01`/`02` labels, chips/badges, word counts, or fixed archetype lists.
 - **Default-ON Living UI (Track B Interactive Apps & Utilities)**:
   - Treat interactive apps, dashboards, weather/media/finance tools, AI workspaces, and Chrome extensions as living physical interfaces (exempt from static-brochure motion bans). Check `../living-ui/catalog.json` or `$LIVING_UI_ROOT/catalog.json` when available, and treat the approved mockup as a **Resting-State Visual Anchor** rather than a static ceiling.

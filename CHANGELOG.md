@@ -1,5 +1,21 @@
 # Changelog
 
+## V7.1.6 — 2026-12-23
+
+### Added — All-Scenario UI Integration (17 OSS Projects + Impeccable + Emil Kowalski)
+- **Kernel UI Governance (`kernel/05_frontend_visual_3d.cmap`)**:
+  - Added `@surface_modes` upgrading the narrow Track A/B binary into **3 universal Surface Modes**: `Persuade / Experience` (brand/landing/portfolio showcases), `Operate` (SaaS/dashboards/utilities/AI workspaces/extensions — product shell & familiar controls first, Default-ON `living-ui`, zero animation on `100+/day` keyboard/`Cmd+K` actions), and `Read` (docs/blogs/changelogs — expressive frame around a calm `65–75ch` reading column).
+  - Added `@refinement_vs_redesign` separating zero-collateral-damage refinement verbs (`polish`, `harden`, `distill`, `clarify`, `adapt`, `optimize`) from Gate 2 full redesigns (`bolder`, `quieter`, net-new screens).
+  - Added `@motion_interrupt_hard` enforcing compositor-only animation, no `transition: all`, no `ease-in` on UI enter/exit, `<300ms` standard UI transitions, no `scale(0)`, trigger `transform-origin`, `:active scale(0.97)`, immediate click-driven state updates, live interruptibility, and intentional `prefers-reduced-motion` fallbacks.
+  - Extended `@visual_qa` with 30%/70% mid-flight interruption + 5× rapid toggle checks, worst-case data/i18n/CLS hardening, automated `@axe-core/playwright` scans, and `Storybook` isolated state matrix guidance.
+- **Completed All 5 Role `[2]` Sub-Role Built-In Experience Packs (`exp/builtin/`, `16 -> 19`)**:
+  - Upgraded `ui-visual-concept.cmap` (`subrole=visual-concept`) with `Magic UI`, `@rule UI04` (3 Surface Modes), `@rule UI05` (`Refinement vs Redesign`), and steering verbs / `Before | After | Why` critique table format.
+  - Added `ui-motion-interaction.cmap` (`subrole=motion-living-ui`), `ui-stack-components.cmap` (`subrole=design-tokens` — 17-project React/Tailwind + zero-dep Vanilla/`living-ui` stack matrix with `package.json`-first no-churn rule), and `ui-craft-hardening.cmap` (`subrole=modern-web-a11y` — zero-CLS, CJK/RTL/ZWJ-emoji/i18n hardening, 5-dimension technical audit, Storybook + `@axe-core/playwright`).
+  - Wired all 3 new packs into `contracts/role-personas.json`, `contracts/host-skill-capabilities.json`, `scripts/validate-package.ps1`, and `scripts/test-exp-manager.js` (with 3 new routing regression checks).
+- **Skill Playbook & External References (`51 -> 53`)**:
+  - Added progressive-disclosure [`skills/design/ui-ux-pro-max/references/all-scenario-ui-playbook.md`](./skills/design/ui-ux-pro-max/references/all-scenario-ui-playbook.md) and updated `skills/design/ui-ux-pro-max/SKILL.md`.
+  - Registered `@ref pbakaus/impeccable` (`Apache-2.0`) and `@ref emilkowalski/skills` (`MIT`) in `kernel/00_version_v7_1_6.cmap`, `AGENTS.md`, `kernel/07_publishing_and_release.cmap`, and `README.md`.
+
 ## V7.1.5 — 2026-12-22
 
 ### Changed — Anti-Micromanagement & Rule-vs-Freedom Refactor

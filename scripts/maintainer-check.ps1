@@ -29,7 +29,7 @@ if ($LASTEXITCODE -ne 0) {
     throw "check-logic-entry.js failed with exit code $LASTEXITCODE."
 }
 
-Write-Host "Compiling AgentLogic V7.1.5 machine-native kernel..."
+Write-Host "Compiling AgentLogic V7.1.6 machine-native kernel..."
 $cmapScript = [IO.Path]::Combine($RepoRoot, 'scripts', 'cmap.js')
 & node $cmapScript compile-agentlogic --repo $RepoRoot
 if ($LASTEXITCODE -ne 0) {

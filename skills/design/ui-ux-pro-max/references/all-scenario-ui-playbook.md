@@ -1,0 +1,98 @@
+# All-Scenario UI Playbook (Surface Modes, Stack Matrix, Motion Physics & Hardening)
+
+This progressive-disclosure reference distills cross-scenario frontend engineering patterns for `ui-ux-pro-max`, complementing AgentLogic's `@rule_boundary` (`@hard` guardrails vs `@catalyst` freedom) and Role `[2]` built-in experience packs (`ui-visual-concept`, `ui-motion-interaction`, `ui-stack-components`, `ui-craft-hardening`).
+
+Sources synthesized: `pbakaus/impeccable` (Apache-2.0), `emilkowalski/skills` (MIT), and AgentLogic's 17-project all-scenario UI stack.
+
+---
+
+## Part 1: 3 Universal Surface Modes & Refinement-vs-Redesign
+
+Classify every UI surface before choosing layout, density, or motion. Never apply a marketing-landing aesthetic template to a working dashboard or reading surface.
+
+| Surface Mode | Typical Scenarios | Core Design Contract | Motion Posture |
+| :--- | :--- | :--- | :--- |
+| **`Persuade / Experience`** | Brand websites, landing pages, product launches, storefronts, portfolios, event showcases | Visual world owns the page. Opening viewport makes the offer intelligible and exposes a working primary action (search, booking, add-to-cart, demo). | Full craft commitment (`Magic UI`, `Motion`, `living-ui` showcase moments). Track A static-editorial sites keep restrained motion & real photography. |
+| **`Operate`** | SaaS apps, admin dashboards, KPI consoles, weather/media/finance tools, AI workspaces, Electron desktop apps, Chrome extensions | Product shell & familiar platform controls come FIRST. Visual world lends **type, palette, density, and 1 signature move** — never costumes or obscures controls. | Default-ON `living-ui` spatial continuity (View Transitions, Auto-FLIP, RK4 springs). **Zero animation on `100+/day` keyboard shortcuts & `Cmd+K`.** |
+| **`Read`** | Documentation sites, blogs, technical guides, changelogs, knowledge bases, articles | Expressive frame (masthead, rail, ground, callouts, code blocks) surrounding a calm, high-contrast reading column (`65–75ch`). | Reading column stays calm — zero distracting motion behind body text. Subtle hover/state feedback only. |
+
+### Refinement vs. Redesign (Exact Steering Verbs)
+
+- **Refinement (`polish` / `harden` / `distill` / `clarify` / `adapt` / `optimize`)**: Preserves the incumbent visual identity, factual copy, behavior, and everything outside the requested scope (`@hard` zero collateral damage). Ask before replacing factual copy or adding claims.
+- **Redesign / Net-New (`bolder` / `quieter` / net-new screens)**: Treats the old look as anti-reference, enters Gate 2 (`product-requirements-grilling` $\rightarrow$ `ui-ux-pro-max` $\rightarrow$ `.specify/mockups/` approval), and replaces `DESIGN.md` cleanly rather than half-patching a discarded look.
+- **Evaluation (`critique` / `audit`)**: Deliver actionable code-level reviews as a single `Before | After | Why` table so every finding maps to one concrete fix.
+
+---
+
+## Part 2: All-Scenario UI Stack & Component Selection Matrix
+
+> **`@hard` No-Churn Rule**: Always inspect `package.json` BEFORE proposing or installing any UI library. Reuse the project's existing stack; never swap out a working competitor without explicit user consent.
+
+| Layer / Concern | React / Next.js Stack | Zero-Dep Vanilla / Static / Chrome Extension | Selection Notes |
+| :--- | :--- | :--- | :--- |
+| **Styling & Tokens** | `Tailwind CSS` + `DESIGN.md` | CSS Custom Properties + `DESIGN.md` | Fluid spacing/padding; no fixed button widths (`w-24`). |
+| **Base Primitives** | `shadcn/ui` (Radix or `Base UI`) | Native `<dialog>`, `popover`, Anchor Positioning | Never hand-roll focus traps or accessible portals. |
+| **Icons** | `Lucide` (`lucide-react`) | Inline `Lucide` SVGs (`width`/`height` set) | Never use raw Emoji characters as UI control icons. |
+| **Typography** | `Fontsource` / `next/font` | Local `.woff2` + metric-matched fallback | Prefer self-hosted fonts over unpinned remote CDNs. |
+| **Hero / Atmospheric Effects** | `Magic UI` / `reactbits` / `motion-primitives` | `living-ui` (`BorderBeam`, `PointerRipple`, `LiquidOrb`, `GlossParallaxCard`) | Reserve showcase glow for `Persuade` or focal accents. |
+| **Springs, Scroll & Transitions** | `Motion` (`14.2+`) | `living-ui` RK4 springs + View Transitions + Auto-FLIP | GPU-composited properties only; respect reduced motion. |
+| **Carousels & Gestures** | `Embla Carousel` | CSS Scroll Snap + pointer physics | Smooth touch/wheel swiping for galleries & storefronts. |
+| **Drag & Drop / Kanban** | `dnd-kit` | Pointer drag spring (`living-ui`) | Accessible keyboard sorting + drag overlay. |
+| **Command Palette (`Cmd+K`)** | `cmdk` | Native `<dialog>` command modal | **Zero open/close animation** (`100+/day` tool). |
+| **Toasts / Notifications** | `Sonner` | ARIA `role="status"` toast stack | `400ms ease` documented exception. |
+| **Animated Numbers** | `NumberFlow` | `tabular-nums` + odometer pulse | Prevents horizontal jitter during live updates. |
+| **Data Charts** | `Recharts` (standard KPI/admin/finance) | `web-data-visualization` (D3 / Vega-Lite / Canvas2D) | Pick one library per charting surface. |
+| **Isolated State Preview** | `Storybook` | Dedicated multi-state fixture page | Cover `default | loading | empty | error | disabled`. |
+| **Automated A11y Audit** | `axe-core` (`@axe-core/playwright`) | `@axe-core/playwright` / Chrome DevTools `a11y-debugging` | Catch contrast, ARIA, labels & keyboard traps early. |
+| **E2E & Visual QA** | `Playwright` | `Playwright` / `agent-browser` | Desktop + `390x844` mobile + `?t=` & interruption tests. |
+
+---
+
+## Part 3: Micro-Interaction, Frequency & Interruptible UI Standards
+
+### 1. Frequency Gate ("Should it animate?")
+| Daily Frequency | Decision | Examples |
+| :--- | :--- | :--- |
+| **`100+` times/day** | **Zero animation. Ever.** | Keyboard shortcuts, `Cmd+K` command palette toggle (Raycast principle). |
+| **`10s` of times/day** | Minimal or instant | Hover state changes, list selection navigation, subsequent toolbar tooltips. |
+| **Occasional** | Standard crisp motion | Modals, drawers, dropdowns, toasts, tab transitions. |
+| **Rare / First-time** | Thoughtful delight | Onboarding, empty-state reveal, completion confirmations. |
+
+### 2. Easing, Duration & Physicality
+- **Enter / Exit**: Strong `ease-out` — `cubic-bezier(0.23, 1, 0.32, 1)`. **Never `ease-in` on UI.**
+- **On-screen move / morph**: `ease-in-out` — `cubic-bezier(0.77, 0, 0.175, 1)`.
+- **Drawers / bottom sheets**: `cubic-bezier(0.32, 0.72, 0, 1)`.
+- **Durations**: Press feedback `100–160ms`; tooltips/small popovers `125–200ms`; dropdowns/selects `150–250ms` (**stay `<300ms`**). Documented exceptions: modals/drawers `200–500ms`; Sonner toasts `400ms`.
+- **Scale & Origin**: Never animate from `scale(0)` — start from `scale(0.9–0.97)` + `opacity: 0`. Anchor popovers' `transform-origin` at their trigger (keep modals centered). Tactile buttons apply `:active { transform: scale(0.97) }`. Skip tooltip delay & animation after the first open tooltip in a toolbar.
+
+### 3. Interruptible UI (`@hard`) & Performance
+- Always animate from the element's **current live position**, never from where the previous animation would have ended.
+- Flip **state immediately on click** — never defer state to `onAnimationEnd` or lock input with an `isAnimating` flag.
+- **Never `transition: all`**; list exact compositor properties (`transform`, `opacity`, `clip-path`, bounded `blur() <= 20px`).
+- Never write per-frame animation updates to React state (use `ref.current.style` or `motion` `14.2+` GPU transforms).
+- **`prefers-reduced-motion`**: Provide an intentional fallback that preserves state changes and hierarchy (do not blindly apply a global `0.01ms` wipe that erases useful feedback).
+
+---
+
+## Part 4: Zero-CLS, Worst-Case Data/i18n Hardening & 5-Dimension Audit
+
+### 1. Zero-CLS Layout Stability
+- Reserve final size before late content arrives: set intrinsic `width`/`height` + `height: auto; max-width: 100%` on all images/videos/embeds.
+- Use `Fontsource` / `next/font`, preload 1–2 above-the-fold `.woff2` (or variable) fonts, and pair with metric-matched fallback `@font-face` (`size-adjust`, `ascent-override`, `descent-override` generated from font files — never guessed).
+- Replace icon fonts with sized inline SVGs (`width`/`height`).
+- Match skeleton heights directly to final rendered content.
+
+### 2. Worst-Case Data & i18n Resilience
+Test real surfaces against ugly inputs rather than idealized short English strings:
+- **Names & Graphemes**: Long hyphenated/diacritic names (`Aleksandra Wiśniewska-Kowalczyk`, `Đặng Thị Ngọc Hân`), CJK (`王秀英`), RTL (`dir="auto"`), ZWJ emoji (use `Intl.Segmenter` — never `.charAt(0)` or `.length` slicing for initials).
+- **Unbreakable Strings**: Long emails/URLs need `overflow-wrap: anywhere`.
+- **Flex/Grid Containment**: Set `min-width: 0` (`min-height: 0` for vertical stacks) on flex/grid children; add `flex-shrink: 0` on avatars.
+- **Numbers, Dates & Pluralization**: Use `font-variant-numeric: tabular-nums`, `Intl.PluralRules`, and switch relative timestamps (`"340 days ago"`) to absolute dates after a week.
+- **Mobile & Translation**: Reserve 30–40% width expansion (fluid padding on buttons, no fixed widths). Set **mobile form inputs to `>=16px`** to prevent iOS Safari forced focus zoom.
+
+### 3. 5-Dimension Verification Loop (Closing Gate 2)
+1. **Accessibility (`@axe-core/playwright` + manual)**: Contrast `>=4.5:1` body/placeholder (`>=3:1` large text), hue-tinted secondary ink on colored surfaces (not flat gray), semantic landmarks, labels, keyboard Tab/focus traps, zero critical/serious axe violations.
+2. **Performance**: No layout thrash, no broad `will-change` at rest, virtualized long lists, bounded `blur() <= 20px`.
+3. **States & Interruption**: Verify `default | loading | empty | error | disabled` (via Storybook/fixtures for multi-component systems) PLUS **30%/70% mid-flight interruption and 5× rapid toggling** on every animated overlay/tab/drawer.
+4. **Browser Surfaces**: Theme selection, caret, scrollbars, focus rings, underline offset, and `tabular-nums` from the palette.
+5. **Cognitive Load**: `<=4` items per chunk/decision point, clear hierarchy, progressive disclosure, action-naming controls, and recovery-oriented error messages.

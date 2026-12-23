@@ -5,59 +5,61 @@
 @F 04=CONTRIBUTING.md
 @F 05=README.md
 @F 06=SECURITY.md
-@F 16=install.ps1
-@F 17=install.sh
-@F 1g=manifest.json
-@F 1h=manifest.schema.json
-@B 0a:00=02:1+22|AGENTS.md (AgentLogic V7.1.5 — Machine-Native Entry Shell)+1|W>0c:6ae
+@F 19=install.ps1
+@F 1a=install.sh
+@F 1j=manifest.json
+@F 1k=manifest.schema.json
+@B 0a:00=02:1+22|AGENTS.md (AgentLogic V7.1.6 — Machine-Native Entry Shell)+1|W>0c:6ak
 @B 0a:01=02:23+15|Machine Entry Chain (Read Before Modifying Repo)+1|A
-@B 0a:02=03:1+12|Changelog+2|W>0c:1ux,0c:5vo,0c:68e,0c:2cq
-@B 0a:03=03:13+7|Added+1|A>0c:15x
-@B 0a:04=03:20+24|Added|WNA>0c:1nu,04:44
-@B 0a:05=03:44+9|V7.1.3 — 2026-12-18+1|->0c:6jk,0c:4il,0c:1k5
-@B 0a:06=03:53+12|Security & Reliability Hardening+1|A>0d:2t
-@B 0a:07=03:65+9|Added|-
-@B 0a:08=03:74+7|Changed+1|W
-@B 0a:09=03:81+9|Changed+1|W>04:04
-@B 0a:0a=03:90+8|Added|A
-@B 0a:0b=03:98+7|Changed+1|W>0d:mq,0c:1j0
-@B 0a:0c=03:105+22|Security & Reliability Fixes (Full Logic Audit)|WA>0c:5if,0d:4d,0c:1k5,0c:4il
-@B 0a:0d=03:127+2|V6.9.2 — 2026-11-24|-
-@B 0a:0e=03:129+13|Added|A>0c:1ux,0d:4u3
-@B 0a:0f=03:142+11|Changed+1|->0c:1nu
-@B 0a:0g=03:153+6|Added|A
-@B 0a:0h=03:159+7|Changed+1|->01:01
-@B 0a:0i=03:166+24|Added+4|->0d:p2,0d:cp
-@B 0a:0j=03:190+15|Removed+3|-
-@B 0a:0k=04:1+91|Contributing To AgentLogic+4|W
-@B 0a:0l=04:92+53|Mandatory Version Promotion & Historical Pitfall Checklist+2|WNA>0c:61s
-@B 0a:0m=04:145+18|Practical Workflow+1|W
-@B 0a:0n=05:1+19|README.md:head|W
-@B 0a:0o=05:20+15|🌌 AgentLogic (V7.1.5)|NA>08:00,04:05,0a:00,08:03,05:00,0a:02,0a:14~>0a:00,08:03,05:00,0a:02,0a:14
-@B 0a:0p=05:35+16|What Changes the Moment You Install It|->0c:3ek,08:03,07:03,04:43,05:00,0b:0w~>0c:3ek,08:03,07:03,04:43,05:00,0b:0w
-@B 0a:0q=05:51+41|🚀 30-Second Zero-Friction Install|->0b:0w,0b:2x,0a:17,0b:3j~>0b:0w,0b:2x,0b:3j
-@B 0a:0r=05:92+24|📸 Live Runtime Visuals (V7.1.5)+1|E
-@B 0a:0s=05:116+13|🎯 18 Built-in Auto-Triggered First-Party Skills|A
-@B 0a:0t=05:129+59|🏛️ 4-Layer Architecture & V7.1.5 Autonomous Execution Flow#0|X>0c:5bj,0c:7w#hdr=🌌 AgentLogic (V7.1.5) > 🏛️ 4-Layer Architecture & V7.1.5 Autonomous Execution Flow
-@B 0a:0u=05:188+60|🏛️ 4-Layer Architecture & V7.1.5 Autonomous Execution Flow#1|NAX>0c:32h#hdr=🌌 AgentLogic (V7.1.5) > 🏛️ 4-Layer Architecture & V7.1.5 Autonomous Execution Flow
-@B 0a:0v=05:248+11|🏛️ 4-Layer Architecture & V7.1.5 Autonomous Execution Flow#2|X#hdr=🌌 AgentLogic (V7.1.5) > 🏛️ 4-Layer Architecture & V7.1.5 Autonomous Execution Flow
-@B 0a:0w=05:259+11|Detailed Module Mapping|A>0a:00,08:03,08:00,08:0p,04:05,08:07,08:0f,08:0b,08:0k,08:0t~>0a:00,08:03,08:00,08:0p,04:05,08:07,08:0f,08:0b,08:0k,08:0t
-@B 0a:0x=05:270+19|🛠️ Self-Improvement & Learning Feed+1|-
-@B 0a:0y=05:289+23|📚 External References & Integrated Sources#0|NAX>08:00,08:0p,0c:61r,0c:1k~>08:00,08:0p#hdr=🌌 AgentLogic (V7.1.5) > 📚 External References & Integrated Sources
-@B 0a:0z=05:312+19|📚 External References & Integrated Sources#1|NAX>0c:1ux#hdr=🌌 AgentLogic (V7.1.5) > 📚 External References & Integrated Sources
-@B 0a:10=05:331+20|📚 External References & Integrated Sources#2|NAX>0c:63a,0c:6jk,0d:ob,0d:4u3#hdr=🌌 AgentLogic (V7.1.5) > 📚 External References & Integrated Sources
-@B 0a:11=05:351+21|⚖️ Maintenance Constraints & Governance|WA>0a:00,08:03,08:0t,0c:61s~>0a:00,08:03,08:0t
-@B 0a:12=05:372+11|V7.1.5 Machine-Native Kernel & Cross-Host Governance|NA>08:00,08:0p,0c:3ek,0c:3eh,0c:2dw,0c:2dl,0c:2ez,0c:2ep,0c:2jz,0c:2id,0c:3ef,0c:3e3,0c:2dn,0c:2dp,0c:2fa,0c:2e7,0c:3da,0c:3dd,0c:2fl,0c:2h4,0b:08,0a:02~>08:00,08:0p,0c:3ek,0c:3eh,0c:2dw,0c:2dl,0c:2ez,0c:2ep,0c:2jz,0c:2id,0c:3ef,0c:3e3,0c:2dn,0c:2dp,0c:2fa,0c:2e7,0c:3da,0c:3dd,0c:2fl,0c:2h4,0b:08,0a:02
-@B 0a:13=05:383+6|🛡️ Security, Clean-Room & Third-Party Attribution Disclaimer|A>0c:1k3,0c:29r
-@B 0a:14=06:1+25|Security Policy+3|A>01:01
-@B 0a:15=16:1+96|install.ps1#0|EX#hdr=# MANDATORY LOGIC GATE
-@B 0a:16=16:97+61|install.ps1#1|X#hdr=# MANDATORY LOGIC GATE
-@B 0a:17=17:1+102|install.sh|-
-@B 0a:18=1g:1+8|name+7|-
-@B 0a:19=1g:9+48|profiles#0|X#hdr="profiles"
-@B 0a:1a=1g:57+28|profiles#1|X#hdr="profiles"
-@B 0a:1b=1g:85+47|optional_modules|-
-@B 0a:1c=1g:132+17|host_outputs+2|W
-@B 0a:1d=1g:149+33|install|-
-@B 0a:1e=1h:1+132|$schema+18|N
-@B 0a:1f=1h:133+122|install+3|-
+@B 0a:02=03:1+20|Changelog+3|WA>0c:2dz,0d:6w,0d:2a7,0c:5vo~>0c:2dz
+@B 0a:03=03:21+8|Changed — Anti-Micromanagement & Rule-vs-Freedom Refactor|W>0c:1ux,0c:5vu,0c:68k,0c:2cq
+@B 0a:04=03:29+7|Added+1|A>0c:15x
+@B 0a:05=03:36+24|Added|WNA>0c:1nu,04:44
+@B 0a:06=03:60+9|V7.1.3 — 2026-12-18+1|->0c:6jq,0c:4ir,0c:1k5
+@B 0a:07=03:69+12|Security & Reliability Hardening+1|A>0d:2t
+@B 0a:08=03:81+9|Added|-
+@B 0a:09=03:90+7|Changed+1|W
+@B 0a:0a=03:97+9|Changed+1|W>04:04
+@B 0a:0b=03:106+8|Added|A
+@B 0a:0c=03:114+7|Changed+1|W>0d:mq,0c:1j0
+@B 0a:0d=03:121+22|Security & Reliability Fixes (Full Logic Audit)|WA>0c:5il,0d:4d,0c:1k5,0c:4ir
+@B 0a:0e=03:143+2|V6.9.2 — 2026-11-24|-
+@B 0a:0f=03:145+13|Added|A>0c:1ux,0d:4u3
+@B 0a:0g=03:158+11|Changed+1|->0c:1nu
+@B 0a:0h=03:169+6|Added|A
+@B 0a:0i=03:175+7|Changed+1|->01:01
+@B 0a:0j=03:182+24|Added+4|->0d:p2,0d:cp
+@B 0a:0k=03:206+15|Removed+3|-
+@B 0a:0l=04:1+91|Contributing To AgentLogic+4|W
+@B 0a:0m=04:92+53|Mandatory Version Promotion & Historical Pitfall Checklist+2|WNA>0c:61y
+@B 0a:0n=04:145+18|Practical Workflow+1|W
+@B 0a:0o=05:1+19|README.md:head|W
+@B 0a:0p=05:20+15|🌌 AgentLogic (V7.1.6)|NA>08:00,04:05,0a:00,08:03,05:00,0a:02,0a:16~>0a:00,08:03,05:00,0a:02,0a:16
+@B 0a:0q=05:35+16|What Changes the Moment You Install It|->0c:3eq,08:03,07:03,04:43,05:00,0b:0w~>0c:3eq,08:03,07:03,04:43,05:00,0b:0w
+@B 0a:0r=05:51+41|🚀 30-Second Zero-Friction Install|->0b:0w,0b:2x,0a:19,0b:3j~>0b:0w,0b:2x,0b:3j
+@B 0a:0s=05:92+24|📸 Live Runtime Visuals (V7.1.6)+1|E
+@B 0a:0t=05:116+13|🎯 18 Built-in Auto-Triggered First-Party Skills|A
+@B 0a:0u=05:129+59|🏛️ 4-Layer Architecture & V7.1.6 Autonomous Execution Flow#0|X>0c:5bp,0c:7w#hdr=🌌 AgentLogic (V7.1.6) > 🏛️ 4-Layer Architecture & V7.1.6 Autonomous Execution Flow
+@B 0a:0v=05:188+60|🏛️ 4-Layer Architecture & V7.1.6 Autonomous Execution Flow#1|NAX>0c:32n#hdr=🌌 AgentLogic (V7.1.6) > 🏛️ 4-Layer Architecture & V7.1.6 Autonomous Execution Flow
+@B 0a:0w=05:248+11|🏛️ 4-Layer Architecture & V7.1.6 Autonomous Execution Flow#2|X#hdr=🌌 AgentLogic (V7.1.6) > 🏛️ 4-Layer Architecture & V7.1.6 Autonomous Execution Flow
+@B 0a:0x=05:259+11|Detailed Module Mapping|A>0a:00,08:03,08:00,08:0p,04:05,08:07,08:0f,08:0b,08:0k,08:0t,04:43~>0a:00,08:03,08:00,08:0p,04:05,08:07,08:0f,08:0b,08:0k,08:0t,04:43
+@B 0a:0y=05:270+20|🛠️ Self-Improvement & Learning Feed+1|-
+@B 0a:0z=05:290+23|📚 External References & Integrated Sources#0|NAX>08:00,08:0p,0c:61x,0c:1k~>08:00,08:0p#hdr=🌌 AgentLogic (V7.1.6) > 📚 External References & Integrated Sources
+@B 0a:10=05:313+19|📚 External References & Integrated Sources#1|NAX>0c:1ux#hdr=🌌 AgentLogic (V7.1.6) > 📚 External References & Integrated Sources
+@B 0a:11=05:332+17|📚 External References & Integrated Sources#2|NAX>0c:63g,0c:6jq,0d:ob,0d:4u3#hdr=🌌 AgentLogic (V7.1.6) > 📚 External References & Integrated Sources
+@B 0a:12=05:349+5|📚 External References & Integrated Sources#3|NX>0c:22h,0c:5vo#hdr=🌌 AgentLogic (V7.1.6) > 📚 External References & Integrated Sources
+@B 0a:13=05:354+21|⚖️ Maintenance Constraints & Governance|WA>0a:00,08:03,08:0t,0c:61y~>0a:00,08:03,08:0t
+@B 0a:14=05:375+11|V7.1.6 Machine-Native Kernel & Cross-Host Governance|NA>08:00,08:0p,0c:3eq,0c:3en,0c:2dw,0c:2dl,0c:2f5,0c:2ev,0c:2k5,0c:2ij,0c:3el,0c:3e9,0c:2dn,0c:2dp,0c:2fg,0c:2ed,0c:3dg,0c:3dj,0c:2fr,0c:2ha,0b:08,0b:1u,0a:02~>08:00,08:0p,0c:3eq,0c:3en,0c:2dw,0c:2dl,0c:2f5,0c:2ev,0c:2k5,0c:2ij,0c:3el,0c:3e9,0c:2dn,0c:2dp,0c:2fg,0c:2ed,0c:3dg,0c:3dj,0c:2fr,0c:2ha,0b:08,0b:1u,0a:02
+@B 0a:15=05:386+6|🛡️ Security, Clean-Room & Third-Party Attribution Disclaimer|A>0c:1k3,0c:29r
+@B 0a:16=06:1+25|Security Policy+3|A>01:01
+@B 0a:17=19:1+96|install.ps1#0|EX#hdr=# MANDATORY LOGIC GATE
+@B 0a:18=19:97+61|install.ps1#1|X#hdr=# MANDATORY LOGIC GATE
+@B 0a:19=1a:1+102|install.sh|-
+@B 0a:1a=1j:1+8|name+7|-
+@B 0a:1b=1j:9+48|profiles#0|X#hdr="profiles"
+@B 0a:1c=1j:57+28|profiles#1|X#hdr="profiles"
+@B 0a:1d=1j:85+47|optional_modules|-
+@B 0a:1e=1j:132+17|host_outputs+2|W
+@B 0a:1f=1j:149+33|install|-
+@B 0a:1g=1k:1+132|$schema+18|N
+@B 0a:1h=1k:133+122|install+3|-

@@ -1,5 +1,5 @@
 @cmap/1 kind=agentlogic-kernel id=b36 life=M:mandatory,C:conditional,U:manual,A:archived,D:deprecated op=>dag
-@V V7.1.5|entry=kernel/01_entry_and_gates.cmap|main=kernel/00_version_v7_1_5.cmap|profile=core-enhanced
+@V V7.1.6|entry=kernel/01_entry_and_gates.cmap|main=kernel/00_version_v7_1_6.cmap|profile=core-enhanced
 @G 1=context-reset+12-role-gate 2=grill>ui-spec>mockup-approve>mockup-revision>ref-media>qa 3=readiness-preflight+3s-scan>read-skill>announce>closure 4=cmap-kernel+causal-ledger+render-md-on-demand
 @FP product-requirements-grilling,role-persona-router,ui-ux-pro-max,multimodal-media-director,office-pro-suite,novel-story-architect,diagram-flowchart-architect,code-simplifier,decompile-reconstruction,modern-web-guidance,chrome-extensions,appsec-review,web-data-visualization,gh-pr-ci-triage,skill-evaluator,web-game-studio,screenplay-manga-director,career-job-search
 @L 1=systems-architect-lead|product-requirements-grilling,ponytail,tdd-guide,code-simplifier
@@ -77,6 +77,9 @@
 @E media-storyboard-core=L2|r=5,11|sr=image-art-director|t=image,video,storyboard,manga,webtoon,screenplay,mockup,remotion,music,continuity|tools=ffmpeg|exp/builtin/media-storyboard-core.cmap
 @E novel-story-craft=L2|r=6|sr=story-craft|t=novel,fiction,story,writing,worldbuilding,continuity,prose|tools=rg|exp/builtin/novel-story-craft.cmap
 @E office-doc-qa=L2|r=4|sr=pdf-render-qa|t=office,docx,xlsx,pptx,pdf,excel,spreadsheet,deck,tieout,formula|tools=pdftoppm|exp/builtin/office-doc-qa.cmap
+@E ui-craft-hardening=L2|r=2|sr=modern-web-a11y|t=a11y,axe-core,cls,layout-shift,i18n,rtl,overflow,hardening,storybook,playwright,audit,polish,critique,responsive,forms,empty-state|tools=rg,playwright|exp/builtin/ui-craft-hardening.cmap
+@E ui-motion-interaction=L2|r=2|sr=motion-living-ui|t=motion,animation,easing,spring,micro-interaction,interruptible,gestures,living-ui,framer-motion,sonner,embla,dnd-kit,tooltip,drawer,modal|tools=rg,playwright|exp/builtin/ui-motion-interaction.cmap
+@E ui-stack-components=L2|r=2|sr=design-tokens|t=shadcn,base-ui,tailwind,lucide,fontsource,magicui,recharts,sonner,embla,dnd-kit,cmdk,storybook,components,tokens,design-md,stack,library,icons,fonts|tools=rg|exp/builtin/ui-stack-components.cmap
 @E ui-visual-concept=L2|r=2|sr=visual-concept|t=ui,ux,design,mockup,motion,living-ui,frontend,layout|tools=rg,playwright|exp/builtin/ui-visual-concept.cmap
 @S 00=agentcore|U|manual|skills/agent-browser/skill-data/agentcore/SKILL.md|explicit_user_request,dynamic_browser_or_session_task,permission_and_scope_confirmed
 @S 01=core|U|manual|skills/agent-browser/skill-data/core/SKILL.md|explicit_user_request,dynamic_browser_or_session_task,permission_and_scope_confirmed

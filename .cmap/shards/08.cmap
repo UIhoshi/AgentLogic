@@ -1,41 +1,41 @@
 @cmap/1 id=b36 span=dec(line+len) f=E:exp,W:write,N:net,A:auth,T:test,H:hot,X:big,U:untested op=>calls,~>contract,!>overlay,!inv
 @shard 08=kernel
-@F 18=kernel/00_version_v7_1_5.cmap
-@F 19=kernel/01_entry_and_gates.cmap
-@F 1a=kernel/02_loop_sdd_sra.cmap
-@F 1b=kernel/03_tools_safety_verify.cmap
-@F 1c=kernel/04_skills_and_roles.cmap
-@F 1d=kernel/05_frontend_visual_3d.cmap
-@F 1e=kernel/06_memory_and_maps.cmap
-@F 1f=kernel/07_publishing_and_release.cmap
-@B 08:00=18:1+27|00_version_v7_1_5.cmap#0|NX>0d:o4,01:01,04:02,04:01#hdr=@cmap/1 kind=version-kernel ver=V7.1.5 entry=kernel/01_entry_and_gates.cmap profile=core-enhanced op
-@B 08:01=18:28+29|00_version_v7_1_5.cmap#1|NX#hdr=@cmap/1 kind=version-kernel ver=V7.1.5 entry=kernel/01_entry_and_gates.cmap profile=core-enhanced op
-@B 08:02=18:57+5|00_version_v7_1_5.cmap#2|NX#hdr=@cmap/1 kind=version-kernel ver=V7.1.5 entry=kernel/01_entry_and_gates.cmap profile=core-enhanced op
-@B 08:03=19:1+17|MANDATORY LOGIC GATE+6|->0c:6ae,0d:73,0d:q0
-@B 08:04=19:18+11|2. Startup Gate & Logic Entry Checklist (M12,M13,M15)+1|WA>0d:vc
-@B 08:05=19:29+8|4. Task Applicability Gate (M01,M38)|-
-@B 08:06=19:37+7|5. Context Assembly, Consolidation & Packaging Boundary (M10,M32,M33)|A>0c:15x
-@B 08:07=1a:1+16|1. Agentic Loop, Runtime Modes & Hook Lifecycle (M03,M20,M22)+2|A>0c:1k,0c:1g6,0c:1ps,0c:6im
-@B 08:08=1a:17+14|3. Ponytail 7-Rung Lazy Senior Dev Ladder (M42)|WA>0c:3dp
-@B 08:09=1a:31+9|4. AI Shipping & Reviewability Audit (SRA) + Self-Refute First (M41)|A
-@B 08:0a=1a:40+16|5. Backend Engineering Core Protocol (@proto backend)+1|WA>0c:1nu
-@B 08:0b=1b:1+18|1. Permissions, Sandbox & Denial Tracking (M04,M05,M23,M27)+1|A
-@B 08:0c=1b:19+15|2. Mandatory Verification Matrix & Fast Labels (M29,M30,M31)|A>0c:1xr,0c:6b1,0c:1j9,0c:1ps
-@B 08:0d=1b:34+16|3. Grok Build Complementary Operational Integration (M44 — Source: https://github.com/xai-org/grok-build)+1|NA>0d:6w,0c:6yl,0c:5vs,0d:v8
-@B 08:0e=1b:50+14|5. Declarative CLI Tool Runtime (tool-runtime.js)+1|A>0c:1nu
-@B 08:0f=1c:1+8|1. Skill Governance, Zone Separation & Deduplication (M35,M36)+1|W
-@B 08:0g=1c:9+26|2. Skill and Tool Routing & Autonomous Enforcement (M48,M49,M53)|NA>0d:2t,0c:10c,0d:3eo,0c:5sn
-@B 08:0h=1c:35+11|2.5 Tool & Skill Readiness Preflight Policy (Mandatory Execution Strategy)|A>0d:46,0c:rk,01:01,0c:5q1
-@B 08:0i=1c:46+4|3. Cybersecurity Router & External Source Policy (M37,M50)|NA>0d:46,0c:6b2
-@B 08:0j=1c:50+21|4. Turn-1 12-Role Gate, Dual-Axis Subagents & Skill-First Reflex (M54)|A>0c:7x,0c:6q9
-@B 08:0k=1d:1+3|05_frontend_visual_3d.cmap:head|-
-@B 08:0l=1d:4+6|1. Taste Frontend Design & Anti-Slop Craft (M39)|A>0c:69d,0d:10b
-@B 08:0m=1d:10+7|2. Gate 2: Requirements -> Pure UI Spec -> Mandatory Text-to-Image Mockup (M39)|W>0d:3eo,0c:2wf
-@B 08:0n=1d:17+6|3. Real-World Visual & Motion Reference Grounding + Design QA (M39)|->0c:5tl
-@B 08:0o=1d:23+10|4. Reference-to-Interface Workflow (M47 — Source: https://github.com/MengTo/Skills)+1|NA>0c:2ci,04:00,0c:1o,0d:6w
-@B 08:0p=1e:1+10|1. Cross-Directory & 4-Layer System Architecture (M07,M08,M11,M26,M40)+1|->0c:05
-@B 08:0q=1e:11+18|2. Universal Machine-Native @cmap/1 Kernel & 4-Tier Paging (M55 — Source: https://github.com/MiniMax-AI/MFlashKV)|NA
-@B 08:0r=1e:29+10|3. Project-Native Knowledge Sync & Graphify Preview Gate (M14,M34,M45,M46)+1|WNA>0d:qp,0d:qt,0c:22h
-@B 08:0s=1e:39+4|5. Machine-Native Error Ledger & Hybrid Experience Packs|A
-@B 08:0t=1f:1+8|1. GitHub Storefront & Human Doc Compilation (M16,M17,M18,M19)+1|WNA
-@B 08:0u=1f:9+15|2. V7.1+ Lockstep Release & Pitfall Checklist (Self-Update Gate)|WA>0d:vc,0c:675,0b:41
+@F 1b=kernel/00_version_v7_1_6.cmap
+@F 1c=kernel/01_entry_and_gates.cmap
+@F 1d=kernel/02_loop_sdd_sra.cmap
+@F 1e=kernel/03_tools_safety_verify.cmap
+@F 1f=kernel/04_skills_and_roles.cmap
+@F 1g=kernel/05_frontend_visual_3d.cmap
+@F 1h=kernel/06_memory_and_maps.cmap
+@F 1i=kernel/07_publishing_and_release.cmap
+@B 08:00=1b:1+26|00_version_v7_1_6.cmap#0|NX>0c:6jb,0c:5vo,01:01,04:02#hdr=@cmap/1 kind=version-kernel ver=V7.1.6 entry=kernel/01_entry_and_gates.cmap profile=core-enhanced op
+@B 08:01=1b:27+29|00_version_v7_1_6.cmap#1|NX#hdr=@cmap/1 kind=version-kernel ver=V7.1.6 entry=kernel/01_entry_and_gates.cmap profile=core-enhanced op
+@B 08:02=1b:56+8|00_version_v7_1_6.cmap#2|NX#hdr=@cmap/1 kind=version-kernel ver=V7.1.6 entry=kernel/01_entry_and_gates.cmap profile=core-enhanced op
+@B 08:03=1c:1+17|MANDATORY LOGIC GATE+6|->0c:6ak,0d:73,0d:q0
+@B 08:04=1c:18+11|2. Startup Gate & Logic Entry Checklist (M12,M13,M15)+1|WA>0d:vc
+@B 08:05=1c:29+8|4. Task Applicability Gate (M01,M38)|-
+@B 08:06=1c:37+7|5. Context Assembly, Consolidation & Packaging Boundary (M10,M32,M33)|A>0c:15x
+@B 08:07=1d:1+16|1. Agentic Loop, Runtime Modes & Hook Lifecycle (M03,M20,M22)+2|A>0c:1k,0c:1g6,0c:1ps,0c:6is
+@B 08:08=1d:17+14|3. Ponytail 7-Rung Lazy Senior Dev Ladder (M42)|WA>0c:3dv
+@B 08:09=1d:31+9|4. AI Shipping & Reviewability Audit (SRA) + Self-Refute First (M41)|A
+@B 08:0a=1d:40+16|5. Backend Engineering Core Protocol (@proto backend)+1|WA>0c:1nu
+@B 08:0b=1e:1+18|1. Permissions, Sandbox & Denial Tracking (M04,M05,M23,M27)+1|A
+@B 08:0c=1e:19+15|2. Mandatory Verification Matrix & Fast Labels (M29,M30,M31)|A>0c:1xr,0c:6b7,0c:1j9,0c:1ps
+@B 08:0d=1e:34+16|3. Grok Build Complementary Operational Integration (M44 — Source: https://github.com/xai-org/grok-build)+1|NA>0d:6w,0c:6yr,0c:5vy,0d:v8
+@B 08:0e=1e:50+14|5. Declarative CLI Tool Runtime (tool-runtime.js)+1|A>0c:1nu
+@B 08:0f=1f:1+8|1. Skill Governance, Zone Separation & Deduplication (M35,M36)+1|W
+@B 08:0g=1f:9+26|2. Skill and Tool Routing & Autonomous Enforcement (M48,M49,M53)|NA>0d:2t,0c:10c,0d:3eo,0c:5st
+@B 08:0h=1f:35+11|2.5 Tool & Skill Readiness Preflight Policy (Mandatory Execution Strategy)|A>0d:46,0c:rk,01:01,0c:5q7
+@B 08:0i=1f:46+4|3. Cybersecurity Router & External Source Policy (M37,M50)|NA>0d:46,0c:6b8
+@B 08:0j=1f:50+21|4. Turn-1 12-Role Gate, Dual-Axis Subagents & Skill-First Reflex (M54)|A>0c:7x,0c:6qf
+@B 08:0k=1g:1+3|05_frontend_visual_3d.cmap:head|-
+@B 08:0l=1g:4+12|1. Taste Frontend Design & Anti-Slop Craft (M39)|WA>04:43,0c:61x,0c:625,0d:r9
+@B 08:0m=1g:16+7|2. Gate 2: Requirements -> Pure UI Spec -> Mandatory Text-to-Image Mockup (M39)|W>0d:3eo,0c:2wl
+@B 08:0n=1g:23+6|3. Real-World Visual & Motion Reference Grounding + Design QA (M39)|->0c:5tr,0c:1ps
+@B 08:0o=1g:29+10|4. Reference-to-Interface Workflow (M47 — Source: https://github.com/MengTo/Skills)+1|NA>0c:2ci,04:00,0c:1o,0d:6w
+@B 08:0p=1h:1+10|1. Cross-Directory & 4-Layer System Architecture (M07,M08,M11,M26,M40)+1|->0c:05
+@B 08:0q=1h:11+18|2. Universal Machine-Native @cmap/1 Kernel & 4-Tier Paging (M55 — Source: https://github.com/MiniMax-AI/MFlashKV)|NA
+@B 08:0r=1h:29+10|3. Project-Native Knowledge Sync & Graphify Preview Gate (M14,M34,M45,M46)+1|WNA>0d:qp,0d:qt,0c:22h
+@B 08:0s=1h:39+4|5. Machine-Native Error Ledger & Hybrid Experience Packs|A
+@B 08:0t=1i:1+8|1. GitHub Storefront & Human Doc Compilation (M16,M17,M18,M19)+1|WNA
+@B 08:0u=1i:9+15|2. V7.1+ Lockstep Release & Pitfall Checklist (Self-Update Gate)|WA>0d:vc,0c:67b,0b:41

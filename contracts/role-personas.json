@@ -57,8 +57,11 @@
       ],
       "default_experience_packs": [
         "ui-visual-concept",
-        "code-refinement-core",
-        "chrome-mv3-pitfalls"
+        "ui-motion-interaction",
+        "ui-stack-components",
+        "ui-craft-hardening",
+        "chrome-mv3-pitfalls",
+        "code-refinement-core"
       ]
     },
     {

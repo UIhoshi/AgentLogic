@@ -29,7 +29,7 @@ try {
   // 1. Check built-in packs
   const chk = exp.checkPacks({ repoRoot, projectRoot: fakeProject, userHome: fakeHome });
   assert.strictEqual(chk.ok, true, `exp check failed: ${JSON.stringify(chk.errors)}`);
-  assert.ok(chk.checkedCount >= 16, `Expected >=16 builtin packs, got ${chk.checkedCount}`);
+  assert.ok(chk.checkedCount >= 19, `Expected >=19 builtin packs, got ${chk.checkedCount}`);
 
   // 2. Route backend intents
   const rDb = exp.routePacks({
@@ -77,6 +77,33 @@ try {
     userHome: fakeHome,
   });
   assert.ok(rMv3.matches.length > 0 && rMv3.matches[0].id === 'chrome-mv3-pitfalls', 'Expected chrome-mv3-pitfalls match');
+
+  const rMotion = exp.routePacks({
+    intent: 'interruptible animation easing spring tooltip drawer',
+    role: 2,
+    repoRoot,
+    projectRoot: fakeProject,
+    userHome: fakeHome,
+  });
+  assert.ok(rMotion.matches.length > 0 && rMotion.matches[0].id === 'ui-motion-interaction', 'Expected ui-motion-interaction match');
+
+  const rStack = exp.routePacks({
+    intent: 'shadcn tailwind lucide fontsource sonner embla dnd-kit',
+    role: 2,
+    repoRoot,
+    projectRoot: fakeProject,
+    userHome: fakeHome,
+  });
+  assert.ok(rStack.matches.length > 0 && rStack.matches[0].id === 'ui-stack-components', 'Expected ui-stack-components match');
+
+  const rHard = exp.routePacks({
+    intent: 'axe-core layout shift cls rtl i18n storybook hardening',
+    role: 2,
+    repoRoot,
+    projectRoot: fakeProject,
+    userHome: fakeHome,
+  });
+  assert.ok(rHard.matches.length > 0 && rHard.matches[0].id === 'ui-craft-hardening', 'Expected ui-craft-hardening match');
 
   // 3. Page full L2 pack and single entry within token budget
   const pagedFull = exp.pagePack({
