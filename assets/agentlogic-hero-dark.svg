@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">AgentLogic V7.1.6 Cross-Host Autonomous Operating Mind (Obsidian Telemetry)</title>
+  <desc id="hero-desc">Animated 4-Gate telemetry hero console showing Gate 1 Entry, Gate 2 Mockup Before Code, Gate 3 Skill Reflex with 19 experience packs and 10 CLI tool cards, and Gate 4 machine-native @cmap/1 memory with a 40.1 KB routing kernel.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="100%" stop-color="#0D1424"/>
+    </linearGradient>
+    <radialGradient id="topGlow" cx="50%" cy="0%" r="55%">
+      <stop offset="0%" stop-color="#1E3A8A" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#1E3A8A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rightGlow" cx="88%" cy="72%" r="40%">
+      <stop offset="0%" stop-color="#065F46" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#065F46" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="g1Top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <linearGradient id="g2Top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="g3Top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="g4Top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <pattern id="bgGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#152036" stroke-width="0.7" opacity="0.55"/>
+    </pattern>
+    <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    
+    <clipPath id="outerClip"><rect x="1" y="1" width="1198" height="558" rx="19"/></clipPath>
+  </defs>
+
+  <style>
+    .live-ring {
+      animation: livePulse 2.2s ease-in-out infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 0.85; }
+    }
+    .flow-dash {
+      animation: dashFlow 1.8s linear infinite;
+    }
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 14; }
+      to { stroke-dashoffset: 0; }
+    }
+    .card-glow-1 { animation: glow1 12s ease-in-out infinite; }
+    .card-glow-2 { animation: glow2 12s ease-in-out infinite; }
+    .card-glow-3 { animation: glow3 12s ease-in-out infinite; }
+    .card-glow-4 { animation: glow4 12s ease-in-out infinite; }
+    @keyframes glow1 {
+      0%, 24% { opacity: 0.95; }
+      28%, 96% { opacity: 0.14; }
+      100% { opacity: 0.95; }
+    }
+    @keyframes glow2 {
+      0%, 22% { opacity: 0.14; }
+      26%, 49% { opacity: 0.95; }
+      53%, 100% { opacity: 0.14; }
+    }
+    @keyframes glow3 {
+      0%, 47% { opacity: 0.14; }
+      51%, 74% { opacity: 0.95; }
+      78%, 100% { opacity: 0.14; }
+    }
+    @keyframes glow4 {
+      0%, 72% { opacity: 0.14; }
+      76%, 98% { opacity: 0.95; }
+      100% { opacity: 0.14; }
+    }
+    .kpi-pulse { animation: kpiGlow 12s ease-in-out infinite; }
+    @keyframes kpiGlow {
+      0%, 74% { opacity: 0.08; }
+      82%, 96% { opacity: 0.72; }
+      100% { opacity: 0.08; }
+    }
+    .pkt-1 { animation: pkt1 12s linear infinite; }
+    .pkt-2 { animation: pkt2 12s linear infinite; }
+    .pkt-3 { animation: pkt3 12s linear infinite; }
+    @keyframes pkt1 {
+      0%, 17% { opacity: 0; transform: translateX(0px); }
+      19% { opacity: 1; transform: translateX(0px); }
+      26% { opacity: 1; transform: translateX(22px); }
+      28%, 100% { opacity: 0; transform: translateX(22px); }
+    }
+    @keyframes pkt2 {
+      0%, 42% { opacity: 0; transform: translateX(0px); }
+      44% { opacity: 1; transform: translateX(0px); }
+      51% { opacity: 1; transform: translateX(22px); }
+      53%, 100% { opacity: 0; transform: translateX(22px); }
+    }
+    @keyframes pkt3 {
+      0%, 67% { opacity: 0; transform: translateX(0px); }
+      69% { opacity: 1; transform: translateX(0px); }
+      76% { opacity: 1; transform: translateX(22px); }
+      78%, 100% { opacity: 0; transform: translateX(22px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .live-ring, .flow-dash, .card-glow-1, .card-glow-2, .card-glow-3, .card-glow-4,
+      .kpi-pulse, .pkt-1, .pkt-2, .pkt-3 {
+        animation: none !important;
+      }
+      .card-glow-1, .card-glow-2, .card-glow-3, .card-glow-4 { opacity: 0.45 !important; }
+      .pkt-1, .pkt-2, .pkt-3 { opacity: 0 !important; }
+      .live-ring { opacity: 0.4 !important; }
+      .kpi-pulse { opacity: 0.25 !important; }
+    }
+  </style>
+
+  <g clip-path="url(#outerClip)">
+    <rect width="1200" height="560" fill="url(#bgGrad)"/>
+    <rect width="1200" height="560" fill="url(#bgGrid)"/>
+    <rect width="1200" height="560" fill="url(#topGlow)"/>
+    <rect width="1200" height="560" fill="url(#rightGlow)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="1198.5" height="558.5" rx="19.25" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Top Header Badge -->
+  <g>
+    <rect x="330" y="28" width="540" height="30" rx="15" fill="#0F172A" stroke="#24344D" stroke-width="1"/>
+    <circle class="live-ring" cx="352" cy="43" r="7" fill="#10B981" opacity="0.3"/>
+    <circle cx="352" cy="43" r="3.8" fill="#10B981"/>
+    <text x="610" y="47" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.9" fill="#CBD5E1">AGENTLOGIC V7.1.6 · MITNC-1.0 · ANTIGRAVITY · CODEX · GENERIC</text>
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="600" y="103" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="35" font-weight="800" letter-spacing="-0.6" fill="#F8FAFC">Cross-Host Autonomous Operating Mind</text>
+  <text x="600" y="135" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="15.5" fill="#94A3B8">Live 4-Gate governance, mockup-before-code UI locks, and machine-native @cmap/1 memory.</text>
+
+  <!-- 4-Gate Pipeline Cards -->
+  <g filter="none">
+        <rect x="44" y="168" width="256" height="242" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+        <rect class="card-glow-1" x="44" y="168" width="256" height="242" rx="14" fill="none" stroke="#38BDF8" stroke-width="1.8" opacity="0.18"/>
+        <rect x="45" y="169" width="254" height="4" rx="2" fill="url(#g1Top)"/>
+        <g transform="translate(64, 194)"><path d="M12 2L4 5v6.2c0 5.1 3.4 9.7 8 10.8 4.6-1.1 8-5.7 8-10.8V5l-8-3z" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linejoin="round"/>
+             <polygon points="10.2,13.8 11.4,9.8 14.8,8.6 13.6,12.6" fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-linejoin="round"/></g>
+        <rect x="164" y="193" width="118" height="22" rx="11" fill="#0C2538" stroke="#1D4E70" stroke-width="1"/>
+        <text x="223" y="207.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.4" fill="#38BDF8">TURN-1 BLOCKING</text>
+        <text x="64" y="259" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.6" fill="#64748B">01 · GATE 1: ENTRY</text>
+        <text x="64" y="282" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="14.8" font-weight="700" fill="#F8FAFC">Context-Reset + 12-Role</text>
+        <text x="64" y="304" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12" fill="#94A3B8">Confirms round boundary and assigns</text>
+        <text x="64" y="322" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12" fill="#94A3B8">Lead Role + Dual-Axis Squad.</text>
+        <g transform="translate(64, 336)">
+             <rect width="146" height="24" rx="5" fill="#111C32" stroke="#24344D" stroke-width="1"/>
+             <text x="73" y="16" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#CBD5E1">role-persona-router</text>
+             <rect y="30" width="152" height="24" rx="5" fill="#111C32" stroke="#24344D" stroke-width="1"/>
+             <text x="76" y="46" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#CBD5E1">12 Roles + Dual-Axis</text>
+           </g>
+      </g>
+  <g filter="none">
+        <rect x="330" y="168" width="256" height="242" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+        <rect class="card-glow-2" x="330" y="168" width="256" height="242" rx="14" fill="none" stroke="#F59E0B" stroke-width="1.8" opacity="0.18"/>
+        <rect x="331" y="169" width="254" height="4" rx="2" fill="url(#g2Top)"/>
+        <g transform="translate(350, 194)"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="none" stroke="#F59E0B" stroke-width="1.8"/>
+             <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="#10B981" stroke-width="1.8" stroke-linecap="round"/>
+             <circle cx="12" cy="15.5" r="1.3" fill="#F59E0B"/></g>
+        <rect x="460" y="193" width="108" height="22" rx="11" fill="#2B1F0A" stroke="#92400E" stroke-width="1"/>
+        <text x="514" y="207.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.4" fill="#FBBF24">PRE-CODE LOCK</text>
+        <text x="350" y="259" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.6" fill="#64748B">02 · GATE 2: UI GUARDRAIL</text>
+        <text x="350" y="282" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="14.8" font-weight="700" fill="#F8FAFC">Mockup Before Code</text>
+        <text x="350" y="304" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12" fill="#94A3B8">Blocks frontend edits until spec,</text>
+        <text x="350" y="322" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12" fill="#94A3B8">project-local mockup &amp; QA pass.</text>
+        <g transform="translate(350, 336)">
+             <rect width="104" height="24" rx="5" fill="#111C32" stroke="#24344D" stroke-width="1"/>
+             <text x="52" y="16" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#CBD5E1">ui-ux-pro-max</text>
+             <rect y="30" width="124" height="24" rx="5" fill="#111C32" stroke="#24344D" stroke-width="1"/>
+             <text x="62" y="46" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#CBD5E1">.specify/mockups/</text>
+           </g>
+      </g>
+  <g filter="none">
+        <rect x="616" y="168" width="256" height="242" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+        <rect class="card-glow-3" x="616" y="168" width="256" height="242" rx="14" fill="none" stroke="#818CF8" stroke-width="1.8" opacity="0.18"/>
+        <rect x="617" y="169" width="254" height="4" rx="2" fill="url(#g3Top)"/>
+        <g transform="translate(636, 194)"><circle cx="5.5" cy="12" r="2.2" fill="none" stroke="#818CF8" stroke-width="1.8"/>
+             <circle cx="17.5" cy="6.5" r="2.2" fill="none" stroke="#818CF8" stroke-width="1.8"/>
+             <circle cx="17.5" cy="17.5" r="2.2" fill="none" stroke="#818CF8" stroke-width="1.8"/>
+             <path d="M7.6 11.1L15.4 7.4M7.6 12.9L15.4 16.6" fill="none" stroke="#818CF8" stroke-width="1.7" stroke-linecap="round"/></g>
+        <rect x="730" y="193" width="124" height="22" rx="11" fill="#191D3D" stroke="#3730A3" stroke-width="1"/>
+        <text x="792" y="207.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.4" fill="#818CF8">ZERO MANUAL PICK</text>
+        <text x="636" y="259" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.6" fill="#64748B">03 · GATE 3: SKILL REFLEX</text>
+        <text x="636" y="282" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="14.8" font-weight="700" fill="#F8FAFC">19 Exp Packs · 10 CLI Tools</text>
+        <text x="636" y="304" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12" fill="#94A3B8">27 deterministic auto-routes with</text>
+        <text x="636" y="322" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12" fill="#94A3B8">18 frozen V7.x compat shims.</text>
+        <g transform="translate(636, 336)">
+             <rect width="108" height="24" rx="5" fill="#111C32" stroke="#24344D" stroke-width="1"/>
+             <text x="54" y="16" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#CBD5E1">27 Auto-Routes</text>
+             <rect y="30" width="114" height="24" rx="5" fill="#111C32" stroke="#24344D" stroke-width="1"/>
+             <text x="57" y="46" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#CBD5E1">18 Compat Shims</text>
+           </g>
+      </g>
+  <g filter="none">
+        <rect x="902" y="168" width="256" height="242" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+        <rect class="card-glow-4" x="902" y="168" width="256" height="242" rx="14" fill="none" stroke="#34D399" stroke-width="1.8" opacity="0.18"/>
+        <rect x="903" y="169" width="254" height="4" rx="2" fill="url(#g4Top)"/>
+        <g transform="translate(922, 194)"><ellipse cx="12" cy="6.2" rx="7" ry="2.8" fill="none" stroke="#34D399" stroke-width="1.8"/>
+             <path d="M5 6.2v5.4c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8V6.2" fill="none" stroke="#34D399" stroke-width="1.8"/>
+             <path d="M5 11.6v5.4c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8v-5.4" fill="none" stroke="#34D399" stroke-width="1.8"/></g>
+        <rect x="1038" y="193" width="102" height="22" rx="11" fill="#082620" stroke="#0F766E" stroke-width="1"/>
+        <text x="1089" y="207.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.4" fill="#34D399">PAGED KERNEL</text>
+        <text x="922" y="259" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.6" fill="#64748B">04 · GATE 4: @CMAP/1</text>
+        <text x="922" y="282" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="14.8" font-weight="700" fill="#F8FAFC">92.4% Smaller Kernel</text>
+        <text x="922" y="304" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12" fill="#94A3B8">Sharded page tables with append-only</text>
+        <text x="922" y="322" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12" fill="#94A3B8">causal &amp; error ledgers.</text>
+        <g transform="translate(922, 336)">
+             <rect width="108" height="24" rx="5" fill="#111C32" stroke="#24344D" stroke-width="1"/>
+             <text x="54" y="16" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#CBD5E1">40.1 KB Kernel</text>
+             <rect y="30" width="122" height="24" rx="5" fill="#111C32" stroke="#24344D" stroke-width="1"/>
+             <text x="61" y="46" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#CBD5E1">.cmap/causal.jsonl</text>
+           </g>
+      </g>
+
+  <!-- Directional Signal Connectors -->
+  <g>
+        <line x1="303" y1="289" x2="325" y2="289" stroke="#27364F" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <path d="M 321 284.5 L 327 289 L 321 293.5" fill="none" stroke="#27364F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line class="flow-dash" x1="303" y1="289" x2="325" y2="289" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="5 9" opacity="0.7"/>
+        <circle class="pkt-1" cy="289" cx="304" r="3.6" fill="#38BDF8" filter="url(#softGlow)"/>
+      </g>
+  <g>
+        <line x1="589" y1="289" x2="611" y2="289" stroke="#27364F" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <path d="M 607 284.5 L 613 289 L 607 293.5" fill="none" stroke="#27364F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line class="flow-dash" x1="589" y1="289" x2="611" y2="289" stroke="#10B981" stroke-width="1.6" stroke-dasharray="5 9" opacity="0.7"/>
+        <circle class="pkt-2" cy="289" cx="590" r="3.6" fill="#10B981" filter="url(#softGlow)"/>
+      </g>
+  <g>
+        <line x1="875" y1="289" x2="897" y2="289" stroke="#27364F" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <path d="M 893 284.5 L 899 289 L 893 293.5" fill="none" stroke="#27364F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line class="flow-dash" x1="875" y1="289" x2="897" y2="289" stroke="#818CF8" stroke-width="1.6" stroke-dasharray="5 9" opacity="0.7"/>
+        <circle class="pkt-3" cy="289" cx="876" r="3.6" fill="#818CF8" filter="url(#softGlow)"/>
+      </g>
+
+  <!-- Bottom KPI Strip -->
+  <g filter="none">
+    <rect x="44" y="432" width="1114" height="82" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+    <rect class="kpi-pulse" x="44" y="432" width="1114" height="82" rx="14" fill="none" stroke="#34D399" stroke-width="1.5" opacity="0.1"/>
+    
+      <text x="183.25" y="472" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="25" font-weight="800" fill="#F8FAFC">3 Hosts</text>
+      <text x="183.25" y="495" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12" fill="#94A3B8">Antigravity · Codex · Generic</text>
+  <line x1="322.5" y1="452" x2="322.5" y2="496" stroke="#1E293B" stroke-width="1"/>
+      <text x="461.75" y="472" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="25" font-weight="800" fill="#34D399">-92.4%</text>
+      <text x="461.75" y="495" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12" fill="#94A3B8">40.1 KB Kernel · ~9.3 KB Hook</text>
+  <line x1="601" y1="452" x2="601" y2="496" stroke="#1E293B" stroke-width="1"/>
+      <text x="740.25" y="472" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="25" font-weight="800" fill="#F8FAFC">19 + 10</text>
+      <text x="740.25" y="495" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12" fill="#94A3B8">Exp Packs + CLI Tool Cards</text>
+  <line x1="879.5" y1="452" x2="879.5" y2="496" stroke="#1E293B" stroke-width="1"/>
+      <text x="1018.75" y="472" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="25" font-weight="800" fill="#F8FAFC">15 @ref</text>
+      <text x="1018.75" y="495" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12" fill="#94A3B8">V7.1.6 · MITNC-1.0</text>
+  </g>
+
+  <!-- Corner Metadata Pill -->
+  <g>
+    <rect x="974" y="526" width="184" height="22" rx="11" fill="#0F172A" stroke="#24344D" stroke-width="1"/>
+    <text x="1066" y="540.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#64748B">Dark / Light Auto · Pure SVG</text>
+  </g>
+</svg>

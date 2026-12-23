@@ -34,29 +34,30 @@
 @B 0a:0m=04:92+53|Mandatory Version Promotion & Historical Pitfall Checklist+2|WNA>0c:622
 @B 0a:0n=04:145+18|Practical Workflow+1|W
 @B 0a:0o=05:1+19|README.md:head|W
-@B 0a:0p=05:20+15|🌌 AgentLogic (V7.1.6)|NA>08:00,04:05,0a:00,08:01,05:00,0a:02,0a:13~>0a:00,08:01,05:00,0a:02,0a:13
-@B 0a:0q=05:35+16|What Changes the Moment You Install It|->0c:3eu,08:01,07:03,04:43,05:00,0b:0w~>0c:3eu,08:01,07:03,04:43,05:00,0b:0w
-@B 0a:0r=05:51+41|🚀 30-Second Zero-Friction Install|->0b:0w,0b:2y,0a:16,0b:3k~>0b:0w,0b:2y,0b:3k
-@B 0a:0s=05:92+24|📸 Live Runtime Visuals (V7.1.6)+1|E
-@B 0a:0t=05:116+29|🧠 Machine-Native Core: 19 Experience Packs, 10 CLI Tool Cards & Kernel Protocols|A>05:00,07:03,07:02,07:01,07:05,07:04,07:08,07:0j,07:0g,07:0i,07:0f,07:07,07:00,07:0b,07:0e,07:06,07:09,07:0c,07:0d,07:0a,04:43,0b:6j,0c:2dz~>05:00,07:03,07:02,07:01,07:05,07:04,07:08,07:0j,07:0g,07:0i,07:0f,07:07,07:00,07:0b,07:0e,07:06,07:09,07:0c,07:0d,07:0a,04:43,0b:6j,0c:2dz
-@B 0a:0u=05:145+62|🏛️ 4-Layer Architecture & V7.1.6 Autonomous Execution Flow#0|X>0c:6k6,0c:5bt,0c:7w#hdr=🌌 AgentLogic (V7.1.6) > 🏛️ 4-Layer Architecture & V7.1.6 Autonomous Execution Flow
-@B 0a:0v=05:207+61|🏛️ 4-Layer Architecture & V7.1.6 Autonomous Execution Flow#1|NAX>0c:32r#hdr=🌌 AgentLogic (V7.1.6) > 🏛️ 4-Layer Architecture & V7.1.6 Autonomous Execution Flow
-@B 0a:0w=05:268+5|🏛️ 4-Layer Architecture & V7.1.6 Autonomous Execution Flow#2|X#hdr=🌌 AgentLogic (V7.1.6) > 🏛️ 4-Layer Architecture & V7.1.6 Autonomous Execution Flow
-@B 0a:0x=05:273+11|Detailed Module Mapping|A>0a:00,08:01,08:00,08:0o,04:05,08:05,08:0d,08:09,08:0i,08:0s,04:43,0b:6j,05:00~>0a:00,08:01,08:00,08:0o,04:05,08:05,08:0d,08:09,08:0i,08:0s,04:43,0b:6j,05:00
-@B 0a:0y=05:284+20|🛠️ Self-Improvement & Learning Feed+1|-
-@B 0a:0z=05:304+29|📚 Upstream Attributions (Vendored & Provenance-Tracked)|NA>08:00,0c:1gj,0c:5tt~>08:00
-@B 0a:10=05:333+21|⚖️ Maintenance Constraints & Governance|WA>0a:00,08:01,08:0s,0c:622~>0a:00,08:01,08:0s
-@B 0a:11=05:354+11|V7.1.6 Machine-Native Kernel & Cross-Host Governance|NA>08:00,08:0o,0c:3eu,0c:3er,0c:2dw,0c:2dl,05:00,0b:08,0b:1v,0a:02~>08:00,08:0o,0c:3eu,0c:3er,0c:2dw,0c:2dl,05:00,0b:08,0b:1v,0a:02
-@B 0a:12=05:365+6|🛡️ Security, Clean-Room & Third-Party Attribution Disclaimer|A>0c:1k3,0c:1k5
-@B 0a:13=06:1+25|Security Policy+3|A>01:01
-@B 0a:14=19:1+96|install.ps1#0|EX#hdr=# MANDATORY LOGIC GATE
-@B 0a:15=19:97+61|install.ps1#1|X#hdr=# MANDATORY LOGIC GATE
-@B 0a:16=1a:1+102|install.sh|-
-@B 0a:17=1j:1+8|name+7|-
-@B 0a:18=1j:9+48|profiles#0|X#hdr="profiles"
-@B 0a:19=1j:57+28|profiles#1|X#hdr="profiles"
-@B 0a:1a=1j:85+47|optional_modules|-
-@B 0a:1b=1j:132+17|host_outputs+2|W
-@B 0a:1c=1j:149+33|install|-
-@B 0a:1d=1k:1+132|$schema+18|N
-@B 0a:1e=1k:133+122|install+3|-
+@B 0a:0p=05:20+19|🌌 AgentLogic (V7.1.6)|NA>08:00,04:05,0a:00,08:01,05:00,0a:02,0a:14~>0a:00,08:01,05:00,0a:02,0a:14
+@B 0a:0q=05:39+16|What Changes the Moment You Install It|->0c:3eu,08:01,07:03,04:43,05:00,0b:0w~>0c:3eu,08:01,07:03,04:43,05:00,0b:0w
+@B 0a:0r=05:55+41|🚀 30-Second Zero-Friction Install|->0b:0w,0b:2y,0a:17,0b:3k~>0b:0w,0b:2y,0b:3k
+@B 0a:0s=05:96+16|📸 Live Runtime Visuals (V7.1.6)|-
+@B 0a:0t=05:112+13|⚡ Why AgentLogic? (vs. Vanilla AI & Ad-hoc Skills)|E
+@B 0a:0u=05:125+29|🧠 Machine-Native Core: 19 Experience Packs, 10 CLI Tool Cards & Kernel Protocols|A>05:00,07:03,07:02,07:01,07:05,07:04,07:08,07:0j,07:0g,07:0i,07:0f,07:07,07:00,07:0b,07:0e,07:06,07:09,07:0c,07:0d,07:0a,04:43,0b:6j,0c:2dz~>05:00,07:03,07:02,07:01,07:05,07:04,07:08,07:0j,07:0g,07:0i,07:0f,07:07,07:00,07:0b,07:0e,07:06,07:09,07:0c,07:0d,07:0a,04:43,0b:6j,0c:2dz
+@B 0a:0v=05:154+62|🏛️ 4-Layer Architecture & V7.1.6 Autonomous Execution Flow#0|X>0c:6k6,0c:5bt,0c:7w#hdr=🌌 AgentLogic (V7.1.6) > 🏛️ 4-Layer Architecture & V7.1.6 Autonomous Execution Flow
+@B 0a:0w=05:216+61|🏛️ 4-Layer Architecture & V7.1.6 Autonomous Execution Flow#1|NAX>0c:32r#hdr=🌌 AgentLogic (V7.1.6) > 🏛️ 4-Layer Architecture & V7.1.6 Autonomous Execution Flow
+@B 0a:0x=05:277+5|🏛️ 4-Layer Architecture & V7.1.6 Autonomous Execution Flow#2|X#hdr=🌌 AgentLogic (V7.1.6) > 🏛️ 4-Layer Architecture & V7.1.6 Autonomous Execution Flow
+@B 0a:0y=05:282+11|Detailed Module Mapping|A>0a:00,08:01,08:00,08:0o,04:05,08:05,08:0d,08:09,08:0i,08:0s,04:43,0b:6j,05:00~>0a:00,08:01,08:00,08:0o,04:05,08:05,08:0d,08:09,08:0i,08:0s,04:43,0b:6j,05:00
+@B 0a:0z=05:293+20|🛠️ Self-Improvement & Learning Feed+1|-
+@B 0a:10=05:313+29|📚 Upstream Attributions (Vendored & Provenance-Tracked)|NA>08:00,0c:1gj,0c:5tt~>08:00
+@B 0a:11=05:342+21|⚖️ Maintenance Constraints & Governance|WA>0a:00,08:01,08:0s,0c:622~>0a:00,08:01,08:0s
+@B 0a:12=05:363+11|V7.1.6 Machine-Native Kernel & Cross-Host Governance|NA>08:00,08:0o,0c:3eu,0c:3er,0c:2dw,0c:2dl,05:00,0b:08,0b:1v,0a:02~>08:00,08:0o,0c:3eu,0c:3er,0c:2dw,0c:2dl,05:00,0b:08,0b:1v,0a:02
+@B 0a:13=05:374+6|🛡️ Security, Clean-Room & Third-Party Attribution Disclaimer|A>0c:1k3,0c:1k5
+@B 0a:14=06:1+25|Security Policy+3|A>01:01
+@B 0a:15=19:1+96|install.ps1#0|EX#hdr=# MANDATORY LOGIC GATE
+@B 0a:16=19:97+61|install.ps1#1|X#hdr=# MANDATORY LOGIC GATE
+@B 0a:17=1a:1+102|install.sh|-
+@B 0a:18=1j:1+8|name+7|-
+@B 0a:19=1j:9+48|profiles#0|X#hdr="profiles"
+@B 0a:1a=1j:57+28|profiles#1|X#hdr="profiles"
+@B 0a:1b=1j:85+47|optional_modules|-
+@B 0a:1c=1j:132+17|host_outputs+2|W
+@B 0a:1d=1j:149+33|install|-
+@B 0a:1e=1k:1+132|$schema+18|N
+@B 0a:1f=1k:133+122|install+3|-

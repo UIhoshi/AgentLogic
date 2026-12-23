@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-labelledby="sim-title sim-desc">
+  <title id="sim-title">AgentLogic V7.1.6 End-to-End 4-Gate Runtime Execution Loop (Obsidian Telemetry)</title>
+  <desc id="sim-desc">Animated 16-second simulation of a task passing Gate 1 Context-Reset and 12-Role routing, Gate 2 Hard-Block flipping to Approved and Unlocked after mockup sign-off, Gate 3 cmap.js route and experience pack dispatch, and Gate 4 append-only causal and error ledger verification.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="100%" stop-color="#0D1424"/>
+    </linearGradient>
+    <radialGradient id="topGlow" cx="18%" cy="0%" r="48%">
+      <stop offset="0%" stop-color="#1E3A8A" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#1E3A8A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rightGlow" cx="84%" cy="62%" r="42%">
+      <stop offset="0%" stop-color="#065F46" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#065F46" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lockToApprove" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <pattern id="simGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#152036" stroke-width="0.7" opacity="0.55"/>
+    </pattern>
+    
+    <clipPath id="outerClip"><rect x="1" y="1" width="1198" height="618" rx="19"/></clipPath>
+  </defs>
+
+  <style>
+    .live-ring { animation: livePulse 2s ease-in-out infinite; }
+    @keyframes livePulse { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.85; } }
+    .cursor-blink { animation: blink 1.1s steps(1) infinite; }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+    /* Stepper halos (16s loop) */
+    .step-dot-1-halo { animation: sd1 16s ease-in-out infinite; }
+    .step-dot-2-halo { animation: sd2 16s ease-in-out infinite; }
+    .step-dot-3-halo { animation: sd3 16s ease-in-out infinite; }
+    .step-dot-4-halo { animation: sd4 16s ease-in-out infinite; }
+    @keyframes sd1 { 0%, 24% { opacity: 0.55; } 28%, 100% { opacity: 0.1; } }
+    @keyframes sd2 { 0%, 22% { opacity: 0.1; } 26%, 55% { opacity: 0.6; } 60%, 100% { opacity: 0.1; } }
+    @keyframes sd3 { 0%, 53% { opacity: 0.1; } 57%, 80% { opacity: 0.55; } 84%, 100% { opacity: 0.1; } }
+    @keyframes sd4 { 0%, 78% { opacity: 0.1; } 82%, 98% { opacity: 0.6; } 100% { opacity: 0.1; } }
+
+    .step-line-1 { animation: sl1 16s ease-in-out infinite; }
+    .step-line-2 { animation: sl2 16s ease-in-out infinite; }
+    .step-line-3 { animation: sl3 16s ease-in-out infinite; }
+    @keyframes sl1 { 0%, 18% { opacity: 0; } 24%, 98% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes sl2 { 0%, 49% { opacity: 0; } 55%, 98% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes sl3 { 0%, 75% { opacity: 0; } 81%, 98% { opacity: 1; } 100% { opacity: 0; } }
+
+    /* Gate 1 Role activation */
+    .pass-g1 { animation: pg1 16s ease-in-out infinite; }
+    @keyframes pg1 { 0%, 3% { opacity: 0.35; } 6%, 98% { opacity: 1; } 100% { opacity: 0.35; } }
+    .role-lead-on { animation: rLead 16s ease-in-out infinite; }
+    @keyframes rLead { 0%, 5% { opacity: 0.25; } 9%, 98% { opacity: 1; } 100% { opacity: 0.25; } }
+    .role-squad-on { animation: rSquad 16s ease-in-out infinite; }
+    @keyframes rSquad { 0%, 10% { opacity: 0.2; } 14%, 98% { opacity: 1; } 100% { opacity: 0.2; } }
+
+    /* Gate 2 Signature Flip: 0-45% (0-7.2s) HARD BLOCK -> 46%-100% (7.4-16s) APPROVED */
+    .g2-locked-state { animation: g2Lock 16s ease-in-out infinite; }
+    .g2-approved-state { animation: g2Approve 16s ease-in-out infinite; }
+    @keyframes g2Lock {
+      0%, 24% { opacity: 0.85; }
+      28%, 43% { opacity: 1; }
+      46%, 97% { opacity: 0; }
+      100% { opacity: 0.85; }
+    }
+    @keyframes g2Approve {
+      0%, 43% { opacity: 0; }
+      47%, 97% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* Step 04 Unlocked Flip */
+    .s4-locked { animation: s4L 16s ease-in-out infinite; }
+    .s4-unlocked { animation: s4U 16s ease-in-out infinite; }
+    @keyframes s4L { 0%, 44% { opacity: 1; } 47%, 97% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes s4U { 0%, 44% { opacity: 0; } 48%, 97% { opacity: 1; } 100% { opacity: 0; } }
+
+    /* Gate 3 CLI sequential highlight (9-13s = 56%-81%) */
+    .cli-1 { animation: cli1 16s ease-in-out infinite; }
+    .cli-2 { animation: cli2 16s ease-in-out infinite; }
+    .cli-3 { animation: cli3 16s ease-in-out infinite; }
+    .cli-4 { animation: cli4 16s ease-in-out infinite; }
+    @keyframes cli1 { 0%, 54% { opacity: 0.55; } 57%, 97% { opacity: 1; } 100% { opacity: 0.55; } }
+    @keyframes cli2 { 0%, 59% { opacity: 0.45; } 63%, 97% { opacity: 1; } 100% { opacity: 0.45; } }
+    @keyframes cli3 { 0%, 65% { opacity: 0.4; } 69%, 97% { opacity: 1; } 100% { opacity: 0.4; } }
+    @keyframes cli4 { 0%, 71% { opacity: 0.4; } 75%, 97% { opacity: 1; } 100% { opacity: 0.4; } }
+
+    /* Gate 4 Ledger closure (13-16s = 81%-100%) */
+    .ledger-glow { animation: legGlow 16s ease-in-out infinite; }
+    .verified-badge { animation: verBadge 16s ease-in-out infinite; }
+    @keyframes legGlow {
+      0%, 78% { opacity: 0.1; }
+      83%, 97% { opacity: 0.9; }
+      100% { opacity: 0.1; }
+    }
+    @keyframes verBadge {
+      0%, 78% { opacity: 0.35; }
+      83%, 97% { opacity: 1; }
+      100% { opacity: 0.35; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .live-ring, .cursor-blink, .step-dot-1-halo, .step-dot-2-halo, .step-dot-3-halo, .step-dot-4-halo,
+      .step-line-1, .step-line-2, .step-line-3, .pass-g1, .role-lead-on, .role-squad-on,
+      .g2-locked-state, .g2-approved-state, .s4-locked, .s4-unlocked,
+      .cli-1, .cli-2, .cli-3, .cli-4, .ledger-glow, .verified-badge {
+        animation: none !important;
+      }
+      .g2-locked-state, .s4-locked, .cursor-blink { opacity: 0 !important; }
+      .g2-approved-state, .s4-unlocked, .pass-g1, .role-lead-on, .role-squad-on,
+      .cli-1, .cli-2, .cli-3, .cli-4, .verified-badge, .step-line-1, .step-line-2, .step-line-3 {
+        opacity: 1 !important;
+      }
+      .ledger-glow { opacity: 0.35 !important; }
+    }
+  </style>
+
+  <g clip-path="url(#outerClip)">
+    <rect width="1200" height="620" fill="url(#bgGrad)"/>
+    <rect width="1200" height="620" fill="url(#simGrid)"/>
+    <rect width="1200" height="620" fill="url(#topGlow)"/>
+    <rect width="1200" height="620" fill="url(#rightGlow)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="1198.5" height="618.5" rx="19.25" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <g>
+    <circle class="live-ring" cx="46" cy="30" r="6.5" fill="#10B981" opacity="0.3"/>
+    <circle cx="46" cy="30" r="3.4" fill="#10B981"/>
+    <text x="60" y="34" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.8" fill="#34D399">LIVE RUNTIME SIMULATION · V7.1.6</text>
+    <text x="38" y="64" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="25" font-weight="800" letter-spacing="-0.4" fill="#F8FAFC">End-to-End 4-Gate Execution Loop</text>
+    <rect x="962" y="34" width="202" height="28" rx="14" fill="#0F172A" stroke="#24344D" stroke-width="1"/>
+    <text x="1063" y="52" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#CBD5E1">Dark / Light Auto · 16s Loop</text>
+  </g>
+
+  <!-- Timeline Stepper -->
+  <g filter="none">
+    <rect x="36" y="84" width="1128" height="52" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+    <line x1="214" y1="110" x2="328" y2="110" stroke="#27364F" stroke-width="2" stroke-linecap="round"/>
+             <line class="step-line-1" x1="214" y1="110" x2="328" y2="110" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>
+      <g>
+        <circle class="step-dot-1-halo" cx="66" cy="110" r="13" fill="#38BDF8" opacity="0.2"/>
+        <circle cx="66" cy="110" r="7.5" fill="#38BDF8"/>
+        <circle cx="66" cy="110" r="3" fill="#0F172A"/>
+        <text x="85" y="114.5" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="14" font-weight="800" fill="#F8FAFC">01</text>
+        <text x="110" y="106" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.2" fill="#64748B">Gate 1</text>
+        <text x="110" y="120" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11.8" font-weight="700" fill="#F8FAFC">Entry</text>
+      </g>
+  <line x1="492" y1="110" x2="620" y2="110" stroke="#27364F" stroke-width="2" stroke-linecap="round"/>
+             <line class="step-line-2" x1="492" y1="110" x2="620" y2="110" stroke="#818CF8" stroke-width="2.2" stroke-linecap="round"/>
+      <g>
+        <circle class="step-dot-2-halo" cx="344" cy="110" r="13" fill="#F59E0B" opacity="0.2"/>
+        <circle cx="344" cy="110" r="7.5" fill="#F59E0B"/>
+        <circle cx="344" cy="110" r="3" fill="#0F172A"/>
+        <text x="363" y="114.5" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="14" font-weight="800" fill="#F8FAFC">02</text>
+        <text x="388" y="106" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.2" fill="#64748B">Gate 2</text>
+        <text x="388" y="120" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11.8" font-weight="700" fill="#F8FAFC">Mockup Lock</text>
+      </g>
+  <line x1="784" y1="110" x2="908" y2="110" stroke="#27364F" stroke-width="2" stroke-linecap="round"/>
+             <line class="step-line-3" x1="784" y1="110" x2="908" y2="110" stroke="#34D399" stroke-width="2.2" stroke-linecap="round"/>
+      <g>
+        <circle class="step-dot-3-halo" cx="636" cy="110" r="13" fill="#818CF8" opacity="0.2"/>
+        <circle cx="636" cy="110" r="7.5" fill="#818CF8"/>
+        <circle cx="636" cy="110" r="3" fill="#0F172A"/>
+        <text x="655" y="114.5" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="14" font-weight="800" fill="#F8FAFC">03</text>
+        <text x="680" y="106" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.2" fill="#64748B">Gate 3</text>
+        <text x="680" y="120" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11.8" font-weight="700" fill="#F8FAFC">Auto-Route</text>
+      </g>
+  
+      <g>
+        <circle class="step-dot-4-halo" cx="924" cy="110" r="13" fill="#34D399" opacity="0.2"/>
+        <circle cx="924" cy="110" r="7.5" fill="#34D399"/>
+        <circle cx="924" cy="110" r="3" fill="#0F172A"/>
+        <text x="943" y="114.5" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="14" font-weight="800" fill="#F8FAFC">04</text>
+        <text x="968" y="106" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.2" fill="#64748B">Gate 4</text>
+        <text x="968" y="120" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11.8" font-weight="700" fill="#F8FAFC">Causal Ledger</text>
+      </g>
+  </g>
+
+  <!-- Left Panel: Gate 1 & Gate 3 -->
+  <g filter="none">
+    <rect x="36" y="152" width="548" height="394" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+    <text x="56" y="182" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="15.5" font-weight="700" fill="#F8FAFC">Gate 1 &amp; Gate 3 · Prompt, Role &amp; Dispatch</text>
+
+    <!-- User Prompt Box -->
+    <rect x="56" y="196" width="508" height="36" rx="8" fill="#090F1D" stroke="#1E293B" stroke-width="1"/>
+    <text x="68" y="218" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.4" fill="#64748B">USER PROMPT</text>
+    <line x1="150" y1="205" x2="150" y2="223" stroke="#1E293B" stroke-width="1"/>
+    <text x="162" y="218" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#F8FAFC">&quot;Build a live weather telemetry dashboard&quot;</text>
+    <rect class="cursor-blink" x="435" y="207" width="3" height="14" rx="1" fill="#38BDF8"/>
+
+    <!-- Context-Reset Row -->
+    <text x="56" y="258" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="600" letter-spacing="0.5" fill="#94A3B8">CONTEXT-RESET</text>
+    <g class="pass-g1">
+      <rect x="158" y="244" width="52" height="20" rx="10" fill="#08291F" stroke="#065F46" stroke-width="1"/>
+      <text x="184" y="257.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="9.5" font-weight="700" fill="#34D399">PASS</text>
+    </g>
+    <text x="564" y="258" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" fill="#64748B">12-Role Matrix + Dual-Axis</text>
+
+    <!-- 12-Role Matrix -->
+    <g>
+        <rect x="56" y="276" width="250" height="24" rx="6" fill="#0C1424" stroke="#1E293B" stroke-width="1"/>
+        <text x="65" y="291.5" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.8" fill="#94A3B8">[1] Principal Architect</text>
+      </g>
+    <g>
+          <rect x="314" y="276" width="250" height="24" rx="6" fill="#0C1424" stroke="#1E293B" stroke-width="1"/>
+          <rect class="role-lead-on" x="314" y="276" width="250" height="24" rx="6" fill="#152142" stroke="#6366F1" stroke-width="1.5"/>
+          <text x="323" y="291.5" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.2" font-weight="600" fill="#F8FAFC">[2] UI/UX Creative Director</text>
+          <g class="role-lead-on">
+            <rect x="510" y="280" width="49" height="16" rx="8" fill="#818CF8"/>
+            <text x="534.5" y="291" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="8.4" font-weight="700" fill="#FFFFFF">#1 LEAD</text>
+          </g>
+        </g>
+    <g>
+        <rect x="56" y="305" width="250" height="24" rx="6" fill="#0C1424" stroke="#1E293B" stroke-width="1"/>
+        <text x="65" y="320.5" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.8" fill="#94A3B8">[3] Reverse Engineering</text>
+      </g>
+    <g>
+        <rect x="314" y="305" width="250" height="24" rx="6" fill="#0C1424" stroke="#1E293B" stroke-width="1"/>
+        <text x="323" y="320.5" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.8" fill="#94A3B8">[4] Management Consultant</text>
+      </g>
+    <g>
+        <rect x="56" y="334" width="250" height="24" rx="6" fill="#0C1424" stroke="#1E293B" stroke-width="1"/>
+        <text x="65" y="349.5" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.8" fill="#94A3B8">[5] Multimodal Director</text>
+      </g>
+    <g>
+        <rect x="314" y="334" width="250" height="24" rx="6" fill="#0C1424" stroke="#1E293B" stroke-width="1"/>
+        <text x="323" y="349.5" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.8" fill="#94A3B8">[6] Long-Form Novel</text>
+      </g>
+    <g>
+        <rect x="56" y="363" width="250" height="24" rx="6" fill="#0C1424" stroke="#1E293B" stroke-width="1"/>
+        <text x="65" y="378.5" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.8" fill="#94A3B8">[7] Architecture Cartographer</text>
+      </g>
+    <g>
+        <rect x="314" y="363" width="250" height="24" rx="6" fill="#0C1424" stroke="#1E293B" stroke-width="1"/>
+        <text x="323" y="378.5" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.8" fill="#94A3B8">[8] AppSec Guardian</text>
+      </g>
+    <g>
+          <rect x="56" y="392" width="250" height="24" rx="6" fill="#0C1424" stroke="#1E293B" stroke-width="1"/>
+          <rect class="role-squad-on" x="56" y="392" width="250" height="24" rx="6" fill="#082829" stroke="#14B8A6" stroke-width="1.5"/>
+          <text x="65" y="407.5" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.8" font-weight="600" fill="#F8FAFC">[9] Data Analytics &amp; Viz</text>
+          <g class="role-squad-on">
+            <rect x="256" y="396" width="44" height="16" rx="8" fill="#34D399"/>
+            <text x="278" y="407" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="8.6" font-weight="700" fill="#042F2E">SQUAD</text>
+          </g>
+        </g>
+    <g>
+        <rect x="314" y="392" width="250" height="24" rx="6" fill="#0C1424" stroke="#1E293B" stroke-width="1"/>
+        <text x="323" y="407.5" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.8" fill="#94A3B8">[10] Interactive Game Lead</text>
+      </g>
+    <g>
+        <rect x="56" y="421" width="250" height="24" rx="6" fill="#0C1424" stroke="#1E293B" stroke-width="1"/>
+        <text x="65" y="436.5" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.8" fill="#94A3B8">[11] Screenwriter &amp; Manga</text>
+      </g>
+    <g>
+        <rect x="314" y="421" width="250" height="24" rx="6" fill="#0C1424" stroke="#1E293B" stroke-width="1"/>
+        <text x="323" y="436.5" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.8" fill="#94A3B8">[12] Career Strategist</text>
+      </g>
+
+    <!-- CLI Dispatch Box -->
+    <rect x="56" y="458" width="508" height="72" rx="8" fill="#090F1D" stroke="#1E293B" stroke-width="1"/>
+    <text class="cli-1" x="70" y="476" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.6" fill="#38BDF8">$ node scripts/cmap.js route</text>
+    <text class="cli-2" x="70" y="492" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.6" fill="#E2E8F0">&gt; exp-manager.js assign --role 2</text>
+    <text class="cli-3" x="70" y="508" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.6" fill="#A5B4FC">&gt; packs: ui-visual-concept · ui-motion · ui-craft</text>
+    <text class="cli-4" x="70" y="524" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.6" fill="#34D399">&gt; tools: playwright · rg  (19 packs · 10 tools)</text>
+  </g>
+
+  <!-- Right Panel: Gate 2 UI Pipeline -->
+  <g filter="none">
+    <rect x="602" y="152" width="562" height="394" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+    <text x="622" y="182" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="15.5" font-weight="700" fill="#F8FAFC">Gate 2 · Hard-Blocked UI Design Pipeline</text>
+
+    <!-- Vertical Connector Spine -->
+    <line x1="652" y1="228" x2="652" y2="494" stroke="#27364F" stroke-width="1.5"/>
+
+    <!-- Step 01 -->
+    <g>
+      <rect x="622" y="196" width="522" height="66" rx="10" fill="#090F1D" stroke="#1E293B" stroke-width="1"/>
+      <circle cx="652" cy="229" r="14" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="652" y="233" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#94A3B8">01</text>
+      <text x="680" y="224" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">Requirements Grilling</text>
+      <text x="680" y="244" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#94A3B8">Single-question brief -&gt; .specify/requirements-brief.md</text>
+      <rect x="1074" y="218" width="54" height="22" rx="11" fill="#08291F" stroke="#065F46" stroke-width="1"/>
+      <text x="1101" y="232.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="9.5" font-weight="700" fill="#34D399">PASS</text>
+    </g>
+
+    <!-- Step 02 -->
+    <g>
+      <rect x="622" y="274" width="522" height="66" rx="10" fill="#090F1D" stroke="#1E293B" stroke-width="1"/>
+      <circle cx="652" cy="307" r="14" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="652" y="311" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#94A3B8">02</text>
+      <text x="680" y="302" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">ui-ux-pro-max Design Spec</text>
+      <text x="680" y="322" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#94A3B8">Obsidian/Porcelain tokens, grid &amp; motion blueprint</text>
+      <rect x="1074" y="296" width="54" height="22" rx="11" fill="#08291F" stroke="#065F46" stroke-width="1"/>
+      <text x="1101" y="310.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="9.5" font-weight="700" fill="#34D399">PASS</text>
+    </g>
+
+    <!-- Step 03: Signature Focal Card (HARD BLOCK -> APPROVED) -->
+    <g>
+      <rect x="622" y="352" width="522" height="90" rx="11" fill="#090F1D" stroke="#1E293B" stroke-width="1"/>
+      <!-- Locked border overlay -->
+      <rect class="g2-locked-state" x="622" y="352" width="522" height="90" rx="11" fill="#2E111B" fill-opacity="0.35" stroke="#FB7185" stroke-width="2"/>
+      <!-- Approved border overlay -->
+      <rect class="g2-approved-state" x="622" y="352" width="522" height="90" rx="11" fill="#07271E" fill-opacity="0.35" stroke="url(#lockToApprove)" stroke-width="2"/>
+
+      <circle cx="652" cy="397" r="14.5" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5"/>
+      <text x="652" y="401" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#F59E0B">03</text>
+      <text x="680" y="376" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#F59E0B">GATE 2 · BLOCKING</text>
+      <text x="680" y="398" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="14.5" font-weight="700" fill="#F8FAFC">Text-to-Image Mockup Gate</text>
+      <text x="680" y="418" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.4" fill="#94A3B8">.specify/mockups/weather-v1.png</text>
+
+      <!-- Dual Cross-Fading Badge -->
+      <g class="g2-locked-state">
+        <rect x="974" y="384" width="154" height="26" rx="13" fill="#2E111B" stroke="#7F1D3A" stroke-width="1.2"/>
+        <text x="1051" y="400.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.3" fill="#FB7185">HARD BLOCK · LOCKED</text>
+      </g>
+      <g class="g2-approved-state">
+        <rect x="974" y="384" width="154" height="26" rx="13" fill="#07271E" stroke="#065F46" stroke-width="1.2"/>
+        <text x="1051" y="400.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.3" fill="#34D399">APPROVED · UNLOCKED</text>
+      </g>
+    </g>
+
+    <!-- Step 04: Living UI + Browser QA -->
+    <g>
+      <rect x="622" y="454" width="522" height="76" rx="10" fill="#141B2D" stroke="#1E293B" stroke-width="1"/>
+      <circle cx="652" cy="492" r="14" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="652" y="496" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#94A3B8">04</text>
+      <text x="680" y="486" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">Living UI + Browser QA</text>
+      <text x="680" y="506" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" fill="#94A3B8">modern-web-guidance · 30%/70% motion · axe-core</text>
+
+      <g class="s4-locked">
+        <rect x="1044" y="480" width="84" height="24" rx="12" fill="#162033" stroke="#28364F" stroke-width="1"/>
+        <text x="1086" y="495.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="9.5" font-weight="700" fill="#94A3B8">LOCKED</text>
+      </g>
+      <g class="s4-unlocked">
+        <rect x="1044" y="480" width="84" height="24" rx="12" fill="#08291F" stroke="#065F46" stroke-width="1"/>
+        <text x="1086" y="495.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="9.5" font-weight="700" fill="#34D399">UNLOCKED</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Bottom Ledger Footer -->
+  <g filter="none">
+    <rect x="36" y="560" width="1128" height="44" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+    <rect class="ledger-glow" x="36" y="560" width="1128" height="44" rx="10" fill="none" stroke="#34D399" stroke-width="1.6" opacity="0.1"/>
+    <!-- Ledger doc icon -->
+    <g transform="translate(52, 573)">
+      <path d="M3 1.5h7l4 4v11a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 1.5 16.5V3A1.5 1.5 0 0 1 3 1.5z" fill="none" stroke="#34D399" stroke-width="1.5"/>
+      <line x1="4.5" y1="9" x2="11" y2="9" stroke="#34D399" stroke-width="1.3"/>
+      <line x1="4.5" y1="12.5" x2="11" y2="12.5" stroke="#34D399" stroke-width="1.3"/>
+    </g>
+    <text x="76" y="586" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#F8FAFC">.cmap/causal.jsonl</text>
+    <text x="218" y="586" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#94A3B8">(+1 node · 0 errors)</text>
+    <line x1="392" y1="572" x2="392" y2="592" stroke="#1E293B" stroke-width="1"/>
+    <text x="412" y="586" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#F8FAFC">.cmap/errors.jsonl</text>
+    <text x="554" y="586" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#94A3B8">(0 unresolved)</text>
+
+    <g class="verified-badge">
+      <rect x="984" y="570" width="164" height="24" rx="12" fill="#08291F" stroke="#065F46" stroke-width="1.1"/>
+      <text x="1066" y="585.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10" font-weight="700" letter-spacing="0.4" fill="#34D399">VERIFIED DELIVERY</text>
+    </g>
+  </g>
+</svg>

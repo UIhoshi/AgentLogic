@@ -1859,7 +1859,7 @@
 @B 0c:02=2p:16+16|Documentation|W>0d:v8
 @B 0c:03=2p:32+15|CLI/MCP Parity+1|WN>0c:1ly,0c:1k5,0c:67f
 @B 0c:04=2p:47+15|Releasing|W
-@B 0c:05=2p:62+68|Writing the changelog+5|->0a:1b,0c:25
+@B 0c:05=2p:62+68|Writing the changelog+5|->0a:1c,0c:25
 @B 0c:06=2p:130+42|Obscura adapter+3|->0d:42s
 @B 0c:07=2q:1+61|agent-browser+11|NA>0c:2b,0c:rk,0c:1m,0c:1ir
 @B 0c:08=2q:62+34|Breaking Changes+7|->0c:4iv,0c:1ps,0c:5vv
@@ -1876,7 +1876,7 @@
 @B 0c:0j=2q:437+5|New Features|-
 @B 0c:0k=2q:442+19|Behavior Changes+3|N>0c:6bc
 @B 0c:0l=2q:461+61|Behavior Changes+15|WN>0c:bm,0c:5vt
-@B 0c:0m=2q:522+79|Improvements+21|A>0a:1b,0c:6qq,0c:3z
+@B 0c:0m=2q:522+79|Improvements+21|A>0a:1c,0c:6qq,0c:3z
 @B 0c:0n=2q:601+66|Contributors+18|W>0c:1m,0d:p2
 @B 0c:0o=2q:667+33|Bug Fixes+7|->0c:1jd,0c:rk,0c:27
 @B 0c:0p=2q:700+27|New Features+4|A>0c:25,0c:5nt,0c:3z,0c:6yz
@@ -1888,7 +1888,7 @@
 @B 0c:0v=2q:925+18|Patch Changes+1|A>0c:5x5,0d:qp,0c:24n,0c:6et
 @B 0c:0w=2q:943+17|Minor Changes+1|->0c:5xt
 @B 0c:0x=2q:960+11|Patch Changes+1|WN
-@B 0c:0y=2q:971+30|Patch Changes+3|NA>0c:1k3,0c:2cu,0d:8u,0a:17
+@B 0c:0y=2q:971+30|Patch Changes+3|NA>0c:1k3,0c:2cu,0d:8u,0a:18
 @B 0c:0z=2q:1001+41|Minor Changes+3|WA>0c:1ir,0c:672
 @B 0c:10=2q:1042+20|Patch Changes+1|->0c:1k5,0c:1ms
 @B 0c:11=2q:1062+26|Patch Changes+3|EW>04:43,0c:4k0,0c:6it,0c:1ir
@@ -1987,8 +1987,8 @@
 @B 0c:3m=31:3051+78|domains#36|X#hdr="domains"
 @B 0c:3n=31:3129+69|domains#37|X#hdr="domains"
 @B 0c:3o=31:3198+69|domains#38|AX>0d:46,0c:1yi#hdr="domains"
-@B 0c:3p=31:3267+80|domains#39|X>0a:1d#hdr="domains"
-@B 0c:3q=31:3347+93|domains#40|X>0a:1d#hdr="domains"
+@B 0c:3p=31:3267+80|domains#39|X>0a:1e#hdr="domains"
+@B 0c:3q=31:3347+93|domains#40|X>0a:1e#hdr="domains"
 @B 0c:3r=31:3440+77|domains#41|X#hdr="domains"
 @B 0c:3s=31:3517+69|domains#42|X>0d:3eo#hdr="domains"
 @B 0c:3t=31:3586+89|domains#43|X#hdr="domains"
@@ -2005,11 +2005,11 @@
 @B 0c:44=34:123+72|run_interactive|N>0c:9c,0c:49,0c:45
 @B 0c:45=34:195+116|run_chat_turn#0|NAX>0c:49,0c:9c,0c:6p,0c:66r#hdr=async fn run_chat_turn(
 @B 0c:46=34:311+90|run_chat_turn#1|X>0c:5vy#hdr=async fn run_chat_turn(
-@B 0c:47=34:401+96|parse_gateway_stream|W>0c:1ps,0c:48,0a:17
+@B 0c:47=34:401+96|parse_gateway_stream|W>0c:1ps,0c:48,0a:18
 @B 0c:48=34:497+11|collect_tool_calls|-
 @B 0c:49=35:1+120|env_is_truthy+11|N>0c:4iv
 @B 0c:4a=35:121+54|console_level_prefix|->0c:49,0d:4j0
-@B 0c:4b=36:1+32|ParseError+1|->0a:17
+@B 0c:4b=36:1+32|ParseError+1|->0a:18
 @B 0c:4c=36:33+59|ParseError+2|N>0c:64m,0c:1i7
 @B 0c:4d=36:92+102|is_top_level_command|A>0c:5os
 @B 0c:4e=36:194+44|parse_curl_cookies|A>0c:4f,0c:4g
@@ -2198,7 +2198,7 @@
 @B 0c:9h=3m:604+95|apt_dependency_specs+3|-
 @B 0c:9i=3m:699+21|yum_dependencies|-
 @B 0c:9j=3m:720+95|install_linux_deps#0|WX>0c:49,0c:9l,0d:ro,0c:9h#hdr=fn install_linux_deps() {
-@B 0c:9k=3m:815+60|install_linux_deps#1|X>0c:9l,0a:1c,0c:49,0c:1n#hdr=fn install_linux_deps() {
+@B 0c:9k=3m:815+60|install_linux_deps#1|X>0c:9l,0a:1d,0c:49,0c:1n#hdr=fn install_linux_deps() {
 @B 0c:9l=3m:875+66|privilege_prefix+4|A>0d:ro
 @B 0c:9m=3m:941+118|package_exists_apt#0|NX>0d:ro,0c:1j9,0c:9a,0d:4j0#hdr=fn package_exists_apt(pkg: &str) -> bool {
 @B 0c:9n=3m:1059+109|package_exists_apt#1|NAX>0c:9l,0c:5xt,0d:4j0,0c:1ps#hdr=fn package_exists_apt(pkg: &str) -> bool {
@@ -2209,7 +2209,7 @@
 @B 0c:9s=3n:171+34|validate_cdp_flags|N>0c:4g
 @B 0c:9t=3n:205+34|command_is_browserless+2|->0c:5o,0c:1ps
 @B 0c:9u=3n:239+88|incompatible_launch_mode_error|N>0c:1n,0c:2cu
-@B 0c:9v=3n:327+50|attach_restore_config_to_command+2|W>0c:9t,0a:17
+@B 0c:9v=3n:327+50|attach_restore_config_to_command+2|W>0c:9t,0a:18
 @B 0c:9w=3n:377+41|confirmation_prompt_from_data+1|-
 @B 0c:9x=3n:418+55|run_interactive_confirmations|->0c:9w,0c:4c,0c:70,0c:49
 @B 0c:9y=3n:473+79|run_profiles+2|->0c:ph,0c:9p,0c:pi,0c:49
@@ -2245,15 +2245,15 @@
 @B 0c:as=3o:79+67|mcp.rs:head#1|WAX#hdr=//! Stdio MCP server for exposing agent-browser to MCP clients. / //! / //! The server keeps stdout
 @B 0c:at=3o:146+45|mcp.rs:head#2|X#hdr=//! Stdio MCP server for exposing agent-browser to MCP clients. / //! / //! The server keeps stdout
 @B 0c:au=3o:191+47|ProtocolError+4|-
-@B 0c:av=3o:238+59|ToolProfile|A>0c:12x,0a:17,04:03,04:44
-@B 0c:aw=3o:297+41|McpConfig|->0d:4j0,04:44,0a:17
+@B 0c:av=3o:238+59|ToolProfile|A>0c:12x,0a:18,04:03,04:44
+@B 0c:aw=3o:297+41|McpConfig|->0d:4j0,04:44,0a:18
 @B 0c:ax=3o:338+182|Default|WA>0c:4iv
 @B 0c:ay=3o:520+36|run_mcp_call|->0c:az,0c:bp,0c:ct
 @B 0c:az=3o:556+33|parse_mcp_call|->0c:b1
 @B 0c:b0=3o:589+30|run_mcp|->0c:b1,0c:5vy,0c:b2,0c:cs
 @B 0c:b1=3o:619+50|parse_mcp_config|->0c:4iv,0c:63k,0c:12x,0c:b3
 @B 0c:b2=3o:669+86|handle_line+3|->0c:cs,0c:b3,0c:bp
-@B 0c:b3=3o:755+86|initialize_result+3|->0d:4j0,0c:1m,04:44,0a:17
+@B 0c:b3=3o:755+86|initialize_result+3|->0d:4j0,0c:1m,04:44,0a:18
 @B 0c:b4=3o:841+56|tools#0|NAX>04:44,0c:bm,0c:1v8#hdr=fn tools() -> Vec<Value> {
 @B 0c:b5=3o:897+69|tools#1|NX>0c:bm#hdr=fn tools() -> Vec<Value> {
 @B 0c:b6=3o:966+76|tools#2|WX>0c:bm,0c:bj#hdr=fn tools() -> Vec<Value> {
@@ -2320,7 +2320,7 @@
 @B 0c:cv=3o:4936+107|write_json_line#2|NX>0d:4j0,04:44,0c:c3,0c:8j#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
 @B 0c:cw=3o:5043+116|write_json_line#3|NAX>0c:bv,0c:bx,0c:8j,0c:4h#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
 @B 0c:cx=3o:5159+109|write_json_line#4|X>0c:ci,04:44,0c:b2,0c:4iv#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
-@B 0c:cy=3o:5268+110|write_json_line#5|WNX>0c:b1,04:44,0d:4j0,0a:17#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
+@B 0c:cy=3o:5268+110|write_json_line#5|WNX>0c:b1,04:44,0d:4j0,0a:18#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
 @B 0c:cz=3o:5378+121|write_json_line#6|NX>0c:4iv,0d:4j0,0c:63k,0c:1ps#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
 @B 0c:d0=3o:5499+104|write_json_line#7|X>0c:bv,0c:c1,0c:8j,0c:4h#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
 @B 0c:d1=3o:5603+102|write_json_line#8|NX>0c:ci,0c:bv,0c:8j,0d:4j0#hdr=fn write_json_line(stdout: &mut io::Stdout, value: &Value) -> io::Result<()> {
@@ -2341,7 +2341,7 @@
 @B 0c:dg=3p:262+31|evaluate_remote|-
 @B 0c:dh=3p:293+29|frame_owner_expression|-
 @B 0c:di=3p:322+65|resolve_child_frame_id+2|->0c:dh,0c:dg,0c:70
-@B 0c:dj=3p:387+74|collect_frame_targets+1|WNA>0a:17
+@B 0c:dj=3p:387+74|collect_frame_targets+1|WNA>0a:18
 @B 0c:dk=3p:461+65|collect_frame_sessions+1|->0c:dj
 @B 0c:dl=3p:526+45|active_iframe_session_ids+2|->0c:dk,0c:70
 @B 0c:dm=3p:571+56|collect_isolated_frame_contexts+3|W>0c:dl,0c:622
@@ -2359,7 +2359,7 @@
 @B 0c:dy=3q:494+24|SessionSetup|N
 @B 0c:dz=3q:518+43|SessionSetup|W>0c:4iv
 @B 0c:e0=3q:561+78|DaemonState#0|AX#hdr=pub struct DaemonState {
-@B 0c:e1=3q:639+62|DaemonState#1|NAX>0a:17,0c:67l#hdr=pub struct DaemonState {
+@B 0c:e1=3q:639+62|DaemonState#1|NAX>0a:18,0c:67l#hdr=pub struct DaemonState {
 @B 0c:e2=3q:701+22|DaemonState#2|AX#hdr=pub struct DaemonState {
 @B 0c:e3=3q:723+8|default_idle_shutdown_is_blocked|-
 @B 0c:e4=3q:731+98|DaemonState#0|AX>0c:4iv,0c:1m,0c:3z,0c:1o#hdr=impl DaemonState {
@@ -2442,7 +2442,7 @@
 @B 0c:g9=3q:5777+35|adjust_ca_patch|->0c:dx,0c:gb,0c:622
 @B 0c:ga=3q:5812+175|apply_settings_patch|A>0c:g9,0c:6iw,0c:4iv,0c:672
 @B 0c:gb=3q:5987+26|CaTrustChange+1|-
-@B 0c:gc=3q:6013+29|attach_settings_outcome|W>0a:17
+@B 0c:gc=3q:6013+29|attach_settings_outcome|W>0a:18
 @B 0c:gd=3q:6042+43|handle_launch_inner|->0c:1o,0c:g5,0c:g3,0c:er
 @B 0c:ge=3q:6085+44|launch_ios|->0c:1n,0c:1ca,0c:1c9,0c:id
 @B 0c:gf=3q:6129+47|launch_safari|N>0c:1ce,0c:id
@@ -2463,7 +2463,7 @@
 @B 0c:gu=3q:7193+32|handle_fill|->0c:13f
 @B 0c:gv=3q:7225+28|handle_type|->0c:13g
 @B 0c:gw=3q:7253+19|handle_press|->0c:gx,0c:13i
-@B 0c:gx=3q:7272+36|parse_key_chord|->0c:63k,0a:17
+@B 0c:gx=3q:7272+36|parse_key_chord|->0c:63k,0a:18
 @B 0c:gy=3q:7308+23|handle_hover|->0c:13e,0c:6yv
 @B 0c:gz=3q:7331+34|handle_scroll|->0c:13j
 @B 0c:h0=3q:7365+33|handle_select|->0c:13k
@@ -2532,7 +2532,7 @@
 @B 0c:ir=3q:10851+52|handle_mainframe+1|N>0d:4j0
 @B 0c:is=3q:10903+115|execute_subaction|->0d:4j0,0c:13c,0c:gr,0c:13f
 @B 0c:it=3q:11018+29|build_role_selector+1|A
-@B 0c:iu=3q:11047+112|handle_presentational_getbyrole|WA>0c:65p,0c:6ro,0c:63k,0a:1d
+@B 0c:iu=3q:11047+112|handle_presentational_getbyrole|WA>0c:65p,0c:6ro,0c:63k,0a:1e
 @B 0c:iv=3q:11159+54|eval_body_in_active_frame|->0c:70
 @B 0c:iw=3q:11213+71|handle_getbyrole+1|NA>0c:it,0c:iu,0c:5nt,0c:iy
 @B 0c:ix=3q:11284+11|normalize_ws|-
@@ -2731,7 +2731,7 @@
 @B 0c:oa=3s:3638+110|resolve_cdp_url#6|NX>0c:5nm,0c:nz,0c:5nt#hdr=async fn resolve_cdp_url(input: &str, headers: &[(String, String)]) -> Result<String, String> {
 @B 0c:ob=3s:3748+104|resolve_cdp_url#7|NX>0c:5nm,0c:70,0c:3o5,0c:1ps#hdr=async fn resolve_cdp_url(input: &str, headers: &[(String, String)]) -> Result<String, String> {
 @B 0c:oc=3s:3852+74|resolve_cdp_url#8|X>0c:1ps,0c:1j9,0c:5xt#hdr=async fn resolve_cdp_url(input: &str, headers: &[(String, String)]) -> Result<String, String> {
-@B 0c:od=3s:3926+132|resolve_cdp_url#9|AX>0d:4j0,0c:3o5,0a:17,0c:12x#hdr=async fn resolve_cdp_url(input: &str, headers: &[(String, String)]) -> Result<String, String> {
+@B 0c:od=3s:3926+132|resolve_cdp_url#9|AX>0d:4j0,0c:3o5,0a:18,0c:12x#hdr=async fn resolve_cdp_url(input: &str, headers: &[(String, String)]) -> Result<String, String> {
 @B 0c:oe=3s:4058+106|resolve_cdp_url#10|AX>0c:4iv,0c:12x,0c:5nq,0c:1q3#hdr=async fn resolve_cdp_url(input: &str, headers: &[(String, String)]) -> Result<String, String> {
 @B 0c:of=3s:4164+89|resolve_cdp_url#11|X>0c:o2,0c:3o5,0d:4j0,0c:1ps#hdr=async fn resolve_cdp_url(input: &str, headers: &[(String, String)]) -> Result<String, String> {
 @B 0c:og=3s:4253+105|resolve_cdp_url#12|NAX>0c:5nt,0d:4j0#hdr=async fn resolve_cdp_url(input: &str, headers: &[(String, String)]) -> Result<String, String> {
@@ -2771,7 +2771,7 @@
 @B 0c:pe=3t:1186+51|auto_connect_cdp+2|NA>0c:ph,0c:pd,0c:qk,0c:pf
 @B 0c:pf=3t:1237+38|resolve_cdp_from_active_port_within+1|NA>0c:pg,0c:qk
 @B 0c:pg=3t:1275+30|verify_ws_endpoint|->0c:1ps,0c:3o5
-@B 0c:ph=3t:1305+77|get_chrome_user_data_dirs+3|->0c:622,0d:4j0,0a:17
+@B 0c:ph=3t:1305+77|get_chrome_user_data_dirs+3|->0c:622,0d:4j0,0a:18
 @B 0c:pi=3t:1382+40|list_chrome_profiles|-
 @B 0c:pj=3t:1422+52|resolve_chrome_profile|->0c:pi,0c:6ju,0c:pk
 @B 0c:pk=3t:1474+31|format_profile_list|A
@@ -2801,7 +2801,7 @@
 @B 0c:q8=3u:296+78|CdpClient#1|X>0c:q5#hdr=impl CdpClient {
 @B 0c:q9=3u:374+106|CdpClient#2|X>0d:4j0,0c:13p,0c:5nm,0c:3z#hdr=impl CdpClient {
 @B 0c:qa=3u:480+112|CdpClient#3|WX>0c:70,0c:1yw,0c:1m#hdr=impl CdpClient {
-@B 0c:qb=3u:592+85|CdpClient#4|NX>0c:70,0a:17#hdr=impl CdpClient {
+@B 0c:qb=3u:592+85|CdpClient#4|NX>0c:70,0a:18#hdr=impl CdpClient {
 @B 0c:qc=3u:677+26|InspectProxyHandle+1|->0c:3z,0c:1yw
 @B 0c:qd=3u:703+18|enable_tcp_keepalive|->0c:qe,0c:622
 @B 0c:qe=3u:721+88|underlying_tcp_stream#0|NX>0c:q5,0c:1ps#hdr=fn underlying_tcp_stream(
@@ -3132,7 +3132,7 @@
 @B 0c:zf=46:1625+119|get_element_styles#0|X>0c:yx,0c:z0,0d:4j0#hdr=pub async fn get_element_styles(
 @B 0c:zg=46:1744+113|get_element_styles#1|X>0c:z0,0c:yp,0c:z2,0d:4j0#hdr=pub async fn get_element_styles(
 @B 0c:zh=46:1857+95|get_element_styles#2|WX>0c:z2,0d:4j0,0c:df,0c:z1#hdr=pub async fn get_element_styles(
-@B 0c:zi=47:1+50|wants_hint+2|W>0c:12x,0c:zj,0c:10h,0a:17
+@B 0c:zi=47:1+50|wants_hint+2|W>0c:12x,0c:zj,0c:10h,0a:18
 @B 0c:zj=48:1+56|base_domain+4|N>0c:12x,0d:4j0
 @B 0c:zk=48:57+71|HostPolicy|N>0c:zj,04:00,0c:rk,0c:12x
 @B 0c:zl=49:1+19|RoutedResponse+1|-
@@ -3171,38 +3171,38 @@
 @B 0c:10i=4b:1740+37|input_schema+1|W>0c:10e,0c:zj,0c:6ju
 @B 0c:10j=4b:1777+76|load_flow+1|->0c:10e,0c:10g,0c:10i,0c:10o
 @B 0c:10k=4b:1853+11|prepare|->0c:25,0c:10l,0d:4j0
-@B 0c:10l=4b:1864+82|prepare_all|W>0d:4j0,0a:17,0c:12y,0c:12x
+@B 0c:10l=4b:1864+82|prepare_all|W>0d:4j0,0a:18,0c:12y,0c:12x
 @B 0c:10m=4b:1946+43|PreparedRequest+3|W>0c:1hy,0c:12z,0c:10o,0c:12x
 @B 0c:10n=4b:1989+58|collect_writes+2|->0c:10o,0c:10m,0c:133,0c:25
 @B 0c:10o=4b:2047+59|AllowWrite+1|->0c:12x,0c:4iv,0c:63k,0c:rk
-@B 0c:10p=4b:2106+104|is_graphql_query#0|WNX>0d:4j0,0a:17,0c:4iv,0c:12x#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
-@B 0c:10q=4b:2210+113|is_graphql_query#1|NAX>0c:101,0a:17,0c:4iv,0c:zj#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
-@B 0c:10r=4b:2323+103|is_graphql_query#2|NAX>0d:4j0,0a:17,0c:zr,0c:zs#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
+@B 0c:10p=4b:2106+104|is_graphql_query#0|WNX>0d:4j0,0a:18,0c:4iv,0c:12x#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
+@B 0c:10q=4b:2210+113|is_graphql_query#1|NAX>0c:101,0a:18,0c:4iv,0c:zj#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
+@B 0c:10r=4b:2323+103|is_graphql_query#2|NAX>0d:4j0,0a:18,0c:zr,0c:zs#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
 @B 0c:10s=4b:2426+102|is_graphql_query#3|NX>0c:zr,0c:12h,0c:12i,0c:4iv#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
-@B 0c:10t=4b:2528+110|is_graphql_query#4|NX>0d:4j0,0c:zr,0c:12g,0a:17#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
+@B 0c:10t=4b:2528+110|is_graphql_query#4|NX>0d:4j0,0c:zr,0c:12g,0a:18#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
 @B 0c:10u=4b:2638+113|is_graphql_query#5|WNAX>0c:12g,0c:12h,0c:12i,0c:4iv#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
-@B 0c:10v=4b:2751+123|is_graphql_query#6|ENX>0c:1hy,0c:4iv,0a:17,0c:1bn#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
-@B 0c:10w=4b:2874+121|is_graphql_query#7|ENX>0a:17,0d:4j0,0c:4iv#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
-@B 0c:10x=4b:2995+116|is_graphql_query#8|NX>0c:4iv,0a:17,0c:10l#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
-@B 0c:10y=4b:3111+118|is_graphql_query#9|NX>0c:4iv,0a:17,0d:4j0,0c:25#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
-@B 0c:10z=4b:3229+117|is_graphql_query#10|ENAX>0a:17,0d:4j0,0c:10i,0c:107#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
+@B 0c:10v=4b:2751+123|is_graphql_query#6|ENX>0c:1hy,0c:4iv,0a:18,0c:1bn#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
+@B 0c:10w=4b:2874+121|is_graphql_query#7|ENX>0a:18,0d:4j0,0c:4iv#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
+@B 0c:10x=4b:2995+116|is_graphql_query#8|NX>0c:4iv,0a:18,0c:10l#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
+@B 0c:10y=4b:3111+118|is_graphql_query#9|NX>0c:4iv,0a:18,0d:4j0,0c:25#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
+@B 0c:10z=4b:3229+117|is_graphql_query#10|ENAX>0a:18,0d:4j0,0c:10i,0c:107#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
 @B 0c:110=4b:3346+94|is_graphql_query#11|NX>0d:4j0,0c:10d,0c:10e,0c:zz#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
-@B 0c:111=4b:3440+124|is_graphql_query#12|NAX>0c:4iv,0a:17,0d:387,0c:10e#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
-@B 0c:112=4b:3564+119|is_graphql_query#13|NAX>0d:4j0,0a:17,0c:101,0c:4iv#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
+@B 0c:111=4b:3440+124|is_graphql_query#12|NAX>0c:4iv,0a:18,0d:387,0c:10e#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
+@B 0c:112=4b:3564+119|is_graphql_query#13|NAX>0d:4j0,0a:18,0c:101,0c:4iv#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
 @B 0c:113=4b:3683+109|is_graphql_query#14|WNX>0d:387,0c:10f,0c:10j,0d:4j0#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
-@B 0c:114=4b:3792+116|is_graphql_query#15|NX>0a:17,0c:622,0c:4iv,0c:12x#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
-@B 0c:115=4b:3908+116|is_graphql_query#16|NX>0a:17,0d:4j0,0c:5dj,0c:5vw#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
+@B 0c:114=4b:3792+116|is_graphql_query#15|NX>0a:18,0c:622,0c:4iv,0c:12x#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
+@B 0c:115=4b:3908+116|is_graphql_query#16|NX>0a:18,0d:4j0,0c:5dj,0c:5vw#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
 @B 0c:116=4b:4024+99|is_graphql_query#17|NAX>0c:12h,0c:1q4,0d:387,0c:10f#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
-@B 0c:117=4b:4123+107|is_graphql_query#18|WNAX>0a:17,0c:10l,0d:4j0,0c:10i#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
-@B 0c:118=4b:4230+122|is_graphql_query#19|NAX>0a:17#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
-@B 0c:119=4b:4352+118|is_graphql_query#20|NAX>0d:4j0,0a:17#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
-@B 0c:11a=4b:4470+119|is_graphql_query#21|NAX>0d:4j0,0a:17#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
-@B 0c:11b=4b:4589+121|is_graphql_query#22|NAX>0d:4j0,0a:17#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
-@B 0c:11c=4b:4710+129|is_graphql_query#23|NAX>0d:4j0,0a:17#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
-@B 0c:11d=4b:4839+123|is_graphql_query#24|NAX>0a:17,0d:4j0#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
-@B 0c:11e=4b:4962+118|is_graphql_query#25|NAX>0c:zr,0c:10l,0d:4j0,0a:17#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
-@B 0c:11f=4b:5080+117|is_graphql_query#26|NAX>0a:17,0d:4j0,0c:25#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
-@B 0c:11g=4b:5197+105|is_graphql_query#27|NX>0d:387,0a:17,0c:101,0c:10f#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
+@B 0c:117=4b:4123+107|is_graphql_query#18|WNAX>0a:18,0c:10l,0d:4j0,0c:10i#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
+@B 0c:118=4b:4230+122|is_graphql_query#19|NAX>0a:18#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
+@B 0c:119=4b:4352+118|is_graphql_query#20|NAX>0d:4j0,0a:18#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
+@B 0c:11a=4b:4470+119|is_graphql_query#21|NAX>0d:4j0,0a:18#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
+@B 0c:11b=4b:4589+121|is_graphql_query#22|NAX>0d:4j0,0a:18#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
+@B 0c:11c=4b:4710+129|is_graphql_query#23|NAX>0d:4j0,0a:18#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
+@B 0c:11d=4b:4839+123|is_graphql_query#24|NAX>0a:18,0d:4j0#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
+@B 0c:11e=4b:4962+118|is_graphql_query#25|NAX>0c:zr,0c:10l,0d:4j0,0a:18#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
+@B 0c:11f=4b:5080+117|is_graphql_query#26|NAX>0a:18,0d:4j0,0c:25#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
+@B 0c:11g=4b:5197+105|is_graphql_query#27|NX>0d:387,0a:18,0c:101,0c:10f#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
 @B 0c:11h=4b:5302+108|is_graphql_query#28|NX>0c:4iv,0c:1m,0c:12v,0d:4j0#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
 @B 0c:11i=4b:5410+104|is_graphql_query#29|NAX>0c:rk,0c:zj,0c:12g,0d:4j0#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
 @B 0c:11j=4b:5514+91|is_graphql_query#30|NAX>0c:67f,0c:10l,0c:12g,0d:4j0#hdr=fn is_graphql_query(body: Option<&str>) -> bool {
@@ -3224,7 +3224,7 @@
 @B 0c:11z=4d:384+59|env_proxies+2|N>0d:4j0,0c:12x,0c:2d,0c:68o
 @B 0c:120=4d:443+52|Resolve+1|N>0c:1hy,0c:11x,0c:11y
 @B 0c:121=4d:495+134|Resolve#0|NX>0c:1hy,0c:12x,0c:11u,0c:11y#hdr=impl Resolve for SystemResolver {
-@B 0c:122=4d:629+117|Resolve#1|NX>0c:11y,0c:3g7,0c:1hy,0a:17#hdr=impl Resolve for SystemResolver {
+@B 0c:122=4d:629+117|Resolve#1|NX>0c:11y,0c:3g7,0c:1hy,0a:18#hdr=impl Resolve for SystemResolver {
 @B 0c:123=4d:746+99|Resolve#2|NAX>0c:6y1,0c:zm,0d:4j0,0c:3z#hdr=impl Resolve for SystemResolver {
 @B 0c:124=4d:845+113|Resolve#3|NX>0c:zm,0d:4j0,0c:3z,0c:6y1#hdr=impl Resolve for SystemResolver {
 @B 0c:125=4d:958+101|Resolve#4|NX>0c:11x,0c:1hy,0c:6y1,0c:zm#hdr=impl Resolve for SystemResolver {
@@ -3304,7 +3304,7 @@
 @B 0c:147=4l:315+71|domain_filter_script#1|NAX>0c:6q4,0c:69l#hdr=fn domain_filter_script(allowed_domains: &[String]) -> String {
 @B 0c:148=4l:386+73|domain_filter_script#2|NAX>0c:6q4,0c:69l#hdr=fn domain_filter_script(allowed_domains: &[String]) -> String {
 @B 0c:149=4l:459+40|install_domain_filter_fetch+1|NA>0c:70,0c:144
-@B 0c:14a=4l:499+77|format_console_arg|->04:03,0a:1d
+@B 0c:14a=4l:499+77|format_console_arg|->04:03,0a:1e
 @B 0c:14b=4l:576+32|format_console_args+3|-
 @B 0c:14c=4l:608+126|EventTracker#0|WX>0c:13p,0c:1ps,0c:70,0c:144#hdr=impl EventTracker {
 @B 0c:14d=4l:734+109|EventTracker#1|X>0d:4j0,0c:143,0c:146#hdr=impl EventTracker {
@@ -3371,17 +3371,17 @@
 @B 0c:162=4t:344+34|classify_blocker|->0d:4j0,0c:164
 @B 0c:163=4t:378+12|suggest_blocker_fix|-
 @B 0c:164=4t:390+62|recommend_fix+3|->0d:4j0,0c:6ao
-@B 0c:165=4t:452+38|build_root_causes|W>0a:17
-@B 0c:166=4t:490+31|collect_files_to_read+1|W>0a:17
+@B 0c:165=4t:452+38|build_root_causes|W>0a:18
+@B 0c:166=4t:490+31|collect_files_to_read+1|W>0a:18
 @B 0c:167=4t:521+114|format_report|->0c:6ao,0c:166
-@B 0c:168=4u:1+68|TreeNode+4|->0c:2b,0a:17,0c:zr
+@B 0c:168=4u:1+68|TreeNode+4|->0c:2b,0a:18,0c:zr
 @B 0c:169=4v:1+64|recording-cursor.js|W>0c:5qc,0c:5vs
 @B 0c:16a=4w:1+69|recording.rs:head|-
 @B 0c:16b=4w:70+71|output_extension+5|->0c:24n,0c:5vw,0c:5qo
 @B 0c:16c=4w:141+27|CaptureSession+2|->0c:16k
 @B 0c:16d=4w:168+83|RecordingCursorHistory+2|->0c:6yv,0c:4iv,0c:5qo
-@B 0c:16e=4w:251+22|ensure_cursor_overlays+1|W>0a:1c
-@B 0c:16f=4w:273+90|CursorOverlay|->0a:1c,0c:70
+@B 0c:16e=4w:251+22|ensure_cursor_overlays+1|W>0a:1d
+@B 0c:16f=4w:273+90|CursorOverlay|->0a:1d,0c:70
 @B 0c:16g=4w:363+40|point_in_polygon+3|->0c:5qo,0c:17r
 @B 0c:16h=4w:403+42|composite_ripple|->0d:4j0,0c:17r,0c:5vw,0c:5vs
 @B 0c:16i=4w:445+63|composite_cursor|->0c:5vw,0c:5vs,0c:16g
@@ -3433,7 +3433,7 @@
 @B 0c:17s=4x:658+156|get_screenshot_dir|->0d:387,0c:4iv,0c:17j,0c:17m
 @B 0c:17t=4y:1+169|snapshot.rs:head|->0c:1ps,0c:70,0c:17w,0c:4iv
 @B 0c:17u=4y:170+39|normalize_snapshot_name+2|->0d:4j0
-@B 0c:17v=4y:209+110|TreeNode+5|W>0c:13p,0c:12x,0c:6fs,0a:17
+@B 0c:17v=4y:209+110|TreeNode+5|W>0c:13p,0c:12x,0c:6fs,0a:18
 @B 0c:17w=4y:319+98|take_snapshot#0|X>0d:498,0c:70,0c:189,0c:180#hdr=pub async fn take_snapshot(
 @B 0c:17x=4y:417+108|take_snapshot#1|X>0c:1m,0c:185,0d:4j0,0c:181#hdr=pub async fn take_snapshot(
 @B 0c:17y=4y:525+99|take_snapshot#2|X>0c:70#hdr=pub async fn take_snapshot(
@@ -3495,7 +3495,7 @@
 @B 0c:19i=52:341+138|enrich_tool_output+1|A>0c:19h,0c:1j9,0c:12x,0d:4j0
 @B 0c:19j=52:479+23|first_chat_command|->0c:1ps,0c:6gr
 @B 0c:19k=52:502+70|chat_command_args|->0c:19j,0c:5o,0d:4j0,0c:8t
-@B 0c:19l=52:572+96|stream_gateway_response#0|X>0c:1ps,0a:17#hdr=async fn stream_gateway_response(
+@B 0c:19l=52:572+96|stream_gateway_response#0|X>0c:1ps,0a:18#hdr=async fn stream_gateway_response(
 @B 0c:19m=52:668+102|stream_gateway_response#1|WNX#hdr=async fn stream_gateway_response(
 @B 0c:19n=52:770+91|stream_gateway_response#2|NX>0c:9c,0c:5vw#hdr=async fn stream_gateway_response(
 @B 0c:19o=52:861+113|stream_gateway_response#3|AX>0c:6p,0c:66r,0d:ro,0c:1jd#hdr=async fn stream_gateway_response(
@@ -3602,8 +3602,8 @@
 @B 0c:1ch=5h:59+53|context_from_tools+1|->0c:1cp
 @B 0c:1ci=5h:112+94|InvocationRecord+1|-
 @B 0c:1cj=5h:206+55|InvocationCompletion+1|->0c:1cq,0c:1cp
-@B 0c:1ck=5h:261+103|RuntimeState#0|WX>0c:1ch,0a:17#hdr=impl RuntimeState {
-@B 0c:1cl=5h:364+114|RuntimeState#1|WX>0c:1co,0a:17,04:44,0c:1cg#hdr=impl RuntimeState {
+@B 0c:1ck=5h:261+103|RuntimeState#0|WX>0c:1ch,0a:18#hdr=impl RuntimeState {
+@B 0c:1cl=5h:364+114|RuntimeState#1|WX>0c:1co,0a:18,04:44,0c:1cg#hdr=impl RuntimeState {
 @B 0c:1cm=5h:478+37|RuntimeState#2|X>0c:13p#hdr=impl RuntimeState {
 @B 0c:1cn=5h:515+26|unsupported_error+1|-
 @B 0c:1co=5h:541+48|normalize_tool+1|A>0c:12x
@@ -3636,7 +3636,7 @@
 @B 0c:1df=5i:1584+93|print_primary_response#7|X>0c:49,0c:1d5#hdr=fn print_primary_response(resp: &Response, action: Option<&str>, opts: &OutputOptions) {
 @B 0c:1dg=5i:1677+95|print_primary_response#8|X>0c:49#hdr=fn print_primary_response(resp: &Response, action: Option<&str>, opts: &OutputOptions) {
 @B 0c:1dh=5i:1772+97|print_primary_response#9|AX>0c:49,0c:63k,0c:1ps,0c:5xt#hdr=fn print_primary_response(resp: &Response, action: Option<&str>, opts: &OutputOptions) {
-@B 0c:1di=5i:1869+114|print_primary_response#10|WAX>0c:49,0a:1d,0c:1d2,0c:1d3#hdr=fn print_primary_response(resp: &Response, action: Option<&str>, opts: &OutputOptions) {
+@B 0c:1di=5i:1869+114|print_primary_response#10|WAX>0c:49,0a:1e,0c:1d2,0c:1d3#hdr=fn print_primary_response(resp: &Response, action: Option<&str>, opts: &OutputOptions) {
 @B 0c:1dj=5i:1983+52|print_lifecycle_note+1|->0c:1d6,0c:49
 @B 0c:1dk=5i:2035+112|print_command_help#0|NAX>0c:1m,0c:1o,0c:6it#hdr=pub fn print_command_help(command: &str) -> bool {
 @B 0c:1dl=5i:2147+101|print_command_help#1|NAX>0d:3eq#hdr=pub fn print_command_help(command: &str) -> bool {
@@ -3645,10 +3645,10 @@
 @B 0c:1do=5i:2519+115|print_command_help#4|WAX>0c:13j,0c:1m,0c:5nt,0c:1ml#hdr=pub fn print_command_help(command: &str) -> bool {
 @B 0c:1dp=5i:2634+93|print_command_help#5|WAX>0c:5nt,0c:6ba#hdr=pub fn print_command_help(command: &str) -> bool {
 @B 0c:1dq=5i:2727+119|print_command_help#6|NAX>0c:2b#hdr=pub fn print_command_help(command: &str) -> bool {
-@B 0c:1dr=5i:2846+113|print_command_help#7|X>0a:17,0d:8u,0c:6ao,0c:1jd#hdr=pub fn print_command_help(command: &str) -> bool {
-@B 0c:1ds=5i:2959+102|print_command_help#8|ENAX>0c:5vv,0c:1n,0a:1d,0d:ro#hdr=pub fn print_command_help(command: &str) -> bool {
+@B 0c:1dr=5i:2846+113|print_command_help#7|X>0a:18,0d:8u,0c:6ao,0c:1jd#hdr=pub fn print_command_help(command: &str) -> bool {
+@B 0c:1ds=5i:2959+102|print_command_help#8|ENAX>0c:5vv,0c:1n,0a:1e,0d:ro#hdr=pub fn print_command_help(command: &str) -> bool {
 @B 0c:1dt=5i:3061+108|print_command_help#9|NAX>0c:6yz,0c:2b,0c:67f#hdr=pub fn print_command_help(command: &str) -> bool {
-@B 0c:1du=5i:3169+111|print_command_help#10|WNAX>0c:67f,0a:18,0c:470#hdr=pub fn print_command_help(command: &str) -> bool {
+@B 0c:1du=5i:3169+111|print_command_help#10|WNAX>0c:67f,0a:19,0c:470#hdr=pub fn print_command_help(command: &str) -> bool {
 @B 0c:1dv=5i:3280+117|print_command_help#11|WNAX>0c:1nu#hdr=pub fn print_command_help(command: &str) -> bool {
 @B 0c:1dw=5i:3397+96|print_command_help#12|ENX>0c:2b,0c:67k,0c:5nt,0c:5xt#hdr=pub fn print_command_help(command: &str) -> bool {
 @B 0c:1dx=5i:3493+139|print_command_help#13|WNAX>0c:1m,0c:5xt#hdr=pub fn print_command_help(command: &str) -> bool {
@@ -3662,10 +3662,10 @@
 @B 0c:1e5=5i:4351+12|print_command_help#21|NAX#hdr=pub fn print_command_help(command: &str) -> bool {
 @B 0c:1e6=5i:4363+93|print_help#0|WNX>0c:6zd,0c:6mx#hdr=pub fn print_help() {
 @B 0c:1e7=5i:4456+74|print_help#1|NAX>0c:3df,0c:5nt,0c:1m#hdr=pub fn print_help() {
-@B 0c:1e8=5i:4530+76|print_help#2|WNAX>0c:1lz,0c:6et,0c:25,0a:17#hdr=pub fn print_help() {
+@B 0c:1e8=5i:4530+76|print_help#2|WNAX>0c:1lz,0c:6et,0c:25,0a:18#hdr=pub fn print_help() {
 @B 0c:1e9=5i:4606+45|print_help#3|NAX>0c:1m,0c:6yz,04:00,04:04#hdr=pub fn print_help() {
 @B 0c:1ea=5i:4651+49|print_help#4|X>0c:24n,0c:5xt,0c:6eu#hdr=pub fn print_help() {
-@B 0c:1eb=5i:4700+57|print_help#5|WNX>0c:1m,0c:5xt,0a:17,0d:v8#hdr=pub fn print_help() {
+@B 0c:1eb=5i:4700+57|print_help#5|WNX>0c:1m,0c:5xt,0a:18,0d:v8#hdr=pub fn print_help() {
 @B 0c:1ec=5i:4757+46|print_help#6|WNX>0c:66k,0c:6eu,0c:1ms,04:43#hdr=pub fn print_help() {
 @B 0c:1ed=5i:4803+57|print_help#7|X>0c:1o,0c:1se,04:43,0c:6q4#hdr=pub fn print_help() {
 @B 0c:1ee=5i:4860+31|print_snapshot_diff|->0c:49,0c:5vy
@@ -3686,7 +3686,7 @@
 @B 0c:1et=5j:501+62|parse_plugin_add_args|->0c:63k
 @B 0c:1eu=5j:563+75|discover_plugin_manifest+4|->0c:1eo,0c:1ps,0c:63k,0c:622
 @B 0c:1ev=5j:638+30|read_config_json+1|->0c:6ju
-@B 0c:1ew=5j:668+25|upsert_plugin_config|W>0c:1ev,0c:6ju,0a:17
+@B 0c:1ew=5j:668+25|upsert_plugin_config|W>0c:1ev,0c:6ju,0a:18
 @B 0c:1ex=5j:693+56|build_plugin_config_from_add+1|->0c:1eu,0c:6ju
 @B 0c:1ey=5j:749+37|add_plugin_command|->0c:1et,0c:1es,0c:1eu,0c:1ex
 @B 0c:1ez=5j:786+90|run_plugin_command|->0c:1f0,0c:1ey,0c:1f1,0c:1en
@@ -3730,7 +3730,7 @@
 @B 0c:1g1=5l:43+69|SessionFile+1|->0c:24n,0c:6k
 @B 0c:1g2=5l:112+83|owns_session|->0c:24n,0c:1g1
 @B 0c:1g3=5m:1+57|SettingsError+3|A>0c:6ya,0c:1gj
-@B 0c:1g4=5n:1+51|Requested+3|->0c:4iv,0a:17,0c:1gj,0c:5tq
+@B 0c:1g4=5n:1+51|Requested+3|->0c:4iv,0a:18,0c:1gj,0c:5tq
 @B 0c:1g5=5n:52+156|Patch|WA>0d:4j0,0c:1gj,0c:63j,0c:4iv
 @B 0c:1g6=5o:1+86|Change+4|A>0c:672,0c:1gj
 @B 0c:1g7=5o:87+54|is_local_only+1|N>0c:622
@@ -3739,7 +3739,7 @@
 @B 0c:1ga=5o:296+39|displace+1|-
 @B 0c:1gb=5p:1+72|ParsedProxy+3|->0c:1xm
 @B 0c:1gc=5q:1+76|IdleTimeout+4|A>0c:1yh
-@B 0c:1gd=5q:77+38|RestoreView+3|->0a:17,0c:1gj,0c:5tq
+@B 0c:1gd=5q:77+38|RestoreView+3|->0a:18,0c:1gj,0c:5tq
 @B 0c:1ge=5q:115+108|Running#0|WNX>0d:v8,0c:4iv,0c:1gj,0c:1m#hdr=impl Running {
 @B 0c:1gf=5q:223+110|Running#1|AX>0c:1yh,0c:1f7,0c:1gc,0c:1gj#hdr=impl Running {
 @B 0c:1gg=5r:1+32|var+4|->0c:63k
@@ -3785,7 +3785,7 @@
 @B 0c:1hk=5v:39+51|find_package_root+1|->0c:622
 @B 0c:1hl=5v:90+40|parse_frontmatter|->0c:5vy
 @B 0c:1hm=5v:130+57|discover_skills+2|->0c:1hl,0d:8u,04:04
-@B 0c:1hn=5v:187+33|collect_supplementary_files|->0a:17,0c:6vm
+@B 0c:1hn=5v:187+33|collect_supplementary_files|->0a:18,0c:6vm
 @B 0c:1ho=5v:220+39|resolve_ref+1|->0c:1ps,0c:63k,0c:49
 @B 0c:1hp=5v:259+58|run_get_refs|->0c:1hn,0c:2g,0d:4j0,0c:1ho
 @B 0c:1hq=5v:317+44|run_list|->0c:1hm
@@ -3895,7 +3895,7 @@
 @B 0c:1km=6i:367+5|New Features|-
 @B 0c:1kn=6i:372+17|Behavior Changes+2|N>0c:6bc
 @B 0c:1ko=6i:389+47|Behavior Changes+8|N>0c:bm,0c:5vt
-@B 0c:1kp=6i:436+70|Improvements+14|WA>0a:1b,0c:6qq
+@B 0c:1kp=6i:436+70|Improvements+14|WA>0a:1c,0c:6qq
 @B 0c:1kq=6i:506+64|Improvements+12|W>0c:3z,0c:1m,0d:p2
 @B 0c:1kr=6i:570+56|Infrastructure+10|->0c:1jd,0c:rk,0c:27
 @B 0c:1ks=6i:626+24|New Features+3|A>0c:25,0c:5nt,0c:3z,0c:6yz
@@ -3908,7 +3908,7 @@
 @B 0c:1kz=6i:833+6|New Features|->0c:5x5,0d:qp,0c:24n
 @B 0c:1l0=6i:839+14|Bug Fixes+1|A>0c:6et
 @B 0c:1l1=6i:853+27|New Features+2|->0c:5xt
-@B 0c:1l2=6i:880+47|Bug Fixes+7|WNA>0c:1k3,0c:2cu,0d:8u,0a:17
+@B 0c:1l2=6i:880+47|Bug Fixes+7|WNA>0c:1k3,0c:2cu,0d:8u,0a:18
 @B 0c:1l3=6i:927+60|New Features+9|A>0c:1ir,0c:672,0c:1k5
 @B 0c:1l4=6i:987+45|Bug Fixes+4|EW>04:43,0c:4k0,0c:6it,0c:1ir
 @B 0c:1l5=6i:1032+16|New Features+1|N
@@ -3938,13 +3938,13 @@
 @B 0c:1lt=6j:322+13|Discarded tab revival+1|W
 @B 0c:1lu=6j:335+47|Iframe support+2|-
 @B 0c:1lv=6j:382+25|Debug|->0c:1m
-@B 0c:1lw=6j:407+76|Auth vault|WNA>0a:18,0c:470,0d:00
+@B 0c:1lw=6j:407+76|Auth vault|WNA>0a:19,0c:470,0d:00
 @B 0c:1lx=6j:483+47|Confirmation+3|WNA
 @B 0c:1ly=6j:530+25|Dashboard+1|NA>0c:6et,0c:6qq
 @B 0c:1lz=6j:555+44|Chat+2|NA>0c:1o
 @B 0c:1m0=6j:599+21|React / Web Vitals|->0c:1q3
 @B 0c:1m1=6j:620+23|Accessibility audits+1|N
-@B 0c:1m2=6j:643+62|Global options|N>0c:24n,0c:1n,04:04,0a:17
+@B 0c:1m2=6j:643+62|Global options|N>0c:24n,0c:1n,04:04,0a:18
 @B 0c:1m3=6j:705+41|Batch execution|NA
 @B 0c:1m4=6j:746+71|MCP server|NA
 @B 0c:1m5=6j:817+26|Command chaining+1|->04:04
@@ -3955,7 +3955,7 @@
 @B 0c:1ma=6k:192+21|Overriding Boolean Options+1|N
 @B 0c:1mb=6k:213+47|Plugins|NA
 @B 0c:1mc=6k:260+34|Environment Variables#0|NX#hdr=Environment Variables
-@B 0c:1md=6k:294+23|Environment Variables#1|WNAX>0a:1d,04:00,0c:1m#hdr=Environment Variables
+@B 0c:1md=6k:294+23|Environment Variables#1|WNAX>0a:1e,04:00,0c:1m#hdr=Environment Variables
 @B 0c:1me=6k:317+28|Environment Variables#2|NX#hdr=Environment Variables
 @B 0c:1mf=6k:345+10|Error Handling|-
 @B 0c:1mg=6l:1+40|Usage+2|NA
@@ -3969,10 +3969,10 @@
 @B 0c:1mo=6o:1+81|Binary Discovery+3|EU>0c:1se,0c:1nu,0c:2gx
 @B 0c:1mp=6o:82+35|Chrome-Specific Features+1|N
 @B 0c:1mq=6p:1+66|Installation+3|ENU>0c:4k0,0c:2cu
-@B 0c:1mr=6p:67+31|Differences from Chrome+1|->0c:1ma,0a:18,0c:1m,0c:24n
+@B 0c:1mr=6p:67+31|Differences from Chrome+1|->0c:1ma,0a:19,0c:1m,0c:24n
 @B 0c:1ms=6q:1+5|title+2|-
 @B 0c:1mt=6r:1+78|Installation+4|EN>0c:4k0,0c:2cu
-@B 0c:1mu=6r:79+32|Differences from Chrome+1|->0c:1ma,0a:18,0c:1m,0c:24n
+@B 0c:1mu=6r:79+32|Differences from Chrome+1|->0c:1ma,0a:19,0c:1m,0c:24n
 @B 0c:1mv=6r:111+10|Experimental Obscura provider|N
 @B 0c:1mw=6s:1+78|Install+6|ENA>0c:233,0c:234
 @B 0c:1mx=6s:79+4|Example|N
@@ -3985,7 +3985,7 @@
 @B 0c:1n4=6w:70+22|Linux dependencies+1|W
 @B 0c:1n5=6w:92+47|Doctor|WNA>04:04,0c:1ts,0c:2b
 @B 0c:1n6=6w:139+68|Custom browser+4|EN>0c:5h6,0c:1m,0c:12x
-@B 0c:1n7=6x:1+129|Requirements+9|ENAU>0c:1m,0a:17,0d:v8
+@B 0c:1n7=6x:1+129|Requirements+9|ENAU>0c:1m,0a:18,0d:v8
 @B 0c:1n8=6x:130+77|2. Sign WebDriverAgent (one-time)+8|ENU>0c:1n
 @B 0c:1n9=6y:1+42|pages+1|A
 @B 0c:1na=6z:1+9|native-mode.mdx|-
@@ -4040,7 +4040,7 @@
 @B 0c:1on=7f:14+6|Browser version check|WN
 @B 0c:1oo=7f:20+11|Threat Model|NA>04:0o
 @B 0c:1op=7f:31+13|Known limitations|NA
-@B 0c:1oq=7f:44+54|Authentication Vault|WNA>0a:18,0c:2cu
+@B 0c:1oq=7f:44+54|Authentication Vault|WNA>0a:19,0c:2cu
 @B 0c:1or=7f:98+73|Plugins|NA
 @B 0c:1os=7f:171+32|Content Boundary Markers|EN
 @B 0c:1ot=7f:203+30|Domain Allowlist|EN>0c:1k5,0c:5xt
@@ -4118,7 +4118,7 @@
 @B 0c:1qt=87:362+6|New Features|->0c:5x5,0d:qp,0c:24n
 @B 0c:1qu=87:368+14|Bug Fixes+1|A>0c:6et
 @B 0c:1qv=87:382+27|New Features+2|->0c:5xt
-@B 0c:1qw=87:409+47|Bug Fixes+7|WNA>0c:1k3,0c:2cu,0d:8u,0a:17
+@B 0c:1qw=87:409+47|Bug Fixes+7|WNA>0c:1k3,0c:2cu,0d:8u,0a:18
 @B 0c:1qx=87:456+60|New Features+9|A>0c:1ir,0c:672,0c:1k5
 @B 0c:1qy=87:516+45|Bug Fixes+4|EWU>04:43,0c:4k0,0c:6it,0c:1ir
 @B 0c:1qz=87:561+16|New Features+1|N
@@ -4143,11 +4143,11 @@
 @B 0c:1ri=89:233+24|Stable tab ids and labels|N>0c:6ao,0c:3pu
 @B 0c:1rj=89:257+47|Iframe support+2|-
 @B 0c:1rk=89:304+21|Debug|->0c:1m
-@B 0c:1rl=89:325+60|Auth vault|WNA>0a:18,0c:470,0d:00
+@B 0c:1rl=89:325+60|Auth vault|WNA>0a:19,0c:470,0d:00
 @B 0c:1rm=89:385+69|Confirmation+5|WNA>0c:6et,0c:6qq
 @B 0c:1rn=89:454+44|Chat+2|NA>0c:1o
 @B 0c:1ro=89:498+29|React / Web Vitals+1|->0c:1q3,0c:67l
-@B 0c:1rp=89:527+52|Global options|N>0c:24n,0c:1n,04:04,0a:17
+@B 0c:1rp=89:527+52|Global options|N>0c:24n,0c:1n,04:04,0a:18
 @B 0c:1rq=89:579+30|Batch execution|N
 @B 0c:1rr=89:609+57|MCP server|A
 @B 0c:1rs=89:666+26|Command chaining+1|->04:04
@@ -4157,7 +4157,7 @@
 @B 0c:1rw=8b:111+73|Common Configurations+7|NA>0c:1k3
 @B 0c:1rx=8b:184+47|Plugins|NA
 @B 0c:1ry=8b:231+35|Environment Variables#0|NX#hdr=Configuration > Environment Variables
-@B 0c:1rz=8b:266+26|Environment Variables#1|WX>0a:1d,04:00#hdr=Configuration > Environment Variables
+@B 0c:1rz=8b:266+26|Environment Variables#1|WX>0a:1e,04:00#hdr=Configuration > Environment Variables
 @B 0c:1s0=8b:292+14|Environment Variables#2|NX#hdr=Configuration > Environment Variables
 @B 0c:1s1=8b:306+9|Error Handling|-
 @B 0c:1s2=8c:1+8|Layout+1|E>0c:1wg,0c:1qe
@@ -4176,7 +4176,7 @@
 @B 0c:1sf=8j:78+29|Chrome-Specific Features+1|-
 @B 0c:1sg=8k:1+8|Layout+1|E>0c:1wg,0c:1qe
 @B 0c:1sh=8l:1+63|Lightpanda+3|ENU>0c:4k0,0c:2cu
-@B 0c:1si=8l:64+31|Differences from Chrome+1|->0c:1ma,0a:18,0c:1m,0c:24n
+@B 0c:1si=8l:64+31|Differences from Chrome+1|->0c:1ma,0a:19,0c:1m,0c:24n
 @B 0c:1sj=8m:1+8|Layout+1|E>0c:1wg,0c:1qe
 @B 0c:1sk=8n:1+79|Eve Extension+6|ENAU>0c:233,0c:234
 @B 0c:1sl=8n:80+4|Example|N
@@ -4190,7 +4190,7 @@
 @B 0c:1st=8t:80+47|Doctor|WNA>04:04,0c:1ts,0c:2b
 @B 0c:1su=8t:127+52|Custom browser+4|-
 @B 0c:1sv=8u:1+8|Layout+1|E>0c:1wg,0c:1qe
-@B 0c:1sw=8v:1+126|iOS Simulator+9|ENAU>0c:1m,0a:17,0d:v8
+@B 0c:1sw=8v:1+126|iOS Simulator+9|ENAU>0c:1m,0a:18,0d:v8
 @B 0c:1sx=8v:127+77|2. Sign WebDriverAgent (one-time)+8|ENU>0c:1n
 @B 0c:1sy=8w:1+41|layout.tsx:head|EN
 @B 0c:1sz=8w:42+43|RootLayout|E
@@ -4245,7 +4245,7 @@
 @B 0c:1uc=9v:1+8|Layout+1|EA>0c:1wg,0c:1qe
 @B 0c:1ud=9w:1+17|Security+1|NA>04:0o
 @B 0c:1ue=9w:18+10|Known limitations|NA
-@B 0c:1uf=9w:28+42|Authentication Vault|WNA>0a:18,0c:2cu
+@B 0c:1uf=9w:28+42|Authentication Vault|WNA>0a:19,0c:2cu
 @B 0c:1ug=9w:70+72|Plugins|NA
 @B 0c:1uh=9w:142+32|Content Boundary Markers|ENU
 @B 0c:1ui=9w:174+28|Domain Allowlist|ENU>0c:1k5
@@ -4549,7 +4549,7 @@
 @B 0c:22s=dw:80+78|Tools+1|EA>0c:5vw,0c:2r3,04:04
 @B 0c:22t=dw:158+12|How it works+2|N
 @B 0c:22u=dx:1+36|extension.ts|EN>0c:6f6,0c:1ir,0c:1gj,0c:4iv
-@B 0c:22v=dy:1+20|Browser|->0a:17
+@B 0c:22v=dy:1+20|Browser|->0a:18
 @B 0c:22w=dz:1+57|BrowserToolContext+3|EN>0c:232,0c:22u,0c:11x
 @B 0c:22x=dz:58+73|runMcpTool+4|E>0c:22y,0c:268,0c:22w,0c:12x
 @B 0c:22y=dz:131+61|requireSandbox+3|->0c:22w,0c:11x,0c:22x,0c:234
@@ -4810,7 +4810,7 @@
 @B 0c:2a1=hd:239+39|fixUnixSymlink|A>0c:24n
 @B 0c:2a2=hd:278+45|fixWindowsShims|W>0c:1ps,0b:0v
 @B 0c:2a3=he:1+126|sync-version.js|EWU>0c:1m,0c:12x,0c:1ps
-@B 0c:2a4=hf:1+130|provision.sh:head|WNA>0a:17
+@B 0c:2a4=hf:1+130|provision.sh:head|WNA>0a:18
 @B 0c:2a5=hf:131+91|Log|NA>04:44
 @B 0c:2a6=hg:1+93|run.sh|E>0c:68p,0c:1j9
 @B 0c:2a7=hh:1+44|start.sh|E
@@ -4923,7 +4923,7 @@
 @B 0c:2d6=i6:1+88|Common Slack Tasks & Patterns+10|N>0c:62b
 @B 0c:2d7=i6:89+48|Steps+3|-
 @B 0c:2d8=i6:137+47|Steps+3|-
-@B 0c:2d9=i6:184+120|Steps+8|N>0a:17,0c:67f,0c:1o
+@B 0c:2d9=i6:184+120|Steps+8|N>0a:18,0c:67f,0c:1o
 @B 0c:2da=i6:304+47|Common Ref Patterns (Session-Dependent)+1|->0c:3cl
 @B 0c:2db=i7:1+127|Slack Analysis Report+20|WN
 @B 0c:2dc=i7:128+37|[ISSUE 1]: [Title]+4|-
@@ -4948,20 +4948,20 @@
 @B 0c:2dv=ie:57+28|5. Independent Cross-Shot Review Rubric (short-drama-review — MIT)+1|->0c:2fo,0c:22h
 @B 0c:2dw=if:1+11|UI/UX Pro Max Design System Architect (ui-ux-pro-max)+1|A~>0c:2ea,0c:2dz
 @B 0c:2dx=if:12+17|1. @hard Guardrails (Non-Negotiable)|WA>0d:m1,0c:6yv,0c:5vv,0c:5tn
-@B 0c:2dy=if:29+24|2. @catalyst Freedom & All-Scenario Routing (Zero Aesthetic Straitjackets)|A>0c:5vt,0c:5vs,0a:1d,0c:5no
+@B 0c:2dy=if:29+24|2. @catalyst Freedom & All-Scenario Routing (Zero Aesthetic Straitjackets)|A>0c:5vt,0c:5vs,0a:1e,0c:5no
 @B 0c:2dz=ig:1+18|All-Scenario UI Playbook (Surface Modes, Stack Matrix, Motion Physics & Hardening)+1|->0c:629
 @B 0c:2e0=ig:19+8|Refinement vs. Redesign (Exact Steering Verbs)|->0d:r9
 @B 0c:2e1=ig:27+26|Part 2: All-Scenario UI Stack & Component Selection Matrix+1|A
 @B 0c:2e2=ig:53+17|0. 5-Medium Motion Decision Ladder+1|EAU
-@B 0c:2e3=ig:70+14|2. Easing, Duration & Physicality+1|W>0c:5vs,0c:62u,0a:1d,0c:5vx
+@B 0c:2e3=ig:70+14|2. Easing, Duration & Physicality+1|W>0c:5vs,0c:62u,0a:1e,0c:5vx
 @B 0c:2e4=ig:84+7|4. Numeric Motion Guardrails (Zero-CLS, Interruptible & Accessible)|W>0d:m1
 @B 0c:2e5=ig:91+16|5. AI Streaming, Cross-View Choreography, Touch Physics & Frame Budget+2|->0c:5tq,0c:62a,0c:5vx
 @B 0c:2e6=ig:107+8|2. Worst-Case Data & i18n Resilience|->0c:67f,0c:6ru
 @B 0c:2e7=ig:115+7|3. 5-Dimension Verification Loop (Closing Gate 2)|->0c:2cr,0c:5vx
-@B 0c:2e8=ig:122+8|4. OKLCH Color, Optical Finish & Product-Shot Stagecraft|EWU>0c:5vw,0c:13f,0a:17
+@B 0c:2e8=ig:122+8|4. OKLCH Color, Optical Finish & Product-Shot Stagecraft|EWU>0c:5vw,0c:13f,0a:18
 @B 0c:2e9=ig:130+6|5. Spatial Rhythm & Canonical Responsive Layouts|-
 @B 0c:2ea=ih:1+26|DESIGN.md Specification, Reverse Extraction & Anti-AI-Slop Frontend Craft+2|A>0d:1yy
-@B 0c:2eb=ih:27+74|Core YAML Token Schema+3|A>0c:622,0a:1d,0c:6ao,0a:17
+@B 0c:2eb=ih:27+74|Core YAML Token Schema+3|A>0c:622,0a:1e,0c:6ao,0a:18
 @B 0c:2ec=ih:101+15|Mode B — From a Permitted Live URL+2|->0c:1gj
 @B 0c:2ed=ih:116+16|1. Opening Screen Format Fit+3|W>0c:32r
 @B 0c:2ee=ih:132+3|5. Full-Page Multi-Viewport & Dynamic State Critique|N
@@ -4990,7 +4990,7 @@
 @B 0c:2f1=ip:41+19|Phase 3: AST-First Structural Execution+1|W>0c:3cl,0c:68o
 @B 0c:2f2=iq:1+38|Deepening+7|WN>0c:rk,0c:1k2~>0c:2f5
 @B 0c:2f3=ir:1+18|Design It Twice+2|N~>0c:2f5,0c:2f2
-@B 0c:2f4=ir:19+27|2. Spawn sub-agents+1|->0a:1b~>0c:2f2,0c:2f5
+@B 0c:2f4=ir:19+27|2. Spawn sub-agents+1|->0a:1c~>0c:2f2,0c:2f5
 @B 0c:2f5=is:1+29|Codebase Design+2|N>0c:zr,0d:3eo
 @B 0c:2f6=is:30+30|Deep vs shallow|N>0d:3eo
 @B 0c:2f7=is:60+56|Principles+4|-~>0c:2f2,0c:2f3
@@ -5070,10 +5070,10 @@
 @B 0c:2h9=jv:17+20|Merge requests as a triage surface+2|WNA>0c:00
 @B 0c:2ha=jv:37+11|Wayfinding operations|W>0c:3q8,0c:3u3
 @B 0c:2hb=jw:1+20|Issue tracker: Local Markdown+3|->0c:5xt
-@B 0c:2hc=jw:21+11|Wayfinding operations|->0a:1d
-@B 0c:2hd=jx:1+16|Triage Labels|->0a:17
+@B 0c:2hc=jw:21+11|Wayfinding operations|->0a:1e
+@B 0c:2hd=jx:1+16|Triage Labels|->0a:18
 @B 0c:2he=jy:1+17|Skill & Plugin Evaluator (skill-evaluator)+2|A>0d:si,0d:o7
-@B 0c:2hf=jy:18+12|2. Six Evaluation Dimensions|A>0c:1xr,0a:17
+@B 0c:2hf=jy:18+12|2. Six Evaluation Dimensions|A>0c:1xr,0a:18
 @B 0c:2hg=jy:30+19|3. Execution & Report Format+1|A>0c:1gj
 @B 0c:2hh=jz:1+17|Test-Driven Development+2|N~>0c:2hm,0c:2hl
 @B 0c:2hi=jz:18+10|Seams: where tests go|-
@@ -5098,7 +5098,7 @@
 @B 0c:2i1=k8:84+23|When to write to .out-of-scope/+1|WN
 @B 0c:2i2=k9:1+23|Triage+2|N>0c:6jf~>0c:2hu,0c:2hz
 @B 0c:2i3=k9:24+44|Roles+2|A
-@B 0c:2i4=k9:68+24|Triage a specific issue or PR+1|A>0c:5vt,0a:1b,0c:3o5~>0c:2hu,0c:2hz
+@B 0c:2i4=k9:68+24|Triage a specific issue or PR+1|A>0c:5vt,0a:1c,0c:3o5~>0c:2hu,0c:2hz
 @B 0c:2i5=k9:92+22|Needs-info template+1|W
 @B 0c:2i6=ka:1+6|interface+1|N
 @B 0c:2i7=kb:1+18|Plan, don't do+2|->0c:6au
@@ -5115,7 +5115,7 @@
 @B 0c:2ii=kd:16+30|1. Scope the procedure+3|A
 @B 0c:2ij=ke:1+4|interface|-
 @B 0c:2ik=kf:1+97|template.sh#0|NAX>0c:625,0c:5x5,0c:3q8,0d:18u#hdr=#!/usr/bin/env bash
-@B 0c:2il=kf:98+97|template.sh#1|NAX>0a:17,0c:5tq#hdr=#!/usr/bin/env bash
+@B 0c:2il=kf:98+97|template.sh#1|NAX>0a:18,0c:5tq#hdr=#!/usr/bin/env bash
 @B 0c:2im=kf:195+30|template.sh#2|NAX>0c:625#hdr=#!/usr/bin/env bash
 @B 0c:2in=kg:1+12|Chrome Extensions (MV3 Pitfall Card)+1|A>0c:1ma,0c:6bc
 @B 0c:2io=kg:13+29|1. The 20 Counter-Intuitive MV3 Traps (@hard)|WA>0c:1yi,0c:5vs,0c:1xj
@@ -5173,7 +5173,7 @@
 @B 0c:2k4=l3:1+23|Store Listing Tips & Common Rejections+2|EU>0c:3fm
 @B 0c:2k5=l3:24+31|Detailed Description (16,000 chars max)|A>0c:3fm
 @B 0c:2k6=l3:55+52|The Implementation-Detail Rule+3|A>04:0o
-@B 0c:2k7=l3:107+77|1. Excessive Permissions+7|NA>0a:17,0c:1yi,0d:3va
+@B 0c:2k7=l3:107+77|1. Excessive Permissions+7|NA>0a:18,0c:1yi,0d:3va
 @B 0c:2k8=l3:184+19|After Rejection+1|WN
 @B 0c:2k9=l4:1+52|Modern Web Guidance (On-Demand)+5|WA>0c:2cp,04:0o
 @B 0c:2ka=l4:53+4|5. Browser Accessibility (a11y) Debugging Loop|->0c:2cr~>0c:3di
@@ -5187,13 +5187,13 @@
 @B 0c:2ki=l5:154+9|Prefer native HTML|-
 @B 0c:2kj=l5:163+13|ARIA roles and states+1|-
 @B 0c:2kk=l5:176+11|Naming mechanisms|->0c:66g,0c:2f7
-@B 0c:2kl=l5:187+15|Choosing the name|->0a:17,04:03
+@B 0c:2kl=l5:187+15|Choosing the name|->0a:18,04:03
 @B 0c:2km=l5:202+17|Descriptions|->0c:2f7,04:03
 @B 0c:2kn=l5:219+25|Code Example: Visually Hidden Utility+1|->0c:62g,0c:5vw
 @B 0c:2ko=l5:244+6|Language|->0c:1q6,0c:132
 @B 0c:2kp=l5:250+31|Titles+3|W
 @B 0c:2kq=l5:281+10|Tab order and focusability|W
-@B 0c:2kr=l5:291+35|Keyboard handlers|N>0c:5h6,0a:17
+@B 0c:2kr=l5:291+35|Keyboard handlers|N>0c:5h6,0a:18
 @B 0c:2ks=l5:326+18|Focus indicators|N>0c:1m,0d:8u,0c:3aj,0c:62g
 @B 0c:2kt=l5:344+9|Target sizes+1|N
 @B 0c:2ku=l5:353+20|Images|->0c:2cr,0c:2b
@@ -5248,7 +5248,7 @@
 @B 0c:2m7=le:113+23|Fallback strategies|-
 @B 0c:2m8=lf:1+40|Conditionally Apply CSS Based on At-Rule Support+2|->0c:6ao
 @B 0c:2m9=lf:41+28|Detecting container query types { #supports-container-types }|->0c:1k5,0c:6ao
-@B 0c:2ma=lf:69+43|Registered custom properties (@property) { #supports-atproperty }|->0a:1d
+@B 0c:2ma=lf:69+43|Registered custom properties (@property) { #supports-atproperty }|->0a:1e
 @B 0c:2mb=lf:112+24|Using JavaScript as a last resort|-
 @B 0c:2mc=lf:136+12|Fallback strategies|->0c:6ao
 @B 0c:2md=lg:1+25|Calculate With Intrinsic Sizes+2|->0c:5qo,0c:6ao
@@ -5265,7 +5265,7 @@
 @B 0c:2mo=li:77+45|Fallback strategies|->0c:5sx,0c:1o,0c:6ao
 @B 0c:2mp=lj:1+19|CSS Layouts and Responsive Design+1|-
 @B 0c:2mq=lj:20+11|1.1 Which layout mode to use?|->0c:27
-@B 0c:2mr=lj:31+19|1.2 Working principles|A>0a:1d
+@B 0c:2mr=lj:31+19|1.2 Working principles|A>0a:1e
 @B 0c:2ms=lj:50+38|2 Flexbox|->0c:y2,0d:8u
 @B 0c:2mt=lj:88+43|3 Grid and subgrid|->0c:5vv
 @B 0c:2mu=lj:131+37|3.1 Code example: grid and subgrid|-
@@ -5289,7 +5289,7 @@
 @B 0c:2nc=lm:59+40|Fallback strategies|->0c:6ao
 @B 0c:2nd=ln:1+60|Fluid Scaling+5|->0c:6ao,0c:5vv,0c:5qo
 @B 0c:2ne=ln:61+23|Fallback strategies|->0c:5qo,0c:6ao
-@B 0c:2nf=lo:1+18|Individual Transform Properties+1|->0a:1d,0c:62a,0c:5vs
+@B 0c:2nf=lo:1+18|Individual Transform Properties+1|->0a:1e,0c:62a,0c:5vs
 @B 0c:2ng=lo:19+47|Preventing Unexpected Changes in Stacking Contexts and Containing Blocks+1|-
 @B 0c:2nh=lo:66+30|Fallback strategies|->0c:5vs,0c:6ao
 @B 0c:2ni=lp:1+8|Overflow Clipping Control|->0c:5o7
@@ -5299,7 +5299,7 @@
 @B 0c:2nm=lp:99+7|Strategic Implementation & Best Practices|->0c:5o7
 @B 0c:2nn=lp:106+13|Fallback Strategies|-
 @B 0c:2no=lp:119+63|Complete Progressive Enhancement Fallback Implementation|->0c:6ao,0c:5t5
-@B 0c:2np=lq:1+57|Reduce Style Repetition with CSS Functions+5|A>0a:1d,0c:6ms
+@B 0c:2np=lq:1+57|Reduce Style Repetition with CSS Functions+5|A>0a:1e,0c:6ms
 @B 0c:2nq=lq:58+31|Best Practices+1|-
 @B 0c:2nr=lr:1+10|Responsive design+1|->0c:6ao
 @B 0c:2ns=lr:11+7|Responsive typography|->0c:5qo
@@ -5321,7 +5321,7 @@
 @B 0c:2o8=lx:1+41|Build an address form that follows best practice+5|-
 @B 0c:2o9=lx:42+10|Use a single name input where possible|-
 @B 0c:2oa=lx:52+36|Allow for a variety of address formats+2|A>0c:3ps
-@B 0c:2ob=ly:1+20|Customize the styling of autofilled form fields+1|->0c:5qy,0a:1d
+@B 0c:2ob=ly:1+20|Customize the styling of autofilled form fields+1|->0c:5qy,0a:1e
 @B 0c:2oc=ly:21+44|Overriding the background and text color+1|->0c:6jf
 @B 0c:2od=lz:1+43|Build a payment form that follows best practice+5|-
 @B 0c:2oe=lz:44+16|Use a single name input where possible+1|-
@@ -5363,7 +5363,7 @@
 @B 0c:2pe=m6:61+43|Guidelines+2|->0c:1m
 @B 0c:2pf=m6:104+25|Guidelines+2|A>0c:6ao
 @B 0c:2pg=m6:129+28|Guidelines+1|-
-@B 0c:2ph=m6:157+62|Validation Event Timing Matrix+5|A>0c:rk,0d:498,0a:1d,0c:5vv
+@B 0c:2ph=m6:157+62|Validation Event Timing Matrix+5|A>0c:rk,0d:498,0a:1e,0c:5vv
 @B 0c:2pi=m6:219+57|Code Example+4|NA>0c:5vw,0d:3va
 @B 0c:2pj=m6:276+15|Guidelines|WNA>0c:6ju,0c:2b7
 @B 0c:2pk=m6:291+36|Code Example+1|A
@@ -5391,7 +5391,7 @@
 @B 0c:2q6=ma:189+66|Other Considerations#0|NX>0c:63k,0c:5dj#hdr=Select Menu Interaction > Other Considerations
 @B 0c:2q7=ma:255+57|Other Considerations#1|WX>0c:5vx,0c:62g,0c:5vw#hdr=Select Menu Interaction > Other Considerations
 @B 0c:2q8=mb:1+25|Brand-Consistent Range Slider+2|W
-@B 0c:2q9=mb:26+96|Style the track and thumb|->0c:zz,0a:1d,0d:qs
+@B 0c:2q9=mb:26+96|Style the track and thumb|->0c:zz,0a:1e,0d:qs
 @B 0c:2qa=mb:122+29|Style the active track+3|->0c:1gj
 @B 0c:2qb=mb:151+33|Fallbacks & browser support for progress() and attr()|->0d:qs,0c:zz
 @B 0c:2qc=mc:1+14|SMS OTP form verification+1|A
@@ -5411,7 +5411,7 @@
 @B 0c:2qq=me:333+75|Other Considerations#1|WX>0c:5dj,0c:5vx,0c:62g,0c:5vw#hdr=Validate Input After Interaction > Other Considerations
 @B 0c:2qr=mf:1+37|Accessible Web Components+1|N>0c:jk,0c:70
 @B 0c:2qs=mf:38+6|Focus management and delegatesFocus|->0c:1k5,0c:68o,0c:13o
-@B 0c:2qt=mf:44+7|ARIA relationships across shadow roots|->0a:1d
+@B 0c:2qt=mf:44+7|ARIA relationships across shadow roots|->0a:1e
 @B 0c:2qu=mf:51+12|Fallback strategies|-
 @B 0c:2qv=mg:1+15|Custom Elements+1|W>0c:jk
 @B 0c:2qw=mg:16+22|Upgrade timing and :defined|->0c:5vs
@@ -5431,7 +5431,7 @@
 @B 0c:2ra=mi:208+12|Guidelines|->0c:5tv,0c:12z
 @B 0c:2rb=mi:220+46|Code Example+2|-
 @B 0c:2rc=mi:266+32|Guidelines+2|->0c:6hp
-@B 0c:2rd=mi:298+35|Guidelines+2|W>0c:13o,0d:8u,0a:1d
+@B 0c:2rd=mi:298+35|Guidelines+2|W>0c:13o,0d:8u,0a:1e
 @B 0c:2re=mi:333+31|Guidelines+2|A>0c:1xl
 @B 0c:2rf=mi:364+37|Guidelines+3|->0d:or
 @B 0c:2rg=mi:401+29|Code Example|W>0c:49
@@ -5442,8 +5442,8 @@
 @B 0c:2rl=mk:13+27|Templates: construct the tree efficiently|->0c:jk
 @B 0c:2rm=mk:40+16|Slots: the parts that surprise people|-
 @B 0c:2rn=mk:56+25|Loading stylesheets into a shadow root|->0c:jk
-@B 0c:2ro=ml:1+19|Styling Web Components+1|N>0a:1d,0c:68o
-@B 0c:2rp=ml:20+35|Inherited properties and custom properties cross the boundary+1|N>0a:1d
+@B 0c:2ro=ml:1+19|Styling Web Components+1|N>0a:1e,0c:68o
+@B 0c:2rp=ml:20+35|Inherited properties and custom properties cross the boundary+1|N>0a:1e
 @B 0c:2rq=ml:55+22|::part() and exportparts: expose internals for theming|N>0c:6ap
 @B 0c:2rr=ml:77+8|Forwarding styles to a wrapped native element|N>0c:5vs
 @B 0c:2rs=ml:85+14|:state(): style the component's own states|WN>0c:1m,0c:68o
@@ -5462,7 +5462,7 @@
 @B 0c:2s5=mo:25+20|Example: Full Dates, Wall-Clock Times, and PlainDateTime|->0c:622
 @B 0c:2s6=mo:45+45|Example: Partial Dates (PlainMonthDay and PlainYearMonth)+1|->0c:622
 @B 0c:2s7=mo:90+23|Example: Interoperating with Legacy Date|N
-@B 0c:2s8=mo:113+14|Strategic Implementation & Best Practices+1|->0c:2b,0a:17
+@B 0c:2s8=mo:113+14|Strategic Implementation & Best Practices+1|->0c:2b,0a:18
 @B 0c:2s9=mo:127+24|Fallbacks & browser support for Temporal|N
 @B 0c:2sa=mp:1+14|Coordinating Global Events with Temporal+1|->0c:622
 @B 0c:2sb=mp:15+32|Example: Scheduling and Conflict Detection|->0c:622
@@ -5494,8 +5494,8 @@
 @B 0c:2t1=mx:1+50|Defer Work Until Scroll Ends+3|W
 @B 0c:2t2=mx:51+29|Fallback Strategy|-
 @B 0c:2t3=my:1+6|Deliver Optimized Decorative Images|-
-@B 0c:2t4=my:7+24|Implementation|->0a:1d
-@B 0c:2t5=my:31+22|Fallback strategies|->0a:1d
+@B 0c:2t4=my:7+24|Implementation|->0a:1e
+@B 0c:2t5=my:31+22|Fallback strategies|->0a:1e
 @B 0c:2t6=mz:1+38|Deprioritize background fetches+4|WN>0d:3va,0c:3uq
 @B 0c:2t7=n0:1+45|Detect Initial Visibility State+1|->0c:5vx
 @B 0c:2t8=n0:46+57|Fallback strategies|N>0c:3z
@@ -5521,7 +5521,7 @@
 @B 0c:2ts=n6:16+6|How to implement|-
 @B 0c:2tt=n6:22+59|Get attributions for INP interactions using web-vitals library|-
 @B 0c:2tu=n6:81+9|Best Practices|N>0c:2b7,0c:5tt
-@B 0c:2tv=n6:90+17|Browser support and fallback strategies|->0a:1d
+@B 0c:2tv=n6:90+17|Browser support and fallback strategies|->0a:1e
 @B 0c:2tw=n7:1+14|Improve next page load performance+1|N>0c:5nt
 @B 0c:2tx=n7:15+67|When to use it+4|N>0c:1xj
 @B 0c:2ty=n7:82+33|Example of a mixed rule set+1|->0c:1pq
@@ -5562,8 +5562,8 @@
 @B 0c:2ux=nf:256+6|DON'Ts|W
 @B 0c:2uy=nf:262+71|Code Examples+5|N>0c:3f6,0c:64m
 @B 0c:2uz=nf:333+53|DOs+6|-
-@B 0c:2v0=ng:1+28|Resolution Optimized Pseudo Elements+1|->0a:1d
-@B 0c:2v1=ng:29+21|Fallback strategies|->0a:1d
+@B 0c:2v0=ng:1+28|Resolution Optimized Pseudo Elements+1|->0a:1e
+@B 0c:2v1=ng:29+21|Fallback strategies|->0a:1e
 @B 0c:2v2=nh:1+31|Schedule Tasks By Priority+1|W
 @B 0c:2v3=nh:32+31|Fallback strategies|N
 @B 0c:2v4=ni:1+18|Web Privacy Guidelines for Developers+2|A
@@ -5572,23 +5572,23 @@
 @B 0c:2v7=ni:93+26|3. Security and Data Handling for Privacy|NA>0c:ro
 @B 0c:2v8=ni:119+80|4. Third-Party Audits and Mitigations+1|NA>0c:2j3,0d:v8,0d:46
 @B 0c:2v9=ni:199+50|6. Fingerprinting and User-Agent Reduction+1|-
-@B 0c:2va=nj:1+38|Installing web applications+1|NA>0a:1c
+@B 0c:2va=nj:1+38|Installing web applications+1|NA>0a:1d
 @B 0c:2vb=nj:39+40|Prepare the web app|N
 @B 0c:2vc=nj:79+48|Use the HTML <install> element|N
 @B 0c:2vd=nj:127+39|Handle installation success and errors|-
-@B 0c:2ve=nj:166+78|Use the JavaScript navigator.install() method|N>0a:1c,0d:4rp
-@B 0c:2vf=nj:244+45|Handle installation success and errors+2|A>0a:1c
-@B 0c:2vg=nj:289+32|<install> fallback+1|->0a:1c
-@B 0c:2vh=nj:321+80|beforeinstallprompt fallback|->0a:1c
+@B 0c:2ve=nj:166+78|Use the JavaScript navigator.install() method|N>0a:1d,0d:4rp
+@B 0c:2vf=nj:244+45|Handle installation success and errors+2|A>0a:1d
+@B 0c:2vg=nj:289+32|<install> fallback+1|->0a:1d
+@B 0c:2vh=nj:321+80|beforeinstallprompt fallback|->0a:1d
 @B 0c:2vi=nk:1+68|Migrating the Origin of an Installed Web App+6|NA>0c:2d
 @B 0c:2vj=nk:69+29|5. Require users to migrate (Optional)+2|WN
 @B 0c:2vk=nl:1+9|Encrypt data client-side with WebCrypto|A
-@B 0c:2vl=nl:10+23|1. Choose a KEM algorithm and generate a recipient key pair|A>0a:17
+@B 0c:2vl=nl:10+23|1. Choose a KEM algorithm and generate a recipient key pair|A>0a:18
 @B 0c:2vm=nl:33+36|2. Export and import keys|EAU
 @B 0c:2vn=nl:69+53|3. Encapsulate and decapsulate a shared key+1|A>0d:4rp,0c:12x
 @B 0c:2vo=nl:122+55|4. Encrypt and decrypt payloads ('ChaCha20-Poly1305' and 'AES-GCM')|EAU>0c:470,0c:12x,0c:1xm
 @B 0c:2vp=nl:177+127|Fallback strategies|ENAU>0c:6ao,0c:5sx
-@B 0c:2vq=nm:1+28|Sign and verify data with WebCrypto+1|A>0a:17
+@B 0c:2vq=nm:1+28|Sign and verify data with WebCrypto+1|A>0a:18
 @B 0c:2vr=nm:29+59|2. Export and import keys+1|EU>0d:4j1,0d:sa,0c:12x
 @B 0c:2vs=nm:88+32|Domain separation with ContextParams|->0d:sa,0c:12x
 @B 0c:2vt=nm:120+117|Fallback strategies|EU>0c:6ao,0c:5sx,0d:sa
@@ -5626,7 +5626,7 @@
 @B 0c:2wp=ns:77+8|Verification|A
 @B 0c:2wq=ns:85+77|Client-Side Logic|NA>0d:3va
 @B 0c:2wr=ns:162+26|Fallback Strategies+2|WNA
-@B 0c:2ws=nt:1+16|Passkeys Orientation+2|NA>0a:17
+@B 0c:2ws=nt:1+16|Passkeys Orientation+2|NA>0a:18
 @B 0c:2wt=nt:17+11|3. Decoupled Library Recommendations|A
 @B 0c:2wu=nt:28+13|4. Use Case Reference Matrix|A
 @B 0c:2wv=nu:1+6|Quick sign-ins with immediate UI mode|A>04:43
@@ -5641,7 +5641,7 @@
 @B 0c:2x4=nv:5+7|How to implement|WNA>0d:3va
 @B 0c:2x5=nv:12+124|Example code|ENAU>0c:1ps,0c:11x,0d:3va,0c:1jd
 @B 0c:2x6=nv:136+10|Best practices|NA>0c:3z,0c:69n
-@B 0c:2x7=nv:146+25|Fallback strategy|NA>0d:3va,0a:1d
+@B 0c:2x7=nv:146+25|Fallback strategy|NA>0d:3va,0a:1e
 @B 0c:2x8=nw:1+26|Sanitizing Untrusted HTML+1|WNA>0d:8u
 @B 0c:2x9=nw:27+24|2. Using Custom Sanitizer Configurations|-
 @B 0c:2xa=nw:51+14|3. Parsing User Input with Document.parseHTML()|W>04:3v
@@ -5686,7 +5686,7 @@
 @B 0c:2yd=o1:229+8|Fallback strategy|A>0c:2wp
 @B 0c:2ye=o2:1+55|Build Carousel Slide Effects+1|N
 @B 0c:2yf=o2:56+69|Example code|N>0c:6ao
-@B 0c:2yg=o2:125+24|Best Practices|->0c:6ao,0c:13j,0a:17
+@B 0c:2yg=o2:125+24|Best Practices|->0c:6ao,0c:13j,0a:18
 @B 0c:2yh=o2:149+60|Browser support and fallback strategies|W>0c:6ao,0c:68p
 @B 0c:2yi=o3:1+12|Component-specific light/dark themes|->0c:5vx
 @B 0c:2yj=o3:13+13|When to change colors vs. when to force color-scheme?|-
@@ -5697,7 +5697,7 @@
 @B 0c:2yo=o3:147+39|Fallbacks & browser support for light-dark()|A>0c:6ao
 @B 0c:2yp=o4:1+15|Using and managing icons+1|->0c:5xt
 @B 0c:2yq=o4:16+6|Embedded or remote icons|N
-@B 0c:2yr=o4:22+8|Primary Approach: CSS-Driven Icon Engine|A>0a:1d,0c:1k5
+@B 0c:2yr=o4:22+8|Primary Approach: CSS-Driven Icon Engine|A>0a:1e,0c:1k5
 @B 0c:2ys=o4:30+34|Defining icon design tokens|NA>0c:1xl
 @B 0c:2yt=o4:64+55|Rendering icons from tokens|A>0c:1k5,0c:62g
 @B 0c:2yu=o4:119+50|Standalone and icon-only elements+4|WN
@@ -5716,7 +5716,7 @@
 @B 0c:2z7=o6:61+25|Fallback Strategy|->0c:6ao
 @B 0c:2z8=o7:1+16|Responsive tables+2|->0c:5vw
 @B 0c:2z9=o7:17+61|1. Markup and Layout+1|->0c:1o
-@B 0c:2za=o7:78+46|3. Responsive Stacked Layout|->0a:17
+@B 0c:2za=o7:78+46|3. Responsive Stacked Layout|->0a:18
 @B 0c:2zb=o8:1+89|Scroll Position Aware Elements+7|->0c:6ao
 @B 0c:2zc=o8:90+43|Advanced Fallback (Intersection Observer)|->0c:35b,0c:6ao
 @B 0c:2zd=o9:1+17|Build a Scroll Progress Indicator+1|WN
@@ -5744,13 +5744,13 @@
 @B 0c:2zz=oc:342+53|Fallbacks & browser support for style queries+3|-
 @B 0c:300=od:1+23|State-Aware Sticky Headers+2|-
 @B 0c:301=od:24+49|2. Apply CSS for Sticky Behavior and Container Type+1|-
-@B 0c:302=od:73+16|Notes on Dimension Changes|->0a:1d
+@B 0c:302=od:73+16|Notes on Dimension Changes|->0a:1e
 @B 0c:303=od:89+61|Fallback strategies|->0c:6ao,0d:or
 @B 0c:304=oe:1+9|Viewport-Aware Dropdowns|-
 @B 0c:305=oe:10+39|1. Define the Button and Panel Relationship+1|->0c:2b
 @B 0c:306=oe:49+19|3. Implement Edge-Resilience (Fallbacks)+1|->0c:6jz
 @B 0c:307=oe:68+30|Fallbacks & browser support for Popover|N>0c:62g
-@B 0c:308=oe:98+82|Fallbacks & browser support for Anchor positioning|N>0c:6ao,0a:1d,0c:5tt
+@B 0c:308=oe:98+82|Fallbacks & browser support for Anchor positioning|N>0c:6ao,0a:1e,0c:5tt
 @B 0c:309=of:1+8|Two-Dimensional Panning+1|-
 @B 0c:30a=of:9+10|1. Disable axis-locking and contain overscroll on the two-dimensional scroll container+1|W
 @B 0c:30b=of:19+43|Example Code|->0d:8u
@@ -5764,14 +5764,14 @@
 @B 0c:30j=oh:105+35|Fallbacks & browser support for transition-behavior|->0c:6ao
 @B 0c:30k=oh:140+55|Exit fallback when discrete display transitions are unsupported|->0c:1m,0c:62g
 @B 0c:30l=oi:1+22|Animate Elements To and From Top Layer+5|-
-@B 0c:30m=oi:23+70|Example|->0a:17,0c:22h,0c:5vs,0c:6as
+@B 0c:30m=oi:23+70|Example|->0a:18,0c:22h,0c:5vs,0c:6as
 @B 0c:30n=oi:93+18|Constraints & Accessibility+1|->0c:6as
 @B 0c:30o=oi:111+35|Fallbacks & browser support for transition-behavior|->0c:6ao
 @B 0c:30p=oi:146+68|Top-layer exit fallback|N>0c:62g,0c:3o5,0c:5vs
 @B 0c:30q=oi:214+30|Fallbacks & browser support for Popover|N>0c:62g
 @B 0c:30r=oj:1+4|Carousel Snap Highlights|-
 @B 0c:30s=oj:5+81|Core implementation|->0c:5t5
-@B 0c:30t=oj:86+22|Accessibility|N>0c:6au,0c:13o,0a:17
+@B 0c:30t=oj:86+22|Accessibility|N>0c:6au,0c:13o,0a:18
 @B 0c:30u=oj:108+41|Fallback strategies|->0c:6ao
 @B 0c:30v=ok:1+10|Consistent Cross-Document Transitions+2|-
 @B 0c:30w=ok:11+51|Implementation Strategy+3|-
@@ -5783,7 +5783,7 @@
 @B 0c:312=ol:1+4|Cross-Document Transitions|-
 @B 0c:313=ol:5+94|Implementation Steps|->0c:37y
 @B 0c:314=ol:99+31|Fallback strategies|-
-@B 0c:315=om:1+12|Custom Button Actions+1|->0a:17
+@B 0c:315=om:1+12|Custom Button Actions+1|->0a:18
 @B 0c:316=om:13+66|Example: Custom Animation Controls+1|-
 @B 0c:317=om:79+16|Accessibility considerations+1|N
 @B 0c:318=om:95+42|Dynamic Import (Performance Optimization)|WN>0c:62u
@@ -5797,14 +5797,14 @@
 @B 0c:31g=oo:50+49|Applying Directional Animations+2|W
 @B 0c:31h=oo:99+31|Fallback strategies|W
 @B 0c:31i=op:1+10|Rearrange Items with Drag and Drop|N
-@B 0c:31j=op:11+24|Keep movement active while reordering|W>0c:67k,0a:1d,0c:1m,0c:5tq
+@B 0c:31j=op:11+24|Keep movement active while reordering|W>0c:67k,0a:1e,0c:1m,0c:5tq
 @B 0c:31k=op:35+4|Scroll while dragging|->0c:5vs
 @B 0c:31l=op:39+18|Support keyboard reordering|W>04:43,0c:13o,0c:5vs
 @B 0c:31m=op:57+24|Align reading order with visual layout+3|N
 @B 0c:31n=op:81+27|moveBefore()+2|W>0c:13o
 @B 0c:31o=oq:1+23|Build a Draggable Element+1|-
 @B 0c:31p=oq:24+47|Preserve pointer position and reachability+1|N>0c:62b
-@B 0c:31q=oq:71+39|Dialog-specific note+1|W>0a:17
+@B 0c:31q=oq:71+39|Dialog-specific note+1|W>0a:18
 @B 0c:31r=oq:110+10|Fallback strategies|-
 @B 0c:31s=or:1+29|Creating a stagger animation+1|-
 @B 0c:31t=or:30+25|Fallback strategies|->0c:6ao
@@ -5830,14 +5830,14 @@
 @B 0c:32d=ow:71+23|CSS Polyfill Caveats|-
 @B 0c:32e=ox:1+12|Show a tooltip when hovering+1|-
 @B 0c:32f=ox:13+26|Creating the tooltip|-
-@B 0c:32g=ox:39+30|Accessibility|WNA>0c:13o,0c:5nt,0a:17,0c:1m
+@B 0c:32g=ox:39+30|Accessibility|WNA>0c:13o,0c:5nt,0a:18,0c:1m
 @B 0c:32h=ox:69+24|Accessibility Constraints (WCAG 1.4.13)+1|->0c:13o
 @B 0c:32i=ox:93+18|Toggletips: an "i" or "?" button+1|N
 @B 0c:32j=ox:111+19|Fallbacks & browser support for Interest invokers|N
 @B 0c:32k=ox:130+24|CSS Polyfill Caveats|-
 @B 0c:32l=ox:154+30|Fallbacks & browser support for Popover|N>0c:62g
 @B 0c:32m=ox:184+25|Fallbacks & browser support for popover="hint"|-
-@B 0c:32n=ox:209+82|Fallbacks & browser support for Anchor positioning|N>0c:6ao,0a:1d,0c:5tt
+@B 0c:32n=ox:209+82|Fallbacks & browser support for Anchor positioning|N>0c:6ao,0a:1e,0c:5tt
 @B 0c:32o=oy:1+43|Light-Dismiss a Dialog+4|->0c:3o5,0c:5t5,0c:5vx
 @B 0c:32p=oy:44+11|Constraints & Accessibility|->0c:12z
 @B 0c:32q=oy:55+36|Fallback strategies|->0c:5pd,0c:3o5
@@ -5855,7 +5855,7 @@
 @B 0c:332=p1:177+58|Browser support and fallback strategies|W>0c:6ao
 @B 0c:333=p2:1+19|Persistent Top Layer UI+1|W
 @B 0c:334=p2:20+31|Fallback strategies|W>0c:5dj
-@B 0c:335=p3:1+13|Physics Based Easing+1|N>0d:pm,0a:1d
+@B 0c:335=p3:1+13|Physics Based Easing+1|N>0d:pm,0a:1e
 @B 0c:336=p3:14+39|Example: Spring Easing+1|->0d:pm
 @B 0c:337=p3:53+15|Key Considerations|->0d:pm
 @B 0c:338=p3:68+54|Fallback strategies|N>0d:pm,0c:35b,0c:6ao,0c:32r
@@ -5886,12 +5886,12 @@
 @B 0c:33x=pa:1+32|Scroll Snap Real-Time Feedback+3|W
 @B 0c:33y=pa:33+21|2. Listen for scrollsnapchange|-
 @B 0c:33z=pa:54+43|3. Sync initial state|-
-@B 0c:340=pa:97+13|Accessibility considerations|WN>0c:13o,0a:17
+@B 0c:340=pa:97+13|Accessibility considerations|WN>0c:13o,0a:18
 @B 0c:341=pa:110+61|Fallback strategies|-
 @B 0c:342=pa:171+49|Fallbacks & browser support for focusgroup|->0c:y2,0c:13o
 @B 0c:343=pb:1+22|Scroll Snap State Sync+2|-
 @B 0c:344=pb:23+28|2. Listen for Snap Changes|-
-@B 0c:345=pb:51+19|Accessibility|->0c:13o,0a:17
+@B 0c:345=pb:51+19|Accessibility|->0c:13o,0a:18
 @B 0c:346=pb:70+36|Fallback strategies|->0c:69n
 @B 0c:347=pc:1+24|Set a scroll target for the initial render+2|->0c:2b7
 @B 0c:348=pc:25+9|Strategic Implementation & Best Practices|->0c:13o
@@ -5994,13 +5994,13 @@
 @B 0c:36x=pr:141+49|closedby (dialog-closedby)+2|->0c:3o5,0c:1k
 @B 0c:36y=pr:190+30|Fallbacks & browser support for Popover|N>0c:62g
 @B 0c:36z=ps:1+29|Build an interactive hovercard+1|->0c:6it
-@B 0c:370=ps:30+33|Accessibility|WNA>0c:13o,0c:5nt,0a:17,0c:1m
+@B 0c:370=ps:30+33|Accessibility|WNA>0c:13o,0c:5nt,0a:18,0c:1m
 @B 0c:371=ps:63+67|2. Positioning with Anchor Positioning+1|N>0c:5vs
 @B 0c:372=ps:130+84|4. OPTIONAL: Seamlessly morphing to the next page+1|-
 @B 0c:373=ps:214+38|Fallbacks & browser support for Popover+1|N>0c:62g
 @B 0c:374=ps:252+19|Fallbacks & browser support for Interest invokers|N
 @B 0c:375=ps:271+24|CSS Polyfill Caveats|-
-@B 0c:376=ps:295+82|Fallbacks & browser support for Anchor positioning|N>0c:6ao,0a:1d,0c:5tt
+@B 0c:376=ps:295+82|Fallbacks & browser support for Anchor positioning|N>0c:6ao,0a:1e,0c:5tt
 @B 0c:377=ps:377+8|Fallbacks & browser support for Cross-document view transitions|-
 @B 0c:378=pt:1+17|Build a popup menu+1|N>0c:62b
 @B 0c:379=pt:18+37|Open and position the menu|EU
@@ -6044,25 +6044,25 @@
 @B 0c:38b=pw:1+59|Creating Persistent App Tours+5|W>0c:13o
 @B 0c:38c=pw:60+14|Accessibility considerations+1|N>0c:24n,0c:3bd
 @B 0c:38d=pw:74+30|Fallbacks & browser support for Popover|N>0c:62g
-@B 0c:38e=pw:104+82|Fallbacks & browser support for Anchor positioning|N>0c:6ao,0a:1d,0c:5tt
+@B 0c:38e=pw:104+82|Fallbacks & browser support for Anchor positioning|N>0c:6ao,0a:1e,0c:5tt
 @B 0c:38f=px:1+8|Creating Toast Notifications+1|-
 @B 0c:38g=px:9+25|Implementation guidelines|->0c:3bd
 @B 0c:38h=px:34+8|Optional: Usability & accessibility improvements+1|->0c:672
 @B 0c:38i=px:42+30|Fallbacks & browser support for Popover|N>0c:62g
 @B 0c:38j=px:72+25|Fallbacks & browser support for ariaNotify()|-
-@B 0c:38k=px:97+90|Fallbacks & browser support for Anchor positioning|N>0c:6ao,0a:1d,0c:5tt
+@B 0c:38k=px:97+90|Fallbacks & browser support for Anchor positioning|N>0c:6ao,0a:1e,0c:5tt
 @B 0c:38l=py:1+16|Progress ring+1|->0c:6au
 @B 0c:38m=py:17+19|1. Markup|W
-@B 0c:38n=py:36+101|2. Styles+1|W>0c:zz,0a:1d
-@B 0c:38o=py:137+57|4. Optional Success State+1|W>0c:zz,0c:6ao,0a:1d
+@B 0c:38n=py:36+101|2. Styles+1|W>0c:zz,0a:1e
+@B 0c:38o=py:137+57|4. Optional Success State+1|W>0c:zz,0c:6ao,0a:1e
 @B 0c:38p=pz:1+18|Build a Styled Progress Bar+2|->0c:1m
-@B 0c:38q=pz:19+31|What type of customization is needed?+2|->0a:1d
+@B 0c:38q=pz:19+31|What type of customization is needed?+2|->0a:1e
 @B 0c:38r=pz:50+38|2. Styling|N>0c:62g,0d:00,0c:6fs
 @B 0c:38s=pz:88+67|3. Indeterminate state styling|N>0c:6ao
 @B 0c:38t=pz:155+28|Additional Accessibility Considerations+3|W>0c:13o
 @B 0c:38u=q0:1+17|Build a Scrollspy Navigation+1|WN
 @B 0c:38v=q0:18+57|Example code|WN>0c:6ao
-@B 0c:38w=q0:75+15|Accessibility considerations|->0c:13o,0a:17
+@B 0c:38w=q0:75+15|Accessibility considerations|->0c:13o,0a:18
 @B 0c:38x=q0:90+8|Best Practices|N
 @B 0c:38y=q0:98+46|Fallback strategies|->0c:6ao
 @B 0c:38z=q1:1+23|Loading spinner+2|-
@@ -6073,13 +6073,13 @@
 @B 0c:394=q2:81+125|2. Styles|N>0c:27,0c:672,0c:6ao
 @B 0c:395=q2:206+98|3. Module state|->0c:5o6,0d:498
 @B 0c:396=q2:304+35|4. Drill down|W>0c:5h6,0c:3dw
-@B 0c:397=q2:339+79|5. Click and back-button handling|WN>0d:4j0,0c:5vv,0a:17
+@B 0c:397=q2:339+79|5. Click and back-button handling|WN>0d:4j0,0c:5vv,0a:18
 @B 0c:398=q2:418+78|6. Sync from history (popstate)|W>0c:3dw,0c:5vv,0c:17r
 @B 0c:399=q2:496+102|7. scrollsnapchange: the single source of truth|W>0c:5sx,0d:4j0,0c:13o
 @B 0c:39a=q2:598+30|8. Initialization (including deep links)|W
 @B 0c:39b=q2:628+20|Best practices|WN>0c:13o
 @B 0c:39c=q2:648+86|Fallback strategies|WN>0d:4j0,0c:6ao
-@B 0c:39d=q3:1+35|Tabbed interfaces+1|->0c:5nt,0a:17
+@B 0c:39d=q3:1+35|Tabbed interfaces+1|->0c:5nt,0a:18
 @B 0c:39e=q3:36+27|Keyboard interaction+1|->0c:13o
 @B 0c:39f=q3:63+34|Indicating the selected tab|-
 @B 0c:39g=q3:97+10|Handling tabs that don’t fit|-
@@ -6092,12 +6092,12 @@
 @B 0c:39n=q4:28+32|Action buttons and feedback+2|N>0c:5vu,0c:62b
 @B 0c:39o=q4:60+11|Visible states|->0c:6ao
 @B 0c:39p=q4:71+34|Tooltips for icon-only buttons#0|X>0c:6ao,0c:13o#hdr=Build a toolbar > Tooltips for icon-only buttons
-@B 0c:39q=q4:105+43|Tooltips for icon-only buttons#1|WNAX>0c:5nt,0a:17,0c:1m#hdr=Build a toolbar > Tooltips for icon-only buttons
-@B 0c:39r=q4:148+12|Overflow menu for secondary actions (optional)+1|N>0a:1d,0c:5xt,0c:62u
+@B 0c:39q=q4:105+43|Tooltips for icon-only buttons#1|WNAX>0c:5nt,0a:18,0c:1m#hdr=Build a toolbar > Tooltips for icon-only buttons
+@B 0c:39r=q4:148+12|Overflow menu for secondary actions (optional)+1|N>0a:1e,0c:5xt,0c:62u
 @B 0c:39s=q4:160+41|Fallbacks & browser support for focusgroup+1|-
 @B 0c:39t=q4:201+45|Fallbacks & browser support for Popover+2|N>0c:62g,0c:63j
 @B 0c:39u=q4:246+33|Fallbacks & browser support for Anchor positioning|->0c:6ao
-@B 0c:39v=q5:1+17|Maximize content and reduce noise+3|W>0a:1d,0c:3z,0c:5w3
+@B 0c:39v=q5:1+17|Maximize content and reduce noise+3|W>0a:1e,0c:3z,0c:5w3
 @B 0c:39w=q5:18+33|Hide persistent bars while the user scrolls down|W
 @B 0c:39x=q5:51+30|Put secondary UI in popovers and drawers+2|->0c:5nt,0d:8u
 @B 0c:39y=q5:81+31|Scroll-state queries|->0c:6ao
@@ -6149,7 +6149,7 @@
 @B 0c:3b8=qg:151+8|Issues to be aware of when using color-scheme+1|-
 @B 0c:3b9=qg:159+39|Fallbacks & browser support for color-scheme|-
 @B 0c:3ba=qg:198+39|Fallbacks & browser support for light-dark()|A>0c:6ao
-@B 0c:3bb=qg:237+70|Fallbacks & browser support for light-dark() image values+2|->0a:1d,0c:6ao,0c:2b
+@B 0c:3bb=qg:237+70|Fallbacks & browser support for light-dark() image values+2|->0a:1e,0c:6ao,0c:2b
 @B 0c:3bc=qg:307+40|Fallbacks & browser support for scrollbar-color+1|-
 @B 0c:3bd=qh:1+35|Equal-Width Text Lines+2|-
 @B 0c:3be=qh:36+22|Visual design+3|-
@@ -6183,7 +6183,7 @@
 @B 0c:3c6=ql:323+47|WebGPU Canvas|W
 @B 0c:3c7=ql:370+37|Three.js|W>0c:70
 @B 0c:3c8=ql:407+43|Best Practices+2|WN>0c:63j
-@B 0c:3c9=qm:1+42|Precise Text Alignment+5|->0a:1d
+@B 0c:3c9=qm:1+42|Precise Text Alignment+5|->0a:1e
 @B 0c:3ca=qm:43+58|Use case 2: Center text with icons+4|N
 @B 0c:3cb=qn:1+16|Shaped Cutouts+2|-
 @B 0c:3cc=qn:17+102|Using an SVG Mask|W>0c:5nt,0c:5vz,0c:5t5
@@ -6260,7 +6260,7 @@
 @B 0c:3eb=ra:69+34|4. Output|A
 @B 0c:3ec=rb:1+19|Productivity+2|->0c:3ej,0c:3en,0c:3f5,0c:3fy,0c:3el~>0c:3ej,0c:3en,0c:3f5,0c:3fy,0c:3el
 @B 0c:3ed=rc:1+15|Career Strategist & Job-Search Operator (career-job-search)+2|-
-@B 0c:3ee=rc:16+36|2. @hard Guardrails (Non-Negotiable)+3|A>0c:3ef,0d:m1,0a:1b,0a:17~>0c:3ef
+@B 0c:3ee=rc:16+36|2. @hard Guardrails (Non-Negotiable)+3|A>0c:3ef,0d:m1,0a:1c,0a:18~>0c:3ef
 @B 0c:3ef=rd:1+25|Regional Platform & Resume Playbooks (career-job-search)+2|->0c:5nt
 @B 0c:3eg=rd:26+23|2.1 Japan (JP) — Dual-Document Culture+2|->0c:1o,0c:1jd,0c:2fm,0c:3o5
 @B 0c:3eh=rd:49+17|3. 1–5 JD Fit Scoring Rubric & Ghost-Job Filter|EAU
@@ -6304,7 +6304,7 @@
 @B 0c:3fj=s0:76+7|Pruning|WNA>0c:1ps,0c:4iv
 @B 0c:3fk=s1:1+4|interface|-
 @B 0c:3fl=s2:1+18|Glossary — Building Great Skills+2|A~>0c:3fy
-@B 0c:3fm=s2:19+30|Model-Invoked+4|WA>0a:17
+@B 0c:3fm=s2:19+30|Model-Invoked+4|WA>0a:18
 @B 0c:3fn=s2:49+12|Cognitive Load+1|-
 @B 0c:3fo=s2:61+10|Granularity+1|-
 @B 0c:3fp=s2:71+36|Information Hierarchy+4|A>0c:62r
@@ -6325,7 +6325,7 @@
 @B 0c:3g4=s5:1+42|reverse-skill — 平台无关项目入口+4|A
 @B 0c:3g5=s5:43+19|测试（改动后必跑）+1|-
 @B 0c:3g6=s6:1+15|Changelog+2|N
-@B 0c:3g7=s6:16+9|Fixed|WN>0a:17,0c:2b,0c:22o,0c:25
+@B 0c:3g7=s6:16+9|Fixed|WN>0a:18,0c:2b,0c:22o,0c:25
 @B 0c:3g8=s6:25+10|Changed+2|WNA>0c:5qo
 @B 0c:3g9=s6:35+19|Added+1|WNA
 @B 0c:3ga=s6:54+33|Fixed+2|WNA
@@ -6572,7 +6572,7 @@
 @B 0c:3mz=w7:1+65|BurpSuite MCP Full Control Extension+6|NA>0c:3n3,0c:2cu
 @B 0c:3n0=w7:66+60|功能列表+6|NA
 @B 0c:3n1=w7:126+57|发送请求+5|N
-@B 0c:3n2=w8:1+97|add_methods.py|WN>0c:1j9,0c:22z,0c:25,0a:17
+@B 0c:3n2=w8:1+97|add_methods.py|WN>0c:1j9,0c:22z,0c:25,0a:18
 @B 0c:3n3=w9:1+64|build.sh|N>0c:1xj,0c:1k5
 @B 0c:3n4=wa:1+89|resolveToken+4|NA>0c:2cu,0c:1k5,0c:68o,0c:11x
 @B 0c:3n5=wa:90+40|callTool+1|NA>0c:11x,0c:1hy,0c:12x,0c:3n6
@@ -6586,14 +6586,14 @@
 @B 0c:3nd=wc:100+78|McpHttpServer.java#1|WNAX>0c:6y1,0c:22z#hdr=package com.burpmcp;
 @B 0c:3ne=wc:178+61|McpHttpServer.java#2|NAX>0c:12x,0c:1xm,0c:6qj,0c:1n#hdr=package com.burpmcp;
 @B 0c:3nf=wc:239+71|McpHttpServer.java#3|NAX>0c:22z,0c:1n,0c:3dw,0d:4j0#hdr=package com.burpmcp;
-@B 0c:3ng=wc:310+75|McpHttpServer.java#4|NX>0c:29i,0c:22z,0c:1o,0a:17#hdr=package com.burpmcp;
+@B 0c:3ng=wc:310+75|McpHttpServer.java#4|NX>0c:29i,0c:22z,0c:1o,0a:18#hdr=package com.burpmcp;
 @B 0c:3nh=wc:385+58|McpHttpServer.java#5|NX>0c:22z,0c:64m,0c:29i,0d:4j0#hdr=package com.burpmcp;
 @B 0c:3ni=wc:443+55|McpHttpServer.java#6|NX>0c:22z,0c:64m,0c:29i,0c:5vv#hdr=package com.burpmcp;
 @B 0c:3nj=wc:498+74|McpHttpServer.java#7|X>0c:22z,0c:1n,0c:12x,0c:64m#hdr=package com.burpmcp;
 @B 0c:3nk=wc:572+71|McpHttpServer.java#8|NX>0d:r9,0c:29i,0d:4j0,0c:22z#hdr=package com.burpmcp;
-@B 0c:3nl=wc:643+68|McpHttpServer.java#9|NX>0c:22z,0a:1d,0a:17,0c:5vv#hdr=package com.burpmcp;
-@B 0c:3nm=wc:711+65|McpHttpServer.java#10|NX>0c:22z,0c:1n,0a:17,0c:1j0#hdr=package com.burpmcp;
-@B 0c:3nn=wc:776+79|McpHttpServer.java#11|WNX>0c:5vv,0c:22z,0a:17,0c:5vt#hdr=package com.burpmcp;
+@B 0c:3nl=wc:643+68|McpHttpServer.java#9|NX>0c:22z,0a:1e,0a:18,0c:5vv#hdr=package com.burpmcp;
+@B 0c:3nm=wc:711+65|McpHttpServer.java#10|NX>0c:22z,0c:1n,0a:18,0c:1j0#hdr=package com.burpmcp;
+@B 0c:3nn=wc:776+79|McpHttpServer.java#11|WNX>0c:5vv,0c:22z,0a:18,0c:5vt#hdr=package com.burpmcp;
 @B 0c:3no=wc:855+77|McpHttpServer.java#12|NAX>0c:1n,0c:3dw,0c:22z,0d:4j0#hdr=package com.burpmcp;
 @B 0c:3np=wc:932+61|McpHttpServer.java#13|NX>0c:24n,0c:22z,0c:5vv,0c:29i#hdr=package com.burpmcp;
 @B 0c:3nq=wc:993+49|McpHttpServer.java#14|WNX>0c:22z,0c:5vv,0c:68o,0c:1o#hdr=package com.burpmcp;
@@ -6603,11 +6603,11 @@
 @B 0c:3nu=wc:1206+42|McpHttpServer.java#18|NX>0c:29i,0c:22z,0c:5vv,0c:64m#hdr=package com.burpmcp;
 @B 0c:3nv=wc:1248+54|McpHttpServer.java#19|NAX>0c:29i,0c:22z,0c:5ur,0c:68p#hdr=package com.burpmcp;
 @B 0c:3nw=wc:1302+61|McpHttpServer.java#20|ENAXU>0d:4j0,0c:22z,0c:1xm,0c:12x#hdr=package com.burpmcp;
-@B 0c:3nx=wc:1363+72|McpHttpServer.java#21|X>0c:22z,0c:25,0a:17,0c:2b#hdr=package com.burpmcp;
+@B 0c:3nx=wc:1363+72|McpHttpServer.java#21|X>0c:22z,0c:25,0a:18,0c:2b#hdr=package com.burpmcp;
 @B 0c:3ny=wc:1435+59|McpHttpServer.java#22|NX>0c:22z,0c:1n,0c:3dw,0c:5vv#hdr=package com.burpmcp;
 @B 0c:3nz=wc:1494+69|McpHttpServer.java#23|NX>0c:22z,0c:1n,0d:4j0,0c:5vv#hdr=package com.burpmcp;
 @B 0c:3o0=wc:1563+31|McpHttpServer.java#24|NAX>0c:1vk,0c:22z,0c:5vv,0d:ro#hdr=package com.burpmcp;
-@B 0c:3o1=wc:1594+39|McpHttpServer.java#25|NAX>0c:5ur,0c:22z,0c:5vv,0a:17#hdr=package com.burpmcp;
+@B 0c:3o1=wc:1594+39|McpHttpServer.java#25|NAX>0c:5ur,0c:22z,0c:5vv,0a:18#hdr=package com.burpmcp;
 @B 0c:3o2=wc:1633+34|McpHttpServer.java#26|NAX>0c:29i,0d:4j0,0c:22z,0c:5vv#hdr=package com.burpmcp;
 @B 0c:3o3=wc:1667+45|McpHttpServer.java#27|NAX>0c:22z,0c:5vv#hdr=package com.burpmcp;
 @B 0c:3o4=wd:1+65|LineReader+2|NT>0c:63k,0c:1hy,0c:1ps,0c:11x
@@ -6621,8 +6621,8 @@
 @B 0c:3oc=wg:1+59|Cybersecurity Skills Router Overview+3|NA
 @B 0c:3od=wg:60+33|Platform support+1|-~>0c:3oo
 @B 0c:3oe=wg:93+33|Supported scenarios+1|NA
-@B 0c:3of=wg:126+64|Repository layout+5|WA>0a:17
-@B 0c:3og=wg:190+26|Project positioning+2|A>0a:17~>0c:3l9,0c:3m2,0c:3lj,0c:3oh,0c:3oo,0c:3p7,0c:3pb,0c:3ma,0c:3o6,0c:5ap,0c:3mz
+@B 0c:3of=wg:126+64|Repository layout+5|WA>0a:18
+@B 0c:3og=wg:190+26|Project positioning+2|A>0a:18~>0c:3l9,0c:3m2,0c:3lj,0c:3oh,0c:3oo,0c:3p7,0c:3pb,0c:3ma,0c:3o6,0c:5ap,0c:3mz
 @B 0c:3oh=wh:1+59|Cybersecurity Skills Router 概览+3|NA
 @B 0c:3oi=wh:60+66|平台支持+3|NA~>0c:3oo
 @B 0c:3oj=wh:126+72|仓库结构+6|A
@@ -6687,7 +6687,7 @@
 @B 0c:3q6=x5:317+48|联网知识补充（有搜索能力时必须使用）+3|-
 @B 0c:3q7=x6:1+48|mcpServers+9|N
 @B 0c:3q8=x7:1+35|platform+10|-
-@B 0c:3q9=x7:36+105|capabilities#0|NX>0a:1c#hdr="capabilities"
+@B 0c:3q9=x7:36+105|capabilities#0|NX>0a:1d#hdr="capabilities"
 @B 0c:3qa=x7:141+123|capabilities#1|NAX#hdr="capabilities"
 @B 0c:3qb=x7:264+122|capabilities#2|NAX#hdr="capabilities"
 @B 0c:3qc=x7:386+109|capabilities#3|NX#hdr="capabilities"
@@ -6699,7 +6699,7 @@
 @B 0c:3qi=x8:471+86|bootstrap-reverse.sh#4|ENXU#hdr=#!/usr/bin/env bash
 @B 0c:3qj=x8:557+100|bootstrap-reverse.sh#5|NAX#hdr=#!/usr/bin/env bash
 @B 0c:3qk=x8:657+106|bootstrap-reverse.sh#6|NX#hdr=#!/usr/bin/env bash
-@B 0c:3ql=x8:763+11|bootstrap-reverse.sh#7|X>0a:17#hdr=#!/usr/bin/env bash
+@B 0c:3ql=x8:763+11|bootstrap-reverse.sh#7|X>0a:18#hdr=#!/usr/bin/env bash
 @B 0c:3qm=x9:1+59|ida-start.sh|ENU
 @B 0c:3qn=xa:1+54|tool-discovery.sh#0|X#hdr=#!/usr/bin/env bash
 @B 0c:3qo=xa:55+71|tool-discovery.sh#1|X#hdr=#!/usr/bin/env bash
@@ -6714,8 +6714,8 @@
 @B 0c:3qx=xd:167+111|catalog_bounds#1|EATX>0c:2b,0c:68p,0c:63k,0d:1mw#hdr=def catalog_bounds(catalog_lines, label):
 @B 0c:3qy=xd:278+10|catalog_bounds#2|TX#hdr=def catalog_bounds(catalog_lines, label):
 @B 0c:3qz=xd:288+110|parse_markdown_row#0|TX>0c:2b,0c:63k,0c:3z#hdr=def parse_markdown_row(line):
-@B 0c:3r0=xd:398+108|parse_markdown_row#1|ATX>0a:1d,0c:63k,0c:5ur,0c:68p#hdr=def parse_markdown_row(line):
-@B 0c:3r1=xd:506+123|parse_markdown_row#2|NATX>0c:3z,0a:17,0c:5ur#hdr=def parse_markdown_row(line):
+@B 0c:3r0=xd:398+108|parse_markdown_row#1|ATX>0a:1e,0c:63k,0c:5ur,0c:68p#hdr=def parse_markdown_row(line):
+@B 0c:3r1=xd:506+123|parse_markdown_row#2|NATX>0c:3z,0a:18,0c:5ur#hdr=def parse_markdown_row(line):
 @B 0c:3r2=xe:1+84|结论摘要+9|NAT
 @B 0c:3r3=xe:85+21|攻击路径图+2|T
 @B 0c:3r4=xf:1+38|refresh-tool-index.ps1|EU
@@ -6769,7 +6769,7 @@
 @B 0c:3sg=xq:1+71|Frida Bypass Kit — Android 通用安全绕过框架+9|N>0c:y0
 @B 0c:3sh=xr:1+61|Frida 实战脚本速查+5|NA>0c:5o6
 @B 0c:3si=xr:62+88|Hook AES 加解密+3|A>0c:5o6
-@B 0c:3sj=xr:150+56|Hook OkHttp3 请求/响应+3|N>0c:1o,0c:5vv,0a:17
+@B 0c:3sj=xr:150+56|Hook OkHttp3 请求/响应+3|N>0c:1o,0c:5vv,0a:18
 @B 0c:3sk=xr:206+43|通用 SSL Pinning 绕过|NA>0c:8c
 @B 0c:3sl=xr:249+37|通用 Root 检测绕过|A>0c:y0
 @B 0c:3sm=xr:286+26|反调试绕过|-
@@ -6849,7 +6849,7 @@
 @B 0c:3uo=yj:186+65|R24+8|A
 @B 0c:3up=yj:251+70|R32+9|NA
 @B 0c:3uq=yj:321+18|R0+1|-
-@B 0c:3ur=yk:1+24|CTF sandbox entry (sidecar, not a second router)+4|A>0a:17
+@B 0c:3ur=yk:1+24|CTF sandbox entry (sidecar, not a second router)+4|A>0a:18
 @B 0c:3us=yl:1+56|Database Security Assessment+8|A
 @B 0c:3ut=ym:1+9|数据库配置清单|-
 @B 0c:3uu=yn:1+4|Diagram Generator Skill|-
@@ -7094,7 +7094,7 @@
 @B 0c:41h=10t:189+60|搜索+9|WN
 @B 0c:41i=10t:249+30|Step 1: 启动服务器+1|-
 @B 0c:41j=10t:279+42|Step 3: 全局概览（含导入表硬门）+4|-
-@B 0c:41k=10t:321+66|Prompt 工程准则+5|N>0a:1c
+@B 0c:41k=10t:321+66|Prompt 工程准则+5|N>0a:1d
 @B 0c:41l=10t:387+19|前置条件+1|N
 @B 0c:41m=10u:1+113|IDA Pro MCP 工具速查+10|N
 @B 0c:41n=10u:114+163|综合分析（推荐）+20|WNA
@@ -7257,7 +7257,7 @@
 @B 0c:460=12j:1+99|BurpSuite MCP 完整使用指南+9|NT
 @B 0c:461=12j:100+103|场景 1：AI 辅助流量分析（最常用）+5|NT
 @B 0c:462=12j:203+31|场景 7：Cookie/Session 分析+3|NAT
-@B 0c:463=12j:234+70|Intruder 攻击+7|NT>0a:1d,0c:64m
+@B 0c:463=12j:234+70|Intruder 攻击+7|NT>0a:1e,0c:64m
 @B 0c:464=12j:304+96|分析+11|NAT>0c:1xl
 @B 0c:465=12j:400+74|案例 2：JWT Token 安全分析+2|WNAT
 @B 0c:466=12j:474+43|案例 5：SQL 注入检测+1|T
@@ -7357,7 +7357,7 @@
 @B 0c:48s=136:168+39|9. 反模式（这些写法会被审核员秒拒）+1|NT>0c:5nm
 @B 0c:48t=137:1+81|控制缺口（Control Gap）狩猎+7|EWAT
 @B 0c:48u=137:82+68|3.5 资金+5|NT
-@B 0c:48v=137:150+58|3.11 越权（独立类，常被错过）+2|WNAT>0a:17
+@B 0c:48v=137:150+58|3.11 越权（独立类，常被错过）+2|WNAT>0a:18
 @B 0c:48w=137:208+32|6. 易遗漏的盲区+1|WAT
 @B 0c:48x=138:1+51|SRC 时间盒优先级——基于 22,132 案例统计的高危占比排序+3|NAT
 @B 0c:48y=138:52+54|模板 A：6 小时快进——找一个能交的高危+3|AT
@@ -8505,10 +8505,10 @@
 @B 0c:54o=15x:226+21|CVP/LLL Lattice for Constrained Integer Validation+6|N~>0c:56b,0c:55j,0c:56k
 @B 0c:54p=15x:247+21|Sliding Window Popcount Differential Propagation+6|-~>0c:56k,0c:55j,0c:575,0c:55z
 @B 0c:54q=15x:268+24|Brainfuck Side-Channel via Read Count Oracle+7|->0c:67f~>0c:55z,0c:575,0c:557,0c:5a0
-@B 0c:54r=15x:292+24|Frida Firebase Cloud Functions Bypass+7|ENU>0c:1j0,0a:17~>0c:55j,0c:5a0,0c:59m,0c:584
+@B 0c:54r=15x:292+24|Frida Firebase Cloud Functions Bypass+7|ENU>0c:1j0,0a:18~>0c:55j,0c:5a0,0c:59m,0c:584
 @B 0c:54s=15x:316+27|Kernel Driver Reversing+8|N>0c:5ux~>0c:584,0c:557,0c:57i,0c:56k,0c:55z,0c:5a0
 @B 0c:54t=15x:343+23|Thread Race Signed Integer Overflow+7|NA>0c:6it,0c:5pd~>0c:56k,0c:59m,0c:53l,0c:55j
-@B 0c:54u=15x:366+44|Signed Cookie Key Reuse: access token to admin_session+1|A>0a:17,0c:1xm,0c:12x,0c:68p
+@B 0c:54u=15x:366+44|Signed Cookie Key Reuse: access token to admin_session+1|A>0a:18,0c:1xm,0c:12x,0c:68p
 @B 0c:54v=15x:410+33|Phishing Panel: {target_domain_a} / {target_domain_b}+1|A>0c:5nt,0c:68o,0c:1ms,0c:1m
 @B 0c:54w=15x:443+44|文件后缀不可信+1|W
 @B 0c:54x=15x:487+27|静态分析不够时的动态补充|-
@@ -8539,7 +8539,7 @@
 @B 0c:55m=161:85+27|Android DEX Runtime Bytecode Patching via /proc/self/maps (Google CTF 2017)|->0c:1j9
 @B 0c:55n=161:112+26|Android Native .so Loading Bypass in New Project (Codegate CTF 2018)|A>0d:p2
 @B 0c:55o=161:138+34|Frida Firebase Cloud Functions Bypass (BSidesSF 2026)|NA>0c:2j3,0c:6q4
-@B 0c:55p=161:172+45|Verilog/Hardware Reverse Engineering (srdnlenCTF 2026)+1|W>0c:2ef,0c:2j3,0a:1d,0c:5vw~>0c:56b
+@B 0c:55p=161:172+45|Verilog/Hardware Reverse Engineering (srdnlenCTF 2026)+1|W>0c:2ef,0c:2j3,0a:1e,0c:5vw~>0c:56b
 @B 0c:55q=161:217+36|Ruby/Perl Polyglot Constraint Satisfaction (BearCatCTF 2026)|W>0c:2j3,0c:5vw,0c:1py
 @B 0c:55r=161:253+50|Electron App + Native Binary Reversing (RootAccess2026)|A>0c:2j3
 @B 0c:55s=161:303+46|Node.js npm Package Runtime Introspection (RootAccess2026)|EU>0c:2j3,0c:2b7
@@ -8599,7 +8599,7 @@
 @B 0c:57a=165:174+41|Windows PE XOR Bitmap Extraction + OCR (srdnlenCTF 2026)|->0c:2j3,0c:1j9,0c:2b,0c:1bn
 @B 0c:57b=165:215+35|Two-Stage Loader: RC4 Gate + VM Constraints (srdnlenCTF 2026)|W>0c:2j3,0c:1gj
 @B 0c:57c=165:250+50|Kernel Module Maze Solving (DiceCTF 2026)|->0c:2j3,0c:6yz
-@B 0c:57d=165:300+41|Multi-Threaded VM with Channel Synchronization (DiceCTF 2026)|N>0c:2j3,0c:1gj,0a:17
+@B 0c:57d=165:300+41|Multi-Threaded VM with Channel Synchronization (DiceCTF 2026)|N>0c:2j3,0c:1gj,0a:18
 @B 0c:57e=165:341+34|Backdoored Shared Library Detection via String Diffing (Hack.lu CTF 2012)|->0c:1sa,0c:2j3,0d:ro
 @B 0c:57f=165:375+42|Custom binfmt Kernel Module with RC4 Flat Binaries (BSidesSF 2026)|->0c:2j3,0c:27,0c:6h3,0c:1j9
 @B 0c:57g=165:417+74|Hash-Resolved Imports / No-Import Ransomware (BSidesSF 2026)|->0c:2j3,0c:1j9,0c:68p,0c:1xm
@@ -8688,7 +8688,7 @@
 @B 0c:59r=16d:325+99|Triton (Dynamic Symbolic Execution)+2|->0c:1j9,0c:y2,0c:68p,0c:5nq
 @B 0c:59s=16d:424+44|RetDec (Retargetable Decompiler)+2|N
 @B 0c:59t=16d:468+28|Python Scripting|->0c:jk,0c:1q4,0c:68p
-@B 0c:59u=16d:496+80|Brute-Force with GDB Script+3|W>0c:1j9,0a:17,0c:1s7,0c:1ps
+@B 0c:59u=16d:496+80|Brute-Force with GDB Script+3|W>0c:1j9,0a:18,0c:1s7,0c:1ps
 @B 0c:59v=16d:576+30|GDB Dashboard / GEF / pwndbg|NA
 @B 0c:59w=16d:606+97|Advanced Ghidra Scripting+3|W>0c:68p,0c:64j,0c:1bn,0c:12x
 @B 0c:59x=16d:703+47|GDB Constraint Extraction with ILP/LP Solver (BackdoorCTF 2017)|->0c:68p,0c:1q4
@@ -8741,7 +8741,7 @@
 @B 0c:5b8=16i:1+65|ConvertTo+2|ENU>0c:1q
 @B 0c:5b9=16i:66+136|Read|W>0b:1s
 @B 0c:5ba=16j:1+11|bootstrapDependencies+3|-
-@B 0c:5bb=16j:12+112|capabilities#0|NAX>0a:1c#hdr="capabilities"
+@B 0c:5bb=16j:12+112|capabilities#0|NAX>0a:1d#hdr="capabilities"
 @B 0c:5bc=16j:124+111|capabilities#1|NAX#hdr="capabilities"
 @B 0c:5bd=16j:235+104|capabilities#2|NX#hdr="capabilities"
 @B 0c:5be=16j:339+22|capabilities#3|NX#hdr="capabilities"
@@ -8916,9 +8916,9 @@
 @B 0c:5g3=17z:20+67|Development and Amp orbs+4|NA~>0c:5hx
 @B 0c:5g4=180:1+39|Changelog+4|WN~>0c:5hx
 @B 0c:5g5=180:40+48|Fixed+4|N>0c:1o,0c:470
-@B 0c:5g6=180:88+61|Fixed+6|WN>04:04,0a:1b,0c:6vm
-@B 0c:5g7=180:149+49|Upgrade notes (0.3.0 → 4.0.0)+6|A>0a:1b,0a:17
-@B 0c:5g8=180:198+42|Added+4|->0c:6bc,0a:1b
+@B 0c:5g6=180:88+61|Fixed+6|WN>04:04,0a:1c,0c:6vm
+@B 0c:5g7=180:149+49|Upgrade notes (0.3.0 → 4.0.0)+6|A>0a:1c,0a:18
+@B 0c:5g8=180:198+42|Added+4|->0c:6bc,0a:1c
 @B 0c:5g9=181:1+13|Self-Improvement Skill+1|N
 @B 0c:5ga=181:14+17|First-Use Initialisation|A
 @B 0c:5gb=181:31+22|Quick Reference+1|W
@@ -8937,7 +8937,7 @@
 @B 0c:5go=182:1+58|Errors Log+1|NA
 @B 0c:5gp=183:1+51|Feature Requests+1|A
 @B 0c:5gq=184:1+21|Learnings+1|-
-@B 0c:5gr=184:22+75|Entry Template+1|NA>0a:1d,0c:6zv
+@B 0c:5gr=184:22+75|Entry Template+1|NA>0a:1e,0c:6zv
 @B 0c:5gs=185:1+17|Skill Template+1|NA
 @B 0c:5gt=185:18+89|SKILL.md Template+1|-
 @B 0c:5gu=185:107+67|Template with Scripts+1|-
@@ -8996,7 +8996,7 @@
 @B 0c:5ib=18i:1+36|name+20|NA
 @B 0c:5ic=18j:1+10|Changelog+1|-
 @B 0c:5id=18j:11+4|What's new#0|X>0c:5x5,0c:621,0c:3dw,0c:5nt#hdr=Changelog > 2.5.1 - 2026-11-07 > What's new
-@B 0c:5ie=18j:15+4|What's new#1|X>0c:5si,0c:629,0a:17,0c:63j#hdr=Changelog > 2.5.1 - 2026-11-07 > What's new
+@B 0c:5ie=18j:15+4|What's new#1|X>0c:5si,0c:629,0a:18,0c:63j#hdr=Changelog > 2.5.1 - 2026-11-07 > What's new
 @B 0c:5if=18j:19+2|What's new#2|X#hdr=Changelog > 2.5.1 - 2026-11-07 > What's new
 @B 0c:5ig=18j:21+3|What's new#3|EX>0c:5nt#hdr=Changelog > 2.5.1 - 2026-11-07 > What's new
 @B 0c:5ih=18j:24+8|Thanks+1|N>0d:4u3
@@ -9029,7 +9029,7 @@
 @B 0c:5j8=18l:21+19|Bohne & Söhne (coffee shop)|N
 @B 0c:5j9=18l:40+20|Atelier Nord (architecture studio)|NA
 @B 0c:5ja=18l:60+11|Margin (contract tool)|N
-@B 0c:5jb=18m:1+182|install.sh|EW>0c:2cu,0d:3va,0c:6it,0a:1c
+@B 0c:5jb=18m:1+182|install.sh|EW>0c:2cu,0d:3va,0c:6it,0a:1d
 @B 0c:5jc=18n:1+9|Research+2|-
 @B 0c:5jd=18o:1+26|LLM Output Truncation Research+4|-~>0c:5jp,0c:5jr,0c:5jn,0c:5jo,0c:5ji,0c:5jk,0c:5jg,0c:5jm,0c:5je,0c:5jf
 @B 0c:5je=18p:1+59|Empirical Results+7|A
@@ -9136,7 +9136,7 @@
 @B 0c:5m7=19a:24+18|3. Typographic Architecture+1|->0c:6ju,0c:5t5
 @B 0c:5m8=19a:42+21|5. Component Specifications|->0c:5vs,0c:6ju
 @B 0c:5m9=19a:63+6|6. Iconography & Imagery Directives|N>0c:6m6,0c:5tv,0c:625
-@B 0c:5ma=19a:69+8|7. Subtle Motion & Micro-Animations|->0c:5t5,0c:5vs,0c:5f0,0a:1d
+@B 0c:5ma=19a:69+8|7. Subtle Motion & Micro-Animations|->0c:5t5,0c:5vs,0c:5f0,0a:1e
 @B 0c:5mb=19a:77+10|8. Execution Protocol|N
 @B 0c:5mc=19b:1+50|Full-Output Enforcement+6|A
 @B 0c:5md=19c:1+17|Redesign Skill+3|N
@@ -9176,7 +9176,7 @@
 @B 0c:5nb=19g:58+25|1. The kind of business decides everything|->0c:1n,0c:621
 @B 0c:5nc=19g:83+48|2. The page plan by kind|->0c:6bb,0c:5v1,0c:621,0c:6h3
 @B 0c:5nd=19g:131+27|3. What serves which page|A>0c:6b9,0c:6ap
-@B 0c:5ne=19g:158+52|4. The run#0|ENX>0c:5nt,0c:5xt,0c:5td,0a:17#hdr=tasteskill 2.5 > 4. The run
+@B 0c:5ne=19g:158+52|4. The run#0|ENX>0c:5nt,0c:5xt,0c:5td,0a:18#hdr=tasteskill 2.5 > 4. The run
 @B 0c:5nf=19g:210+38|4. The run#1|WNAX>0c:6og,0c:62a,0c:5nv,0c:672#hdr=tasteskill 2.5 > 4. The run
 @B 0c:5ng=19g:248+50|4. The run#2|NX>0d:498,0d:qt,0c:5nt,0c:rk#hdr=tasteskill 2.5 > 4. The run
 @B 0c:5nh=19g:298+67|5. Checklist|->0c:621,0c:5xl
@@ -9202,7 +9202,7 @@
 @B 0c:5o1=19k:44+22|roleOf+3|EU>0c:1ps,0c:1m
 @B 0c:5o2=19k:66+57|deal#0|EXU>0c:11x,0c:6ju,0c:62a,0c:63k#hdr=export function deal(index, opts = {}) {
 @B 0c:5o3=19k:123+46|deal#1|X>0c:5o1,0c:62a,0c:13f,0c:5v1#hdr=export function deal(index, opts = {}) {
-@B 0c:5o4=19k:169+38|readIndex+1|EWAU>0c:12x,0a:1c,0c:1hy,0c:63k
+@B 0c:5o4=19k:169+38|readIndex+1|EWAU>0c:12x,0a:1d,0c:1hy,0c:63k
 @B 0c:5o5=19l:1+13|component.js:head|->0c:5qb
 @B 0c:5o6=19l:14+43|init|E>0c:5qb,0c:5qc,0c:5ql,0c:5qm
 @B 0c:5o7=19m:1+11|id+8|->0c:68o
@@ -9214,7 +9214,7 @@
 @B 0c:5od=19q:1+11|id+8|->0c:5qj,0c:5qe
 @B 0c:5oe=19r:1+9|component.js:head|->0c:5qb
 @B 0c:5of=19r:10+62|init|E>0c:5o6,0c:5qb,0d:4j0,0c:5vs
-@B 0c:5og=19s:1+11|id+8|->0c:62b,0a:1b
+@B 0c:5og=19s:1+11|id+8|->0c:62b,0a:1c
 @B 0c:5oh=19t:1+11|component.js:head|->0c:5qb,0c:5vs,0c:630
 @B 0c:5oi=19t:12+85|init|EN>0c:5o6,0c:5qb,0c:5qe,0c:5qo
 @B 0c:5oj=19u:1+11|id+8|->0c:5pd,0c:629
@@ -9295,7 +9295,7 @@
 @B 0c:5qm=1ar:533+38|bag+2|E>0c:5nq,0c:12x
 @B 0c:5qn=1as:1+73|diagram.js:head|NA>0c:5rf,0c:5qc,0c:629,0c:68p
 @B 0c:5qo=1as:74+33|clamp+7|->0c:17r,0c:62n,0c:5oq
-@B 0c:5qp=1as:107+38|iconSource+2|->0c:y0,0c:1ps,0a:17,0c:5qo
+@B 0c:5qp=1as:107+38|iconSource+2|->0c:y0,0c:1ps,0a:18,0c:5qo
 @B 0c:5qq=1as:145+54|loadIcon+5|N>0c:5qp,0c:1ps,0d:3va,0c:1jd
 @B 0c:5qr=1as:199+51|putIcon|->0c:5qq,0c:6f9,0c:1ps,0c:63k
 @B 0c:5qs=1as:250+69|normalise|->0c:3dw,0c:168,0c:63k
@@ -9323,7 +9323,7 @@
 @B 0c:5re=1as:1633+21|presets+2|N>0d:3va,0c:1m,0c:5qc,0c:5r6
 @B 0c:5rf=1as:1654+36|auto+1|EU>0c:12x,0c:5re,0c:5qc,0c:5tu
 @B 0c:5rg=1at:1+13|go+1|->0c:5qn,0c:5rf
-@B 0c:5rh=1au:1+42|about+3|->0c:672,0a:17,0c:6hp,0c:5xx
+@B 0c:5rh=1au:1+42|about+3|->0c:672,0a:18,0c:6hp,0c:5xx
 @B 0c:5ri=1au:43+70|hub-branches|-
 @B 0c:5rj=1au:113+67|hub-web|-
 @B 0c:5rk=1au:180+46|ring-apps|-
@@ -9703,13 +9703,13 @@
 @B 0c:61y=1cg:42+38|opt+5|W>0c:12x,0c:623,0c:63k,0c:62u
 @B 0c:61z=1cg:80+51|dealOnce|WA>0c:61y,0c:17r,0c:12z,0c:1hy
 @B 0c:620=1ch:1+3|heroes.json:head|->0c:66r,0c:5vy
-@B 0c:621=1ch:4+9|types+8|A>0a:1d,0c:6f6,0c:5ps,0c:62s
+@B 0c:621=1ch:4+9|types+8|A>0a:1e,0c:6f6,0c:5ps,0c:62s
 @B 0c:622=1ch:13+57|effects+35|NA
 @B 0c:623=1ch:70+81|mistakes+35|NA>0c:622,0c:68o,0c:5vw,0c:6yj
 @B 0c:624=1ch:151+69|name+35|A>0c:6bi,0c:6au,0c:626,0c:66r
 @B 0c:625=1ch:220+38|from+25|A>0c:5tq,0c:4iv,0c:5no
 @B 0c:626=1ch:258+81|spots+29|A>0c:622,0c:629
-@B 0c:627=1ch:339+76|measured+38|A>0c:629,0a:1d,0c:62a,0c:672
+@B 0c:627=1ch:339+76|measured+38|A>0c:629,0a:1e,0c:62a,0c:672
 @B 0c:628=1ch:415+93|moment+34|A>0c:5vu
 @B 0c:629=1ch:508+93|moment+35|A>0c:626
 @B 0c:62a=1ch:601+82|words+37|A>0c:626,0c:5vy,0c:5nt,0c:634
@@ -9721,10 +9721,10 @@
 @B 0c:62g=1ci:152+74|source+52|N
 @B 0c:62h=1cj:1+50|layout-check.js#0|X>0c:5nt,0c:df,0c:6bc,0c:5vy#hdr=/*
 @B 0c:62i=1cj:51+51|layout-check.js#1|X>0c:5vw,0c:5dj,0c:1ps,0c:6ys#hdr=/*
-@B 0c:62j=1cj:102+50|layout-check.js#2|X>0a:17,0c:5dj,0c:68o,0c:630#hdr=/*
+@B 0c:62j=1cj:102+50|layout-check.js#2|X>0a:18,0c:5dj,0c:68o,0c:630#hdr=/*
 @B 0c:62k=1cj:152+42|layout-check.js#3|X>0c:629,0c:5dj,0c:1ps,0c:5w7#hdr=/*
-@B 0c:62l=1cj:194+55|layout-check.js#4|X>0c:622,0a:17,0c:17r,0c:623#hdr=/*
-@B 0c:62m=1cj:249+22|layout-check.js#5|X>0c:17r,0a:17#hdr=/*
+@B 0c:62l=1cj:194+55|layout-check.js#4|X>0c:622,0a:18,0c:17r,0c:623#hdr=/*
+@B 0c:62m=1cj:249+22|layout-check.js#5|X>0c:17r,0a:18#hdr=/*
 @B 0c:62n=1ck:1+37|reduced+3|N>0c:6is,0c:6h3,0c:62u,0c:5vw
 @B 0c:62o=1ck:38+38|liveWord|->0c:12x,0c:5qb,0c:62n,0c:12z
 @B 0c:62p=1ck:76+54|letters|->0c:5qb,0c:63k,0c:1ps,0c:5dj
@@ -9818,7 +9818,7 @@
 @B 0c:655=1du:72+6|id+2|->0c:6ap
 @B 0c:656=1dv:1+22|lint-glsl.mjs:head|->0c:658,0c:1j9,0c:1se
 @B 0c:657=1dv:23+39|report|->0c:1ps,04:00,04:03,0c:63k
-@B 0c:658=1dw:1+53|print3d.js:head#0|EWXU>0c:1o,0c:6ao,0a:1d,0c:5xx#hdr=/* /   _print-core/print3d.js - real objects modelled in 3D and printed by an effect. /
+@B 0c:658=1dw:1+53|print3d.js:head#0|EWXU>0c:1o,0c:6ao,0a:1e,0c:5xx#hdr=/* /   _print-core/print3d.js - real objects modelled in 3D and printed by an effect. /
 @B 0c:659=1dw:54+44|print3d.js:head#1|ENXU>0c:2b,0c:63k,0c:67f#hdr=/* /   _print-core/print3d.js - real objects modelled in 3D and printed by an effect. /
 @B 0c:65a=1dw:98+17|print3d.js:head#2|X>0c:63k,0c:5uu,0c:1se#hdr=/* /   _print-core/print3d.js - real objects modelled in 3D and printed by an effect. /
 @B 0c:65b=1dw:115+63|glslProblems|EU>0c:63k,0c:1ps,0c:1gj,0c:5xx
@@ -9872,7 +9872,7 @@
 @B 0c:66n=1e1:283+40|tones+1|E>0c:5op,0c:5uk,0c:5qo,0c:5x5
 @B 0c:66o=1e1:323+31|injectStyles|->0c:65p,0c:62g
 @B 0c:66p=1e1:354+34|words|->0c:63k,0c:629,0c:2b
-@B 0c:66q=1e1:388+55|glslLint|E>0c:63k,0c:1ps,0a:17,0c:5vt
+@B 0c:66q=1e1:388+55|glslLint|E>0c:63k,0c:1ps,0a:18,0c:5vt
 @B 0c:66r=1e1:443+32|header+1|E
 @B 0c:66s=1e1:475+83|stage#0|EWX>0c:625,0c:65p,0c:64i,0c:630#hdr=export function stage(el, spec) {
 @B 0c:66t=1e1:558+95|stage#1|WX>0c:5vw,0c:5qe,0c:64p,0c:22o#hdr=export function stage(el, spec) {
@@ -9902,14 +9902,14 @@
 @B 0c:67h=1e8:81+85|object.js#1|EXU>0c:5qc,0c:5op,0c:66h,0c:13f#hdr=/*
 @B 0c:67i=1e8:166+74|object.js#2|X>0c:6es,0c:69l,0c:625,0c:5o6#hdr=/*
 @B 0c:67j=1e8:240+59|object.js#3|X>0c:5sc,0c:1m,0c:5tu,0c:66m#hdr=/*
-@B 0c:67k=1e9:1+32|id+16|N>0c:68p,0c:678,0c:5op,0a:17
+@B 0c:67k=1e9:1+32|id+16|N>0c:68p,0c:678,0c:5op,0a:18
 @B 0c:67l=1e9:33+12|runtime+8|A>0c:5nt,0c:68l
 @B 0c:67m=1ea:1+90|object.js:head|N>0c:680,0c:678,0c:68p,0c:5qe
 @B 0c:67n=1ea:91+34|inks|EU>0c:5vn,0c:684,0c:5uj,0c:5qc
-@B 0c:67o=1eb:1+32|id+16|->0c:5vu,0a:17,0c:629,0c:5qb
+@B 0c:67o=1eb:1+32|id+16|->0c:5vu,0a:18,0c:629,0c:5qb
 @B 0c:67p=1eb:33+12|runtime+8|A>0c:5nt,0c:68l
 @B 0c:67q=1ec:1+62|object.js#0|X>0c:680,0c:6gq,0c:5qe,0c:6jf#hdr=// photo-engraving: a photograph printed whole as a hand-coloured engraving: diagonal lines in the p
-@B 0c:67r=1ec:63+54|object.js#1|EXU>0a:17,0c:5qo,0c:68o,0c:68p#hdr=// photo-engraving: a photograph printed whole as a hand-coloured engraving: diagonal lines in the p
+@B 0c:67r=1ec:63+54|object.js#1|EXU>0a:18,0c:5qo,0c:68o,0c:68p#hdr=// photo-engraving: a photograph printed whole as a hand-coloured engraving: diagonal lines in the p
 @B 0c:67s=1ed:1+27|id+17|A>0c:62a,0c:629,0c:5qb,0c:68l
 @B 0c:67t=1ed:28+17|params+7|->0c:5w0,0c:5vu,0c:62a,0c:5x5
 @B 0c:67u=1ee:1+59|object.js#0|X>0c:680,0c:68p,0c:5vs,0c:5qe#hdr=// photo-halftone: a photograph printed whole as a one-ink halftone, the way a good magazine or post
@@ -9947,7 +9947,7 @@
 @B 0c:68q=1ek:1+132|object.js|ENU>0c:658,0c:5vu,0c:627,0c:623
 @B 0c:68r=1el:1+37|id+25|->0c:62n,0c:6b9,0c:624,0c:68p
 @B 0c:68s=1el:38+28|size+21|A>0c:629,0c:62a,0c:5w0,0c:62b
-@B 0c:68t=1em:1+81|object.js#0|NX>0c:658,0a:18,0c:626,0c:5qo#hdr=/*
+@B 0c:68t=1em:1+81|object.js#0|NX>0c:658,0a:19,0c:626,0c:5qo#hdr=/*
 @B 0c:68u=1em:82+58|object.js#1|EXU>0c:5tq,0c:5qo,0c:65s,0c:rk#hdr=/*
 @B 0c:68v=1en:1+20|land.js#0|EX#hdr=// Coastlines as lon/lat polygons (degrees), traced by hand at about two degrees: the same outline
 @B 0c:68w=1en:21+17|land.js#1|X#hdr=// Coastlines as lon/lat polygons (degrees), traced by hand at about two degrees: the same outline
@@ -9969,7 +9969,7 @@
 @B 0c:69c=1eu:1+15|Product render (assets/objects/product-render)|->0c:6ao
 @B 0c:69d=1eu:16+63|Mount: the product at anchor scale|NA>0c:5vv,0c:629,0c:62n,0c:1gj
 @B 0c:69e=1eu:79+20|Stills and posters: run this after every change to a spec|->0c:1m,0c:1gj,0c:1se,0c:5nt
-@B 0c:69f=1eu:99+36|The spec|->0a:17,0c:5vs,0c:5qe,0c:622
+@B 0c:69f=1eu:99+36|The spec|->0a:18,0c:5vs,0c:5qe,0c:622
 @B 0c:69g=1eu:135+28|Parts|-
 @B 0c:69h=1eu:163+32|Materials+1|->0c:6ap
 @B 0c:69i=1eu:195+36|Scenes and props: the product loaded or in use|N
@@ -9989,18 +9989,18 @@
 @B 0c:69w=1ew:402+19|catmull|->0c:5qy
 @B 0c:69x=1ew:421+36|localSamples+1|->0c:69o
 @B 0c:69y=1ew:457+19|nameMatch|->0c:6as
-@B 0c:69z=1ew:476+45|role#0|NX>0a:17#hdr=const role = (p, k, d) => (p.mats && p.mats[k])   d;
-@B 0c:6a0=1ew:521+45|role#1|X>0a:17,0c:25#hdr=const role = (p, k, d) => (p.mats && p.mats[k])   d;
-@B 0c:6a1=1ew:566+46|role#2|X>0c:6as,0a:17,0c:6a2,0c:6es#hdr=const role = (p, k, d) => (p.mats && p.mats[k])   d;
+@B 0c:69z=1ew:476+45|role#0|NX>0a:18#hdr=const role = (p, k, d) => (p.mats && p.mats[k])   d;
+@B 0c:6a0=1ew:521+45|role#1|X>0a:18,0c:25#hdr=const role = (p, k, d) => (p.mats && p.mats[k])   d;
+@B 0c:6a1=1ew:566+46|role#2|X>0c:6as,0a:18,0c:6a2,0c:6es#hdr=const role = (p, k, d) => (p.mats && p.mats[k])   d;
 @B 0c:6a2=1ew:612+26|placeProp+1|->0c:69p,0c:69o,0c:11x,0c:6ao
 @B 0c:6a3=1ew:638+29|resolveSpec+2|E>0c:11x,0c:6a2,0c:69y,0c:6ao
-@B 0c:6a4=1ew:667+9|slug|->0a:17,0c:6ap,0c:629
+@B 0c:6a4=1ew:667+9|slug|->0a:18,0c:6ap,0c:629
 @B 0c:6a5=1ew:676+32|resolveView|E>0c:6ap,0c:1ps,0c:11x,0c:6a3
 @B 0c:6a6=1ew:708+55|frameView|->0c:rk,0c:12z,0c:5vy
 @B 0c:6a7=1ew:763+49|checkSpec|E>0c:69y,0c:6a3,0c:67f,0c:1ps
 @B 0c:6a8=1ew:812+60|build#0|ENX>0c:1ps,0c:6a3,0c:6a7,0c:11x#hdr=export function build(spec0, { base, view, scene, color, grounds } = {}) {
 @B 0c:6a9=1ew:872+69|build#1|X>0c:6ao,0c:6a5,0c:69x,0c:69y#hdr=export function build(spec0, { base, view, scene, color, grounds } = {}) {
-@B 0c:6aa=1ew:941+70|build#2|X>0c:69r,0c:5vs,0a:17,0c:6ac#hdr=export function build(spec0, { base, view, scene, color, grounds } = {}) {
+@B 0c:6aa=1ew:941+70|build#2|X>0c:69r,0c:5vs,0a:18,0c:6ac#hdr=export function build(spec0, { base, view, scene, color, grounds } = {}) {
 @B 0c:6ab=1ew:1011+40|build#3|WX>0c:65s,0c:65b,04:00,0c:629#hdr=export function build(spec0, { base, view, scene, color, grounds } = {}) {
 @B 0c:6ac=1ew:1051+25|scaleSpec+1|E>0c:5td,0c:6ao,0c:17r,0c:3dw
 @B 0c:6ad=1ew:1076+40|makeProduct|E>0c:6ao,0c:6a3,0c:6a5,0c:6ac
@@ -10042,7 +10042,7 @@
 @B 0c:6bd=1f5:142+129|lead+52|->0c:6au
 @B 0c:6be=1f5:271+60|never+23|N>0c:6au,0c:25,0c:6bc
 @B 0c:6bf=1f5:331+7|search#0|X#hdr="search"
-@B 0c:6bg=1f5:338+1|search#1|WNX>0a:17,0c:5nt,0c:5vs,0c:64j#hdr="search"
+@B 0c:6bg=1f5:338+1|search#1|WNX>0a:18,0c:5nt,0c:5vs,0c:64j#hdr="search"
 @B 0c:6bh=1f5:339+2|search#2|X#hdr="search"
 @B 0c:6bi=1f5:341+135|id+98|N
 @B 0c:6bj=1f5:476+132|by+97|N
@@ -10158,7 +10158,7 @@
 @B 0c:6el=1f5:13873+9|lqip+4|-
 @B 0c:6em=1f6:1+86|file+54|N>0c:63j
 @B 0c:6en=1f7:1+46|opt+4|N>04:44,0c:1m,0c:672,0c:1hy
-@B 0c:6eo=1f7:47+28|validate+4|->0c:41,0a:1c,0c:1hy,0c:1ps
+@B 0c:6eo=1f7:47+28|validate+4|->0c:41,0a:1d,0c:1hy,0c:1ps
 @B 0c:6ep=1f7:75+34|buildIndex|W>0c:6eo,0c:12x,0c:41,0c:6bc
 @B 0c:6eq=1f7:109+29|readIndex+1|->0c:5o4,0c:12x,0c:6ep,0c:5no
 @B 0c:6er=1f7:138+17|encodePNG+1|->0c:622
@@ -10369,14 +10369,14 @@
 @B 0c:6kg=1h8:294+17|Never|->0c:5vs,0c:1jd
 @B 0c:6kh=1h9:1+47|Copy moves+2|->0c:1ir
 @B 0c:6ki=1h9:48+17|About and story|-
-@B 0c:6kj=1h9:65+45|Features and how it works+3|N>0c:629,0a:1d
+@B 0c:6kj=1h9:65+45|Features and how it works+3|N>0c:629,0a:1e
 @B 0c:6kk=1h9:110+30|Microcopy: where a voice is most welcome+2|->0c:672
 @B 0c:6kl=1ha:1+47|Copy registers+4|W>0c:4iv,0c:4jz,0c:1jd
 @B 0c:6km=1ha:48+49|4. Self-aware and playful+4|->0c:5td,0c:5nt,04:03
 @B 0c:6kn=1ha:97+36|9. Plain-spoken activist+3|A
 @B 0c:6ko=1ha:133+23|Matching voice to the trade (starting points only)|-
 @B 0c:6kp=1hb:1+17|Copy tells+1|-
-@B 0c:6kq=1hb:18+29|First generation: the old tells (mostly avoided now; still checked)|A>0a:17,0c:63j
+@B 0c:6kq=1hb:18+29|First generation: the old tells (mostly avoided now; still checked)|A>0a:18,0c:63j
 @B 0c:6kr=1hb:47+58|Second generation: the tells now|->0c:5ux
 @B 0c:6ks=1hb:105+23|Over-correction: what the rules themselves produce+1|-
 @B 0c:6kt=1hc:1+30|Copy voice+1|->0c:67f
@@ -10389,12 +10389,12 @@
 @B 0c:6l0=1hd:1+33|Copy+1|A>0c:5nt
 @B 0c:6l1=1hd:34+36|Five rules+1|->0c:622,0c:62n
 @B 0c:6l2=1hd:70+38|Headlines and text|->0c:6go,0c:1ir,0c:5nt,0c:6f6
-@B 0c:6l3=1hd:108+36|What may be assumed|->0a:17,0c:6bi
+@B 0c:6l3=1hd:108+36|What may be assumed|->0a:18,0c:6bi
 @B 0c:6l4=1hd:144+40|Contacts the brief does not give|N>0c:5nt,0c:6bc,0c:6aw,0c:62b
 @B 0c:6l5=1hd:184+11|Banned|-
 @B 0c:6l6=1he:1+17|Diagrams+1|->0c:5nt,0c:672,0c:6au
 @B 0c:6l7=1he:18+39|Pick a layout and a preset+1|N>0c:5rx,0c:5s2,0c:5s1,0c:5s3
-@B 0c:6l8=1he:57+14|Icons: one resolver, run it last|->0a:17,0c:5ss,0c:5xt
+@B 0c:6l8=1he:57+14|Icons: one resolver, run it last|->0a:18,0c:5ss,0c:5xt
 @B 0c:6l9=1he:71+26|Motion: one cycle of 2.5 to 4 s+1|->0c:6h3,0c:6vm,0c:627,0c:62n
 @B 0c:6la=1hf:1+14|Effects beyond backgrounds|-
 @B 0c:6lb=1hf:15+20|Under the one-effect rule|->0c:13f,0c:621
@@ -10429,14 +10429,14 @@
 @B 0c:6m4=1hi:107+27|The manual gate|-
 @B 0c:6m5=1hi:134+72|As a hook|->0c:68o,0c:5nt
 @B 0c:6m6=1hj:1+32|Icons+1|->04:00,0c:5xx,0c:5xt
-@B 0c:6m7=1hj:33+19|Commands|->0a:17,0c:1xm,0c:67f,0c:1se
+@B 0c:6m7=1hj:33+19|Commands|->0a:18,0c:1xm,0c:67f,0c:1se
 @B 0c:6m8=1hj:52+10|Which one|->0c:1gj
 @B 0c:6m9=1hj:62+11|The violet rule (a judgement, stated)|->0c:5ss
 @B 0c:6ma=1hj:73+15|How they sit|->0c:5oq
 @B 0c:6mb=1hk:1+21|Layout: one section per screen, equal edges, heroes, type+1|A>0c:5nt,0c:rk
 @B 0c:6mc=1hk:22+76|2. One section per screen|->0c:68o,0c:5vu,0c:68p,0c:5xl
 @B 0c:6md=1hk:98+40|3. The hero|NA>0c:68o,0c:630,0c:629,0c:5vw
-@B 0c:6me=1hk:138+48|The eleven heroes|->0a:1d,04:04,0c:622,0c:68o
+@B 0c:6me=1hk:138+48|The eleven heroes|->0a:1e,04:04,0c:622,0c:68o
 @B 0c:6mf=1hk:186+25|The place hero|->0c:622,0c:68o,0c:66r
 @B 0c:6mg=1hk:211+35|4. Equal edges and the grid|->0c:5td,0c:68o,0c:5vy,0c:629
 @B 0c:6mh=1hk:246+29|5. Type|A>0c:64i,0c:6ju,0c:6bc,0c:68o
@@ -10478,13 +10478,13 @@
 @B 0c:6nh=1hp:115+14|Check it|-
 @B 0c:6ni=1hq:1+6|Section library|-
 @B 0c:6nj=1hq:7+44|What every recipe assumes|A>0c:5nv,0c:5vv,0c:67f,0c:5nt
-@B 0c:6nk=1hq:51+39|Navigation+1|->0a:17,0c:6as,0c:67f
+@B 0c:6nk=1hq:51+39|Navigation+1|->0a:18,0c:6as,0c:67f
 @B 0c:6nl=1hq:90+36|nav-cards+1|-
 @B 0c:6nm=1hq:126+25|nav-split|->0c:6es
 @B 0c:6nn=1hq:151+36|Heroes+1|->0c:6ba,0c:6f6,0c:1jd,0c:6h3
 @B 0c:6no=1hq:187+17|logo-row|->0d:8u,0c:6bi
 @B 0c:6np=1hq:204+23|quote-stat|->0c:672
-@B 0c:6nq=1hq:227+25|customer-proof-row+1|->0a:1d
+@B 0c:6nq=1hq:227+25|customer-proof-row+1|->0a:1e
 @B 0c:6nr=1hq:252+29|product-statement|->0c:629
 @B 0c:6ns=1hq:281+41|features-2x2|N>0c:623,0c:5nt,0c:71r,0c:627
 @B 0c:6nt=1hq:322+30|bento|->0c:68p
@@ -10492,7 +10492,7 @@
 @B 0c:6nv=1hq:388+22|tabs-tour|->0c:13c
 @B 0c:6nw=1hq:410+24|chapter|-
 @B 0c:6nx=1hq:434+81|app-frame|NA>0c:5vt,0c:62u,0c:64i,0c:5nt
-@B 0c:6ny=1hq:515+23|steps+1|->0a:1d
+@B 0c:6ny=1hq:515+23|steps+1|->0a:1e
 @B 0c:6nz=1hq:538+31|photo-band+1|->0c:5w1,0c:62s
 @B 0c:6o0=1hq:569+43|line-up+2|->0c:68o
 @B 0c:6o1=1hq:612+32|peek-list+2|-
@@ -10514,7 +10514,7 @@
 @B 0c:6oh=1hr:1+6|Sections|-
 @B 0c:6oi=1hr:7+42|1. Plan in screens#0|X>0c:630,0c:629,0c:6au,0c:624#hdr=Sections > 1. Plan in screens
 @B 0c:6oj=1hr:49+29|1. Plan in screens#1|AX>0c:3o5,0c:62b,0c:5tt#hdr=Sections > 1. Plan in screens
-@B 0c:6ok=1hr:78+35|2. The deal|->0c:63k,0c:5o1,0a:17,0c:62a
+@B 0c:6ok=1hr:78+35|2. The deal|->0c:63k,0c:5o1,0a:18,0c:62a
 @B 0c:6ol=1hr:113+49|3. The plans#0|X>0c:6np,0c:6nq,0c:6b9,0c:622#hdr=Sections > 3. The plans
 @B 0c:6om=1hr:162+45|3. The plans#1|X>0c:624,0c:629,0c:5vs#hdr=Sections > 3. The plans
 @B 0c:6on=1hr:207+45|3. The plans#2|X>0c:621,0c:5xt,0c:62a,0c:5nt#hdr=Sections > 3. The plans
@@ -10524,7 +10524,7 @@
 @B 0c:6or=1hr:348+16|The deal|->0c:12z,0c:63k,0c:5o1
 @B 0c:6os=1hr:364+50|Designed variety without effects|->0c:672,0c:5no,0c:5si,0c:5qo
 @B 0c:6ot=1hr:414+44|The sections (1200 column, x 120 to 1320)#0|X>0c:622,0c:63k,0c:68o,0c:6go#hdr=Sections > 4. Place > The sections (1200 column, x 120 to 1320)
-@B 0c:6ou=1hr:458+43|The sections (1200 column, x 120 to 1320)#1|X>0a:17,0c:68o#hdr=Sections > 4. Place > The sections (1200 column, x 120 to 1320)
+@B 0c:6ou=1hr:458+43|The sections (1200 column, x 120 to 1320)#1|X>0a:18,0c:68o#hdr=Sections > 4. Place > The sections (1200 column, x 120 to 1320)
 @B 0c:6ov=1hr:501+20|Order by trade|->0c:5td,0c:5nt,0c:6ba,0c:629
 @B 0c:6ow=1hr:521+29|Look|N>0c:6bi,0c:6bc,0c:6ba,0c:63j
 @B 0c:6ox=1hr:550+45|The short page (under 8 photographs)#0|X>0c:5nt,04:00,0c:621,0c:68p#hdr=Sections > 4. Place > The short page (under 8 photographs)
@@ -10537,10 +10537,10 @@
 @B 0c:6p4=1hs:88+16|Radius and buttons|N>0c:5vw
 @B 0c:6p5=1hs:104+34|Nav|->0c:6ju,0c:62a,0c:6es
 @B 0c:6p6=1hs:138+25|Footer+1|->0c:62a,0c:68o
-@B 0c:6p7=1hs:163+32|Forms|->0c:6aw,0c:1jd,0a:1d,0c:629
+@B 0c:6p7=1hs:163+32|Forms|->0c:6aw,0c:1jd,0a:1e,0c:629
 @B 0c:6p8=1hs:195+17|Access|->0c:6au
 @B 0c:6p9=1hs:212+20|Head+1|-
-@B 0c:6pa=1ht:1+41|consistency.mjs:head#0|X>0c:1q,0c:5nt,0c:5xt,0a:1d#hdr=#!/usr/bin/env node / // consistency.mjs: the faults a reviewer marks by eye, found in a real browse
+@B 0c:6pa=1ht:1+41|consistency.mjs:head#0|X>0c:1q,0c:5nt,0c:5xt,0a:1e#hdr=#!/usr/bin/env node / // consistency.mjs: the faults a reviewer marks by eye, found in a real browse
 @B 0c:6pb=1ht:42+36|consistency.mjs:head#1|X>0c:62u,0c:6gq#hdr=#!/usr/bin/env node / // consistency.mjs: the faults a reviewer marks by eye, found in a real browse
 @B 0c:6pc=1ht:78+34|consistency.mjs:head#2|NX>0c:630,0c:62b,0c:1k3,0c:628#hdr=#!/usr/bin/env node / // consistency.mjs: the faults a reviewer marks by eye, found in a real browse
 @B 0c:6pd=1ht:112+35|consistency.mjs:head#3|X>0c:5nt,0c:5nv,0c:13e,0c:5xx#hdr=#!/usr/bin/env node / // consistency.mjs: the faults a reviewer marks by eye, found in a real browse
@@ -10553,7 +10553,7 @@
 @B 0c:6pk=1ht:334+37|visualMod#1|X>0c:624,0c:13j,0c:5nt,0c:5xl#hdr=const visualMod = (() => {
 @B 0c:6pl=1ht:371+23|visualMod#2|X>0c:6pm,0c:5xl,0c:6b9,0c:5nt#hdr=const visualMod = (() => {
 @B 0c:6pm=1ht:394+30|MOMENT_PAGES+3|->0c:12x,0c:1ps,0c:5nt,0c:67f
-@B 0c:6pn=1ht:424+41|lintGlsl|->0c:6pm,0c:63k,0a:17,0c:1ps
+@B 0c:6pn=1ht:424+41|lintGlsl|->0c:6pm,0c:63k,0a:18,0c:1ps
 @B 0c:6po=1ht:465+30|looksGlsl+4|->0c:1ps,0b:0v,0c:671
 @B 0c:6pp=1ht:495+33|scanJs+2|W>0c:6po,0c:1ps,0c:6pm
 @B 0c:6pq=1ht:528+24|extractShaders+2|N>0c:6pp,0c:6po,0c:1ps,0c:63k
@@ -10665,13 +10665,13 @@
 @B 0c:6so=1ht:4432+32|run#2|NX>0c:68o,0c:1ps,0c:63k,0c:5qb#hdr=async function run(ctx) {
 @B 0c:6sp=1ht:4464+47|run#3|WNX>0c:5qb,0c:5nm,0c:1yi,0c:6q4#hdr=async function run(ctx) {
 @B 0c:6sq=1ht:4511+22|inProject|->0c:1hy,0c:61t,0c:5vu
-@B 0c:6sr=1ht:4533+21|modOff|N>0c:6vm,0a:1d,0c:629
+@B 0c:6sr=1ht:4533+21|modOff|N>0c:6vm,0a:1e,0c:629
 @B 0c:6ss=1ht:4554+16|listenFree|->0c:11x,0c:1ps,0c:63j,0c:5nt
 @B 0c:6st=1ht:4570+30|slug|N>0c:1ps,0c:1hy,0c:3dw,0c:63k
 @B 0c:6su=1ht:4600+14|findChrome|->0c:5np,0c:2gx
-@B 0c:6sv=1ht:4614+47|launch|->0c:1q3,0c:11x,0a:1d,0c:5np
+@B 0c:6sv=1ht:4614+47|launch|->0c:1q3,0c:11x,0a:1e,0c:5np
 @B 0c:6sw=1ht:4661+61|CDP#0|WX>0c:70,0c:11x,0c:13p,0c:12x#hdr=class CDP {
-@B 0c:6sx=1ht:4722+68|CDP#1|X>0a:17,0c:17r,0c:69l,0c:5tq#hdr=class CDP {
+@B 0c:6sx=1ht:4722+68|CDP#1|X>0a:18,0c:17r,0c:69l,0c:5tq#hdr=class CDP {
 @B 0c:6sy=1ht:4790+32|CDP#2|X>0c:rk,0c:69l,0d:4j0#hdr=class CDP {
 @B 0c:6sz=1ht:4822+43|Tab|->0c:1ps,0c:11x,0c:5nm,0c:1yi
 @B 0c:6t0=1ht:4865+49|lib#0|NX>0c:13j,0c:5nt,0c:17r,0c:5t5#hdr=function lib() {
@@ -10766,7 +10766,7 @@
 @B 0c:6vh=1ht:9192+8|waitReady+2|->0c:1yi,0c:1ps
 @B 0c:6vi=1ht:9200+50|pageExists#0|NX>0c:1hy,0c:6vh,0d:3va,0d:8u#hdr=async function pageExists(u) {
 @B 0c:6vj=1ht:9250+38|pageExists#1|X>0c:5si,0c:621,0c:630#hdr=async function pageExists(u) {
-@B 0c:6vk=1ht:9288+30|pageExists#2|X>0c:5sx,0a:1d,0c:5vw,0c:5nt#hdr=async function pageExists(u) {
+@B 0c:6vk=1ht:9288+30|pageExists#2|X>0c:5sx,0a:1e,0c:5vw,0c:5nt#hdr=async function pageExists(u) {
 @B 0c:6vl=1ht:9318+8|pageExists#3|X>0c:63k#hdr=async function pageExists(u) {
 @B 0c:6vm=1ht:9326+13|norm+4|->0c:1q0,0c:63k,0c:65p
 @B 0c:6vn=1ht:9339+10|holdsAny|->0c:6vm
@@ -10774,7 +10774,7 @@
 @B 0c:6vp=1ht:9365+32|copyTerms|->0c:6vm,0c:629,0c:1ps,0c:65p
 @B 0c:6vq=1ht:9397+37|copyChecks#0|X>0c:6vp,0c:4jz,0c:65p,0c:63k#hdr=function copyChecks(P) {
 @B 0c:6vr=1ht:9434+26|copyChecks#1|X>0c:629,0c:5nt,0c:1ps,0c:63k#hdr=function copyChecks(P) {
-@B 0c:6vs=1ht:9460+25|FAMILIES+2|->0c:12x,0a:1d,0c:62u,0c:1ps
+@B 0c:6vs=1ht:9460+25|FAMILIES+2|->0c:12x,0a:1e,0c:62u,0c:1ps
 @B 0c:6vt=1ht:9485+39|auditFindings|->0c:630,0c:5tt,0c:63k,0c:1ps
 @B 0c:6vu=1ht:9524+34|extrasFindings#0|X>0c:1ps,0c:17r,0c:6vm#hdr=function extrasFindings(X, PG, AU, first, later, vw) {
 @B 0c:6vv=1ht:9558+17|extrasFindings#1|X>0c:630,0c:621#hdr=function extrasFindings(X, PG, AU, first, later, vw) {
@@ -10827,7 +10827,7 @@
 @B 0c:6x6=1ht:11167+50|runWidth#25|NX>0c:5qb,0c:1yi,0c:6wg,0c:6wd#hdr=async function runWidth(cdp, helper, { w: width, h }, first) {
 @B 0c:6x7=1ht:11217+1|runWidth#26|X#hdr=async function runWidth(cdp, helper, { w: width, h }, first) {
 @B 0c:6x8=1ht:11218+39|sweepWidth|->0c:1yi,0c:6vh,0c:5nm,0c:6qy
-@B 0c:6x9=1ht:11257+21|narrowProbe|->0c:1ps,0a:17,0c:17r
+@B 0c:6x9=1ht:11257+21|narrowProbe|->0c:1ps,0a:18,0c:17r
 @B 0c:6xa=1ht:11278+47|narrowPass|->0c:17r,0c:1yi,0c:6vh,0c:5nm
 @B 0c:6xb=1ht:11325+56|runSweep#0|X>0c:6x8,0c:6wg,0c:6wc,0c:5x5#hdr=async function runSweep(cdp, helper, main) {
 @B 0c:6xc=1ht:11381+44|runSweep#1|X>0c:6w7,0c:6wc,0c:5vv,0c:6w9#hdr=async function runSweep(cdp, helper, main) {
@@ -10842,11 +10842,11 @@
 @B 0c:6xl=1hu:169+44|readText|->0c:6iz,0c:63k,0c:1ps,0c:1k3
 @B 0c:6xm=1hu:213+17|literal|W>0c:1ps,0c:5nt
 @B 0c:6xn=1hu:230+40|virtueLiteral+8|A>0c:1ps,0c:63k,0c:6bb,0c:6xi
-@B 0c:6xo=1hu:270+44|lintRead#0|AX>0c:6xn,0a:17,0c:1ps,0c:5c4#hdr=function lintRead(R, isHtml) {
+@B 0c:6xo=1hu:270+44|lintRead#0|AX>0c:6xn,0a:18,0c:1ps,0c:5c4#hdr=function lintRead(R, isHtml) {
 @B 0c:6xp=1hu:314+32|lintRead#1|X>0c:1ps,0c:6xn,0c:6vm,0c:629#hdr=function lintRead(R, isHtml) {
 @B 0c:6xq=1hu:346+42|lintRead#2|X>0c:1ps#hdr=function lintRead(R, isHtml) {
-@B 0c:6xr=1hu:388+29|lintRead#3|X>0a:17,0c:1ps,0c:17r,0c:6xn#hdr=function lintRead(R, isHtml) {
-@B 0c:6xs=1hu:417+48|crossFile|->0c:1hy,0c:63k,0c:1ps,0a:17
+@B 0c:6xr=1hu:388+29|lintRead#3|X>0a:18,0c:1ps,0c:17r,0c:6xn#hdr=function lintRead(R, isHtml) {
+@B 0c:6xs=1hu:417+48|crossFile|->0c:1hy,0c:63k,0c:1ps,0a:18
 @B 0c:6xt=1hv:1+59|effects.mjs:head|N>0c:5wp,0c:6ze,0c:68o,0c:1m
 @B 0c:6xu=1hv:60+49|parseArgs+3|->0b:22,0c:1ps,0c:1gd,0c:6b9
 @B 0c:6xv=1hv:109+62|buildIndex+2|EWU>0c:6ep,0c:12x,0c:6xu,0c:63k
@@ -10887,7 +10887,7 @@
 @B 0c:6yu=1hw:790+13|idsOf+4|N>0c:6yb,0c:68p
 @B 0c:6yv=1hw:803+59|record#0|X>0c:1bn,0c:6yu,0c:6ya,0c:6ys#hdr=const record = (status, extra = {}) => {
 @B 0c:6yw=1hw:862+31|record#1|X>0c:6ya,0c:6ys,0c:6yu,0c:657#hdr=const record = (status, extra = {}) => {
-@B 0c:6yx=1hx:1+42|icons.mjs:head#0|X>0c:5xt,0c:1se,0a:17,0c:622#hdr=#!/usr/bin/env node / /* /   taste-skill icons.mjs - the one resolver for real brand, file-type and
+@B 0c:6yx=1hx:1+42|icons.mjs:head#0|X>0c:5xt,0c:1se,0a:18,0c:622#hdr=#!/usr/bin/env node / /* /   taste-skill icons.mjs - the one resolver for real brand, file-type and
 @B 0c:6yy=1hx:43+34|icons.mjs:head#1|NAX>0c:6yx,0c:5vv,0c:1hy,0c:3dw#hdr=#!/usr/bin/env node / /* /   taste-skill icons.mjs - the one resolver for real brand, file-type and
 @B 0c:6yz=1hx:77+31|logoListUrl+12|WN>0c:1hy,0d:3va,0c:11x,0c:1jd
 @B 0c:6z0=1hx:108+51|rawLogo+8|->0c:11x,0c:63k,0c:1ps,0c:12x
@@ -10942,7 +10942,7 @@
 @B 0c:70d=1i0:160+17|termsFor+1|->0c:1ps,0c:6bb
 @B 0c:70e=1i0:177+29|tradeOf+5|N>0c:1ps,0c:70d,0c:1q0,0c:624
 @B 0c:70f=1i0:206+47|credit#0|NX>0c:66k,0c:624,0c:5nt,0c:6bc#hdr=function credit(p) {
-@B 0c:70g=1i0:253+39|credit#1|X>0c:62a,0a:1d#hdr=function credit(p) {
+@B 0c:70g=1i0:253+39|credit#1|X>0c:62a,0a:1e#hdr=function credit(p) {
 @B 0c:70h=1i0:292+25|rngFrom+2|W>0c:6xw,0c:12x,0c:1hy
 @B 0c:70i=1i0:317+48|pick#0|X>0c:5wr,0c:12x,0c:70e,0c:6ao#hdr=function pick() {
 @B 0c:70j=1i0:365+46|pick#1|X>0c:6wd,0c:5vv,0c:63k,0c:6xw#hdr=function pick() {
@@ -10981,7 +10981,7 @@
 @B 0c:71g=1i1:404+23|kill#2|X>0c:63k,0c:5no,0c:622,0c:5qd#hdr=const kill = () => { if (child.exitCode != null) return; try { execFileSync('taskkill', ['/PID', Str
 @B 0c:71h=1i1:427+46|kill#3|WX>0c:625,0c:2b,0c:17r,0c:5nm#hdr=const kill = () => { if (child.exitCode != null) return; try { execFileSync('taskkill', ['/PID', Str
 @B 0c:71i=1i1:473+12|kill#4|X>0c:5nm,0c:5nq,0c:3o5#hdr=const kill = () => { if (child.exitCode != null) return; try { execFileSync('taskkill', ['/PID', Str
-@B 0c:71j=1i2:1+56|start.mjs:head|->0c:5ui,0c:5xt,0a:1d,0c:5td
+@B 0c:71j=1i2:1+56|start.mjs:head|->0c:5ui,0c:5xt,0a:1e,0c:5td
 @B 0c:71k=1i2:57+24|lib+5|W>0c:12x,0c:5tq,0c:6xw,0c:70h
 @B 0c:71l=1i2:81+15|drawFresh+1|->0c:5o1,0c:5xt,0c:70b,0c:12x
 @B 0c:71m=1i2:96+44|writeRecent|W>0c:70b,0c:5ps,0c:1ps,0c:62a

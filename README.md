@@ -30,7 +30,11 @@ or begin implementation before the logic-entry loop above has been completed.
 
 [Agent Entry (`AGENTS.md`)](./AGENTS.md) · [Rule Kernel (`kernel/`)](./kernel/01_entry_and_gates.cmap) · [V8 De-Skillification ADR](./docs/adr/0001-de-skillification-kernel-exp-tools.md) · [Changelog](./CHANGELOG.md) · [Security Policy](./SECURITY.md)
 
-![AgentLogic V7.1.6 Architecture & Workflow Overview](./assets/agentlogic-hero.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/agentlogic-hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/agentlogic-hero-light.svg">
+  <img alt="AgentLogic V7.1.6 Cross-Host Autonomous Operating Mind — Live 4-Gate Runtime Console" src="./assets/agentlogic-hero-dark.svg" width="100%">
+</picture>
 
 ### What Changes the Moment You Install It
 1. **Stops Blind UI Code-Dumping & Costly Redos (Mockup-Before-Code Gate)**: Net-new UI and major refactors are **hard-blocked** until your agent finishes 1-question-at-a-time requirements grilling $\rightarrow$ classifies one of **3 universal Surface Modes** (`Persuade / Experience`, `Operate`, `Read`) & **`Refinement vs Redesign`** scope (`ui-ux-pro-max`) $\rightarrow$ derives an explicit palette/typography/grid spec $\rightarrow$ generates a **visual text-to-image mockup** stored strictly in project-local `.specify/mockups/` (never left in host conversation/brain history, runtime-enforced by `skill-enforcement.ps1`) as a Resting-State Visual Anchor for explicit sign-off (backed by SHA-256 artifact integrity checks, paired with Default-ON Whole-UI Interactive & Atmospheric Living UI via `living-ui` v1.1.0 — incl. `BorderBeam`, `PointerRipple`, `LiquidOrb`, `GlossParallaxCard` — and on-demand motion references such as `magicui.design`, `reactbits.dev`, `motion-primitives.com`, `ui.aceternity.com`, `cult-ui.com`, `animate-ui.com`, and `libraries.dev`) $\rightarrow$ enforces interruptible motion (`30%/70%` mid-flight checks + `5×` rapid toggle), zero-CLS / worst-case i18n hardening, real-world visual/motion references, and **side-by-side Design QA (`P0`/`P1`/`P2`) + `@axe-core/playwright` / Storybook** state matrices. Built for solo builders, teams, and small agencies who want visual sign-off before a single line of frontend code is written.
@@ -91,8 +95,13 @@ node ./scripts/install.js --host codex
 
 ## 📸 Live Runtime Visuals (V7.1.6)
 
-![Turn-1 12-Role Intercept and Mockup-Before-Code Gate](./assets/agentlogic-blocking-gates.png)
-*Hard-blocking Turn-1 role routing and the mockup-before-code approval gate before any frontend code is written.*
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/agentlogic-runtime-sim-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/agentlogic-runtime-sim-light.svg">
+  <img alt="AgentLogic V7.1.6 End-to-End 4-Gate Live Runtime Execution Loop" src="./assets/agentlogic-runtime-sim-dark.svg" width="100%">
+</picture>
+
+*Live animated simulation of a task traversing Turn-1 Context-Reset & 12-Role routing, Gate 2 Mockup-Before-Code (`HARD BLOCK` -> `APPROVED`), Gate 3 `cmap.js` + `19 Exp Packs` / `10 CLI Tools` dispatch, and Gate 4 `.cmap/causal.jsonl` closure (auto-adapts to GitHub Dark & Light themes).*
 
 | Live CLI Skill & Role Dispatch (`cmap.js route`) | Cross-Host `doctor.ps1` Check & `>92%` `@cmap/1` Compression |
 | :---: | :---: |
