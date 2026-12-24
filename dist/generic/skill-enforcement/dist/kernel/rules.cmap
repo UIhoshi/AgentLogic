@@ -1,6 +1,6 @@
 @cmap/1 kind=rules-pages id=b36 span=dec(line+len) op=#hdr=section-breadcrumb
 @F 00=kernel/00_version_v7_1_6.cmap
-@B rk:000=00:1+25|00_version_v7_1_6.cmap|R|tok=1139
+@B rk:000=00:1+25|00_version_v7_1_6.cmap|R|tok=1167
 @F 01=kernel/01_entry_and_gates.cmap
 @B rk:001=01:1+11|preamble|R|tok=168
 @B rk:002=01:12+17|1. Master Architecture & Precedence (M01,M02,M12,M28)+2|R|tok=764#hdr=1. Master Architecture & Precedence (M01,M02,M12,M28)

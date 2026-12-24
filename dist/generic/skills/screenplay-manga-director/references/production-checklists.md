@@ -81,3 +81,14 @@ Compile each video shot cleanly into six deterministic slots:
 4. **Camera & Motion**: Shot size, focal feel, camera move (`dolly-in`, `pan`, `locked`), and 180° gaze direction.
 5. **Lighting, Color & Style (`visual_cause`)**: Key light angle, color temperature, film/anime/chibi medium.
 6. **Audio & Duration**: Duration (`3s`–`10s`), dialogue/lip-sync or ambient SFX, BGM beat cue.
+
+---
+
+## 7. End-to-End AI Anime / Short-Drama Pipeline Linkage (`exp/builtin/anime-drama-pipeline.cmap`)
+
+When moving from scripts/storyboards into actual multi-episode production, hand off seamlessly between Lead `[11]` (narrative/blocking/review) and Lead `[5]` (visual/audio/video/assembly) using the 4 `@hard` production gates:
+
+1. **Hardware, VRAM & Rights Preflight**: Probe local GPU/VRAM/OS/budget first; install only the minimal 3–4 tool combo needed for the chosen format (never blindly install ~20 heavy repos). Disclose paid API costs, voice-cloning consent, and non-commercial weight/license limits before downloading or running.
+2. **Tri-Modal Cross-Episode Character Asset Library (`assets/characters/CHAR-xx/`)**: Lock every recurring character once across (a) Tier-1 visual root anchor + palette, (b) layer-split / 2D–3D rig when animated, and (c) fixed voiceprint reference audio + TTS profile. Never regenerate a protagonist from scratch per episode.
+3. **30-Second Two-Character Pilot Gate**: Prove the full end-to-end chain on ONE 30-second dialogue slice (2 locked characters, lip-sync, BGM, subtitles, rendered assembly) before batch-producing multi-episode runs or building a multi-episode studio UI.
+4. **4-Dim AV Quality Closure**: Inspect rendered output (`ffmpeg` probes + visual/audio review) across identity consistency, lip-sync alignment, motion naturalness, and clean cuts / loudness ducking before scaling to Episode 2+.

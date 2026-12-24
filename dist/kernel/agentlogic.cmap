@@ -62,6 +62,7 @@
 @P security-review-delivery=security_review,security_sensitive_change|security-review
 @P extension-security-audit=untrusted_extension|extension-security-review
 @P package-and-release-delivery=install,package,release,remote_release|package-release
+@E anime-drama-pipeline=L2|r=5,11|sr=cinema-video|t=anime,short-drama,manga-drama,manju,lip-sync,voice-clone,character-library,rigging,remotion,hyperframes,video,audio,pilot,vtuber|tools=ffmpeg|exp/builtin/anime-drama-pipeline.cmap
 @E appsec-review-core=L2|r=8,1|sr=diff-appsec|t=security,appsec,stride,audit,owasp,secrets,diff|tools=rg,gitleaks,semgrep|exp/builtin/appsec-review-core.cmap
 @E backend-auth-boundaries=L2|r=1,8|sr=api-auth|t=backend,auth,rbac,multitenant,api,security,validation|tools=rg,gitleaks,semgrep|exp/builtin/backend-auth-boundaries.cmap
 @E backend-concurrency-idempotency=L2|r=1|sr=concurrency-distributed|t=backend,concurrency,transactions,idempotency,queues,distributed,payments|tools=rg,sg|exp/builtin/backend-concurrency-idempotency.cmap

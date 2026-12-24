@@ -115,7 +115,8 @@
         "music-arranger"
       ],
       "default_experience_packs": [
-        "media-storyboard-core"
+        "media-storyboard-core",
+        "anime-drama-pipeline"
       ]
     },
     {
@@ -234,7 +235,8 @@
         "av-shooting-table"
       ],
       "default_experience_packs": [
-        "media-storyboard-core"
+        "media-storyboard-core",
+        "anime-drama-pipeline"
       ]
     },
     {

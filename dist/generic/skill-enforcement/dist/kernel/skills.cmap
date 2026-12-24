@@ -1416,761 +1416,762 @@
 @B sk:0w8=71:23+10|2. Opening Spatial Blocking Check (novel-staging — Apache-2.0)|R|tok=213#hdr=Production Checklists & Templates (screenplay-manga-director) > 2. Opening Spatial Blocking Check (novel-staging — Apach
 @B sk:0w9=71:33+13|3. Seven-File Serialized Memory & Foreshadow Engine (ManjuForge — MIT-0)|R|tok=219#hdr=Production Checklists & Templates (screenplay-manga-director) > 3. Seven-File Serialized Memory & Foreshadow Engine (Man
 @B sk:0wa=71:46+11|4. Six-Role Virtual Film-Crew Subagent Cards (muse-video-skill — MIT)|R|tok=247#hdr=Production Checklists & Templates (screenplay-manga-director) > 4. Six-Role Virtual Film-Crew Subagent Cards (muse-video
-@B sk:0wb=71:57+28|5. Independent Cross-Shot Review Rubric (short-drama-review — MIT)+1|R|tok=456#hdr=Production Checklists & Templates (screenplay-manga-director) > 5. Independent Cross-Shot Review Rubric (short-drama-rev
+@B sk:0wb=71:57+30|5. Independent Cross-Shot Review Rubric (short-drama-review — MIT)+1|R|tok=458#hdr=Production Checklists & Templates (screenplay-manga-director) > 5. Independent Cross-Shot Review Rubric (short-drama-rev
+@B sk:0wc=71:87+9|7. End-to-End AI Anime / Short-Drama Pipeline Linkage (exp/builtin/anime-drama-pipeline.cmap)|R|tok=383#hdr=Production Checklists & Templates (screenplay-manga-director) > 7. End-to-End AI Anime / Short-Drama Pipeline Linkage (e
 @F 72=skills/creative/screenplay-manga-director/SKILL.md
-@B sk:0wc=72:1+5|preamble|S|tok=93
-@B sk:0wd=72:6+28|Screenplay, Manga-Script & Short-Video Director (screenplay-manga-director)+3|S|tok=664#hdr=Screenplay, Manga-Script & Short-Video Director (screenplay-manga-director)
+@B sk:0wd=72:1+5|preamble|S|tok=93
+@B sk:0we=72:6+28|Screenplay, Manga-Script & Short-Video Director (screenplay-manga-director)+3|S|tok=664#hdr=Screenplay, Manga-Script & Short-Video Director (screenplay-manga-director)
 @F 73=skills/productivity/career-job-search/references/platform-and-resume-playbooks.md
-@B sk:0we=73:1+25|Regional Platform & Resume Playbooks (career-job-search)+2|R|tok=739#hdr=Regional Platform & Resume Playbooks (career-job-search)
-@B sk:0wf=73:26+23|2.1 Japan (JP) — Dual-Document Culture+2|R|tok=593#hdr=Regional Platform & Resume Playbooks (career-job-search) > 2. Regional Resume & Outreach Format Standards > 2.1 Japan (J
-@B sk:0wg=73:49+17|3. 1–5 JD Fit Scoring Rubric & Ghost-Job Filter|R|tok=313#hdr=Regional Platform & Resume Playbooks (career-job-search) > 3. 1–5 JD Fit Scoring Rubric & Ghost-Job Filter
-@B sk:0wh=73:66+10|4. Optional Local Companion Open-Source Tools (User-Approved Only)|R|tok=306#hdr=Regional Platform & Resume Playbooks (career-job-search) > 4. Optional Local Companion Open-Source Tools (User-Approved
+@B sk:0wf=73:1+25|Regional Platform & Resume Playbooks (career-job-search)+2|R|tok=739#hdr=Regional Platform & Resume Playbooks (career-job-search)
+@B sk:0wg=73:26+23|2.1 Japan (JP) — Dual-Document Culture+2|R|tok=593#hdr=Regional Platform & Resume Playbooks (career-job-search) > 2. Regional Resume & Outreach Format Standards > 2.1 Japan (J
+@B sk:0wh=73:49+17|3. 1–5 JD Fit Scoring Rubric & Ghost-Job Filter|R|tok=313#hdr=Regional Platform & Resume Playbooks (career-job-search) > 3. 1–5 JD Fit Scoring Rubric & Ghost-Job Filter
+@B sk:0wi=73:66+10|4. Optional Local Companion Open-Source Tools (User-Approved Only)|R|tok=306#hdr=Regional Platform & Resume Playbooks (career-job-search) > 4. Optional Local Companion Open-Source Tools (User-Approved
 @F 74=skills/productivity/career-job-search/SKILL.md
-@B sk:0wi=74:1+5|preamble|S|tok=111
-@B sk:0wj=74:6+33|Career Strategist & Job-Search Operator (career-job-search)+3|S|tok=702#hdr=Career Strategist & Job-Search Operator (career-job-search)
-@B sk:0wk=74:39+13|4. Optional Multi-Application Workspace & Workflow+1|S|tok=265#hdr=Career Strategist & Job-Search Operator (career-job-search) > 4. Optional Multi-Application Workspace & Workflow
+@B sk:0wj=74:1+5|preamble|S|tok=111
+@B sk:0wk=74:6+33|Career Strategist & Job-Search Operator (career-job-search)+3|S|tok=702#hdr=Career Strategist & Job-Search Operator (career-job-search)
+@B sk:0wl=74:39+13|4. Optional Multi-Application Workspace & Workflow+1|S|tok=265#hdr=Career Strategist & Job-Search Operator (career-job-search) > 4. Optional Multi-Application Workspace & Workflow
 @F 75=skills/agent-browser/skill-data/agentcore/SKILL.md
-@B sk:0wl=75:1+6|preamble|S|tok=134
-@B sk:0wm=75:7+88|AWS Bedrock AgentCore+7|S|tok=723#hdr=AWS Bedrock AgentCore
-@B sk:0wn=75:95+22|Using with AGENT_BROWSER_PROVIDER+1|S|tok=198#hdr=AWS Bedrock AgentCore > Using with AGENT_BROWSER_PROVIDER
+@B sk:0wm=75:1+6|preamble|S|tok=134
+@B sk:0wn=75:7+88|AWS Bedrock AgentCore+7|S|tok=723#hdr=AWS Bedrock AgentCore
+@B sk:0wo=75:95+22|Using with AGENT_BROWSER_PROVIDER+1|S|tok=198#hdr=AWS Bedrock AgentCore > Using with AGENT_BROWSER_PROVIDER
 @F 76=skills/agent-browser/skill-data/core/SKILL.md
-@B sk:0wo=76:1+6|preamble|S|tok=174
-@B sk:0wp=76:7+16|agent-browser core+1|S|tok=344#hdr=agent-browser core
-@B sk:0wq=76:23+17|The core loop|S|tok=532#hdr=agent-browser core > The core loop
-@B sk:0wr=76:40+38|Load more when you need it|S|tok=623#hdr=agent-browser core > Load more when you need it
-@B sk:0ws=76:78+39|Reading a page|S|tok=395#hdr=agent-browser core > Reading a page
-@B sk:0wt=76:117+26|Interacting|S|tok=305#hdr=agent-browser core > Interacting
-@B sk:0wu=76:143+68|Waiting+5|S|tok=762#hdr=agent-browser core > Waiting
-@B sk:0wv=76:211+28|Tabs+2|S|tok=332#hdr=agent-browser core > Common tasks > Tabs
-@B sk:0ww=76:239+17|Troubleshooting+1|S|tok=537#hdr=agent-browser core > Troubleshooting
+@B sk:0wp=76:1+6|preamble|S|tok=174
+@B sk:0wq=76:7+16|agent-browser core+1|S|tok=344#hdr=agent-browser core
+@B sk:0wr=76:23+17|The core loop|S|tok=532#hdr=agent-browser core > The core loop
+@B sk:0ws=76:40+38|Load more when you need it|S|tok=623#hdr=agent-browser core > Load more when you need it
+@B sk:0wt=76:78+39|Reading a page|S|tok=395#hdr=agent-browser core > Reading a page
+@B sk:0wu=76:117+26|Interacting|S|tok=305#hdr=agent-browser core > Interacting
+@B sk:0wv=76:143+68|Waiting+5|S|tok=762#hdr=agent-browser core > Waiting
+@B sk:0ww=76:211+28|Tabs+2|S|tok=332#hdr=agent-browser core > Common tasks > Tabs
+@B sk:0wx=76:239+17|Troubleshooting+1|S|tok=537#hdr=agent-browser core > Troubleshooting
 @F 77=skills/agent-browser/skill-data/derive-client/SKILL.md
-@B sk:0wx=77:1+6|preamble|S|tok=156
-@B sk:0wy=77:7+18|Derive an API client from a recorded session+1|S|tok=293#hdr=Derive an API client from a recorded session
-@B sk:0wz=77:25+27|1. Record+1|S|tok=395#hdr=Derive an API client from a recorded session > 1. Record
-@B sk:0x0=77:52+38|3. Extract shapes and auth+3|S|tok=632#hdr=Derive an API client from a recorded session > 3. Extract shapes and auth
+@B sk:0wy=77:1+6|preamble|S|tok=156
+@B sk:0wz=77:7+18|Derive an API client from a recorded session+1|S|tok=293#hdr=Derive an API client from a recorded session
+@B sk:0x0=77:25+27|1. Record+1|S|tok=395#hdr=Derive an API client from a recorded session > 1. Record
+@B sk:0x1=77:52+38|3. Extract shapes and auth+3|S|tok=632#hdr=Derive an API client from a recorded session > 3. Extract shapes and auth
 @F 78=skills/agent-browser/skill-data/dogfood/SKILL.md
-@B sk:0x1=78:1+6|preamble|S|tok=148
-@B sk:0x2=78:7+50|Dogfood+3|S|tok=493#hdr=Dogfood
-@B sk:0x3=78:57+36|2. Authenticate+1|S|tok=303#hdr=Dogfood > Workflow > 2. Authenticate
-@B sk:0x4=78:93+23|4. Explore|S|tok=259#hdr=Dogfood > Workflow > 4. Explore
-@B sk:0x5=78:116+78|5. Document Issues (Repro-First)+1|S|tok=769#hdr=Dogfood > Workflow > 5. Document Issues (Repro-First)
-@B sk:0x6=78:194+20|Guidance|S|tok=774#hdr=Dogfood > Guidance
-@B sk:0x7=78:214+12|References+1|S|tok=110#hdr=Dogfood > References
+@B sk:0x2=78:1+6|preamble|S|tok=148
+@B sk:0x3=78:7+50|Dogfood+3|S|tok=493#hdr=Dogfood
+@B sk:0x4=78:57+36|2. Authenticate+1|S|tok=303#hdr=Dogfood > Workflow > 2. Authenticate
+@B sk:0x5=78:93+23|4. Explore|S|tok=259#hdr=Dogfood > Workflow > 4. Explore
+@B sk:0x6=78:116+78|5. Document Issues (Repro-First)+1|S|tok=769#hdr=Dogfood > Workflow > 5. Document Issues (Repro-First)
+@B sk:0x7=78:194+20|Guidance|S|tok=774#hdr=Dogfood > Guidance
+@B sk:0x8=78:214+12|References+1|S|tok=110#hdr=Dogfood > References
 @F 79=skills/agent-browser/skill-data/electron/SKILL.md
-@B sk:0x8=79:1+6|preamble|S|tok=160
-@B sk:0x9=79:7+98|Electron App Automation+7|S|tok=667#hdr=Electron App Automation
-@B sk:0xa=79:105+116|Webview Support+11|S|tok=766#hdr=Electron App Automation > Webview Support
-@B sk:0xb=79:221+17|Cannot type in input fields+1|S|tok=178#hdr=Electron App Automation > Troubleshooting > Cannot type in input fields
+@B sk:0x9=79:1+6|preamble|S|tok=160
+@B sk:0xa=79:7+98|Electron App Automation+7|S|tok=667#hdr=Electron App Automation
+@B sk:0xb=79:105+116|Webview Support+11|S|tok=766#hdr=Electron App Automation > Webview Support
+@B sk:0xc=79:221+17|Cannot type in input fields+1|S|tok=178#hdr=Electron App Automation > Troubleshooting > Cannot type in input fields
 @F 7a=skills/agent-browser/skill-data/protected-vercel-deployments/SKILL.md
-@B sk:0xc=7a:1+6|preamble|S|tok=128
-@B sk:0xd=7a:7+41|Protected Vercel deployments+1|S|tok=625#hdr=Protected Vercel deployments
-@B sk:0xe=7a:48+13|Other environments and callers|S|tok=247#hdr=Protected Vercel deployments > Other environments and callers
-@B sk:0xf=7a:61+30|Human intervention boundaries+2|S|tok=510#hdr=Protected Vercel deployments > Human intervention boundaries
-@B sk:0xg=7a:91+21|Static-secret fallback+1|S|tok=332#hdr=Protected Vercel deployments > Static-secret fallback
+@B sk:0xd=7a:1+6|preamble|S|tok=128
+@B sk:0xe=7a:7+41|Protected Vercel deployments+1|S|tok=625#hdr=Protected Vercel deployments
+@B sk:0xf=7a:48+13|Other environments and callers|S|tok=247#hdr=Protected Vercel deployments > Other environments and callers
+@B sk:0xg=7a:61+30|Human intervention boundaries+2|S|tok=510#hdr=Protected Vercel deployments > Human intervention boundaries
+@B sk:0xh=7a:91+21|Static-secret fallback+1|S|tok=332#hdr=Protected Vercel deployments > Static-secret fallback
 @F 7b=skills/agent-browser/skill-data/slack/SKILL.md
-@B sk:0xh=7b:1+6|preamble|S|tok=136
-@B sk:0xi=7b:7+41|Slack Automation+3|S|tok=275#hdr=Slack Automation
-@B sk:0xj=7b:48+101|Checking Unread Messages+5|S|tok=731#hdr=Slack Automation > Common Tasks > Checking Unread Messages
-@B sk:0xk=7b:149+66|Sidebar Structure+5|S|tok=395#hdr=Slack Automation > Sidebar Structure
-@B sk:0xl=7b:215+34|Best Practices+4|S|tok=418#hdr=Slack Automation > Best Practices
-@B sk:0xm=7b:249+41|Example: Full Unread Check+1|S|tok=262#hdr=Slack Automation > Example: Full Unread Check
+@B sk:0xi=7b:1+6|preamble|S|tok=136
+@B sk:0xj=7b:7+41|Slack Automation+3|S|tok=275#hdr=Slack Automation
+@B sk:0xk=7b:48+101|Checking Unread Messages+5|S|tok=731#hdr=Slack Automation > Common Tasks > Checking Unread Messages
+@B sk:0xl=7b:149+66|Sidebar Structure+5|S|tok=395#hdr=Slack Automation > Sidebar Structure
+@B sk:0xm=7b:215+34|Best Practices+4|S|tok=418#hdr=Slack Automation > Best Practices
+@B sk:0xn=7b:249+41|Example: Full Unread Check+1|S|tok=262#hdr=Slack Automation > Example: Full Unread Check
 @F 7c=skills/agent-browser/skill-data/vercel-sandbox/SKILL.md
-@B sk:0xn=7c:1+5|preamble|S|tok=155
-@B sk:0xo=7c:6+29|Browser Automation with Vercel Sandbox+2|S|tok=271#hdr=Browser Automation with Vercel Sandbox
-@B sk:0xp=7c:35+52|Screenshot+1|S|tok=414#hdr=Browser Automation with Vercel Sandbox > Screenshot
-@B sk:0xq=7c:87+43|Multi-Step Workflows|S|tok=374#hdr=Browser Automation with Vercel Sandbox > Multi-Step Workflows
-@B sk:0xr=7c:130+84|MCP Server over stdin+4|S|tok=788#hdr=Browser Automation with Vercel Sandbox > MCP Server over stdin
-@B sk:0xs=7c:214+25|Environment Variables+2|S|tok=275#hdr=Browser Automation with Vercel Sandbox > Environment Variables
+@B sk:0xo=7c:1+5|preamble|S|tok=155
+@B sk:0xp=7c:6+29|Browser Automation with Vercel Sandbox+2|S|tok=271#hdr=Browser Automation with Vercel Sandbox
+@B sk:0xq=7c:35+52|Screenshot+1|S|tok=414#hdr=Browser Automation with Vercel Sandbox > Screenshot
+@B sk:0xr=7c:87+43|Multi-Step Workflows|S|tok=374#hdr=Browser Automation with Vercel Sandbox > Multi-Step Workflows
+@B sk:0xs=7c:130+84|MCP Server over stdin+4|S|tok=788#hdr=Browser Automation with Vercel Sandbox > MCP Server over stdin
+@B sk:0xt=7c:214+25|Environment Variables+2|S|tok=275#hdr=Browser Automation with Vercel Sandbox > Environment Variables
 @F 7d=skills/agent-browser/skill-data/webmcp-gen/SKILL.md
-@B sk:0xt=7d:1+6|preamble|S|tok=86
-@B sk:0xu=7d:7+47|Generate and validate page WebMCP tools+4|S|tok=706#hdr=Generate and validate page WebMCP tools
+@B sk:0xu=7d:1+6|preamble|S|tok=86
+@B sk:0xv=7d:7+47|Generate and validate page WebMCP tools+4|S|tok=706#hdr=Generate and validate page WebMCP tools
 @F 7e=skills/agent-browser/skills/agent-browser/SKILL.md
-@B sk:0xv=7e:1+7|preamble|S|tok=268
-@B sk:0xw=7e:8+18|agent-browser+1|S|tok=223#hdr=agent-browser
-@B sk:0xx=7e:26+26|Specialized skills+1|S|tok=357#hdr=agent-browser > Specialized skills
+@B sk:0xw=7e:1+7|preamble|S|tok=268
+@B sk:0xx=7e:8+18|agent-browser+1|S|tok=223#hdr=agent-browser
+@B sk:0xy=7e:26+26|Specialized skills+1|S|tok=357#hdr=agent-browser > Specialized skills
 @F 7f=skills/engineering/ask-matt/SKILL.md
-@B sk:0xy=7f:1+6|preamble|S|tok=40
-@B sk:0xz=7f:7+8|Ask Matt|S|tok=102#hdr=Ask Matt
-@B sk:0y0=7f:15+21|The main flow: idea → ship|S|tok=879#hdr=Ask Matt > The main flow: idea → ship
-@B sk:0y1=7f:36+20|Context hygiene+1|S|tok=728#hdr=Ask Matt > The main flow: idea → ship > Context hygiene
-@B sk:0y2=7f:56+13|Codebase health+1|S|tok=328#hdr=Ask Matt > Codebase health
-@B sk:0y3=7f:69+12|Phase boundaries|S|tok=288#hdr=Ask Matt > Phase boundaries
-@B sk:0y4=7f:81+14|Standalone|S|tok=895#hdr=Ask Matt > Standalone
-@B sk:0y5=7f:95+4|Precondition|S|tok=55#hdr=Ask Matt > Precondition
+@B sk:0xz=7f:1+6|preamble|S|tok=40
+@B sk:0y0=7f:7+8|Ask Matt|S|tok=102#hdr=Ask Matt
+@B sk:0y1=7f:15+21|The main flow: idea → ship|S|tok=879#hdr=Ask Matt > The main flow: idea → ship
+@B sk:0y2=7f:36+20|Context hygiene+1|S|tok=728#hdr=Ask Matt > The main flow: idea → ship > Context hygiene
+@B sk:0y3=7f:56+13|Codebase health+1|S|tok=328#hdr=Ask Matt > Codebase health
+@B sk:0y4=7f:69+12|Phase boundaries|S|tok=288#hdr=Ask Matt > Phase boundaries
+@B sk:0y5=7f:81+14|Standalone|S|tok=895#hdr=Ask Matt > Standalone
+@B sk:0y6=7f:95+4|Precondition|S|tok=55#hdr=Ask Matt > Precondition
 @F 7g=skills/engineering/codebase-design/SKILL.md
-@B sk:0y6=7g:1+5|preamble|S|tok=82
-@B sk:0y7=7g:6+24|Codebase Design+1|S|tok=610#hdr=Codebase Design
-@B sk:0y8=7g:30+30|Deep vs shallow|S|tok=303#hdr=Codebase Design > Deep vs shallow
-@B sk:0y9=7g:60+56|Principles+4|S|tok=703#hdr=Codebase Design > Principles
+@B sk:0y7=7g:1+5|preamble|S|tok=82
+@B sk:0y8=7g:6+24|Codebase Design+1|S|tok=610#hdr=Codebase Design
+@B sk:0y9=7g:30+30|Deep vs shallow|S|tok=303#hdr=Codebase Design > Deep vs shallow
+@B sk:0ya=7g:60+56|Principles+4|S|tok=703#hdr=Codebase Design > Principles
 @F 7h=skills/engineering/code-review/SKILL.md
-@B sk:0ya=7h:1+14|preamble|S|tok=262
-@B sk:0yb=7h:15+19|Process+2|S|tok=281#hdr=Process
-@B sk:0yc=7h:34+24|3. Identify the standards sources|S|tok=672#hdr=Process > 3. Identify the standards sources
-@B sk:0yd=7h:58+33|4. Spawn both sub-agents in parallel+2|S|tok=555#hdr=Process > 4. Spawn both sub-agents in parallel
+@B sk:0yb=7h:1+14|preamble|S|tok=262
+@B sk:0yc=7h:15+19|Process+2|S|tok=281#hdr=Process
+@B sk:0yd=7h:34+24|3. Identify the standards sources|S|tok=672#hdr=Process > 3. Identify the standards sources
+@B sk:0ye=7h:58+33|4. Spawn both sub-agents in parallel+2|S|tok=555#hdr=Process > 4. Spawn both sub-agents in parallel
 @F 7i=skills/engineering/diagnosing-bugs/SKILL.md
-@B sk:0ye=7i:1+5|preamble|S|tok=53
-@B sk:0yf=7i:6+18|Diagnosing Bugs+2|S|tok=288#hdr=Diagnosing Bugs
-@B sk:0yg=7i:24+33|Ways to construct one, in roughly this order+3|S|tok=644#hdr=Diagnosing Bugs > Phase 1: Build a feedback loop > Ways to construct one, in roughly this order
-@B sk:0yh=7i:57+43|Completion criterion: a tight loop that goes red+3|S|tok=737#hdr=Diagnosing Bugs > Phase 1: Build a feedback loop > Completion criterion: a tight loop that goes red
-@B sk:0yi=7i:100+40|Phase 4: Instrument+2|S|tok=558#hdr=Diagnosing Bugs > Phase 4: Instrument
+@B sk:0yf=7i:1+5|preamble|S|tok=53
+@B sk:0yg=7i:6+18|Diagnosing Bugs+2|S|tok=288#hdr=Diagnosing Bugs
+@B sk:0yh=7i:24+33|Ways to construct one, in roughly this order+3|S|tok=644#hdr=Diagnosing Bugs > Phase 1: Build a feedback loop > Ways to construct one, in roughly this order
+@B sk:0yi=7i:57+43|Completion criterion: a tight loop that goes red+3|S|tok=737#hdr=Diagnosing Bugs > Phase 1: Build a feedback loop > Completion criterion: a tight loop that goes red
+@B sk:0yj=7i:100+40|Phase 4: Instrument+2|S|tok=558#hdr=Diagnosing Bugs > Phase 4: Instrument
 @F 7j=skills/engineering/domain-modeling/SKILL.md
-@B sk:0yj=7j:1+5|preamble|S|tok=52
-@B sk:0yk=7j:6+60|Domain Modeling+7|S|tok=708#hdr=Domain Modeling
-@B sk:0yl=7j:66+10|Offer ADRs sparingly|S|tok=121#hdr=Domain Modeling > During the session > Offer ADRs sparingly
+@B sk:0yk=7j:1+5|preamble|S|tok=52
+@B sk:0yl=7j:6+60|Domain Modeling+7|S|tok=708#hdr=Domain Modeling
+@B sk:0ym=7j:66+10|Offer ADRs sparingly|S|tok=121#hdr=Domain Modeling > During the session > Offer ADRs sparingly
 @F 7k=skills/engineering/grill-with-docs/SKILL.md
-@B sk:0ym=7k:1+8|SKILL.md|S|tok=65
+@B sk:0yn=7k:1+8|SKILL.md|S|tok=65
 @F 7l=skills/engineering/implement/SKILL.md
-@B sk:0yn=7l:1+18|SKILL.md|S|tok=164
+@B sk:0yo=7l:1+18|SKILL.md|S|tok=164
 @F 7m=skills/engineering/implement-spec/SKILL.md
-@B sk:0yo=7m:1+20|preamble|S|tok=283
-@B sk:0yp=7m:21+23|Steps|S|tok=464#hdr=Steps
+@B sk:0yp=7m:1+20|preamble|S|tok=283
+@B sk:0yq=7m:21+23|Steps|S|tok=464#hdr=Steps
 @F 7n=skills/engineering/improve-codebase-architecture/SKILL.md
-@B sk:0yq=7n:1+6|preamble|S|tok=57
-@B sk:0yr=7n:7+11|Improve Codebase Architecture+1|S|tok=226#hdr=Improve Codebase Architecture
-@B sk:0ys=7n:18+19|1. Explore|S|tok=398#hdr=Improve Codebase Architecture > Process > 1. Explore
-@B sk:0yt=7n:37+25|2. Present candidates as an HTML report|S|tok=607#hdr=Improve Codebase Architecture > Process > 2. Present candidates as an HTML report
-@B sk:0yu=7n:62+11|3. Grilling loop|S|tok=300#hdr=Improve Codebase Architecture > Process > 3. Grilling loop
+@B sk:0yr=7n:1+6|preamble|S|tok=57
+@B sk:0ys=7n:7+11|Improve Codebase Architecture+1|S|tok=226#hdr=Improve Codebase Architecture
+@B sk:0yt=7n:18+19|1. Explore|S|tok=398#hdr=Improve Codebase Architecture > Process > 1. Explore
+@B sk:0yu=7n:37+25|2. Present candidates as an HTML report|S|tok=607#hdr=Improve Codebase Architecture > Process > 2. Present candidates as an HTML report
+@B sk:0yv=7n:62+11|3. Grilling loop|S|tok=300#hdr=Improve Codebase Architecture > Process > 3. Grilling loop
 @F 7o=skills/engineering/pr/SKILL.md
-@B sk:0yv=7o:1+34|preamble|S|tok=167
-@B sk:0yw=7o:35+123|Sections+1|S|tok=729#hdr=Sections
-@B sk:0yx=7o:158+14|Evidence+1|S|tok=202#hdr=Sections > Evidence
+@B sk:0yw=7o:1+34|preamble|S|tok=167
+@B sk:0yx=7o:35+123|Sections+1|S|tok=729#hdr=Sections
+@B sk:0yy=7o:158+14|Evidence+1|S|tok=202#hdr=Sections > Evidence
 @F 7p=skills/engineering/prototype/SKILL.md
-@B sk:0yy=7p:1+5|preamble|S|tok=58
-@B sk:0yz=7p:6+13|Prototype+1|S|tok=281#hdr=Prototype
-@B sk:0z0=7p:19+9|Rules that apply to both|S|tok=434#hdr=Prototype > Rules that apply to both
+@B sk:0yz=7p:1+5|preamble|S|tok=58
+@B sk:0z0=7p:6+13|Prototype+1|S|tok=281#hdr=Prototype
+@B sk:0z1=7p:19+9|Rules that apply to both|S|tok=434#hdr=Prototype > Rules that apply to both
 @F 7q=skills/engineering/research/SKILL.md
-@B sk:0z1=7q:1+13|SKILL.md|S|tok=219
+@B sk:0z2=7q:1+13|SKILL.md|S|tok=219
 @F 7r=skills/engineering/resolving-merge-conflicts/SKILL.md
-@B sk:0z2=7r:1+15|SKILL.md|S|tok=243
+@B sk:0z3=7r:1+15|SKILL.md|S|tok=243
 @F 7s=skills/engineering/retro/SKILL.md
-@B sk:0z3=7s:1+8|preamble|S|tok=66
-@B sk:0z4=7s:9+20|Steps+1|S|tok=759#hdr=Steps
-@B sk:0z5=7s:29+17|Implementation vs Review+1|S|tok=325#hdr=Reference > Implementation vs Review
+@B sk:0z4=7s:1+8|preamble|S|tok=66
+@B sk:0z5=7s:9+20|Steps+1|S|tok=759#hdr=Steps
+@B sk:0z6=7s:29+17|Implementation vs Review+1|S|tok=325#hdr=Reference > Implementation vs Review
 @F 7t=skills/engineering/setup-matt-pocock-skills/SKILL.md
-@B sk:0z6=7t:1+6|preamble|S|tok=70
-@B sk:0z7=7t:7+25|Setup Matt Pocock's Skills+2|S|tok=443#hdr=Setup Matt Pocock's Skills
-@B sk:0z8=7t:32+33|2. Present findings and ask|S|tok=840#hdr=Setup Matt Pocock's Skills > Process > 2. Present findings and ask
-@B sk:0z9=7t:65+57|3. Confirm and edit+2|S|tok=628#hdr=Setup Matt Pocock's Skills > Process > 3. Confirm and edit
+@B sk:0z7=7t:1+6|preamble|S|tok=70
+@B sk:0z8=7t:7+25|Setup Matt Pocock's Skills+2|S|tok=443#hdr=Setup Matt Pocock's Skills
+@B sk:0z9=7t:32+33|2. Present findings and ask|S|tok=840#hdr=Setup Matt Pocock's Skills > Process > 2. Present findings and ask
+@B sk:0za=7t:65+57|3. Confirm and edit+2|S|tok=628#hdr=Setup Matt Pocock's Skills > Process > 3. Confirm and edit
 @F 7u=skills/engineering/tdd/SKILL.md
-@B sk:0za=7u:1+5|preamble|S|tok=48
-@B sk:0zb=7u:6+12|Test-Driven Development+1|S|tok=244#hdr=Test-Driven Development
-@B sk:0zc=7u:18+10|Seams: where tests go|S|tok=268#hdr=Test-Driven Development > Seams: where tests go
-@B sk:0zd=7u:28+12|Anti-patterns+1|S|tok=396#hdr=Test-Driven Development > Anti-patterns
+@B sk:0zb=7u:1+5|preamble|S|tok=48
+@B sk:0zc=7u:6+12|Test-Driven Development+1|S|tok=244#hdr=Test-Driven Development
+@B sk:0zd=7u:18+10|Seams: where tests go|S|tok=268#hdr=Test-Driven Development > Seams: where tests go
+@B sk:0ze=7u:28+12|Anti-patterns+1|S|tok=396#hdr=Test-Driven Development > Anti-patterns
 @F 7v=skills/engineering/to-spec/SKILL.md
-@B sk:0ze=7v:1+10|preamble|S|tok=138
-@B sk:0zf=7v:11+66|Process+7|S|tok=664#hdr=Process
+@B sk:0zf=7v:1+10|preamble|S|tok=138
+@B sk:0zg=7v:11+66|Process+7|S|tok=664#hdr=Process
 @F 7w=skills/engineering/to-tickets/SKILL.md
-@B sk:0zg=7w:1+6|preamble|S|tok=84
-@B sk:0zh=7w:7+18|To Tickets+3|S|tok=243#hdr=To Tickets
-@B sk:0zi=7w:25+33|3. Draft vertical slices+1|S|tok=541#hdr=To Tickets > Process > 3. Draft vertical slices
-@B sk:0zj=7w:58+49|5. Publish the tickets to the configured tracker+5|S|tok=663#hdr=To Tickets > Process > 5. Publish the tickets to the configured tracker
+@B sk:0zh=7w:1+6|preamble|S|tok=84
+@B sk:0zi=7w:7+18|To Tickets+3|S|tok=243#hdr=To Tickets
+@B sk:0zj=7w:25+33|3. Draft vertical slices+1|S|tok=541#hdr=To Tickets > Process > 3. Draft vertical slices
+@B sk:0zk=7w:58+49|5. Publish the tickets to the configured tracker+5|S|tok=663#hdr=To Tickets > Process > 5. Publish the tickets to the configured tracker
 @F 7x=skills/engineering/triage/SKILL.md
-@B sk:0zk=7x:1+6|preamble|S|tok=54
-@B sk:0zl=7x:7+61|Triage+4|S|tok=794#hdr=Triage
-@B sk:0zm=7x:68+24|Triage a specific issue or PR+1|S|tok=721#hdr=Triage > Triage a specific issue or PR
-@B sk:0zn=7x:92+22|Needs-info template+1|S|tok=158#hdr=Triage > Needs-info template
+@B sk:0zl=7x:1+6|preamble|S|tok=54
+@B sk:0zm=7x:7+61|Triage+4|S|tok=794#hdr=Triage
+@B sk:0zn=7x:68+24|Triage a specific issue or PR+1|S|tok=721#hdr=Triage > Triage a specific issue or PR
+@B sk:0zo=7x:92+22|Needs-info template+1|S|tok=158#hdr=Triage > Needs-info template
 @F 7y=skills/engineering/wayfinder/SKILL.md
-@B sk:0zo=7y:1+10|preamble|S|tok=275
-@B sk:0zp=7y:11+8|Plan, don't do+1|S|tok=223#hdr=Plan, don't do
-@B sk:0zq=7y:19+8|The Map|S|tok=202#hdr=The Map
-@B sk:0zr=7y:27+28|The map body|S|tok=238#hdr=The Map > The map body
-@B sk:0zs=7y:55+18|Tickets|S|tok=362#hdr=The Map > Tickets
-@B sk:0zt=7y:73+9|Ticket Types|S|tok=461#hdr=Ticket Types
-@B sk:0zu=7y:82+13|Fog of war|S|tok=379#hdr=Fog of war
-@B sk:0zv=7y:95+12|Out of scope+1|S|tok=302#hdr=Out of scope
-@B sk:0zw=7y:107+11|Chart the map|S|tok=439#hdr=Invocation > Chart the map
-@B sk:0zx=7y:118+12|Work through the map|S|tok=385#hdr=Invocation > Work through the map
+@B sk:0zp=7y:1+10|preamble|S|tok=275
+@B sk:0zq=7y:11+8|Plan, don't do+1|S|tok=223#hdr=Plan, don't do
+@B sk:0zr=7y:19+8|The Map|S|tok=202#hdr=The Map
+@B sk:0zs=7y:27+28|The map body|S|tok=238#hdr=The Map > The map body
+@B sk:0zt=7y:55+18|Tickets|S|tok=362#hdr=The Map > Tickets
+@B sk:0zu=7y:73+9|Ticket Types|S|tok=461#hdr=Ticket Types
+@B sk:0zv=7y:82+13|Fog of war|S|tok=379#hdr=Fog of war
+@B sk:0zw=7y:95+12|Out of scope+1|S|tok=302#hdr=Out of scope
+@B sk:0zx=7y:107+11|Chart the map|S|tok=439#hdr=Invocation > Chart the map
+@B sk:0zy=7y:118+12|Work through the map|S|tok=385#hdr=Invocation > Work through the map
 @F 7z=skills/engineering/wizard/SKILL.md
-@B sk:0zy=7z:1+5|preamble|S|tok=92
-@B sk:0zz=7z:6+10|Wizard+1|S|tok=304#hdr=Wizard
-@B sk:100=7z:16+30|1. Scope the procedure+3|S|tok=689#hdr=Wizard > Process > 1. Scope the procedure
+@B sk:0zz=7z:1+5|preamble|S|tok=92
+@B sk:100=7z:6+10|Wizard+1|S|tok=304#hdr=Wizard
+@B sk:101=7z:16+30|1. Scope the procedure+3|S|tok=689#hdr=Wizard > Process > 1. Scope the procedure
 @F 80=skills/nano-banana-pro/SKILL.md
-@B sk:101=80:1+7|preamble|S|tok=96
-@B sk:102=80:8+29|Nano Banana Pro (Gemini 3 Pro Image)|S|tok=267#hdr=Nano Banana Pro (Gemini 3 Pro Image)
+@B sk:102=80:1+7|preamble|S|tok=96
+@B sk:103=80:8+29|Nano Banana Pro (Gemini 3 Pro Image)|S|tok=267#hdr=Nano Banana Pro (Gemini 3 Pro Image)
 @F 81=skills/ponytail/SKILL.md
-@B sk:103=81:1+12|preamble|S|tok=123
-@B sk:104=81:13+41|Ponytail+3|S|tok=797#hdr=Ponytail
+@B sk:104=81:1+12|preamble|S|tok=123
+@B sk:105=81:13+41|Ponytail+3|S|tok=797#hdr=Ponytail
 @F 82=skills/ponytail-audit/SKILL.md
-@B sk:105=82:1+15|preamble|S|tok=188
-@B sk:106=82:16+53|1. Map first+2|S|tok=798#hdr=1. Map first
-@B sk:107=82:69+36|4. Output|S|tok=441#hdr=4. Output
+@B sk:106=82:1+15|preamble|S|tok=188
+@B sk:107=82:16+53|1. Map first+2|S|tok=798#hdr=1. Map first
+@B sk:108=82:69+36|4. Output|S|tok=441#hdr=4. Output
 @F 83=skills/ponytail-debt/SKILL.md
-@B sk:108=83:1+12|preamble|S|tok=125
-@B sk:109=83:13+33|Scan+2|S|tok=341#hdr=Scan
+@B sk:109=83:1+12|preamble|S|tok=125
+@B sk:10a=83:13+33|Scan+2|S|tok=341#hdr=Scan
 @F 84=skills/ponytail-gain/SKILL.md
-@B sk:10a=84:1+8|preamble|S|tok=56
-@B sk:10b=84:9+45|Ponytail Gain+3|S|tok=514#hdr=Ponytail Gain
+@B sk:10b=84:1+8|preamble|S|tok=56
+@B sk:10c=84:9+45|Ponytail Gain+3|S|tok=514#hdr=Ponytail Gain
 @F 85=skills/ponytail-help/SKILL.md
-@B sk:10c=85:1+7|preamble|S|tok=50
-@B sk:10d=85:8+70|Ponytail Help+7|S|tok=789#hdr=Ponytail Help
+@B sk:10d=85:1+7|preamble|S|tok=50
+@B sk:10e=85:8+70|Ponytail Help+7|S|tok=789#hdr=Ponytail Help
 @F 86=skills/ponytail-review/SKILL.md
-@B sk:10e=86:1+15|preamble|S|tok=187
-@B sk:10f=86:16+53|1. Understand first+2|S|tok=758#hdr=1. Understand first
-@B sk:10g=86:69+34|4. Output|S|tok=409#hdr=4. Output
+@B sk:10f=86:1+15|preamble|S|tok=187
+@B sk:10g=86:16+53|1. Understand first+2|S|tok=758#hdr=1. Understand first
+@B sk:10h=86:69+34|4. Output|S|tok=409#hdr=4. Output
 @F 87=skills/productivity/grilling/SKILL.md
-@B sk:10h=87:1+31|SKILL.md|S|tok=547
+@B sk:10i=87:1+31|SKILL.md|S|tok=547
 @F 88=skills/productivity/grill-me/SKILL.md
-@B sk:10i=88:1+8|SKILL.md|S|tok=42
+@B sk:10j=88:1+8|SKILL.md|S|tok=42
 @F 89=skills/productivity/handoff/SKILL.md
-@B sk:10j=89:1+17|SKILL.md|S|tok=248
+@B sk:10k=89:1+17|SKILL.md|S|tok=248
 @F 8a=skills/productivity/teach/SKILL.md
-@B sk:10k=8a:1+9|preamble|S|tok=83
-@B sk:10l=8a:10+24|Teaching Workspace+1|S|tok=683#hdr=Teaching Workspace
-@B sk:10m=8a:34+37|Fluency vs Storage Strength+2|S|tok=647#hdr=Philosophy > Fluency vs Storage Strength
-@B sk:10n=8a:71+28|The Mission+2|S|tok=465#hdr=The Mission
-@B sk:10o=8a:99+43|Skills+3|S|tok=685#hdr=Skills
+@B sk:10l=8a:1+9|preamble|S|tok=83
+@B sk:10m=8a:10+24|Teaching Workspace+1|S|tok=683#hdr=Teaching Workspace
+@B sk:10n=8a:34+37|Fluency vs Storage Strength+2|S|tok=647#hdr=Philosophy > Fluency vs Storage Strength
+@B sk:10o=8a:71+28|The Mission+2|S|tok=465#hdr=The Mission
+@B sk:10p=8a:99+43|Skills+3|S|tok=685#hdr=Skills
 @F 8b=skills/productivity/to-questionnaire/SKILL.md
-@B sk:10p=8b:1+17|preamble|S|tok=397
-@B sk:10q=8b:18+38|Document structure+6|S|tok=368#hdr=Document structure
+@B sk:10q=8b:1+17|preamble|S|tok=397
+@B sk:10r=8b:18+38|Document structure+6|S|tok=368#hdr=Document structure
 @F 8c=skills/productivity/wait-what/SKILL.md
-@B sk:10r=8c:1+8|SKILL.md|S|tok=105
+@B sk:10s=8c:1+8|SKILL.md|S|tok=105
 @F 8d=skills/productivity/writing-for-agents/SKILL.md
-@B sk:10s=8d:1+9|preamble|S|tok=158
-@B sk:10t=8d:10+19|Context pointers+1|S|tok=481#hdr=Context pointers
-@B sk:10u=8d:29+16|Information hierarchy|S|tok=642#hdr=Information hierarchy
-@B sk:10v=8d:45+16|Steps and completion criteria+1|S|tok=488#hdr=Steps and completion criteria
-@B sk:10w=8d:61+15|Leading words|S|tok=572#hdr=Leading words
-@B sk:10x=8d:76+7|Pruning|S|tok=525#hdr=Pruning
+@B sk:10t=8d:1+9|preamble|S|tok=158
+@B sk:10u=8d:10+19|Context pointers+1|S|tok=481#hdr=Context pointers
+@B sk:10v=8d:29+16|Information hierarchy|S|tok=642#hdr=Information hierarchy
+@B sk:10w=8d:45+16|Steps and completion criteria+1|S|tok=488#hdr=Steps and completion criteria
+@B sk:10x=8d:61+15|Leading words|S|tok=572#hdr=Leading words
+@B sk:10y=8d:76+7|Pruning|S|tok=525#hdr=Pruning
 @F 8e=skills/productivity/writing-great-skills/SKILL.md
-@B sk:10y=8e:1+10|preamble|S|tok=135
-@B sk:10z=8e:11+19|Invocation+1|S|tok=508#hdr=Invocation
-@B sk:110=8e:30+16|Information hierarchy|S|tok=691#hdr=Information hierarchy
-@B sk:111=8e:46+15|When to split+1|S|tok=315#hdr=When to split
-@B sk:112=8e:61+13|Leading words|S|tok=395#hdr=Leading words
-@B sk:113=8e:74+11|Failure modes|S|tok=434#hdr=Failure modes
+@B sk:10z=8e:1+10|preamble|S|tok=135
+@B sk:110=8e:11+19|Invocation+1|S|tok=508#hdr=Invocation
+@B sk:111=8e:30+16|Information hierarchy|S|tok=691#hdr=Information hierarchy
+@B sk:112=8e:46+15|When to split+1|S|tok=315#hdr=When to split
+@B sk:113=8e:61+13|Leading words|S|tok=395#hdr=Leading words
+@B sk:114=8e:74+11|Failure modes|S|tok=434#hdr=Failure modes
 @F 8f=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-ad-certificate-abuse/SKILL.md
-@B sk:114=8f:1+5|preamble|S|tok=154
-@B sk:115=8f:6+46|Competition AD Certificate Abuse+7|S|tok=709#hdr=Competition AD Certificate Abuse
+@B sk:115=8f:1+5|preamble|S|tok=154
+@B sk:116=8f:6+46|Competition AD Certificate Abuse+7|S|tok=709#hdr=Competition AD Certificate Abuse
 @F 8g=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-agent-cloud/SKILL.md
-@B sk:116=8g:1+5|preamble|S|tok=146
-@B sk:117=8g:6+30|Competition Agent Cloud+4|S|tok=410#hdr=Competition Agent Cloud
-@B sk:118=8g:36+19|Read This Reference+1|S|tok=500#hdr=Competition Agent Cloud > Read This Reference
+@B sk:117=8g:1+5|preamble|S|tok=146
+@B sk:118=8g:6+30|Competition Agent Cloud+4|S|tok=410#hdr=Competition Agent Cloud
+@B sk:119=8g:36+19|Read This Reference+1|S|tok=500#hdr=Competition Agent Cloud > Read This Reference
 @F 8h=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-android-hooking/SKILL.md
-@B sk:119=8h:1+5|preamble|S|tok=153
-@B sk:11a=8h:6+46|Competition Android Hooking+7|S|tok=684#hdr=Competition Android Hooking
+@B sk:11a=8h:1+5|preamble|S|tok=153
+@B sk:11b=8h:6+46|Competition Android Hooking+7|S|tok=684#hdr=Competition Android Hooking
 @F 8i=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-browser-persistence/SKILL.md
-@B sk:11b=8i:1+5|preamble|S|tok=158
-@B sk:11c=8i:6+46|Competition Browser Persistence+7|S|tok=676#hdr=Competition Browser Persistence
+@B sk:11c=8i:1+5|preamble|S|tok=158
+@B sk:11d=8i:6+46|Competition Browser Persistence+7|S|tok=676#hdr=Competition Browser Persistence
 @F 8j=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-bundle-sourcemap-recovery/SKILL.md
-@B sk:11d=8j:1+5|preamble|S|tok=159
-@B sk:11e=8j:6+46|Competition Bundle Sourcemap Recovery+7|S|tok=684#hdr=Competition Bundle Sourcemap Recovery
+@B sk:11e=8j:1+5|preamble|S|tok=159
+@B sk:11f=8j:6+46|Competition Bundle Sourcemap Recovery+7|S|tok=684#hdr=Competition Bundle Sourcemap Recovery
 @F 8k=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-cloud-metadata-path/SKILL.md
-@B sk:11f=8k:1+5|preamble|S|tok=171
-@B sk:11g=8k:6+47|Competition Cloud Metadata Path+7|S|tok=732#hdr=Competition Cloud Metadata Path
+@B sk:11g=8k:1+5|preamble|S|tok=171
+@B sk:11h=8k:6+47|Competition Cloud Metadata Path+7|S|tok=732#hdr=Competition Cloud Metadata Path
 @F 8l=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-container-runtime/SKILL.md
-@B sk:11h=8l:1+5|preamble|S|tok=156
-@B sk:11i=8l:6+33|Competition Container Runtime+5|S|tok=457#hdr=Competition Container Runtime
-@B sk:11j=8l:39+14|Read This Reference+1|S|tok=282#hdr=Competition Container Runtime > Read This Reference
+@B sk:11i=8l:1+5|preamble|S|tok=156
+@B sk:11j=8l:6+33|Competition Container Runtime+5|S|tok=457#hdr=Competition Container Runtime
+@B sk:11k=8l:39+14|Read This Reference+1|S|tok=282#hdr=Competition Container Runtime > Read This Reference
 @F 8m=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-crypto-mobile/SKILL.md
-@B sk:11k=8m:1+5|preamble|S|tok=135
-@B sk:11l=8m:6+46|Competition Crypto Mobile+7|S|tok=616#hdr=Competition Crypto Mobile
+@B sk:11l=8m:1+5|preamble|S|tok=135
+@B sk:11m=8m:6+46|Competition Crypto Mobile+7|S|tok=616#hdr=Competition Crypto Mobile
 @F 8n=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-custom-protocol-replay/SKILL.md
-@B sk:11m=8n:1+5|preamble|S|tok=168
-@B sk:11n=8n:6+46|Competition Custom Protocol Replay+7|S|tok=634#hdr=Competition Custom Protocol Replay
+@B sk:11n=8n:1+5|preamble|S|tok=168
+@B sk:11o=8n:6+46|Competition Custom Protocol Replay+7|S|tok=634#hdr=Competition Custom Protocol Replay
 @F 8o=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-dpapi-credential-chain/SKILL.md
-@B sk:11o=8o:1+5|preamble|S|tok=158
-@B sk:11p=8o:6+46|Competition Dpapi Credential Chain+7|S|tok=742#hdr=Competition Dpapi Credential Chain
+@B sk:11p=8o:1+5|preamble|S|tok=158
+@B sk:11q=8o:6+46|Competition Dpapi Credential Chain+7|S|tok=742#hdr=Competition Dpapi Credential Chain
 @F 8p=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-file-parser-chain/SKILL.md
-@B sk:11q=8p:1+5|preamble|S|tok=157
-@B sk:11r=8p:6+46|Competition File Parser Chain+7|S|tok=676#hdr=Competition File Parser Chain
+@B sk:11r=8p:1+5|preamble|S|tok=157
+@B sk:11s=8p:6+46|Competition File Parser Chain+7|S|tok=676#hdr=Competition File Parser Chain
 @F 8q=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-firmware-layout/SKILL.md
-@B sk:11s=8q:1+5|preamble|S|tok=159
-@B sk:11t=8q:6+46|Competition Firmware Layout+7|S|tok=707#hdr=Competition Firmware Layout
+@B sk:11t=8q:1+5|preamble|S|tok=159
+@B sk:11u=8q:6+46|Competition Firmware Layout+7|S|tok=707#hdr=Competition Firmware Layout
 @F 8r=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-forensic-timeline/SKILL.md
-@B sk:11u=8r:1+5|preamble|S|tok=151
-@B sk:11v=8r:6+47|Competition Forensic Timeline+7|S|tok=715#hdr=Competition Forensic Timeline
+@B sk:11v=8r:1+5|preamble|S|tok=151
+@B sk:11w=8r:6+47|Competition Forensic Timeline+7|S|tok=715#hdr=Competition Forensic Timeline
 @F 8s=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-graphql-rpc-drift/SKILL.md
-@B sk:11w=8s:1+5|preamble|S|tok=160
-@B sk:11x=8s:6+46|Competition Graphql Rpc Drift+7|S|tok=709#hdr=Competition Graphql Rpc Drift
+@B sk:11x=8s:1+5|preamble|S|tok=160
+@B sk:11y=8s:6+46|Competition Graphql Rpc Drift+7|S|tok=709#hdr=Competition Graphql Rpc Drift
 @F 8t=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-identity-windows/SKILL.md
-@B sk:11y=8t:1+5|preamble|S|tok=153
-@B sk:11z=8t:6+32|Competition Identity Windows+5|S|tok=447#hdr=Competition Identity Windows
-@B sk:120=8t:38+18|Read This Reference+1|S|tok=452#hdr=Competition Identity Windows > Read This Reference
+@B sk:11z=8t:1+5|preamble|S|tok=153
+@B sk:120=8t:6+32|Competition Identity Windows+5|S|tok=447#hdr=Competition Identity Windows
+@B sk:121=8t:38+18|Read This Reference+1|S|tok=452#hdr=Competition Identity Windows > Read This Reference
 @F 8u=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-ios-runtime/SKILL.md
-@B sk:121=8u:1+5|preamble|S|tok=160
-@B sk:122=8u:6+46|Competition iOS Runtime+7|S|tok=714#hdr=Competition iOS Runtime
+@B sk:122=8u:1+5|preamble|S|tok=160
+@B sk:123=8u:6+46|Competition iOS Runtime+7|S|tok=714#hdr=Competition iOS Runtime
 @F 8v=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-jwt-claim-confusion/SKILL.md
-@B sk:123=8v:1+5|preamble|S|tok=164
-@B sk:124=8v:6+46|Competition JWT Claim Confusion+7|S|tok=644#hdr=Competition JWT Claim Confusion
+@B sk:124=8v:1+5|preamble|S|tok=164
+@B sk:125=8v:6+46|Competition JWT Claim Confusion+7|S|tok=644#hdr=Competition JWT Claim Confusion
 @F 8w=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-k8s-control-plane/SKILL.md
-@B sk:125=8w:1+5|preamble|S|tok=166
-@B sk:126=8w:6+47|Competition K8s Control Plane+7|S|tok=739#hdr=Competition K8s Control Plane
+@B sk:126=8w:1+5|preamble|S|tok=166
+@B sk:127=8w:6+47|Competition K8s Control Plane+7|S|tok=739#hdr=Competition K8s Control Plane
 @F 8x=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-kerberos-delegation/SKILL.md
-@B sk:127=8x:1+5|preamble|S|tok=151
-@B sk:128=8x:6+43|Competition Kerberos Delegation+7|S|tok=600#hdr=Competition Kerberos Delegation
+@B sk:128=8x:1+5|preamble|S|tok=151
+@B sk:129=8x:6+43|Competition Kerberos Delegation+7|S|tok=600#hdr=Competition Kerberos Delegation
 @F 8y=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-kernel-container-escape/SKILL.md
-@B sk:129=8y:1+5|preamble|S|tok=156
-@B sk:12a=8y:6+46|Competition Kernel Container Escape+7|S|tok=636#hdr=Competition Kernel Container Escape
+@B sk:12a=8y:1+5|preamble|S|tok=156
+@B sk:12b=8y:6+46|Competition Kernel Container Escape+7|S|tok=636#hdr=Competition Kernel Container Escape
 @F 8z=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-linux-credential-pivot/SKILL.md
-@B sk:12b=8z:1+5|preamble|S|tok=156
-@B sk:12c=8z:6+46|Competition Linux Credential Pivot+7|S|tok=595#hdr=Competition Linux Credential Pivot
+@B sk:12c=8z:1+5|preamble|S|tok=156
+@B sk:12d=8z:6+46|Competition Linux Credential Pivot+7|S|tok=595#hdr=Competition Linux Credential Pivot
 @F 90=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-lsass-ticket-material/SKILL.md
-@B sk:12d=90:1+5|preamble|S|tok=170
-@B sk:12e=90:6+47|Competition LSASS Ticket Material+7|S|tok=752#hdr=Competition LSASS Ticket Material
+@B sk:12e=90:1+5|preamble|S|tok=170
+@B sk:12f=90:6+47|Competition LSASS Ticket Material+7|S|tok=752#hdr=Competition LSASS Ticket Material
 @F 91=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-mailbox-abuse/SKILL.md
-@B sk:12f=91:1+5|preamble|S|tok=164
-@B sk:12g=91:6+46|Competition Mailbox Abuse+7|S|tok=717#hdr=Competition Mailbox Abuse
+@B sk:12g=91:1+5|preamble|S|tok=164
+@B sk:12h=91:6+46|Competition Mailbox Abuse+7|S|tok=717#hdr=Competition Mailbox Abuse
 @F 92=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-malware-config/SKILL.md
-@B sk:12h=92:1+5|preamble|S|tok=148
-@B sk:12i=92:6+45|Competition Malware Config+7|S|tok=590#hdr=Competition Malware Config
+@B sk:12i=92:1+5|preamble|S|tok=148
+@B sk:12j=92:6+45|Competition Malware Config+7|S|tok=590#hdr=Competition Malware Config
 @F 93=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-oauth-oidc-chain/SKILL.md
-@B sk:12j=93:1+5|preamble|S|tok=151
-@B sk:12k=93:6+47|Competition OAuth OIDC Chain+7|S|tok=714#hdr=Competition OAuth OIDC Chain
+@B sk:12k=93:1+5|preamble|S|tok=151
+@B sk:12l=93:6+47|Competition OAuth OIDC Chain+7|S|tok=714#hdr=Competition OAuth OIDC Chain
 @F 94=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-pcap-protocol/SKILL.md
-@B sk:12l=94:1+5|preamble|S|tok=159
-@B sk:12m=94:6+48|Competition PCAP Protocol+7|S|tok=757#hdr=Competition PCAP Protocol
+@B sk:12m=94:1+5|preamble|S|tok=159
+@B sk:12n=94:6+48|Competition PCAP Protocol+7|S|tok=757#hdr=Competition PCAP Protocol
 @F 95=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-prompt-injection/SKILL.md
-@B sk:12n=95:1+5|preamble|S|tok=148
-@B sk:12o=95:6+45|Competition Prompt Injection+7|S|tok=519#hdr=Competition Prompt Injection
+@B sk:12o=95:1+5|preamble|S|tok=148
+@B sk:12p=95:6+45|Competition Prompt Injection+7|S|tok=519#hdr=Competition Prompt Injection
 @F 96=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-queue-worker-drift/SKILL.md
-@B sk:12p=96:1+5|preamble|S|tok=161
-@B sk:12q=96:6+46|Competition Queue Worker Drift+7|S|tok=641#hdr=Competition Queue Worker Drift
+@B sk:12q=96:1+5|preamble|S|tok=161
+@B sk:12r=96:6+46|Competition Queue Worker Drift+7|S|tok=641#hdr=Competition Queue Worker Drift
 @F 97=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-race-condition-state-drift/SKILL.md
-@B sk:12r=97:1+5|preamble|S|tok=151
-@B sk:12s=97:6+46|Competition Race Condition State Drift+7|S|tok=572#hdr=Competition Race Condition State Drift
+@B sk:12s=97:1+5|preamble|S|tok=151
+@B sk:12t=97:6+46|Competition Race Condition State Drift+7|S|tok=572#hdr=Competition Race Condition State Drift
 @F 98=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-relay-coercion-chain/SKILL.md
-@B sk:12t=98:1+5|preamble|S|tok=160
-@B sk:12u=98:6+46|Competition Relay Coercion Chain+7|S|tok=657#hdr=Competition Relay Coercion Chain
+@B sk:12u=98:1+5|preamble|S|tok=160
+@B sk:12v=98:6+46|Competition Relay Coercion Chain+7|S|tok=657#hdr=Competition Relay Coercion Chain
 @F 99=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-request-normalization-smuggling/SKILL.md
-@B sk:12v=99:1+5|preamble|S|tok=158
-@B sk:12w=99:6+46|Competition Request Normalization Smuggling+7|S|tok=600#hdr=Competition Request Normalization Smuggling
+@B sk:12w=99:1+5|preamble|S|tok=158
+@B sk:12x=99:6+46|Competition Request Normalization Smuggling+7|S|tok=600#hdr=Competition Request Normalization Smuggling
 @F 9a=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-reverse-pwn/SKILL.md
-@B sk:12x=9a:1+5|preamble|S|tok=137
-@B sk:12y=9a:6+30|Competition Reverse Pwn+4|S|tok=407#hdr=Competition Reverse Pwn
-@B sk:12z=9a:36+18|Read This Reference+1|S|tok=475#hdr=Competition Reverse Pwn > Read This Reference
+@B sk:12y=9a:1+5|preamble|S|tok=137
+@B sk:12z=9a:6+30|Competition Reverse Pwn+4|S|tok=407#hdr=Competition Reverse Pwn
+@B sk:130=9a:36+18|Read This Reference+1|S|tok=475#hdr=Competition Reverse Pwn > Read This Reference
 @F 9b=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-runtime-routing/SKILL.md
-@B sk:130=9b:1+5|preamble|S|tok=168
-@B sk:131=9b:6+47|Competition Runtime Routing+7|S|tok=720#hdr=Competition Runtime Routing
+@B sk:131=9b:1+5|preamble|S|tok=168
+@B sk:132=9b:6+47|Competition Runtime Routing+7|S|tok=720#hdr=Competition Runtime Routing
 @F 9c=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-ssrf-metadata-pivot/SKILL.md
-@B sk:132=9c:1+5|preamble|S|tok=151
-@B sk:133=9c:6+46|Competition SSRF Metadata Pivot+7|S|tok=645#hdr=Competition SSRF Metadata Pivot
+@B sk:133=9c:1+5|preamble|S|tok=151
+@B sk:134=9c:6+46|Competition SSRF Metadata Pivot+7|S|tok=645#hdr=Competition SSRF Metadata Pivot
 @F 9d=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-stego-media/SKILL.md
-@B sk:134=9d:1+5|preamble|S|tok=134
-@B sk:135=9d:6+46|Competition Stego Media+7|S|tok=656#hdr=Competition Stego Media
+@B sk:135=9d:1+5|preamble|S|tok=134
+@B sk:136=9d:6+46|Competition Stego Media+7|S|tok=656#hdr=Competition Stego Media
 @F 9e=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-supply-chain/SKILL.md
-@B sk:136=9e:1+5|preamble|S|tok=148
-@B sk:137=9e:6+44|Competition Supply Chain+7|S|tok=550#hdr=Competition Supply Chain
+@B sk:137=9e:1+5|preamble|S|tok=148
+@B sk:138=9e:6+44|Competition Supply Chain+7|S|tok=550#hdr=Competition Supply Chain
 @F 9f=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-template-render-path/SKILL.md
-@B sk:138=9f:1+5|preamble|S|tok=167
-@B sk:139=9f:6+46|Competition Template Render Path+7|S|tok=730#hdr=Competition Template Render Path
+@B sk:139=9f:1+5|preamble|S|tok=167
+@B sk:13a=9f:6+46|Competition Template Render Path+7|S|tok=730#hdr=Competition Template Render Path
 @F 9g=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-web-runtime/SKILL.md
-@B sk:13a=9g:1+5|preamble|S|tok=144
-@B sk:13b=9g:6+35|Competition Web Runtime+5|S|tok=456#hdr=Competition Web Runtime
-@B sk:13c=9g:41+24|Read This Reference+1|S|tok=747#hdr=Competition Web Runtime > Read This Reference
+@B sk:13b=9g:1+5|preamble|S|tok=144
+@B sk:13c=9g:6+35|Competition Web Runtime+5|S|tok=456#hdr=Competition Web Runtime
+@B sk:13d=9g:41+24|Read This Reference+1|S|tok=747#hdr=Competition Web Runtime > Read This Reference
 @F 9h=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-websocket-runtime/SKILL.md
-@B sk:13d=9h:1+5|preamble|S|tok=165
-@B sk:13e=9h:6+46|Competition WebSocket Runtime+7|S|tok=642#hdr=Competition WebSocket Runtime
+@B sk:13e=9h:1+5|preamble|S|tok=165
+@B sk:13f=9h:6+46|Competition WebSocket Runtime+7|S|tok=642#hdr=Competition WebSocket Runtime
 @F 9i=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-windows-pivot/SKILL.md
-@B sk:13f=9i:1+5|preamble|S|tok=147
-@B sk:13g=9i:6+34|Competition Windows Pivot+5|S|tok=467#hdr=Competition Windows Pivot
-@B sk:13h=9i:40+14|Read This Reference+1|S|tok=284#hdr=Competition Windows Pivot > Read This Reference
+@B sk:13g=9i:1+5|preamble|S|tok=147
+@B sk:13h=9i:6+34|Competition Windows Pivot+5|S|tok=467#hdr=Competition Windows Pivot
+@B sk:13i=9i:40+14|Read This Reference+1|S|tok=284#hdr=Competition Windows Pivot > Read This Reference
 @F 9j=skills/reverse-skill/CTF-Sandbox-Orchestrator/competition-zip-archive/SKILL.md
-@B sk:13i=9j:1+5|preamble|S|tok=154
-@B sk:13j=9j:6+50|Competition ZIP Archive+4|S|tok=729#hdr=Competition ZIP Archive
-@B sk:13k=9j:56+54|2. Recover Keys With Known Plaintext+3|S|tok=652#hdr=Competition ZIP Archive > Workflow > 2. Recover Keys With Known Plaintext
+@B sk:13j=9j:1+5|preamble|S|tok=154
+@B sk:13k=9j:6+50|Competition ZIP Archive+4|S|tok=729#hdr=Competition ZIP Archive
+@B sk:13l=9j:56+54|2. Recover Keys With Known Plaintext+3|S|tok=652#hdr=Competition ZIP Archive > Workflow > 2. Recover Keys With Known Plaintext
 @F 9k=skills/reverse-skill/CTF-Sandbox-Orchestrator/ctf-sandbox-orchestrator/SKILL.md
-@B sk:13l=9k:1+5|preamble|S|tok=140
-@B sk:13m=9k:6+37|Competition Sandbox+4|S|tok=738#hdr=Competition Sandbox
-@B sk:13n=9k:43+12|1. Establish The Sandbox Model+1|S|tok=201#hdr=Competition Sandbox > Workflow > 1. Establish The Sandbox Model
-@B sk:13o=9k:55+75|3. Expand By Challenge Type+2|S|tok=769#hdr=Competition Sandbox > Workflow > 3. Expand By Challenge Type
-@B sk:13p=9k:130+9|What To Record|S|tok=107#hdr=Competition Sandbox > What To Record
+@B sk:13m=9k:1+5|preamble|S|tok=140
+@B sk:13n=9k:6+37|Competition Sandbox+4|S|tok=738#hdr=Competition Sandbox
+@B sk:13o=9k:43+12|1. Establish The Sandbox Model+1|S|tok=201#hdr=Competition Sandbox > Workflow > 1. Establish The Sandbox Model
+@B sk:13p=9k:55+75|3. Expand By Challenge Type+2|S|tok=769#hdr=Competition Sandbox > Workflow > 3. Expand By Challenge Type
+@B sk:13q=9k:130+9|What To Record|S|tok=107#hdr=Competition Sandbox > What To Record
 @F 9l=skills/reverse-skill/skills/api-security/SKILL.md
-@B sk:13q=9l:1+4|preamble|S|tok=54
-@B sk:13r=9l:5+95|API 安全测试+7|S|tok=786#hdr=API 安全测试
-@B sk:13s=9l:100+85|Phase 5: REST 输入验证+8|S|tok=699#hdr=API 安全测试 > 10 阶段测试流程 > Phase 5: REST 输入验证
+@B sk:13r=9l:1+4|preamble|S|tok=54
+@B sk:13s=9l:5+95|API 安全测试+7|S|tok=786#hdr=API 安全测试
+@B sk:13t=9l:100+85|Phase 5: REST 输入验证+8|S|tok=699#hdr=API 安全测试 > 10 阶段测试流程 > Phase 5: REST 输入验证
 @F 9m=skills/reverse-skill/skills/apk-reverse/SKILL.md
-@B sk:13t=9m:1+5|preamble|S|tok=81
-@B sk:13u=9m:6+82|ACTION REQUIRED（读完后立刻执行）+7|S|tok=686#hdr=ACTION REQUIRED（读完后立刻执行）
-@B sk:13v=9m:88+126|scripts/rebuild-sign-install.ps1+8|S|tok=714#hdr=APK 逆向 CLI 作业规范 > 自带脚本 > scripts/rebuild-sign-install.ps1
-@B sk:13w=9m:214+114|1. Triage+5|S|tok=769#hdr=APK 逆向 CLI 作业规范 > 推荐工作流 > 1. Triage
-@B sk:13x=9m:328+55|输出要求+4|S|tok=364#hdr=APK 逆向 CLI 作业规范 > 输出要求
-@B sk:13y=9m:383+34|自动化能力边界+3|S|tok=474#hdr=APK 逆向 CLI 作业规范 > 按需自举（On-Demand Bootstrap） > 自动化能力边界
+@B sk:13u=9m:1+5|preamble|S|tok=81
+@B sk:13v=9m:6+82|ACTION REQUIRED（读完后立刻执行）+7|S|tok=686#hdr=ACTION REQUIRED（读完后立刻执行）
+@B sk:13w=9m:88+126|scripts/rebuild-sign-install.ps1+8|S|tok=714#hdr=APK 逆向 CLI 作业规范 > 自带脚本 > scripts/rebuild-sign-install.ps1
+@B sk:13x=9m:214+114|1. Triage+5|S|tok=769#hdr=APK 逆向 CLI 作业规范 > 推荐工作流 > 1. Triage
+@B sk:13y=9m:328+55|输出要求+4|S|tok=364#hdr=APK 逆向 CLI 作业规范 > 输出要求
+@B sk:13z=9m:383+34|自动化能力边界+3|S|tok=474#hdr=APK 逆向 CLI 作业规范 > 按需自举（On-Demand Bootstrap） > 自动化能力边界
 @F 9n=skills/reverse-skill/skills/attack-chain/SKILL.md
-@B sk:13z=9n:1+4|preamble|S|tok=75
-@B sk:140=9n:5+17|Attack Chain Orchestration Skill+1|S|tok=289#hdr=Attack Chain Orchestration Skill
-@B sk:141=9n:22+73|何时路由到本 Skill+5|S|tok=670#hdr=Attack Chain Orchestration Skill > 何时路由到本 Skill
-@B sk:142=9n:95+83|1.1 企业数字资产测绘+4|S|tok=543#hdr=Attack Chain Orchestration Skill > 一、信息收集阶段（Reconnaissance） > 1.1 企业数字资产测绘
-@B sk:143=9n:178+90|2.1 Web 漏洞利用（高频突破点）+4|S|tok=743#hdr=Attack Chain Orchestration Skill > 二、边界突破阶段（Initial Access） > 2.1 Web 漏洞利用（高频突破点）
-@B sk:144=9n:268+127|2.6 云服务突破+8|S|tok=741#hdr=Attack Chain Orchestration Skill > 二、边界突破阶段（Initial Access） > 2.6 云服务突破
-@B sk:145=9n:395+57|4.3 隐蔽横向技术+3|S|tok=357#hdr=Attack Chain Orchestration Skill > 四、横向移动阶段（Lateral Movement） > 4.3 隐蔽横向技术
-@B sk:146=9n:452+105|5.1 Windows 持久化+6|S|tok=727#hdr=Attack Chain Orchestration Skill > 五、权限维持阶段（Persistence） > 5.1 Windows 持久化
-@B sk:147=9n:557+96|七、痕迹清理（Anti-Forensics）+13|S|tok=749#hdr=Attack Chain Orchestration Skill > 七、痕迹清理（Anti-Forensics）
+@B sk:140=9n:1+4|preamble|S|tok=75
+@B sk:141=9n:5+17|Attack Chain Orchestration Skill+1|S|tok=289#hdr=Attack Chain Orchestration Skill
+@B sk:142=9n:22+73|何时路由到本 Skill+5|S|tok=670#hdr=Attack Chain Orchestration Skill > 何时路由到本 Skill
+@B sk:143=9n:95+83|1.1 企业数字资产测绘+4|S|tok=543#hdr=Attack Chain Orchestration Skill > 一、信息收集阶段（Reconnaissance） > 1.1 企业数字资产测绘
+@B sk:144=9n:178+90|2.1 Web 漏洞利用（高频突破点）+4|S|tok=743#hdr=Attack Chain Orchestration Skill > 二、边界突破阶段（Initial Access） > 2.1 Web 漏洞利用（高频突破点）
+@B sk:145=9n:268+127|2.6 云服务突破+8|S|tok=741#hdr=Attack Chain Orchestration Skill > 二、边界突破阶段（Initial Access） > 2.6 云服务突破
+@B sk:146=9n:395+57|4.3 隐蔽横向技术+3|S|tok=357#hdr=Attack Chain Orchestration Skill > 四、横向移动阶段（Lateral Movement） > 4.3 隐蔽横向技术
+@B sk:147=9n:452+105|5.1 Windows 持久化+6|S|tok=727#hdr=Attack Chain Orchestration Skill > 五、权限维持阶段（Persistence） > 5.1 Windows 持久化
+@B sk:148=9n:557+96|七、痕迹清理（Anti-Forensics）+13|S|tok=749#hdr=Attack Chain Orchestration Skill > 七、痕迹清理（Anti-Forensics）
 @F 9o=skills/reverse-skill/skills/binary-diff/SKILL.md
-@B sk:148=9o:1+9|preamble|S|tok=148
-@B sk:149=9o:10+60|跨版本符号迁移 (Binary Diff)+6|S|tok=636#hdr=跨版本符号迁移 (Binary Diff)
-@B sk:14a=9o:70+76|标准比对 Prompt|S|tok=714#hdr=跨版本符号迁移 (Binary Diff) > Prompt 模板 > 标准比对 Prompt
-@B sk:14b=9o:146+80|变量说明+8|S|tok=741#hdr=跨版本符号迁移 (Binary Diff) > Prompt 模板 > 变量说明
-@B sk:14c=9o:226+83|场景 1：ntoskrnl.exe 缺 PDB+7|S|tok=727#hdr=跨版本符号迁移 (Binary Diff) > 典型场景示例 > 场景 1：ntoskrnl.exe 缺 PDB
-@B sk:14d=9o:309+7|任务完成自检（声称完成前 MUST 通过）|S|tok=90#hdr=跨版本符号迁移 (Binary Diff) > 任务完成自检（声称完成前 MUST 通过）
+@B sk:149=9o:1+9|preamble|S|tok=148
+@B sk:14a=9o:10+60|跨版本符号迁移 (Binary Diff)+6|S|tok=636#hdr=跨版本符号迁移 (Binary Diff)
+@B sk:14b=9o:70+76|标准比对 Prompt|S|tok=714#hdr=跨版本符号迁移 (Binary Diff) > Prompt 模板 > 标准比对 Prompt
+@B sk:14c=9o:146+80|变量说明+8|S|tok=741#hdr=跨版本符号迁移 (Binary Diff) > Prompt 模板 > 变量说明
+@B sk:14d=9o:226+83|场景 1：ntoskrnl.exe 缺 PDB+7|S|tok=727#hdr=跨版本符号迁移 (Binary Diff) > 典型场景示例 > 场景 1：ntoskrnl.exe 缺 PDB
+@B sk:14e=9o:309+7|任务完成自检（声称完成前 MUST 通过）|S|tok=90#hdr=跨版本符号迁移 (Binary Diff) > 任务完成自检（声称完成前 MUST 通过）
 @F 9p=skills/reverse-skill/skills/binary-ninja-reverse/SKILL.md
-@B sk:14e=9p:1+5|preamble|S|tok=75
-@B sk:14f=9p:6+27|Binary Ninja reverse engineering+2|S|tok=500#hdr=Binary Ninja reverse engineering
-@B sk:14g=9p:33+16|Analysis workflow+1|S|tok=326#hdr=Binary Ninja reverse engineering > Analysis workflow
+@B sk:14f=9p:1+5|preamble|S|tok=75
+@B sk:14g=9p:6+27|Binary Ninja reverse engineering+2|S|tok=500#hdr=Binary Ninja reverse engineering
+@B sk:14h=9p:33+16|Analysis workflow+1|S|tok=326#hdr=Binary Ninja reverse engineering > Analysis workflow
 @F 9q=skills/reverse-skill/skills/browser-automation/SKILL.md
-@B sk:14h=9q:1+9|preamble|S|tok=165
-@B sk:14i=9q:10+103|自动化操作 (Desktop & Browser Automation)+10|S|tok=719#hdr=自动化操作 (Desktop & Browser Automation)
-@B sk:14j=9q:113+92|概述+8|S|tok=726#hdr=自动化操作 (Desktop & Browser Automation) > Part 2: 桌面应用自动化（OpenReverse） > 概述
-@B sk:14k=9q:205+39|OpenReverse 手动安装引导+2|S|tok=374#hdr=自动化操作 (Desktop & Browser Automation) > 按需自举（On-Demand Bootstrap） > OpenReverse 手动安装引导
+@B sk:14i=9q:1+9|preamble|S|tok=165
+@B sk:14j=9q:10+103|自动化操作 (Desktop & Browser Automation)+10|S|tok=719#hdr=自动化操作 (Desktop & Browser Automation)
+@B sk:14k=9q:113+92|概述+8|S|tok=726#hdr=自动化操作 (Desktop & Browser Automation) > Part 2: 桌面应用自动化（OpenReverse） > 概述
+@B sk:14l=9q:205+39|OpenReverse 手动安装引导+2|S|tok=374#hdr=自动化操作 (Desktop & Browser Automation) > 按需自举（On-Demand Bootstrap） > OpenReverse 手动安装引导
 @F 9r=skills/reverse-skill/skills/browser-extension-reverse/SKILL.md
-@B sk:14l=9r:1+5|preamble|S|tok=63
-@B sk:14m=9r:6+69|Browser Extension Reverse Engineering+10|S|tok=466#hdr=Browser Extension Reverse Engineering
+@B sk:14m=9r:1+5|preamble|S|tok=63
+@B sk:14n=9r:6+69|Browser Extension Reverse Engineering+10|S|tok=466#hdr=Browser Extension Reverse Engineering
 @F 9s=skills/reverse-skill/skills/case-review/SKILL.md
-@B sk:14n=9s:1+5|preamble|S|tok=64
-@B sk:14o=9s:6+72|Evidence Graph Review+7|S|tok=737#hdr=Evidence Graph Review
-@B sk:14p=9s:78+67|建议下一步（选一个编号）+7|S|tok=787#hdr=Evidence Graph Review > 建议下一步（选一个编号）
-@B sk:14q=9s:145+14|References+1|S|tok=225#hdr=Evidence Graph Review > References
+@B sk:14o=9s:1+5|preamble|S|tok=64
+@B sk:14p=9s:6+72|Evidence Graph Review+7|S|tok=737#hdr=Evidence Graph Review
+@B sk:14q=9s:78+67|建议下一步（选一个编号）+7|S|tok=787#hdr=Evidence Graph Review > 建议下一步（选一个编号）
+@B sk:14r=9s:145+14|References+1|S|tok=225#hdr=Evidence Graph Review > References
 @F 9t=skills/reverse-skill/skills/cloud-k8s/SKILL.md
-@B sk:14r=9t:1+5|preamble|S|tok=53
-@B sk:14s=9t:6+95|Cloud / Container / Kubernetes Security+11|S|tok=689#hdr=Cloud / Container / Kubernetes Security
+@B sk:14s=9t:1+5|preamble|S|tok=53
+@B sk:14t=9t:6+95|Cloud / Container / Kubernetes Security+11|S|tok=689#hdr=Cloud / Container / Kubernetes Security
 @F 9u=skills/reverse-skill/skills/code-audit/SKILL.md
-@B sk:14t=9u:1+5|preamble|S|tok=49
-@B sk:14u=9u:6+77|Source Code Security Audit+11|S|tok=536#hdr=Source Code Security Audit
+@B sk:14u=9u:1+5|preamble|S|tok=49
+@B sk:14v=9u:6+77|Source Code Security Audit+11|S|tok=536#hdr=Source Code Security Audit
 @F 9v=skills/reverse-skill/skills/ctf-sandbox/SKILL.md
-@B sk:14v=9v:1+5|preamble|S|tok=68
-@B sk:14w=9v:6+19|CTF sandbox entry (sidecar, not a second router)+3|S|tok=326#hdr=CTF sandbox entry (sidecar, not a second router)
+@B sk:14w=9v:1+5|preamble|S|tok=68
+@B sk:14x=9v:6+19|CTF sandbox entry (sidecar, not a second router)+3|S|tok=326#hdr=CTF sandbox entry (sidecar, not a second router)
 @F 9w=skills/reverse-skill/skills/database-security/SKILL.md
-@B sk:14x=9w:1+5|preamble|S|tok=54
-@B sk:14y=9w:6+51|Database Security Assessment+7|S|tok=348#hdr=Database Security Assessment
+@B sk:14y=9w:1+5|preamble|S|tok=54
+@B sk:14z=9w:6+51|Database Security Assessment+7|S|tok=348#hdr=Database Security Assessment
 @F 9x=skills/reverse-skill/skills/diagram-generator/SKILL.md
-@B sk:14z=9x:1+5|preamble|S|tok=160
-@B sk:150=9x:6+24|Diagram Generator+3|S|tok=340#hdr=Diagram Generator
-@B sk:151=9x:30+20|Diagram language decision table|S|tok=394#hdr=Diagram Generator > Diagram language decision table
-@B sk:152=9x:50+12|Output policy|S|tok=232#hdr=Diagram Generator > Output policy
-@B sk:153=9x:62+45|Mermaid generation rules+3|S|tok=643#hdr=Diagram Generator > Mermaid generation rules
-@B sk:154=9x:107+76|Rendering files+6|S|tok=723#hdr=Diagram Generator > Rendering files
-@B sk:155=9x:183+7|任务完成自检（声称完成前 MUST 通过）|S|tok=90#hdr=Diagram Generator > 任务完成自检（声称完成前 MUST 通过）
+@B sk:150=9x:1+5|preamble|S|tok=160
+@B sk:151=9x:6+24|Diagram Generator+3|S|tok=340#hdr=Diagram Generator
+@B sk:152=9x:30+20|Diagram language decision table|S|tok=394#hdr=Diagram Generator > Diagram language decision table
+@B sk:153=9x:50+12|Output policy|S|tok=232#hdr=Diagram Generator > Output policy
+@B sk:154=9x:62+45|Mermaid generation rules+3|S|tok=643#hdr=Diagram Generator > Mermaid generation rules
+@B sk:155=9x:107+76|Rendering files+6|S|tok=723#hdr=Diagram Generator > Rendering files
+@B sk:156=9x:183+7|任务完成自检（声称完成前 MUST 通过）|S|tok=90#hdr=Diagram Generator > 任务完成自检（声称完成前 MUST 通过）
 @F 9y=skills/reverse-skill/skills/digital-forensics/SKILL.md
-@B sk:156=9y:1+5|preamble|S|tok=50
-@B sk:157=9y:6+78|Digital Forensics & IR Artifacts+11|S|tok=513#hdr=Digital Forensics & IR Artifacts
+@B sk:157=9y:1+5|preamble|S|tok=50
+@B sk:158=9y:6+78|Digital Forensics & IR Artifacts+11|S|tok=513#hdr=Digital Forensics & IR Artifacts
 @F 9z=skills/reverse-skill/skills/docs-generator/SKILL.md
-@B sk:158=9z:1+8|preamble|S|tok=128
-@B sk:159=9z:9+33|Technical Documentation+4|S|tok=395#hdr=Technical Documentation
-@B sk:15a=9z:42+50|厂商报告结构（Issue #65）+4|S|tok=791#hdr=Technical Documentation > 安全/逆向任务文档输出 > 厂商报告结构（Issue #65）
-@B sk:15b=9z:92+73|1. Progressive Disclosure+8|S|tok=521#hdr=Technical Documentation > Core Principles > 1. Progressive Disclosure
-@B sk:15c=9z:165+28|路由上下文+1|S|tok=340#hdr=Technical Documentation > 路由上下文
+@B sk:159=9z:1+8|preamble|S|tok=128
+@B sk:15a=9z:9+33|Technical Documentation+4|S|tok=395#hdr=Technical Documentation
+@B sk:15b=9z:42+50|厂商报告结构（Issue #65）+4|S|tok=791#hdr=Technical Documentation > 安全/逆向任务文档输出 > 厂商报告结构（Issue #65）
+@B sk:15c=9z:92+73|1. Progressive Disclosure+8|S|tok=521#hdr=Technical Documentation > Core Principles > 1. Progressive Disclosure
+@B sk:15d=9z:165+28|路由上下文+1|S|tok=340#hdr=Technical Documentation > 路由上下文
 @F a0=skills/reverse-skill/skills/dotnet-reverse/SKILL.md
-@B sk:15d=a0:1+10|preamble|S|tok=220
-@B sk:15e=a0:11+31|.NET / C# 逆向作业规范+3|S|tok=527#hdr=.NET / C# 逆向作业规范
-@B sk:15f=a0:42+15|工具链映射+1|S|tok=229#hdr=.NET / C# 逆向作业规范 > 工具链映射
-@B sk:15g=a0:57+24|1. Identify（识别 .NET）|S|tok=243#hdr=.NET / C# 逆向作业规范 > 六阶段工作流 > 1. Identify（识别 .NET）
-@B sk:15h=a0:81+69|2. Detect（检测混淆器）+4|S|tok=734#hdr=.NET / C# 逆向作业规范 > 六阶段工作流 > 2. Detect（检测混淆器）
-@B sk:15i=a0:150+44|触发场景路由+4|S|tok=566#hdr=.NET / C# 逆向作业规范 > 触发场景路由
+@B sk:15e=a0:1+10|preamble|S|tok=220
+@B sk:15f=a0:11+31|.NET / C# 逆向作业规范+3|S|tok=527#hdr=.NET / C# 逆向作业规范
+@B sk:15g=a0:42+15|工具链映射+1|S|tok=229#hdr=.NET / C# 逆向作业规范 > 工具链映射
+@B sk:15h=a0:57+24|1. Identify（识别 .NET）|S|tok=243#hdr=.NET / C# 逆向作业规范 > 六阶段工作流 > 1. Identify（识别 .NET）
+@B sk:15i=a0:81+69|2. Detect（检测混淆器）+4|S|tok=734#hdr=.NET / C# 逆向作业规范 > 六阶段工作流 > 2. Detect（检测混淆器）
+@B sk:15j=a0:150+44|触发场景路由+4|S|tok=566#hdr=.NET / C# 逆向作业规范 > 触发场景路由
 @F a1=skills/reverse-skill/skills/edr-bypass-re/SKILL.md
-@B sk:15j=a1:1+11|preamble|S|tok=194
-@B sk:15k=a1:12+38|ACTION REQUIRED（读完后立刻执行）+3|S|tok=495#hdr=ACTION REQUIRED（读完后立刻执行）
-@B sk:15l=a1:50+75|核心原理+5|S|tok=762#hdr=EDR 绕过：从防御方实现逆向到红队绕过 > 核心原理
-@B sk:15m=a1:125+88|Step 5：本地 sandbox 验证+8|S|tok=776#hdr=EDR 绕过：从防御方实现逆向到红队绕过 > 工作流 > Step 5：本地 sandbox 验证
-@B sk:15n=a1:213+23|法律边界声明+2|S|tok=260#hdr=EDR 绕过：从防御方实现逆向到红队绕过 > 法律边界声明
+@B sk:15k=a1:1+11|preamble|S|tok=194
+@B sk:15l=a1:12+38|ACTION REQUIRED（读完后立刻执行）+3|S|tok=495#hdr=ACTION REQUIRED（读完后立刻执行）
+@B sk:15m=a1:50+75|核心原理+5|S|tok=762#hdr=EDR 绕过：从防御方实现逆向到红队绕过 > 核心原理
+@B sk:15n=a1:125+88|Step 5：本地 sandbox 验证+8|S|tok=776#hdr=EDR 绕过：从防御方实现逆向到红队绕过 > 工作流 > Step 5：本地 sandbox 验证
+@B sk:15o=a1:213+23|法律边界声明+2|S|tok=260#hdr=EDR 绕过：从防御方实现逆向到红队绕过 > 法律边界声明
 @F a2=skills/reverse-skill/skills/email-security/SKILL.md
-@B sk:15o=a2:1+5|preamble|S|tok=53
-@B sk:15p=a2:6+50|Email Security & Phishing Analysis+7|S|tok=362#hdr=Email Security & Phishing Analysis
+@B sk:15p=a2:1+5|preamble|S|tok=53
+@B sk:15q=a2:6+50|Email Security & Phishing Analysis+7|S|tok=362#hdr=Email Security & Phishing Analysis
 @F a3=skills/reverse-skill/skills/firmware-pentest/SKILL.md
-@B sk:15q=a3:1+9|preamble|S|tok=175
-@B sk:15r=a3:10+32|固件 / IoT 渗透链 (Firmware Pentest)+3|S|tok=412#hdr=固件 / IoT 渗透链 (Firmware Pentest)
-@B sk:15s=a3:42+96|核心原理+6|S|tok=791#hdr=固件 / IoT 渗透链 (Firmware Pentest) > 核心原理
-@B sk:15t=a3:138+53|Stage 6 — 模拟运行（Emulating Firmware）+4|S|tok=351#hdr=固件 / IoT 渗透链 (Firmware Pentest) > OWASP FSTM 九阶段工作流 > Stage 6 — 模拟运行（Emulating Firmware）
-@B sk:15u=a3:191+39|场景 1：普通路由器固件全链路（TP-Link / 小米路由器 / OpenWrt 衍生）|S|tok=296#hdr=固件 / IoT 渗透链 (Firmware Pentest) > 典型场景示例 > 场景 1：普通路由器固件全链路（TP-Link / 小米路由器 / OpenWrt 衍生）
-@B sk:15v=a3:230+35|场景 2：加密固件（找 bootloader 解密例程）|S|tok=280#hdr=固件 / IoT 渗透链 (Firmware Pentest) > 典型场景示例 > 场景 2：加密固件（找 bootloader 解密例程）
-@B sk:15w=a3:265+33|注意事项+2|S|tok=408#hdr=固件 / IoT 渗透链 (Firmware Pentest) > 注意事项
-@B sk:15x=a3:298+39|安装命令+1|S|tok=273#hdr=固件 / IoT 渗透链 (Firmware Pentest) > 按需自举（On-Demand Bootstrap） > 安装命令
-@B sk:15y=a3:337+26|路由上下文+1|S|tok=313#hdr=固件 / IoT 渗透链 (Firmware Pentest) > 路由上下文
+@B sk:15r=a3:1+9|preamble|S|tok=175
+@B sk:15s=a3:10+32|固件 / IoT 渗透链 (Firmware Pentest)+3|S|tok=412#hdr=固件 / IoT 渗透链 (Firmware Pentest)
+@B sk:15t=a3:42+96|核心原理+6|S|tok=791#hdr=固件 / IoT 渗透链 (Firmware Pentest) > 核心原理
+@B sk:15u=a3:138+53|Stage 6 — 模拟运行（Emulating Firmware）+4|S|tok=351#hdr=固件 / IoT 渗透链 (Firmware Pentest) > OWASP FSTM 九阶段工作流 > Stage 6 — 模拟运行（Emulating Firmware）
+@B sk:15v=a3:191+39|场景 1：普通路由器固件全链路（TP-Link / 小米路由器 / OpenWrt 衍生）|S|tok=296#hdr=固件 / IoT 渗透链 (Firmware Pentest) > 典型场景示例 > 场景 1：普通路由器固件全链路（TP-Link / 小米路由器 / OpenWrt 衍生）
+@B sk:15w=a3:230+35|场景 2：加密固件（找 bootloader 解密例程）|S|tok=280#hdr=固件 / IoT 渗透链 (Firmware Pentest) > 典型场景示例 > 场景 2：加密固件（找 bootloader 解密例程）
+@B sk:15x=a3:265+33|注意事项+2|S|tok=408#hdr=固件 / IoT 渗透链 (Firmware Pentest) > 注意事项
+@B sk:15y=a3:298+39|安装命令+1|S|tok=273#hdr=固件 / IoT 渗透链 (Firmware Pentest) > 按需自举（On-Demand Bootstrap） > 安装命令
+@B sk:15z=a3:337+26|路由上下文+1|S|tok=313#hdr=固件 / IoT 渗透链 (Firmware Pentest) > 路由上下文
 @F a4=skills/reverse-skill/skills/ghidra-reverse/SKILL.md
-@B sk:15z=a4:1+5|preamble|S|tok=54
-@B sk:160=a4:6+83|Ghidra Reverse Engineering+12|S|tok=621#hdr=Ghidra Reverse Engineering
+@B sk:160=a4:1+5|preamble|S|tok=54
+@B sk:161=a4:6+83|Ghidra Reverse Engineering+12|S|tok=621#hdr=Ghidra Reverse Engineering
 @F a5=skills/reverse-skill/skills/go-rust-reverse/SKILL.md
-@B sk:161=a5:1+5|preamble|S|tok=57
-@B sk:162=a5:6+66|Go / Rust Binary Reverse Engineering+10|S|tok=451#hdr=Go / Rust Binary Reverse Engineering
+@B sk:162=a5:1+5|preamble|S|tok=57
+@B sk:163=a5:6+66|Go / Rust Binary Reverse Engineering+10|S|tok=451#hdr=Go / Rust Binary Reverse Engineering
 @F a6=skills/reverse-skill/skills/hardware-security/SKILL.md
-@B sk:163=a6:1+5|preamble|S|tok=60
-@B sk:164=a6:6+50|Hardware / Embedded Interface Security+7|S|tok=339#hdr=Hardware / Embedded Interface Security
+@B sk:164=a6:1+5|preamble|S|tok=60
+@B sk:165=a6:6+50|Hardware / Embedded Interface Security+7|S|tok=339#hdr=Hardware / Embedded Interface Security
 @F a7=skills/reverse-skill/skills/ida-reverse/SKILL.md
-@B sk:165=a7:1+10|preamble|S|tok=205
-@B sk:166=a7:11+12|IDA Pro 逆向分析技能+2|S|tok=133#hdr=IDA Pro 逆向分析技能
-@B sk:167=a7:23+57|踩过的坑|S|tok=1118#hdr=IDA Pro 逆向分析技能 > 已知问题与反思（必读） > 踩过的坑
-@B sk:168=a7:80+38|工作流程原则+3|S|tok=569#hdr=IDA Pro 逆向分析技能 > 已知问题与反思（必读） > 工作流程原则
-@B sk:169=a7:118+71|open.ps1 — 打开二进制文件+4|S|tok=756#hdr=IDA Pro 逆向分析技能 > 脚本资源 > open.ps1 — 打开二进制文件
-@B sk:16a=a7:189+60|搜索+9|S|tok=728#hdr=IDA Pro 逆向分析技能 > 核心工具列表 > 搜索
-@B sk:16b=a7:249+30|Step 1: 启动服务器+1|S|tok=248#hdr=IDA Pro 逆向分析技能 > 逆向分析完整工作流 > Step 1: 启动服务器
-@B sk:16c=a7:279+42|Step 3: 全局概览（含导入表硬门）+4|S|tok=533#hdr=IDA Pro 逆向分析技能 > 逆向分析完整工作流 > Step 3: 全局概览（含导入表硬门）
-@B sk:16d=a7:321+66|Prompt 工程准则+5|S|tok=747#hdr=IDA Pro 逆向分析技能 > Prompt 工程准则
-@B sk:16e=a7:387+19|前置条件+1|S|tok=259#hdr=IDA Pro 逆向分析技能 > 按需自举（On-Demand Bootstrap） > 前置条件
+@B sk:166=a7:1+10|preamble|S|tok=205
+@B sk:167=a7:11+12|IDA Pro 逆向分析技能+2|S|tok=133#hdr=IDA Pro 逆向分析技能
+@B sk:168=a7:23+57|踩过的坑|S|tok=1118#hdr=IDA Pro 逆向分析技能 > 已知问题与反思（必读） > 踩过的坑
+@B sk:169=a7:80+38|工作流程原则+3|S|tok=569#hdr=IDA Pro 逆向分析技能 > 已知问题与反思（必读） > 工作流程原则
+@B sk:16a=a7:118+71|open.ps1 — 打开二进制文件+4|S|tok=756#hdr=IDA Pro 逆向分析技能 > 脚本资源 > open.ps1 — 打开二进制文件
+@B sk:16b=a7:189+60|搜索+9|S|tok=728#hdr=IDA Pro 逆向分析技能 > 核心工具列表 > 搜索
+@B sk:16c=a7:249+30|Step 1: 启动服务器+1|S|tok=248#hdr=IDA Pro 逆向分析技能 > 逆向分析完整工作流 > Step 1: 启动服务器
+@B sk:16d=a7:279+42|Step 3: 全局概览（含导入表硬门）+4|S|tok=533#hdr=IDA Pro 逆向分析技能 > 逆向分析完整工作流 > Step 3: 全局概览（含导入表硬门）
+@B sk:16e=a7:321+66|Prompt 工程准则+5|S|tok=747#hdr=IDA Pro 逆向分析技能 > Prompt 工程准则
+@B sk:16f=a7:387+19|前置条件+1|S|tok=259#hdr=IDA Pro 逆向分析技能 > 按需自举（On-Demand Bootstrap） > 前置条件
 @F a8=skills/reverse-skill/skills/identity-federation/SKILL.md
-@B sk:16f=a8:1+5|preamble|S|tok=51
-@B sk:16g=a8:6+51|Identity Federation (SAML / OIDC / OAuth)+7|S|tok=379#hdr=Identity Federation (SAML / OIDC / OAuth)
+@B sk:16g=a8:1+5|preamble|S|tok=51
+@B sk:16h=a8:6+51|Identity Federation (SAML / OIDC / OAuth)+7|S|tok=379#hdr=Identity Federation (SAML / OIDC / OAuth)
 @F a9=skills/reverse-skill/skills/js-reverse/SKILL.md
-@B sk:16h=a9:1+5|preamble|S|tok=86
-@B sk:16i=a9:6+22|MCP 前端 JS 逆向作业规范+2|S|tok=239#hdr=MCP 前端 JS 逆向作业规范
-@B sk:16j=a9:28+67|当前环境默认工具映射+4|S|tok=786#hdr=MCP 前端 JS 逆向作业规范 > 当前环境默认工具映射
-@B sk:16k=a9:95+68|2. Capture+5|S|tok=654#hdr=MCP 前端 JS 逆向作业规范 > 五阶段工作流 > 2. Capture
-@B sk:16l=a9:163+54|路由上下文+4|S|tok=628#hdr=MCP 前端 JS 逆向作业规范 > 路由上下文
+@B sk:16i=a9:1+5|preamble|S|tok=86
+@B sk:16j=a9:6+22|MCP 前端 JS 逆向作业规范+2|S|tok=239#hdr=MCP 前端 JS 逆向作业规范
+@B sk:16k=a9:28+67|当前环境默认工具映射+4|S|tok=786#hdr=MCP 前端 JS 逆向作业规范 > 当前环境默认工具映射
+@B sk:16l=a9:95+68|2. Capture+5|S|tok=654#hdr=MCP 前端 JS 逆向作业规范 > 五阶段工作流 > 2. Capture
+@B sk:16m=a9:163+54|路由上下文+4|S|tok=628#hdr=MCP 前端 JS 逆向作业规范 > 路由上下文
 @F aa=skills/reverse-skill/skills/llm-security/SKILL.md
-@B sk:16m=aa:1+4|preamble|S|tok=57
-@B sk:16n=aa:5+35|LLM / AI 安全测试+4|S|tok=404#hdr=LLM / AI 安全测试
-@B sk:16o=aa:40+77|2. Prompt 注入测试（OWASP LLM01 / ASI01）+4|S|tok=749#hdr=LLM / AI 安全测试 > 工作流 > 2. Prompt 注入测试（OWASP LLM01 / ASI01）
-@B sk:16p=aa:117+25|工具链+2|S|tok=295#hdr=LLM / AI 安全测试 > 工具链
+@B sk:16n=aa:1+4|preamble|S|tok=57
+@B sk:16o=aa:5+35|LLM / AI 安全测试+4|S|tok=404#hdr=LLM / AI 安全测试
+@B sk:16p=aa:40+77|2. Prompt 注入测试（OWASP LLM01 / ASI01）+4|S|tok=749#hdr=LLM / AI 安全测试 > 工作流 > 2. Prompt 注入测试（OWASP LLM01 / ASI01）
+@B sk:16q=aa:117+25|工具链+2|S|tok=295#hdr=LLM / AI 安全测试 > 工具链
 @F ab=skills/reverse-skill/skills/macos-reverse/SKILL.md
-@B sk:16q=ab:1+5|preamble|S|tok=56
-@B sk:16r=ab:6+69|macOS / Mach-O Reverse Engineering+10|S|tok=425#hdr=macOS / Mach-O Reverse Engineering
+@B sk:16r=ab:1+5|preamble|S|tok=56
+@B sk:16s=ab:6+69|macOS / Mach-O Reverse Engineering+10|S|tok=425#hdr=macOS / Mach-O Reverse Engineering
 @F ac=skills/reverse-skill/skills/malware-analysis/SKILL.md
-@B sk:16s=ac:1+4|preamble|S|tok=58
-@B sk:16t=ac:5+24|Malware Analysis+3|S|tok=210#hdr=Malware Analysis
-@B sk:16u=ac:29+28|Phase 1: 初步分诊|S|tok=293#hdr=Malware Analysis > 六阶段分析流程 > Phase 1: 初步分诊
-@B sk:16v=ac:57+18|Phase 1b: 脱壳与 IAT 处理（有壳时 · Issue #65）|S|tok=327#hdr=Malware Analysis > 六阶段分析流程 > Phase 1b: 脱壳与 IAT 处理（有壳时 · Issue #65）
-@B sk:16w=ac:75+26|Phase 2: 静态分析|S|tok=489#hdr=Malware Analysis > 六阶段分析流程 > Phase 2: 静态分析
-@B sk:16x=ac:101+48|Phase 3: 沙箱动态分析|S|tok=767#hdr=Malware Analysis > 六阶段分析流程 > Phase 3: 沙箱动态分析
-@B sk:16y=ac:149+62|Phase 4: YARA 规则编写+1|S|tok=418#hdr=Malware Analysis > 六阶段分析流程 > Phase 4: YARA 规则编写
-@B sk:16z=ac:211+40|Phase 6: IOC 提取与情报+1|S|tok=410#hdr=Malware Analysis > 六阶段分析流程 > Phase 6: IOC 提取与情报
-@B sk:170=ac:251+41|多 Agent 自动化分析 (SentinelHive 架构)+2|S|tok=578#hdr=Malware Analysis > 多 Agent 自动化分析 (SentinelHive 架构)
-@B sk:171=ac:292+13|任务完成自检（声称完成前 MUST 通过）|S|tok=297#hdr=Malware Analysis > 任务完成自检（声称完成前 MUST 通过）
+@B sk:16t=ac:1+4|preamble|S|tok=58
+@B sk:16u=ac:5+24|Malware Analysis+3|S|tok=210#hdr=Malware Analysis
+@B sk:16v=ac:29+28|Phase 1: 初步分诊|S|tok=293#hdr=Malware Analysis > 六阶段分析流程 > Phase 1: 初步分诊
+@B sk:16w=ac:57+18|Phase 1b: 脱壳与 IAT 处理（有壳时 · Issue #65）|S|tok=327#hdr=Malware Analysis > 六阶段分析流程 > Phase 1b: 脱壳与 IAT 处理（有壳时 · Issue #65）
+@B sk:16x=ac:75+26|Phase 2: 静态分析|S|tok=489#hdr=Malware Analysis > 六阶段分析流程 > Phase 2: 静态分析
+@B sk:16y=ac:101+48|Phase 3: 沙箱动态分析|S|tok=767#hdr=Malware Analysis > 六阶段分析流程 > Phase 3: 沙箱动态分析
+@B sk:16z=ac:149+62|Phase 4: YARA 规则编写+1|S|tok=418#hdr=Malware Analysis > 六阶段分析流程 > Phase 4: YARA 规则编写
+@B sk:170=ac:211+40|Phase 6: IOC 提取与情报+1|S|tok=410#hdr=Malware Analysis > 六阶段分析流程 > Phase 6: IOC 提取与情报
+@B sk:171=ac:251+41|多 Agent 自动化分析 (SentinelHive 架构)+2|S|tok=578#hdr=Malware Analysis > 多 Agent 自动化分析 (SentinelHive 架构)
+@B sk:172=ac:292+13|任务完成自检（声称完成前 MUST 通过）|S|tok=297#hdr=Malware Analysis > 任务完成自检（声称完成前 MUST 通过）
 @F ad=skills/reverse-skill/skills/mobile-reverse/SKILL.md
-@B sk:172=ad:1+4|preamble|S|tok=61
-@B sk:173=ad:5+85|Mobile Reverse Engineering+6|S|tok=730#hdr=Mobile Reverse Engineering
-@B sk:174=ad:90+54|Phase 4: 网络分析+4|S|tok=336#hdr=Mobile Reverse Engineering > 四阶段工作流 > Phase 4: 网络分析
-@B sk:175=ad:144+58|移动端加密提取+3|S|tok=515#hdr=Mobile Reverse Engineering > 移动端加密提取
+@B sk:173=ad:1+4|preamble|S|tok=61
+@B sk:174=ad:5+85|Mobile Reverse Engineering+6|S|tok=730#hdr=Mobile Reverse Engineering
+@B sk:175=ad:90+54|Phase 4: 网络分析+4|S|tok=336#hdr=Mobile Reverse Engineering > 四阶段工作流 > Phase 4: 网络分析
+@B sk:176=ad:144+58|移动端加密提取+3|S|tok=515#hdr=Mobile Reverse Engineering > 移动端加密提取
 @F ae=skills/reverse-skill/skills/ot-ics/SKILL.md
-@B sk:176=ae:1+5|preamble|S|tok=52
-@B sk:177=ae:6+88|OT / ICS Security+12|S|tok=724#hdr=OT / ICS Security
+@B sk:177=ae:1+5|preamble|S|tok=52
+@B sk:178=ae:6+88|OT / ICS Security+12|S|tok=724#hdr=OT / ICS Security
 @F af=skills/reverse-skill/skills/patch-diff-exploit/SKILL.md
-@B sk:178=af:1+9|preamble|S|tok=183
-@B sk:179=af:10+32|ACTION REQUIRED（读完后立刻执行）+3|S|tok=492#hdr=ACTION REQUIRED（读完后立刻执行）
-@B sk:17a=af:42+37|核心原理+1|S|tok=414#hdr=N-day 补丁差分到利用 (Patch Diff Exploit) > 核心原理
-@B sk:17b=af:79+39|5 步完整流程+2|S|tok=415#hdr=N-day 补丁差分到利用 (Patch Diff Exploit) > 工作流 > 5 步完整流程
-@B sk:17c=af:118+42|场景 1：Windows Patch Tuesday — Kernel CVE 复现|S|tok=448#hdr=N-day 补丁差分到利用 (Patch Diff Exploit) > 典型场景示例 > 场景 1：Windows Patch Tuesday — Kernel CVE 复现
-@B sk:17d=af:160+38|场景 2：Linux 内核 LTS 分支补丁找未修的旁支|S|tok=409#hdr=N-day 补丁差分到利用 (Patch Diff Exploit) > 典型场景示例 > 场景 2：Linux 内核 LTS 分支补丁找未修的旁支
-@B sk:17e=af:198+14|注意事项+1|S|tok=316#hdr=N-day 补丁差分到利用 (Patch Diff Exploit) > 注意事项
-@B sk:17f=af:212+28|工具依赖+1|S|tok=347#hdr=N-day 补丁差分到利用 (Patch Diff Exploit) > 按需自举（On-Demand Bootstrap） > 工具依赖
-@B sk:17g=af:240+22|路由上下文+1|S|tok=303#hdr=N-day 补丁差分到利用 (Patch Diff Exploit) > 路由上下文
+@B sk:179=af:1+9|preamble|S|tok=183
+@B sk:17a=af:10+32|ACTION REQUIRED（读完后立刻执行）+3|S|tok=492#hdr=ACTION REQUIRED（读完后立刻执行）
+@B sk:17b=af:42+37|核心原理+1|S|tok=414#hdr=N-day 补丁差分到利用 (Patch Diff Exploit) > 核心原理
+@B sk:17c=af:79+39|5 步完整流程+2|S|tok=415#hdr=N-day 补丁差分到利用 (Patch Diff Exploit) > 工作流 > 5 步完整流程
+@B sk:17d=af:118+42|场景 1：Windows Patch Tuesday — Kernel CVE 复现|S|tok=448#hdr=N-day 补丁差分到利用 (Patch Diff Exploit) > 典型场景示例 > 场景 1：Windows Patch Tuesday — Kernel CVE 复现
+@B sk:17e=af:160+38|场景 2：Linux 内核 LTS 分支补丁找未修的旁支|S|tok=409#hdr=N-day 补丁差分到利用 (Patch Diff Exploit) > 典型场景示例 > 场景 2：Linux 内核 LTS 分支补丁找未修的旁支
+@B sk:17f=af:198+14|注意事项+1|S|tok=316#hdr=N-day 补丁差分到利用 (Patch Diff Exploit) > 注意事项
+@B sk:17g=af:212+28|工具依赖+1|S|tok=347#hdr=N-day 补丁差分到利用 (Patch Diff Exploit) > 按需自举（On-Demand Bootstrap） > 工具依赖
+@B sk:17h=af:240+22|路由上下文+1|S|tok=303#hdr=N-day 补丁差分到利用 (Patch Diff Exploit) > 路由上下文
 @F ag=skills/reverse-skill/skills/pentest-tools/SKILL.md
-@B sk:17h=ag:1+8|preamble|S|tok=130
-@B sk:17i=ag:9+67|ACTION REQUIRED（读完后立刻执行）+7|S|tok=798#hdr=ACTION REQUIRED（读完后立刻执行）
-@B sk:17j=ag:76+69|密码破解+5|S|tok=511#hdr=渗透测试工具链 (Pentest Tools) > 工具矩阵 > 密码破解
-@B sk:17k=ag:145+31|Reqable MCP（本地抓包与 API 工作台）+1|S|tok=304#hdr=渗透测试工具链 (Pentest Tools) > MCP 后端选择 > Reqable MCP（本地抓包与 API 工作台）
-@B sk:17l=ag:176+52|标准渗透流程+3|S|tok=399#hdr=渗透测试工具链 (Pentest Tools) > 工作流 > 标准渗透流程
-@B sk:17m=ag:228+43|自动化能力边界+2|S|tok=444#hdr=渗透测试工具链 (Pentest Tools) > 按需自举（On-Demand Bootstrap） > 自动化能力边界
-@B sk:17n=ag:271+11|参考资源|S|tok=237#hdr=渗透测试工具链 (Pentest Tools) > 参考资源
-@B sk:17o=ag:282+49|本 skill 内参考文档+3|S|tok=613#hdr=渗透测试工具链 (Pentest Tools) > 参考资源 > 本 skill 内参考文档
+@B sk:17i=ag:1+8|preamble|S|tok=130
+@B sk:17j=ag:9+67|ACTION REQUIRED（读完后立刻执行）+7|S|tok=798#hdr=ACTION REQUIRED（读完后立刻执行）
+@B sk:17k=ag:76+69|密码破解+5|S|tok=511#hdr=渗透测试工具链 (Pentest Tools) > 工具矩阵 > 密码破解
+@B sk:17l=ag:145+31|Reqable MCP（本地抓包与 API 工作台）+1|S|tok=304#hdr=渗透测试工具链 (Pentest Tools) > MCP 后端选择 > Reqable MCP（本地抓包与 API 工作台）
+@B sk:17m=ag:176+52|标准渗透流程+3|S|tok=399#hdr=渗透测试工具链 (Pentest Tools) > 工作流 > 标准渗透流程
+@B sk:17n=ag:228+43|自动化能力边界+2|S|tok=444#hdr=渗透测试工具链 (Pentest Tools) > 按需自举（On-Demand Bootstrap） > 自动化能力边界
+@B sk:17o=ag:271+11|参考资源|S|tok=237#hdr=渗透测试工具链 (Pentest Tools) > 参考资源
+@B sk:17p=ag:282+49|本 skill 内参考文档+3|S|tok=613#hdr=渗透测试工具链 (Pentest Tools) > 参考资源 > 本 skill 内参考文档
 @F ah=skills/reverse-skill/skills/pentest-tools/src-hunter/SKILL.md
-@B sk:17p=ah:1+7|preamble|S|tok=218
-@B sk:17q=ah:8+17|ACTION REQUIRED（读完后立刻执行）+1|S|tok=287#hdr=ACTION REQUIRED（读完后立刻执行）
-@B sk:17r=ah:25+22|何时使用本 skill+1|S|tok=219#hdr=SRC Hunter — 实战漏洞挖掘工作流 > 何时使用本 skill
-@B sk:17s=ah:47+40|Phase 1 · Intake（接单）+2|S|tok=454#hdr=SRC Hunter — 实战漏洞挖掘工作流 > 工作流 — 5 阶段 > Phase 1 · Intake（接单）
-@B sk:17t=ah:87+52|Phase 4 · Hunt（漏洞探测）|S|tok=951#hdr=SRC Hunter — 实战漏洞挖掘工作流 > 工作流 — 5 阶段 > Phase 4 · Hunt（漏洞探测）
-@B sk:17u=ah:139+40|Phase 5 · Report（提交）+2|S|tok=422#hdr=SRC Hunter — 实战漏洞挖掘工作流 > 工作流 — 5 阶段 > Phase 5 · Report（提交）
-@B sk:17v=ah:179+23|合规与合法红线+1|S|tok=257#hdr=SRC Hunter — 实战漏洞挖掘工作流 > 合规与合法红线
-@B sk:17w=ah:202+30|引用 / 跨链结构+1|S|tok=365#hdr=SRC Hunter — 实战漏洞挖掘工作流 > 引用 / 跨链结构
+@B sk:17q=ah:1+7|preamble|S|tok=218
+@B sk:17r=ah:8+17|ACTION REQUIRED（读完后立刻执行）+1|S|tok=287#hdr=ACTION REQUIRED（读完后立刻执行）
+@B sk:17s=ah:25+22|何时使用本 skill+1|S|tok=219#hdr=SRC Hunter — 实战漏洞挖掘工作流 > 何时使用本 skill
+@B sk:17t=ah:47+40|Phase 1 · Intake（接单）+2|S|tok=454#hdr=SRC Hunter — 实战漏洞挖掘工作流 > 工作流 — 5 阶段 > Phase 1 · Intake（接单）
+@B sk:17u=ah:87+52|Phase 4 · Hunt（漏洞探测）|S|tok=951#hdr=SRC Hunter — 实战漏洞挖掘工作流 > 工作流 — 5 阶段 > Phase 4 · Hunt（漏洞探测）
+@B sk:17v=ah:139+40|Phase 5 · Report（提交）+2|S|tok=422#hdr=SRC Hunter — 实战漏洞挖掘工作流 > 工作流 — 5 阶段 > Phase 5 · Report（提交）
+@B sk:17w=ah:179+23|合规与合法红线+1|S|tok=257#hdr=SRC Hunter — 实战漏洞挖掘工作流 > 合规与合法红线
+@B sk:17x=ah:202+30|引用 / 跨链结构+1|S|tok=365#hdr=SRC Hunter — 实战漏洞挖掘工作流 > 引用 / 跨链结构
 @F ai=skills/reverse-skill/skills/protocol-reverse/SKILL.md
-@B sk:17x=ai:1+5|preamble|S|tok=48
-@B sk:17y=ai:6+81|Protocol Reverse Engineering+10|S|tok=774#hdr=Protocol Reverse Engineering
-@B sk:17z=ai:87+12|路由上下文+1|S|tok=132#hdr=Protocol Reverse Engineering > 路由上下文
+@B sk:17y=ai:1+5|preamble|S|tok=48
+@B sk:17z=ai:6+81|Protocol Reverse Engineering+10|S|tok=774#hdr=Protocol Reverse Engineering
+@B sk:180=ai:87+12|路由上下文+1|S|tok=132#hdr=Protocol Reverse Engineering > 路由上下文
 @F aj=skills/reverse-skill/skills/pwn-chain/SKILL.md
-@B sk:180=aj:1+10|preamble|S|tok=228
-@B sk:181=aj:11+32|ACTION REQUIRED（读完后立刻执行）+3|S|tok=462#hdr=ACTION REQUIRED（读完后立刻执行）
-@B sk:182=aj:43+62|核心工作流+2|S|tok=652#hdr=从漏洞点到 Working Exploit (Pwn Chain) > 核心工作流
-@B sk:183=aj:105+20|场景 2：Linux 内核驱动 ioctl 越界写 → 拿 root+1|S|tok=239#hdr=从漏洞点到 Working Exploit (Pwn Chain) > 典型场景 > 场景 2：Linux 内核驱动 ioctl 越界写 → 拿 root
-@B sk:184=aj:125+35|工具依赖+2|S|tok=420#hdr=从漏洞点到 Working Exploit (Pwn Chain) > 按需自举 (On-Demand Bootstrap) > 工具依赖
-@B sk:185=aj:160+18|路由上下文|S|tok=215#hdr=从漏洞点到 Working Exploit (Pwn Chain) > 路由上下文
-@B sk:186=aj:178+16|注意事项+1|S|tok=303#hdr=从漏洞点到 Working Exploit (Pwn Chain) > 注意事项
+@B sk:181=aj:1+10|preamble|S|tok=228
+@B sk:182=aj:11+32|ACTION REQUIRED（读完后立刻执行）+3|S|tok=462#hdr=ACTION REQUIRED（读完后立刻执行）
+@B sk:183=aj:43+62|核心工作流+2|S|tok=652#hdr=从漏洞点到 Working Exploit (Pwn Chain) > 核心工作流
+@B sk:184=aj:105+20|场景 2：Linux 内核驱动 ioctl 越界写 → 拿 root+1|S|tok=239#hdr=从漏洞点到 Working Exploit (Pwn Chain) > 典型场景 > 场景 2：Linux 内核驱动 ioctl 越界写 → 拿 root
+@B sk:185=aj:125+35|工具依赖+2|S|tok=420#hdr=从漏洞点到 Working Exploit (Pwn Chain) > 按需自举 (On-Demand Bootstrap) > 工具依赖
+@B sk:186=aj:160+18|路由上下文|S|tok=215#hdr=从漏洞点到 Working Exploit (Pwn Chain) > 路由上下文
+@B sk:187=aj:178+16|注意事项+1|S|tok=303#hdr=从漏洞点到 Working Exploit (Pwn Chain) > 注意事项
 @F ak=skills/reverse-skill/skills/radare2/SKILL.md
-@B sk:187=ak:1+6|preamble|S|tok=125
-@B sk:188=ak:7+93|radare2+10|S|tok=752#hdr=radare2
-@B sk:189=ak:100+61|2. 优先最小足够命令+4|S|tok=751#hdr=radare2 > 基本原则 > 2. 优先最小足够命令
-@B sk:18a=ak:161+146|工作流 2：交互式分析函数+10|S|tok=685#hdr=radare2 > 工作流 2：交互式分析函数
-@B sk:18b=ak:307+77|推荐分析顺序+8|S|tok=683#hdr=radare2 > 推荐分析顺序
-@B sk:18c=ak:384+60|radare2-skills 生态+5|S|tok=660#hdr=radare2 > radare2-skills 生态
-@B sk:18d=ak:444+9|任务完成自检（声称完成前 MUST 通过）|S|tok=154#hdr=radare2 > 任务完成自检（声称完成前 MUST 通过）
+@B sk:188=ak:1+6|preamble|S|tok=125
+@B sk:189=ak:7+93|radare2+10|S|tok=752#hdr=radare2
+@B sk:18a=ak:100+61|2. 优先最小足够命令+4|S|tok=751#hdr=radare2 > 基本原则 > 2. 优先最小足够命令
+@B sk:18b=ak:161+146|工作流 2：交互式分析函数+10|S|tok=685#hdr=radare2 > 工作流 2：交互式分析函数
+@B sk:18c=ak:307+77|推荐分析顺序+8|S|tok=683#hdr=radare2 > 推荐分析顺序
+@B sk:18d=ak:384+60|radare2-skills 生态+5|S|tok=660#hdr=radare2 > radare2-skills 生态
+@B sk:18e=ak:444+9|任务完成自检（声称完成前 MUST 通过）|S|tok=154#hdr=radare2 > 任务完成自检（声称完成前 MUST 通过）
 @F al=skills/reverse-skill/skills/radio-sdr/SKILL.md
-@B sk:18e=al:1+5|preamble|S|tok=56
-@B sk:18f=al:6+46|RF / SDR Security Research+7|S|tok=310#hdr=RF / SDR Security Research
+@B sk:18f=al:1+5|preamble|S|tok=56
+@B sk:18g=al:6+46|RF / SDR Security Research+7|S|tok=310#hdr=RF / SDR Security Research
 @F am=skills/reverse-skill/skills/reverse-engineering/dsl-vm-reverse/SKILL.md
-@B sk:18g=am:1+5|preamble|S|tok=90
-@B sk:18h=am:6+49|🔄 DSL 自定义虚拟机逆向（DSL VM Reverse Engineering）+5|S|tok=497#hdr=🔄 DSL 自定义虚拟机逆向（DSL VM Reverse Engineering）
-@B sk:18i=am:55+101|代码特征+4|S|tok=651#hdr=🔄 DSL 自定义虚拟机逆向（DSL VM Reverse Engineering） > 2. DSL VM 识别特征 > 代码特征
-@B sk:18j=am:156+85|Phase 3: Opcode 提取与分类（15 分钟）+4|S|tok=579#hdr=🔄 DSL 自定义虚拟机逆向（DSL VM Reverse Engineering） > 3. 通用逆向工作流 > Phase 3: Opcode 提取与分类（15 分钟）
-@B sk:18k=am:241+60|参考 opcode 对照表（基于已有案例）+2|S|tok=631#hdr=🔄 DSL 自定义虚拟机逆向（DSL VM Reverse Engineering） > 4. Opcode 提取与分类 > 参考 opcode 对照表（基于已有案例）
-@B sk:18l=am:301+81|方案 B: Playwright 无头浏览器+5|S|tok=649#hdr=🔄 DSL 自定义虚拟机逆向（DSL VM Reverse Engineering） > 5. 运行时捕获方案 > 方案 B: Playwright 无头浏览器
+@B sk:18h=am:1+5|preamble|S|tok=90
+@B sk:18i=am:6+49|🔄 DSL 自定义虚拟机逆向（DSL VM Reverse Engineering）+5|S|tok=497#hdr=🔄 DSL 自定义虚拟机逆向（DSL VM Reverse Engineering）
+@B sk:18j=am:55+101|代码特征+4|S|tok=651#hdr=🔄 DSL 自定义虚拟机逆向（DSL VM Reverse Engineering） > 2. DSL VM 识别特征 > 代码特征
+@B sk:18k=am:156+85|Phase 3: Opcode 提取与分类（15 分钟）+4|S|tok=579#hdr=🔄 DSL 自定义虚拟机逆向（DSL VM Reverse Engineering） > 3. 通用逆向工作流 > Phase 3: Opcode 提取与分类（15 分钟）
+@B sk:18l=am:241+60|参考 opcode 对照表（基于已有案例）+2|S|tok=631#hdr=🔄 DSL 自定义虚拟机逆向（DSL VM Reverse Engineering） > 4. Opcode 提取与分类 > 参考 opcode 对照表（基于已有案例）
+@B sk:18m=am:301+81|方案 B: Playwright 无头浏览器+5|S|tok=649#hdr=🔄 DSL 自定义虚拟机逆向（DSL VM Reverse Engineering） > 5. 运行时捕获方案 > 方案 B: Playwright 无头浏览器
 @F an=skills/reverse-skill/skills/reverse-engineering/SKILL.md
-@B sk:18m=an:1+10|preamble|S|tok=228
-@B sk:18n=an:11+16|Reverse Engineering+2|S|tok=340#hdr=Reverse Engineering
-@B sk:18o=an:27+44|默认沙盒上下文（Default Sandbox Context）+1|S|tok=526#hdr=Reverse Engineering > 默认沙盒上下文（Default Sandbox Context）
-@B sk:18p=an:71+19|Additional Resources|S|tok=1561#hdr=Reverse Engineering > Additional Resources
-@B sk:18q=an:90+93|When to Pivot+9|S|tok=797#hdr=Reverse Engineering > When to Pivot
-@B sk:18r=an:183+33|Deep-Dive Notes+2|S|tok=369#hdr=Reverse Engineering > Deep-Dive Notes
+@B sk:18n=an:1+10|preamble|S|tok=228
+@B sk:18o=an:11+16|Reverse Engineering+2|S|tok=340#hdr=Reverse Engineering
+@B sk:18p=an:27+44|默认沙盒上下文（Default Sandbox Context）+1|S|tok=526#hdr=Reverse Engineering > 默认沙盒上下文（Default Sandbox Context）
+@B sk:18q=an:71+19|Additional Resources|S|tok=1561#hdr=Reverse Engineering > Additional Resources
+@B sk:18r=an:90+93|When to Pivot+9|S|tok=797#hdr=Reverse Engineering > When to Pivot
+@B sk:18s=an:183+33|Deep-Dive Notes+2|S|tok=369#hdr=Reverse Engineering > Deep-Dive Notes
 @F ao=skills/reverse-skill/skills/SKILL.md
-@B sk:18s=ao:1+4|preamble|S|tok=82
-@B sk:18t=ao:5+24|Reverse Engineering Skills Master Control+2|S|tok=402#hdr=Reverse Engineering Skills Master Control
-@B sk:18u=ao:29+54|当前模块|S|tok=1644#hdr=Reverse Engineering Skills Master Control > 当前模块
-@B sk:18v=ao:83+18|统一入口+1|S|tok=230#hdr=Reverse Engineering Skills Master Control > 统一入口
-@B sk:18w=ao:101+38|下一步菜单模式（Next-Step Menu Pattern）+2|S|tok=484#hdr=Reverse Engineering Skills Master Control > 下一步菜单模式（Next-Step Menu Pattern）
-@B sk:18x=ao:139+54|按需自举+3|S|tok=644#hdr=Reverse Engineering Skills Master Control > 按需自举
+@B sk:18t=ao:1+4|preamble|S|tok=82
+@B sk:18u=ao:5+24|Reverse Engineering Skills Master Control+2|S|tok=402#hdr=Reverse Engineering Skills Master Control
+@B sk:18v=ao:29+54|当前模块|S|tok=1644#hdr=Reverse Engineering Skills Master Control > 当前模块
+@B sk:18w=ao:83+18|统一入口+1|S|tok=230#hdr=Reverse Engineering Skills Master Control > 统一入口
+@B sk:18x=ao:101+38|下一步菜单模式（Next-Step Menu Pattern）+2|S|tok=484#hdr=Reverse Engineering Skills Master Control > 下一步菜单模式（Next-Step Menu Pattern）
+@B sk:18y=ao:139+54|按需自举+3|S|tok=644#hdr=Reverse Engineering Skills Master Control > 按需自举
 @F ap=skills/reverse-skill/skills/supply-chain-security/SKILL.md
-@B sk:18y=ap:1+4|preamble|S|tok=60
-@B sk:18z=ap:5+91|Supply Chain Security Testing+7|S|tok=737#hdr=Supply Chain Security Testing
-@B sk:190=ap:96+51|4. CI/CD 管道安全+2|S|tok=416#hdr=Supply Chain Security Testing > 工作流 > 4. CI/CD 管道安全
-@B sk:191=ap:147+27|工具链+2|S|tok=332#hdr=Supply Chain Security Testing > 工具链
+@B sk:18z=ap:1+4|preamble|S|tok=60
+@B sk:190=ap:5+91|Supply Chain Security Testing+7|S|tok=737#hdr=Supply Chain Security Testing
+@B sk:191=ap:96+51|4. CI/CD 管道安全+2|S|tok=416#hdr=Supply Chain Security Testing > 工作流 > 4. CI/CD 管道安全
+@B sk:192=ap:147+27|工具链+2|S|tok=332#hdr=Supply Chain Security Testing > 工具链
 @F aq=skills/reverse-skill/skills/thick-client/SKILL.md
-@B sk:192=aq:1+5|preamble|S|tok=51
-@B sk:193=aq:6+75|Thick Client Security Testing+11|S|tok=513#hdr=Thick Client Security Testing
+@B sk:193=aq:1+5|preamble|S|tok=51
+@B sk:194=aq:6+75|Thick Client Security Testing+11|S|tok=513#hdr=Thick Client Security Testing
 @F ar=skills/reverse-skill/skills/threat-hunting/SKILL.md
-@B sk:194=ar:1+5|preamble|S|tok=45
-@B sk:195=ar:6+78|Threat Hunting & Detection Engineering+11|S|tok=504#hdr=Threat Hunting & Detection Engineering
+@B sk:195=ar:1+5|preamble|S|tok=45
+@B sk:196=ar:6+78|Threat Hunting & Detection Engineering+11|S|tok=504#hdr=Threat Hunting & Detection Engineering
 @F as=skills/reverse-skill/skills/threat-intelligence/SKILL.md
-@B sk:196=as:1+5|preamble|S|tok=79
-@B sk:197=as:6+54|Threat Intelligence & Public-Source OSINT+6|S|tok=684#hdr=Threat Intelligence & Public-Source OSINT
-@B sk:198=as:60+76|2. 采集公开 X 数据+3|S|tok=798#hdr=Threat Intelligence & Public-Source OSINT > 工作流 > 2. 采集公开 X 数据
-@B sk:199=as:136+32|按需自举（On-Demand Bootstrap）+2|S|tok=375#hdr=Threat Intelligence & Public-Source OSINT > 按需自举（On-Demand Bootstrap）
+@B sk:197=as:1+5|preamble|S|tok=79
+@B sk:198=as:6+54|Threat Intelligence & Public-Source OSINT+6|S|tok=684#hdr=Threat Intelligence & Public-Source OSINT
+@B sk:199=as:60+76|2. 采集公开 X 数据+3|S|tok=798#hdr=Threat Intelligence & Public-Source OSINT > 工作流 > 2. 采集公开 X 数据
+@B sk:19a=as:136+32|按需自举（On-Demand Bootstrap）+2|S|tok=375#hdr=Threat Intelligence & Public-Source OSINT > 按需自举（On-Demand Bootstrap）
 @F at=skills/reverse-skill/skills/wifi-wireless/SKILL.md
-@B sk:19a=at:1+5|preamble|S|tok=52
-@B sk:19b=at:6+50|Wi-Fi / Wireless Security+7|S|tok=348#hdr=Wi-Fi / Wireless Security
+@B sk:19b=at:1+5|preamble|S|tok=52
+@B sk:19c=at:6+50|Wi-Fi / Wireless Security+7|S|tok=348#hdr=Wi-Fi / Wireless Security
 @F au=skills/reverse-skill/skills/windows-ad/SKILL.md
-@B sk:19c=au:1+5|preamble|S|tok=54
-@B sk:19d=au:6+80|Windows / Active Directory Security+11|S|tok=620#hdr=Windows / Active Directory Security
+@B sk:19d=au:1+5|preamble|S|tok=54
+@B sk:19e=au:6+80|Windows / Active Directory Security+11|S|tok=620#hdr=Windows / Active Directory Security
 @F av=skills/self-improvement/self-improving-agent/SKILL.md
-@B sk:19e=av:1+7|preamble|S|tok=108
-@B sk:19f=av:8+23|Self-Improvement Skill+1|S|tok=485#hdr=Self-Improvement Skill
-@B sk:19g=av:31+22|Quick Reference+1|S|tok=347#hdr=Self-Improvement Skill > Quick Reference
-@B sk:19h=av:53+73|Installation+4|S|tok=720#hdr=Self-Improvement Skill > OpenClaw Setup > Installation
-@B sk:19i=av:126+26|Optional: Enable Hook+2|S|tok=517#hdr=Self-Improvement Skill > OpenClaw Setup > Optional: Enable Hook
-@B sk:19j=av:152+11|Type determines HOW to revalidate|S|tok=270#hdr=Self-Improvement Skill > Maintenance: Cause-Aware Context Decay > Type determines HOW to revalidate
-@B sk:19k=av:163+10|Rate determines WHEN to review|S|tok=204#hdr=Self-Improvement Skill > Maintenance: Cause-Aware Context Decay > Rate determines WHEN to review
-@B sk:19l=av:173+17|Lightweight metadata beside the original entry|S|tok=356#hdr=Self-Improvement Skill > Maintenance: Cause-Aware Context Decay > Lightweight metadata beside the original entry
-@B sk:19m=av:190+24|Review, reuse, and promotion loop+1|S|tok=780#hdr=Self-Improvement Skill > Maintenance: Cause-Aware Context Decay > Review, reuse, and promotion loop
-@B sk:19n=av:214+50|Resolving Entries+4|S|tok=574#hdr=Self-Improvement Skill > Resolving Entries
-@B sk:19o=av:264+24|Promotion Examples|S|tok=249#hdr=Self-Improvement Skill > Promoting to Workspace Memory > Promotion Examples
-@B sk:19p=av:288+35|Pattern-Key Taxonomy|S|tok=549#hdr=Self-Improvement Skill > Pattern-Key Taxonomy
-@B sk:19q=av:323+75|Recurring Pattern Detection+6|S|tok=765#hdr=Self-Improvement Skill > Recurring Pattern Detection
-@B sk:19r=av:398+69|Review Actions+4|S|tok=730#hdr=Self-Improvement Skill > Periodic Review > Review Actions
-@B sk:19s=av:467+33|Gitignore Options+2|S|tok=363#hdr=Self-Improvement Skill > Gitignore Options
+@B sk:19f=av:1+7|preamble|S|tok=108
+@B sk:19g=av:8+23|Self-Improvement Skill+1|S|tok=485#hdr=Self-Improvement Skill
+@B sk:19h=av:31+22|Quick Reference+1|S|tok=347#hdr=Self-Improvement Skill > Quick Reference
+@B sk:19i=av:53+73|Installation+4|S|tok=720#hdr=Self-Improvement Skill > OpenClaw Setup > Installation
+@B sk:19j=av:126+26|Optional: Enable Hook+2|S|tok=517#hdr=Self-Improvement Skill > OpenClaw Setup > Optional: Enable Hook
+@B sk:19k=av:152+11|Type determines HOW to revalidate|S|tok=270#hdr=Self-Improvement Skill > Maintenance: Cause-Aware Context Decay > Type determines HOW to revalidate
+@B sk:19l=av:163+10|Rate determines WHEN to review|S|tok=204#hdr=Self-Improvement Skill > Maintenance: Cause-Aware Context Decay > Rate determines WHEN to review
+@B sk:19m=av:173+17|Lightweight metadata beside the original entry|S|tok=356#hdr=Self-Improvement Skill > Maintenance: Cause-Aware Context Decay > Lightweight metadata beside the original entry
+@B sk:19n=av:190+24|Review, reuse, and promotion loop+1|S|tok=780#hdr=Self-Improvement Skill > Maintenance: Cause-Aware Context Decay > Review, reuse, and promotion loop
+@B sk:19o=av:214+50|Resolving Entries+4|S|tok=574#hdr=Self-Improvement Skill > Resolving Entries
+@B sk:19p=av:264+24|Promotion Examples|S|tok=249#hdr=Self-Improvement Skill > Promoting to Workspace Memory > Promotion Examples
+@B sk:19q=av:288+35|Pattern-Key Taxonomy|S|tok=549#hdr=Self-Improvement Skill > Pattern-Key Taxonomy
+@B sk:19r=av:323+75|Recurring Pattern Detection+6|S|tok=765#hdr=Self-Improvement Skill > Recurring Pattern Detection
+@B sk:19s=av:398+69|Review Actions+4|S|tok=730#hdr=Self-Improvement Skill > Periodic Review > Review Actions
+@B sk:19t=av:467+33|Gitignore Options+2|S|tok=363#hdr=Self-Improvement Skill > Gitignore Options
 @F aw=skills/taste-skill/skills/brandkit/SKILL.md
-@B sk:19t=aw:1+5|preamble|S|tok=132
-@B sk:19u=aw:6+91|BRANDKIT IMAGE GENERATION SKILL+3|S|tok=612#hdr=BRANDKIT IMAGE GENERATION SKILL
-@B sk:19v=aw:97+132|BRAND STRATEGY FIRST+6|S|tok=784#hdr=BRAND STRATEGY FIRST
-@B sk:19w=aw:229+141|5. Construction Geometry+14|S|tok=757#hdr=LOGO CONCEPT METHODS > 5. Construction Geometry
-@B sk:19x=aw:370+187|Dark Product / Operator+7|S|tok=780#hdr=VISUAL MODES > Dark Product / Operator
-@B sk:19y=aw:557+179|TEXT RULES+6|S|tok=782#hdr=TEXT RULES
-@B sk:19z=aw:736+64|PROMPT TEMPLATE+1|S|tok=364#hdr=PROMPT TEMPLATE
+@B sk:19u=aw:1+5|preamble|S|tok=132
+@B sk:19v=aw:6+91|BRANDKIT IMAGE GENERATION SKILL+3|S|tok=612#hdr=BRANDKIT IMAGE GENERATION SKILL
+@B sk:19w=aw:97+132|BRAND STRATEGY FIRST+6|S|tok=784#hdr=BRAND STRATEGY FIRST
+@B sk:19x=aw:229+141|5. Construction Geometry+14|S|tok=757#hdr=LOGO CONCEPT METHODS > 5. Construction Geometry
+@B sk:19y=aw:370+187|Dark Product / Operator+7|S|tok=780#hdr=VISUAL MODES > Dark Product / Operator
+@B sk:19z=aw:557+179|TEXT RULES+6|S|tok=782#hdr=TEXT RULES
+@B sk:1a0=aw:736+64|PROMPT TEMPLATE+1|S|tok=364#hdr=PROMPT TEMPLATE
 @F ax=skills/taste-skill/skills/brutalist-skill/SKILL.md
-@B sk:1a0=ax:1+5|preamble|S|tok=89
-@B sk:1a1=ax:6+29|SKILL: Industrial Brutalism & Tactical Telemetry UI+6|S|tok=735#hdr=SKILL: Industrial Brutalism & Tactical Telemetry UI
-@B sk:1a2=ax:35+30|3.2 Micro-Typography (Data & Telemetry)+4|S|tok=580#hdr=SKILL: Industrial Brutalism & Tactical Telemetry UI > 3. Typographic Architecture > 3.2 Micro-Typography (Data & Telemet
-@B sk:1a3=ax:65+17|5. Layout and Spatial Engineering+1|S|tok=433#hdr=SKILL: Industrial Brutalism & Tactical Telemetry UI > 5. Layout and Spatial Engineering
-@B sk:1a4=ax:82+12|7. Textural and Post-Processing Effects+1|S|tok=388#hdr=SKILL: Industrial Brutalism & Tactical Telemetry UI > 7. Textural and Post-Processing Effects
+@B sk:1a1=ax:1+5|preamble|S|tok=89
+@B sk:1a2=ax:6+29|SKILL: Industrial Brutalism & Tactical Telemetry UI+6|S|tok=735#hdr=SKILL: Industrial Brutalism & Tactical Telemetry UI
+@B sk:1a3=ax:35+30|3.2 Micro-Typography (Data & Telemetry)+4|S|tok=580#hdr=SKILL: Industrial Brutalism & Tactical Telemetry UI > 3. Typographic Architecture > 3.2 Micro-Typography (Data & Telemet
+@B sk:1a4=ax:65+17|5. Layout and Spatial Engineering+1|S|tok=433#hdr=SKILL: Industrial Brutalism & Tactical Telemetry UI > 5. Layout and Spatial Engineering
+@B sk:1a5=ax:82+12|7. Textural and Post-Processing Effects+1|S|tok=388#hdr=SKILL: Industrial Brutalism & Tactical Telemetry UI > 7. Textural and Post-Processing Effects
 @F ay=skills/taste-skill/skills/gpt-tasteskill/SKILL.md
-@B sk:1a5=ay:1+5|preamble|S|tok=93
-@B sk:1a6=ay:6+25|CORE DIRECTIVE: AWWWARDS-LEVEL DESIGN ENGINEERING+2|S|tok=569#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL DESIGN ENGINEERING
-@B sk:1a7=ay:31+15|3. HERO ARCHITECTURE & THE 2-LINE IRON RULE+1|S|tok=484#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL DESIGN ENGINEERING > 3. HERO ARCHITECTURE & THE 2-LINE IRON RULE
-@B sk:1a8=ay:46+8|5. ADVANCED GSAP MOTION & HOVER PHYSICS|S|tok=245#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL DESIGN ENGINEERING > 5. ADVANCED GSAP MOTION & HOVER PHYSICS
-@B sk:1a9=ay:54+7|6. COMPONENT ARSENAL & CREATIVITY|S|tok=200#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL DESIGN ENGINEERING > 6. COMPONENT ARSENAL & CREATIVITY
-@B sk:1aa=ay:61+6|7. CONTENT, ASSETS & STRICT BANS|S|tok=218#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL DESIGN ENGINEERING > 7. CONTENT, ASSETS & STRICT BANS
-@B sk:1ab=ay:67+9|8. MANDATORY PRE-FLIGHT <design_plan>|S|tok=260#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL DESIGN ENGINEERING > 8. MANDATORY PRE-FLIGHT <design_plan>
+@B sk:1a6=ay:1+5|preamble|S|tok=93
+@B sk:1a7=ay:6+25|CORE DIRECTIVE: AWWWARDS-LEVEL DESIGN ENGINEERING+2|S|tok=569#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL DESIGN ENGINEERING
+@B sk:1a8=ay:31+15|3. HERO ARCHITECTURE & THE 2-LINE IRON RULE+1|S|tok=484#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL DESIGN ENGINEERING > 3. HERO ARCHITECTURE & THE 2-LINE IRON RULE
+@B sk:1a9=ay:46+8|5. ADVANCED GSAP MOTION & HOVER PHYSICS|S|tok=245#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL DESIGN ENGINEERING > 5. ADVANCED GSAP MOTION & HOVER PHYSICS
+@B sk:1aa=ay:54+7|6. COMPONENT ARSENAL & CREATIVITY|S|tok=200#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL DESIGN ENGINEERING > 6. COMPONENT ARSENAL & CREATIVITY
+@B sk:1ab=ay:61+6|7. CONTENT, ASSETS & STRICT BANS|S|tok=218#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL DESIGN ENGINEERING > 7. CONTENT, ASSETS & STRICT BANS
+@B sk:1ac=ay:67+9|8. MANDATORY PRE-FLIGHT <design_plan>|S|tok=260#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL DESIGN ENGINEERING > 8. MANDATORY PRE-FLIGHT <design_plan>
 @F az=skills/taste-skill/skills/imagegen-frontend-mobile/SKILL.md
-@B sk:1ac=az:1+5|preamble|S|tok=182
-@B sk:1ad=az:6+80|CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION|S|tok=568#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION
-@B sk:1ae=az:86+66|1. ACTIVE BASELINE CONFIGURATION|S|tok=893#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 1. ACTIVE BASELINE CONFIGURATION
-@B sk:1af=az:152+59|2. PLATFORM MODE RULE+4|S|tok=370#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 2. PLATFORM MODE RULE
-@B sk:1ag=az:211+112|4. GENERATE ENOUGH SCREENS RULE+3|S|tok=735#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 4. GENERATE ENOUGH SCREENS RULE
-@B sk:1ah=az:323+48|8. LOGICAL FLOW RULE+1|S|tok=368#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 8. LOGICAL FLOW RULE
-@B sk:1ai=az:371+66|10. DEVICE MOCKUP FRAME RULE+1|S|tok=525#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 10. DEVICE MOCKUP FRAME RULE
-@B sk:1aj=az:437+113|12. FIRST SCREEN CLEANLINESS RULE+3|S|tok=686#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 12. FIRST SCREEN CLEANLINESS RULE
-@B sk:1ak=az:550+30|16. CREATIVE IMAGE DIRECTION RULE|S|tok=225#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 16. CREATIVE IMAGE DIRECTION RULE
-@B sk:1al=az:580+35|17. BACKGROUND TEXTURE AND SURFACE RULE|S|tok=215#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 17. BACKGROUND TEXTURE AND SURFACE RULE
-@B sk:1am=az:615+36|18. IMAGE-BEHIND-TEXT RULE|S|tok=280#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 18. IMAGE-BEHIND-TEXT RULE
-@B sk:1an=az:651+125|19. CREATIVE ASSET RULE+8|S|tok=761#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 19. CREATIVE ASSET RULE
-@B sk:1ao=az:776+100|Typography Character+7|S|tok=641#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 22. STYLE VARIATION ENGINE > Typography Character
-@B sk:1ap=az:876+75|23. COLOR PALETTE RULE+1|S|tok=432#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 23. COLOR PALETTE RULE
-@B sk:1aq=az:951+34|25. NOT ALWAYS SIMPLE RULE|S|tok=219#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 25. NOT ALWAYS SIMPLE RULE
-@B sk:1ar=az:985+102|26. IMAGE SYSTEM RULE+2|S|tok=597#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 26. IMAGE SYSTEM RULE
-@B sk:1as=az:1087+130|29. TEXT SIZE AND READABILITY RULE+5|S|tok=751#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 29. TEXT SIZE AND READABILITY RULE
-@B sk:1at=az:1217+45|Health / Fitness+4|S|tok=238#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 33. CATEGORY-SPECIFIC BIAS > Health / Fitness
-@B sk:1au=az:1262+30|34. REGENERATION RULE|S|tok=241#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 34. REGENERATION RULE
-@B sk:1av=az:1292+36|35. QUALITY CHECK|S|tok=418#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 35. QUALITY CHECK
-@B sk:1aw=az:1328+73|36. RESPONSE BEHAVIOR+3|S|tok=665#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 36. RESPONSE BEHAVIOR
-@B sk:1ax=az:1401+66|Example 3+1|S|tok=603#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 37. EXAMPLE INTERPRETATIONS > Example 3
+@B sk:1ad=az:1+5|preamble|S|tok=182
+@B sk:1ae=az:6+80|CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION|S|tok=568#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION
+@B sk:1af=az:86+66|1. ACTIVE BASELINE CONFIGURATION|S|tok=893#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 1. ACTIVE BASELINE CONFIGURATION
+@B sk:1ag=az:152+59|2. PLATFORM MODE RULE+4|S|tok=370#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 2. PLATFORM MODE RULE
+@B sk:1ah=az:211+112|4. GENERATE ENOUGH SCREENS RULE+3|S|tok=735#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 4. GENERATE ENOUGH SCREENS RULE
+@B sk:1ai=az:323+48|8. LOGICAL FLOW RULE+1|S|tok=368#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 8. LOGICAL FLOW RULE
+@B sk:1aj=az:371+66|10. DEVICE MOCKUP FRAME RULE+1|S|tok=525#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 10. DEVICE MOCKUP FRAME RULE
+@B sk:1ak=az:437+113|12. FIRST SCREEN CLEANLINESS RULE+3|S|tok=686#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 12. FIRST SCREEN CLEANLINESS RULE
+@B sk:1al=az:550+30|16. CREATIVE IMAGE DIRECTION RULE|S|tok=225#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 16. CREATIVE IMAGE DIRECTION RULE
+@B sk:1am=az:580+35|17. BACKGROUND TEXTURE AND SURFACE RULE|S|tok=215#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 17. BACKGROUND TEXTURE AND SURFACE RULE
+@B sk:1an=az:615+36|18. IMAGE-BEHIND-TEXT RULE|S|tok=280#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 18. IMAGE-BEHIND-TEXT RULE
+@B sk:1ao=az:651+125|19. CREATIVE ASSET RULE+8|S|tok=761#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 19. CREATIVE ASSET RULE
+@B sk:1ap=az:776+100|Typography Character+7|S|tok=641#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 22. STYLE VARIATION ENGINE > Typography Character
+@B sk:1aq=az:876+75|23. COLOR PALETTE RULE+1|S|tok=432#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 23. COLOR PALETTE RULE
+@B sk:1ar=az:951+34|25. NOT ALWAYS SIMPLE RULE|S|tok=219#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 25. NOT ALWAYS SIMPLE RULE
+@B sk:1as=az:985+102|26. IMAGE SYSTEM RULE+2|S|tok=597#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 26. IMAGE SYSTEM RULE
+@B sk:1at=az:1087+130|29. TEXT SIZE AND READABILITY RULE+5|S|tok=751#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 29. TEXT SIZE AND READABILITY RULE
+@B sk:1au=az:1217+45|Health / Fitness+4|S|tok=238#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 33. CATEGORY-SPECIFIC BIAS > Health / Fitness
+@B sk:1av=az:1262+30|34. REGENERATION RULE|S|tok=241#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 34. REGENERATION RULE
+@B sk:1aw=az:1292+36|35. QUALITY CHECK|S|tok=418#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 35. QUALITY CHECK
+@B sk:1ax=az:1328+73|36. RESPONSE BEHAVIOR+3|S|tok=665#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 36. RESPONSE BEHAVIOR
+@B sk:1ay=az:1401+66|Example 3+1|S|tok=603#hdr=CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION > 37. EXAMPLE INTERPRETATIONS > Example 3
 @F b0=skills/taste-skill/skills/imagegen-frontend-web/SKILL.md
-@B sk:1ay=b0:1+5|preamble|S|tok=188
-@B sk:1az=b0:6+38|HARD OUTPUT RULE — READ FIRST+1|S|tok=388#hdr=HARD OUTPUT RULE — READ FIRST
-@B sk:1b0=b0:44+34|CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION|S|tok=260#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION
-@B sk:1b1=b0:78+37|1. ACTIVE BASELINE CONFIGURATION|S|tok=531#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 1. ACTIVE BASELINE CONFIGURATION
-@B sk:1b2=b0:115+56|Brief-to-direction mapping+1|S|tok=707#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 1. ACTIVE BASELINE CONFIGURATION > Brief-to-direction mapping
-@B sk:1b3=b0:171+71|Theme Paradigm+6|S|tok=566#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 2. THE COMBINATORIAL VARIATION ENGINE > Theme Paradigm
-@B sk:1b4=b0:242+15|Composition Anchor (per-section)|S|tok=233#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 2. THE COMBINATORIAL VARIATION ENGINE > Composition Anchor (per-sec
-@B sk:1b5=b0:257+58|Background Mode (per-section)+4|S|tok=749#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 2. THE COMBINATORIAL VARIATION ENGINE > Background Mode (per-sectio
-@B sk:1b6=b0:315+84|3. FRONTEND REFERENCE RULE+8|S|tok=683#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 3. FRONTEND REFERENCE RULE
-@B sk:1b7=b0:399+52|THIS IS THE PRIMARY OUTPUT RULE+4|S|tok=557#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 5. IMAGE COUNT & PAGE SLICING > THIS IS THE PRIMARY OUTPUT RULE
-@B sk:1b8=b0:451+33|6. CREATIVITY ESCALATION RULE|S|tok=241#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 6. CREATIVITY ESCALATION RULE
-@B sk:1b9=b0:484+101|7. IMAGE-FIRST ART DIRECTION+8|S|tok=741#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 7. IMAGE-FIRST ART DIRECTION
-@B sk:1ba=b0:585+80|9. TYPOGRAPHY-FIRST DISCIPLINE+10|S|tok=603#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 9. TYPOGRAPHY-FIRST DISCIPLINE
-@B sk:1bb=b0:665+58|12. DENSITY & SPACING DISCIPLINE+3|S|tok=480#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 12. DENSITY & SPACING DISCIPLINE
-@B sk:1bc=b0:723+100|Gradient Discipline+8|S|tok=630#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 13. COLOR & MATERIAL RULES > Gradient Discipline
-@B sk:1bd=b0:823+62|16. MULTI-IMAGE CONSISTENCY RULE+5|S|tok=773#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 16. MULTI-IMAGE CONSISTENCY RULE
-@B sk:1be=b0:885+29|Data-viz restraint+4|S|tok=468#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 18. EXTRA CREATIVITY & IMPLEMENTATION EDGE > Data-viz restraint
-@B sk:1bf=b0:914+48|19. RESPONSE BEHAVIOR+3|S|tok=667#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 19. RESPONSE BEHAVIOR
-@B sk:1bg=b0:962+27|Example 3+1|S|tok=237#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 20. EXAMPLE INTERPRETATIONS > Example 3
+@B sk:1az=b0:1+5|preamble|S|tok=188
+@B sk:1b0=b0:6+38|HARD OUTPUT RULE — READ FIRST+1|S|tok=388#hdr=HARD OUTPUT RULE — READ FIRST
+@B sk:1b1=b0:44+34|CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION|S|tok=260#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION
+@B sk:1b2=b0:78+37|1. ACTIVE BASELINE CONFIGURATION|S|tok=531#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 1. ACTIVE BASELINE CONFIGURATION
+@B sk:1b3=b0:115+56|Brief-to-direction mapping+1|S|tok=707#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 1. ACTIVE BASELINE CONFIGURATION > Brief-to-direction mapping
+@B sk:1b4=b0:171+71|Theme Paradigm+6|S|tok=566#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 2. THE COMBINATORIAL VARIATION ENGINE > Theme Paradigm
+@B sk:1b5=b0:242+15|Composition Anchor (per-section)|S|tok=233#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 2. THE COMBINATORIAL VARIATION ENGINE > Composition Anchor (per-sec
+@B sk:1b6=b0:257+58|Background Mode (per-section)+4|S|tok=749#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 2. THE COMBINATORIAL VARIATION ENGINE > Background Mode (per-sectio
+@B sk:1b7=b0:315+84|3. FRONTEND REFERENCE RULE+8|S|tok=683#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 3. FRONTEND REFERENCE RULE
+@B sk:1b8=b0:399+52|THIS IS THE PRIMARY OUTPUT RULE+4|S|tok=557#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 5. IMAGE COUNT & PAGE SLICING > THIS IS THE PRIMARY OUTPUT RULE
+@B sk:1b9=b0:451+33|6. CREATIVITY ESCALATION RULE|S|tok=241#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 6. CREATIVITY ESCALATION RULE
+@B sk:1ba=b0:484+101|7. IMAGE-FIRST ART DIRECTION+8|S|tok=741#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 7. IMAGE-FIRST ART DIRECTION
+@B sk:1bb=b0:585+80|9. TYPOGRAPHY-FIRST DISCIPLINE+10|S|tok=603#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 9. TYPOGRAPHY-FIRST DISCIPLINE
+@B sk:1bc=b0:665+58|12. DENSITY & SPACING DISCIPLINE+3|S|tok=480#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 12. DENSITY & SPACING DISCIPLINE
+@B sk:1bd=b0:723+100|Gradient Discipline+8|S|tok=630#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 13. COLOR & MATERIAL RULES > Gradient Discipline
+@B sk:1be=b0:823+62|16. MULTI-IMAGE CONSISTENCY RULE+5|S|tok=773#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 16. MULTI-IMAGE CONSISTENCY RULE
+@B sk:1bf=b0:885+29|Data-viz restraint+4|S|tok=468#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 18. EXTRA CREATIVITY & IMPLEMENTATION EDGE > Data-viz restraint
+@B sk:1bg=b0:914+48|19. RESPONSE BEHAVIOR+3|S|tok=667#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 19. RESPONSE BEHAVIOR
+@B sk:1bh=b0:962+27|Example 3+1|S|tok=237#hdr=CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION > 20. EXAMPLE INTERPRETATIONS > Example 3
 @F b1=skills/taste-skill/skills/image-to-code-skill/SKILL.md
-@B sk:1bh=b1:1+5|preamble|S|tok=158
-@B sk:1bi=b1:6+67|CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE|S|tok=531#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE
-@B sk:1bj=b1:73+60|1. ACTIVE BASELINE CONFIGURATION+1|S|tok=624#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 1. ACTIVE BASELINE CONFIGURATION
-@B sk:1bk=b1:133+69|3. GENERATE ENOUGH IMAGES RULE+1|S|tok=579#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 3. GENERATE ENOUGH IMAGES RULE
-@B sk:1bl=b1:202+31|5. DO NOT CROP OLD IMAGES RULE|S|tok=273#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 5. DO NOT CROP OLD IMAGES RULE
-@B sk:1bm=b1:233+26|6. FRESH RE-GENERATION RULE|S|tok=209#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 6. FRESH RE-GENERATION RULE
-@B sk:1bn=b1:259+61|7. OPTIONAL DETAIL / EXTRACTION IMAGE RULE+1|S|tok=494#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 7. OPTIONAL DETAIL / EXTRACTION IMAGE RULE
-@B sk:1bo=b1:320+48|9. DEEP IMAGE ANALYSIS REQUIREMENT|S|tok=282#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 9. DEEP IMAGE ANALYSIS REQUIREMENT
-@B sk:1bp=b1:368+22|10. IMAGE-FIRST CODEX WEBSITE WORKFLOW|S|tok=258#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 10. IMAGE-FIRST CODEX WEBSITE WORKFLOW
-@B sk:1bq=b1:390+101|11. WHEN TO TRIGGER IMAGE GENERATION FIRST+8|S|tok=702#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 11. WHEN TO TRIGGER IMAGE GENERATION FIRST
-@B sk:1br=b1:491+68|13. WEBSITE REFERENCE RULE+4|S|tok=569#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 13. WEBSITE REFERENCE RULE
-@B sk:1bs=b1:559+25|15. RESPONSIVE FIRST-VIEW RULE|S|tok=200#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 15. RESPONSIVE FIRST-VIEW RULE
-@B sk:1bt=b1:584+26|16. ANTI-NESTED-BOX RULE|S|tok=209#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 16. ANTI-NESTED-BOX RULE
-@B sk:1bu=b1:610+81|17. REDUCE MICRO-UI CLUTTER RULE+2|S|tok=591#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 17. REDUCE MICRO-UI CLUTTER RULE
-@B sk:1bv=b1:691+123|20. FIXED MEDIA FRAME RULE+4|S|tok=751#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 20. FIXED MEDIA FRAME RULE
-@B sk:1bw=b1:814+98|25. COLOR EXTRACTION RULE+5|S|tok=754#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 25. COLOR EXTRACTION RULE
-@B sk:1bx=b1:912+155|Visual slop+10|S|tok=776#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 29. ANTI-AI-SLOP RULES > Visual slop
-@B sk:1by=b1:1067+46|34. MULTI-IMAGE CONSISTENCY RULE+1|S|tok=389#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 34. MULTI-IMAGE CONSISTENCY RULE
-@B sk:1bz=b1:1113+63|36. RESPONSE BEHAVIOR+3|S|tok=721#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 36. RESPONSE BEHAVIOR
-@B sk:1c0=b1:1176+54|Example 3+1|S|tok=523#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 37. EXAMPLE INTERPRETATIONS > Example 3
+@B sk:1bi=b1:1+5|preamble|S|tok=158
+@B sk:1bj=b1:6+67|CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE|S|tok=531#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE
+@B sk:1bk=b1:73+60|1. ACTIVE BASELINE CONFIGURATION+1|S|tok=624#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 1. ACTIVE BASELINE CONFIGURATION
+@B sk:1bl=b1:133+69|3. GENERATE ENOUGH IMAGES RULE+1|S|tok=579#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 3. GENERATE ENOUGH IMAGES RULE
+@B sk:1bm=b1:202+31|5. DO NOT CROP OLD IMAGES RULE|S|tok=273#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 5. DO NOT CROP OLD IMAGES RULE
+@B sk:1bn=b1:233+26|6. FRESH RE-GENERATION RULE|S|tok=209#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 6. FRESH RE-GENERATION RULE
+@B sk:1bo=b1:259+61|7. OPTIONAL DETAIL / EXTRACTION IMAGE RULE+1|S|tok=494#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 7. OPTIONAL DETAIL / EXTRACTION IMAGE RULE
+@B sk:1bp=b1:320+48|9. DEEP IMAGE ANALYSIS REQUIREMENT|S|tok=282#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 9. DEEP IMAGE ANALYSIS REQUIREMENT
+@B sk:1bq=b1:368+22|10. IMAGE-FIRST CODEX WEBSITE WORKFLOW|S|tok=258#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 10. IMAGE-FIRST CODEX WEBSITE WORKFLOW
+@B sk:1br=b1:390+101|11. WHEN TO TRIGGER IMAGE GENERATION FIRST+8|S|tok=702#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 11. WHEN TO TRIGGER IMAGE GENERATION FIRST
+@B sk:1bs=b1:491+68|13. WEBSITE REFERENCE RULE+4|S|tok=569#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 13. WEBSITE REFERENCE RULE
+@B sk:1bt=b1:559+25|15. RESPONSIVE FIRST-VIEW RULE|S|tok=200#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 15. RESPONSIVE FIRST-VIEW RULE
+@B sk:1bu=b1:584+26|16. ANTI-NESTED-BOX RULE|S|tok=209#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 16. ANTI-NESTED-BOX RULE
+@B sk:1bv=b1:610+81|17. REDUCE MICRO-UI CLUTTER RULE+2|S|tok=591#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 17. REDUCE MICRO-UI CLUTTER RULE
+@B sk:1bw=b1:691+123|20. FIXED MEDIA FRAME RULE+4|S|tok=751#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 20. FIXED MEDIA FRAME RULE
+@B sk:1bx=b1:814+98|25. COLOR EXTRACTION RULE+5|S|tok=754#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 25. COLOR EXTRACTION RULE
+@B sk:1by=b1:912+155|Visual slop+10|S|tok=776#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 29. ANTI-AI-SLOP RULES > Visual slop
+@B sk:1bz=b1:1067+46|34. MULTI-IMAGE CONSISTENCY RULE+1|S|tok=389#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 34. MULTI-IMAGE CONSISTENCY RULE
+@B sk:1c0=b1:1113+63|36. RESPONSE BEHAVIOR+3|S|tok=721#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 36. RESPONSE BEHAVIOR
+@B sk:1c1=b1:1176+54|Example 3+1|S|tok=523#hdr=CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE > 37. EXAMPLE INTERPRETATIONS > Example 3
 @F b2=skills/taste-skill/skills/minimalist-skill/SKILL.md
-@B sk:1c1=b2:1+5|preamble|S|tok=50
-@B sk:1c2=b2:6+18|Protocol: Premium Utilitarian Minimalism UI Architect+2|S|tok=477#hdr=Protocol: Premium Utilitarian Minimalism UI Architect
-@B sk:1c3=b2:24+18|3. Typographic Architecture+1|S|tok=418#hdr=Protocol: Premium Utilitarian Minimalism UI Architect > 3. Typographic Architecture
-@B sk:1c4=b2:42+21|5. Component Specifications|S|tok=338#hdr=Protocol: Premium Utilitarian Minimalism UI Architect > 5. Component Specifications
-@B sk:1c5=b2:63+6|6. Iconography & Imagery Directives|S|tok=263#hdr=Protocol: Premium Utilitarian Minimalism UI Architect > 6. Iconography & Imagery Directives
-@B sk:1c6=b2:69+8|7. Subtle Motion & Micro-Animations|S|tok=321#hdr=Protocol: Premium Utilitarian Minimalism UI Architect > 7. Subtle Motion & Micro-Animations
-@B sk:1c7=b2:77+10|8. Execution Protocol|S|tok=214#hdr=Protocol: Premium Utilitarian Minimalism UI Architect > 8. Execution Protocol
+@B sk:1c2=b2:1+5|preamble|S|tok=50
+@B sk:1c3=b2:6+18|Protocol: Premium Utilitarian Minimalism UI Architect+2|S|tok=477#hdr=Protocol: Premium Utilitarian Minimalism UI Architect
+@B sk:1c4=b2:24+18|3. Typographic Architecture+1|S|tok=418#hdr=Protocol: Premium Utilitarian Minimalism UI Architect > 3. Typographic Architecture
+@B sk:1c5=b2:42+21|5. Component Specifications|S|tok=338#hdr=Protocol: Premium Utilitarian Minimalism UI Architect > 5. Component Specifications
+@B sk:1c6=b2:63+6|6. Iconography & Imagery Directives|S|tok=263#hdr=Protocol: Premium Utilitarian Minimalism UI Architect > 6. Iconography & Imagery Directives
+@B sk:1c7=b2:69+8|7. Subtle Motion & Micro-Animations|S|tok=321#hdr=Protocol: Premium Utilitarian Minimalism UI Architect > 7. Subtle Motion & Micro-Animations
+@B sk:1c8=b2:77+10|8. Execution Protocol|S|tok=214#hdr=Protocol: Premium Utilitarian Minimalism UI Architect > 8. Execution Protocol
 @F b3=skills/taste-skill/skills/output-skill/SKILL.md
-@B sk:1c8=b3:1+5|preamble|S|tok=68
-@B sk:1c9=b3:6+45|Full-Output Enforcement+5|S|tok=615#hdr=Full-Output Enforcement
+@B sk:1c9=b3:1+5|preamble|S|tok=68
+@B sk:1ca=b3:6+45|Full-Output Enforcement+5|S|tok=615#hdr=Full-Output Enforcement
 @F b4=skills/taste-skill/skills/redesign-skill/SKILL.md
-@B sk:1ca=b4:1+5|preamble|S|tok=74
-@B sk:1cb=b4:6+25|Redesign Skill+3|S|tok=442#hdr=Redesign Skill
-@B sk:1cc=b4:31+14|Color and Surfaces|S|tok=549#hdr=Redesign Skill > Design Audit > Color and Surfaces
-@B sk:1cd=b4:45+18|Layout|S|tok=649#hdr=Redesign Skill > Design Audit > Layout
-@B sk:1ce=b4:63+14|Interactivity and States|S|tok=331#hdr=Redesign Skill > Design Audit > Interactivity and States
-@B sk:1cf=b4:77+14|Content|S|tok=286#hdr=Redesign Skill > Design Audit > Content
-@B sk:1cg=b4:91+21|Component Patterns+1|S|tok=480#hdr=Redesign Skill > Design Audit > Component Patterns
-@B sk:1ch=b4:112+41|Code Quality+5|S|tok=754#hdr=Redesign Skill > Design Audit > Code Quality
-@B sk:1ci=b4:153+27|Surface Upgrades+2|S|tok=401#hdr=Redesign Skill > Upgrade Techniques > Surface Upgrades
+@B sk:1cb=b4:1+5|preamble|S|tok=74
+@B sk:1cc=b4:6+25|Redesign Skill+3|S|tok=442#hdr=Redesign Skill
+@B sk:1cd=b4:31+14|Color and Surfaces|S|tok=549#hdr=Redesign Skill > Design Audit > Color and Surfaces
+@B sk:1ce=b4:45+18|Layout|S|tok=649#hdr=Redesign Skill > Design Audit > Layout
+@B sk:1cf=b4:63+14|Interactivity and States|S|tok=331#hdr=Redesign Skill > Design Audit > Interactivity and States
+@B sk:1cg=b4:77+14|Content|S|tok=286#hdr=Redesign Skill > Design Audit > Content
+@B sk:1ch=b4:91+21|Component Patterns+1|S|tok=480#hdr=Redesign Skill > Design Audit > Component Patterns
+@B sk:1ci=b4:112+41|Code Quality+5|S|tok=754#hdr=Redesign Skill > Design Audit > Code Quality
+@B sk:1cj=b4:153+27|Surface Upgrades+2|S|tok=401#hdr=Redesign Skill > Upgrade Techniques > Surface Upgrades
 @F b5=skills/taste-skill/skills/soft-skill/SKILL.md
-@B sk:1cj=b5:1+5|preamble|S|tok=75
-@B sk:1ck=b5:6+18|Agent Skill: Principal UI/UX Architect & Motion Choreographer (Awwwards-Tier)+3|S|tok=455#hdr=Agent Skill: Principal UI/UX Architect & Motion Choreographer (Awwwards-Tier)
-@B sk:1cl=b5:24+5|A. Vibe & Texture Archetypes (Pick 1)|S|tok=209#hdr=Agent Skill: Principal UI/UX Architect & Motion Choreographer (Awwwards-Tier) > 3. THE CREATIVE VARIANCE ENGINE > A. Vib
-@B sk:1cm=b5:29+12|B. Layout Archetypes (Pick 1)+1|S|tok=380#hdr=Agent Skill: Principal UI/UX Architect & Motion Choreographer (Awwwards-Tier) > 3. THE CREATIVE VARIANCE ENGINE > B. Lay
-@B sk:1cn=b5:41+16|A. The "Double-Bezel" (Doppelrand / Nested Architecture)+3|S|tok=494#hdr=Agent Skill: Principal UI/UX Architect & Motion Choreographer (Awwwards-Tier) > 4. HAPTIC MICRO-AESTHETICS (COMPONENT MA
-@B sk:1co=b5:57+15|A. The "Fluid Island" Nav & Hamburger Reveal+2|S|tok=448#hdr=Agent Skill: Principal UI/UX Architect & Motion Choreographer (Awwwards-Tier) > 5. MOTION CHOREOGRAPHY (FLUID DYNAMICS)
-@B sk:1cp=b5:72+6|6. PERFORMANCE GUARDRAILS|S|tok=222#hdr=Agent Skill: Principal UI/UX Architect & Motion Choreographer (Awwwards-Tier) > 6. PERFORMANCE GUARDRAILS
-@B sk:1cq=b5:78+8|7. EXECUTION PROTOCOL|S|tok=208#hdr=Agent Skill: Principal UI/UX Architect & Motion Choreographer (Awwwards-Tier) > 7. EXECUTION PROTOCOL
-@B sk:1cr=b5:86+14|8. PRE-OUTPUT CHECKLIST|S|tok=290#hdr=Agent Skill: Principal UI/UX Architect & Motion Choreographer (Awwwards-Tier) > 8. PRE-OUTPUT CHECKLIST
+@B sk:1ck=b5:1+5|preamble|S|tok=75
+@B sk:1cl=b5:6+18|Agent Skill: Principal UI/UX Architect & Motion Choreographer (Awwwards-Tier)+3|S|tok=455#hdr=Agent Skill: Principal UI/UX Architect & Motion Choreographer (Awwwards-Tier)
+@B sk:1cm=b5:24+5|A. Vibe & Texture Archetypes (Pick 1)|S|tok=209#hdr=Agent Skill: Principal UI/UX Architect & Motion Choreographer (Awwwards-Tier) > 3. THE CREATIVE VARIANCE ENGINE > A. Vib
+@B sk:1cn=b5:29+12|B. Layout Archetypes (Pick 1)+1|S|tok=380#hdr=Agent Skill: Principal UI/UX Architect & Motion Choreographer (Awwwards-Tier) > 3. THE CREATIVE VARIANCE ENGINE > B. Lay
+@B sk:1co=b5:41+16|A. The "Double-Bezel" (Doppelrand / Nested Architecture)+3|S|tok=494#hdr=Agent Skill: Principal UI/UX Architect & Motion Choreographer (Awwwards-Tier) > 4. HAPTIC MICRO-AESTHETICS (COMPONENT MA
+@B sk:1cp=b5:57+15|A. The "Fluid Island" Nav & Hamburger Reveal+2|S|tok=448#hdr=Agent Skill: Principal UI/UX Architect & Motion Choreographer (Awwwards-Tier) > 5. MOTION CHOREOGRAPHY (FLUID DYNAMICS)
+@B sk:1cq=b5:72+6|6. PERFORMANCE GUARDRAILS|S|tok=222#hdr=Agent Skill: Principal UI/UX Architect & Motion Choreographer (Awwwards-Tier) > 6. PERFORMANCE GUARDRAILS
+@B sk:1cr=b5:78+8|7. EXECUTION PROTOCOL|S|tok=208#hdr=Agent Skill: Principal UI/UX Architect & Motion Choreographer (Awwwards-Tier) > 7. EXECUTION PROTOCOL
+@B sk:1cs=b5:86+14|8. PRE-OUTPUT CHECKLIST|S|tok=290#hdr=Agent Skill: Principal UI/UX Architect & Motion Choreographer (Awwwards-Tier) > 8. PRE-OUTPUT CHECKLIST
 @F b6=skills/taste-skill/skills/stitch-skill/SKILL.md
-@B sk:1cs=b6:1+5|preamble|S|tok=81
-@B sk:1ct=b6:6+41|Stitch Design Taste — Semantic Design System Skill+6|S|tok=697#hdr=Stitch Design Taste — Semantic Design System Skill
-@B sk:1cu=b6:47+8|3. Establish Typography Rules|S|tok=232#hdr=Stitch Design Taste — Semantic Design System Skill > Analysis & Synthesis Instructions > 3. Establish Typography Rules
-@B sk:1cv=b6:55+35|4. Define the Hero Section+3|S|tok=745#hdr=Stitch Design Taste — Semantic Design System Skill > Analysis & Synthesis Instructions > 4. Define the Hero Section
-@B sk:1cw=b6:90+25|8. Encode Motion Philosophy+1|S|tok=374#hdr=Stitch Design Taste — Semantic Design System Skill > Analysis & Synthesis Instructions > 8. Encode Motion Philosophy
-@B sk:1cx=b6:115+56|Output Format (DESIGN.md Structure)+1|S|tok=772#hdr=Stitch Design Taste — Semantic Design System Skill > Output Format (DESIGN.md Structure)
-@B sk:1cy=b6:171+15|Tips for Success+1|S|tok=219#hdr=Stitch Design Taste — Semantic Design System Skill > Tips for Success
+@B sk:1ct=b6:1+5|preamble|S|tok=81
+@B sk:1cu=b6:6+41|Stitch Design Taste — Semantic Design System Skill+6|S|tok=697#hdr=Stitch Design Taste — Semantic Design System Skill
+@B sk:1cv=b6:47+8|3. Establish Typography Rules|S|tok=232#hdr=Stitch Design Taste — Semantic Design System Skill > Analysis & Synthesis Instructions > 3. Establish Typography Rules
+@B sk:1cw=b6:55+35|4. Define the Hero Section+3|S|tok=745#hdr=Stitch Design Taste — Semantic Design System Skill > Analysis & Synthesis Instructions > 4. Define the Hero Section
+@B sk:1cx=b6:90+25|8. Encode Motion Philosophy+1|S|tok=374#hdr=Stitch Design Taste — Semantic Design System Skill > Analysis & Synthesis Instructions > 8. Encode Motion Philosophy
+@B sk:1cy=b6:115+56|Output Format (DESIGN.md Structure)+1|S|tok=772#hdr=Stitch Design Taste — Semantic Design System Skill > Output Format (DESIGN.md Structure)
+@B sk:1cz=b6:171+15|Tips for Success+1|S|tok=219#hdr=Stitch Design Taste — Semantic Design System Skill > Tips for Success
 @F b7=skills/taste-skill/skills/taste-skill/SKILL.md
-@B sk:1cz=b7:1+21|preamble|S|tok=558
-@B sk:1d0=b7:22+36|tasteskill 2.5+1|S|tok=598#hdr=tasteskill 2.5
-@B sk:1d1=b7:58+25|1. The kind of business decides everything|S|tok=437#hdr=tasteskill 2.5 > 1. The kind of business decides everything
-@B sk:1d2=b7:83+48|2. The page plan by kind|S|tok=1095#hdr=tasteskill 2.5 > 2. The page plan by kind
-@B sk:1d3=b7:131+27|3. What serves which page|S|tok=650#hdr=tasteskill 2.5 > 3. What serves which page
-@B sk:1d4=b7:158+140|4. The run|S|tok=3139#hdr=tasteskill 2.5 > 4. The run
-@B sk:1d5=b7:298+67|5. Checklist|S|tok=1431#hdr=tasteskill 2.5 > 5. Checklist
-@B sk:1d6=b7:365+18|6. Never+1|S|tok=244#hdr=tasteskill 2.5 > 6. Never
+@B sk:1d0=b7:1+21|preamble|S|tok=558
+@B sk:1d1=b7:22+36|tasteskill 2.5+1|S|tok=598#hdr=tasteskill 2.5
+@B sk:1d2=b7:58+25|1. The kind of business decides everything|S|tok=437#hdr=tasteskill 2.5 > 1. The kind of business decides everything
+@B sk:1d3=b7:83+48|2. The page plan by kind|S|tok=1095#hdr=tasteskill 2.5 > 2. The page plan by kind
+@B sk:1d4=b7:131+27|3. What serves which page|S|tok=650#hdr=tasteskill 2.5 > 3. What serves which page
+@B sk:1d5=b7:158+140|4. The run|S|tok=3139#hdr=tasteskill 2.5 > 4. The run
+@B sk:1d6=b7:298+67|5. Checklist|S|tok=1431#hdr=tasteskill 2.5 > 5. Checklist
+@B sk:1d7=b7:365+18|6. Never+1|S|tok=244#hdr=tasteskill 2.5 > 6. Never

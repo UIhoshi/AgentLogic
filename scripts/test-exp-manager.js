@@ -29,7 +29,7 @@ try {
   // 1. Check built-in packs
   const chk = exp.checkPacks({ repoRoot, projectRoot: fakeProject, userHome: fakeHome });
   assert.strictEqual(chk.ok, true, `exp check failed: ${JSON.stringify(chk.errors)}`);
-  assert.ok(chk.checkedCount >= 19, `Expected >=19 builtin packs, got ${chk.checkedCount}`);
+  assert.ok(chk.checkedCount >= 20, `Expected >=20 builtin packs, got ${chk.checkedCount}`);
 
   // 2. Route backend intents
   const rDb = exp.routePacks({
@@ -104,6 +104,15 @@ try {
     userHome: fakeHome,
   });
   assert.ok(rHard.matches.length > 0 && rHard.matches[0].id === 'ui-craft-hardening', 'Expected ui-craft-hardening match');
+
+  const rAnime = exp.routePacks({
+    intent: 'anime short drama character asset library lip-sync voice clone 30s pilot remotion',
+    role: 11,
+    repoRoot,
+    projectRoot: fakeProject,
+    userHome: fakeHome,
+  });
+  assert.ok(rAnime.matches.length > 0 && rAnime.matches[0].id === 'anime-drama-pipeline', 'Expected anime-drama-pipeline match');
 
   // 3. Page full L2 pack and single entry within token budget
   const pagedFull = exp.pagePack({

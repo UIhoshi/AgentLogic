@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-labelledby="hero-title hero-desc">
   <title id="hero-title">AgentLogic V7.1.6 Cross-Host Autonomous Operating Mind (Porcelain Engineering Lab)</title>
-  <desc id="hero-desc">Animated 4-Gate telemetry hero console showing Gate 1 Entry, Gate 2 Mockup Before Code, Gate 3 Skill Reflex with 19 experience packs and 10 CLI tool cards, and Gate 4 machine-native @cmap/1 memory with a 40.1 KB routing kernel.</desc>
+  <desc id="hero-desc">Animated 4-Gate telemetry hero console showing Gate 1 Entry, Gate 2 Mockup Before Code, Gate 3 Skill Reflex with 20 experience packs and 10 CLI tool cards, and Gate 4 machine-native @cmap/1 memory with a 40.1 KB routing kernel.</desc>
   <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#F8FAFC"/>
@@ -193,7 +193,7 @@
         <rect x="730" y="193" width="124" height="22" rx="11" fill="#E0E7FF" stroke="#A5B4FC" stroke-width="1"/>
         <text x="792" y="207.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.4" fill="#4F46E5">ZERO MANUAL PICK</text>
         <text x="636" y="259" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.6" fill="#64748B">03 · GATE 3: SKILL REFLEX</text>
-        <text x="636" y="282" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="14.8" font-weight="700" fill="#0F172A">19 Exp Packs · 10 CLI Tools</text>
+        <text x="636" y="282" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="14.8" font-weight="700" fill="#0F172A">20 Exp Packs · 10 CLI Tools</text>
         <text x="636" y="304" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12" fill="#475569">27 deterministic auto-routes with</text>
         <text x="636" y="322" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12" fill="#475569">18 frozen V7.x compat shims.</text>
         <g transform="translate(636, 336)">
@@ -255,7 +255,7 @@
       <text x="461.75" y="472" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="25" font-weight="800" fill="#0F766E">-92.4%</text>
       <text x="461.75" y="495" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12" fill="#475569">40.1 KB Kernel · ~9.3 KB Hook</text>
   <line x1="601" y1="452" x2="601" y2="496" stroke="#CBD5E1" stroke-width="1"/>
-      <text x="740.25" y="472" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="25" font-weight="800" fill="#0F172A">19 + 10</text>
+      <text x="740.25" y="472" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="25" font-weight="800" fill="#0F172A">20 + 10</text>
       <text x="740.25" y="495" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12" fill="#475569">Exp Packs + CLI Tool Cards</text>
   <line x1="879.5" y1="452" x2="879.5" y2="496" stroke="#CBD5E1" stroke-width="1"/>
       <text x="1018.75" y="472" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="25" font-weight="800" fill="#0F172A">15 @ref</text>

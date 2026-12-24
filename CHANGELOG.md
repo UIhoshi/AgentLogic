@@ -2,6 +2,10 @@
 
 ## V7.1.6 — 2026-12-23
 
+### Added — AI Anime / Short-Drama Production Linkage (`exp/builtin/`, `19 -> 20`)
+- Added [`exp/builtin/anime-drama-pipeline.cmap`](./exp/builtin/anime-drama-pipeline.cmap) (`role=5,11`, `subrole=cinema-video`), pairing 4 `@hard` production gates (hardware/VRAM & rights/voice-consent preflight, tri-modal `CHAR-xx` cross-episode asset library locking visual+rig+voiceprint, 30s two-character dialogue pilot gate, and 4-dim AV quality closure) with a 5-stage open-source radar and 4 minimal scenario recipes (`@catalyst`).
+- Wired into `contracts/role-personas.json` (Role `[5]` & `[11]`), `contracts/host-skill-capabilities.json`, `scripts/validate-package.ps1`, `scripts/test-exp-manager.js`, and `skills/creative/screenplay-manga-director/references/production-checklists.md` (Section 7); synced pack count (`19 -> 20`) in `kernel/00_version_v7_1_6.cmap`, `README.md`, and live README SVGs without adding new `SKILL.md` directories or inflating the `15` vendored `@refs`.
+
 ### Added — All-Scenario UI Integration (17 OSS Projects + Impeccable + Emil Kowalski)
 - **Kernel UI Governance (`kernel/05_frontend_visual_3d.cmap`)**:
   - Added `@surface_modes` upgrading the narrow Track A/B binary into **3 universal Surface Modes**: `Persuade / Experience` (brand/landing/portfolio showcases), `Operate` (SaaS/dashboards/utilities/AI workspaces/extensions — product shell & familiar controls first, Default-ON `living-ui`, zero animation on `100+/day` keyboard/`Cmd+K` actions), and `Read` (docs/blogs/changelogs — expressive frame around a calm `65–75ch` reading column).
