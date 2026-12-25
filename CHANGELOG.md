@@ -2,6 +2,16 @@
 
 ## V7.1.6 — 2026-12-23
 
+### Added — Scenario-to-Tool Decision Chain & 3D/Motion Studio Routing (`exp/builtin/`, `20 -> 21`)
+- **Core Thinking-Chain Upgrades (`kernel/04_skills_and_roles.cmap`, `kernel/03_tools_safety_verify.cmap`, `kernel/06_memory_and_maps.cmap`)**:
+  - Added `@tool_decision_chain` (pre-coding "when to use what" gate: classify output & runtime -> lock primary engine before line 1 -> probe host env & pick minimal 1–4 tool combo -> reuse existing blocks & Tool Cards -> tier effort & split builder vs verifier) and `motion-3d-anime-engine` routing in `@matrix`.
+  - Added `@instrumental_qa_and_ab` (deterministic probe scripts + fresh blind A/B comparison via `verify:independent-verifier` so late fixes never regress earlier wins), `@checking_budget` (risk-matched audit depth & machine-provable stop conditions), and `add-and-prune` hygiene in `@exp_packs`.
+- **New Built-In Pack [`exp/builtin/motion-3d-studio-routing.cmap`](./exp/builtin/motion-3d-studio-routing.cmap) (`role=5,10,11`, `subrole=code-video-remotion`)**:
+  - Encodes One-Engine-Per-Shot pre-code routing (CAD/STEP, Three.js/WebGPU, Blender headless/MCP, HyperFrames/Remotion, Unreal MCP), single deterministic `timing.json` clock + Frame 1 cover check, headless Blender/FFmpeg trap guards (`--python-exit-code 1`, Cycles GPU flags, material vs key-light color, origin motion-blur streak, `-nostdin`, `bt709`), and instrumental QA + blind A/B anti-regression.
+- **Anime Pipeline & FFmpeg Tool Card Hardening**:
+  - Enriched [`exp/builtin/anime-drama-pipeline.cmap`](./exp/builtin/anime-drama-pipeline.cmap) with 6 additional OSS tools (`LayerDiffuse`, `LangCore Live2D Studio`, `OpenToonz`, `Kalidokit`, `p5.js`, `Anime4K`), expanded scenario recipes (`4 -> 6`), and added `@rule AD04` (`timing.json` + `-nostdin`/`bt709`).
+  - Updated `ffmpeg` in [`contracts/tool-registry.json`](./contracts/tool-registry.json) with `-nostdin` and `bt709` examples & Windows/PowerShell gotchas; wired `motion-3d-studio-routing` into `contracts/role-personas.json`, `contracts/host-skill-capabilities.json`, `scripts/validate-package.ps1`, `scripts/test-exp-manager.js`, `kernel/00_version_v7_1_6.cmap`, `README.md`, and README SVGs (`20 -> 21`).
+
 ### Added — AI Anime / Short-Drama Production Linkage (`exp/builtin/`, `19 -> 20`)
 - Added [`exp/builtin/anime-drama-pipeline.cmap`](./exp/builtin/anime-drama-pipeline.cmap) (`role=5,11`, `subrole=cinema-video`), pairing 4 `@hard` production gates (hardware/VRAM & rights/voice-consent preflight, tri-modal `CHAR-xx` cross-episode asset library locking visual+rig+voiceprint, 30s two-character dialogue pilot gate, and 4-dim AV quality closure) with a 5-stage open-source radar and 4 minimal scenario recipes (`@catalyst`).
 - Wired into `contracts/role-personas.json` (Role `[5]` & `[11]`), `contracts/host-skill-capabilities.json`, `scripts/validate-package.ps1`, `scripts/test-exp-manager.js`, and `skills/creative/screenplay-manga-director/references/production-checklists.md` (Section 7); synced pack count (`19 -> 20`) in `kernel/00_version_v7_1_6.cmap`, `README.md`, and live README SVGs without adding new `SKILL.md` directories or inflating the `15` vendored `@refs`.

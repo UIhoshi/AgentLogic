@@ -138,17 +138,17 @@ Entry points: [`AGENTS.md`](./AGENTS.md) · [`kernel/01_entry_and_gates.cmap`](.
 </details>
 
 <details>
-<summary><strong>🧠 Machine-Native Core: 20 Experience Packs, 10 CLI Tool Cards &amp; Frozen V7.x Shims</strong></summary>
+<summary><strong>🧠 Machine-Native Core: 21 Experience Packs, 10 CLI Tool Cards &amp; Frozen V7.x Shims</strong></summary>
 
 Following [`ADR-0001`](./docs/adr/0001-de-skillification-kernel-exp-tools.md) and `@skill_freeze`, AgentLogic **stops expanding prompt-skill directories**. New engineering and design wisdom ships as paged **`@cmap/1` Experience Packs** (`builtin < ~/.agentlogic/exp/ < .cmap/exp/`), **Kernel Protocols**, and **Declarative CLI Tool Cards**:
 
-| Domain | Built-In Experience Packs (`exp/builtin/`, **20 Total**) | What They Enforce (`@hard` Guardrails + `@catalyst` Freedom) |
+| Domain | Built-In Experience Packs (`exp/builtin/`, **21 Total**) | What They Enforce (`@hard` Guardrails + `@catalyst` Freedom) |
 | :--- | :--- | :--- |
 | **Backend & Core Engineering (`[1]`)** | [`backend-db-migrations`](./exp/builtin/backend-db-migrations.cmap) · [`backend-concurrency-idempotency`](./exp/builtin/backend-concurrency-idempotency.cmap) · [`backend-auth-boundaries`](./exp/builtin/backend-auth-boundaries.cmap) · [`backend-reliability-testing`](./exp/builtin/backend-reliability-testing.cmap) · [`backend-devops-deploy`](./exp/builtin/backend-devops-deploy.cmap) · [`code-refinement-core`](./exp/builtin/code-refinement-core.cmap) | `@proto backend` & `@proto refine`: expand-and-contract migrations, idempotency keys/outbox, multi-tenant auth boundaries, container/secret safety, SRE test loops, and AST-verified refactors |
 | **All-Scenario UI & Frontend (`[2]`)** | [`ui-visual-concept`](./exp/builtin/ui-visual-concept.cmap) · [`ui-motion-interaction`](./exp/builtin/ui-motion-interaction.cmap) · [`ui-stack-components`](./exp/builtin/ui-stack-components.cmap) · [`ui-craft-hardening`](./exp/builtin/ui-craft-hardening.cmap) · [`chrome-mv3-pitfalls`](./exp/builtin/chrome-mv3-pitfalls.cmap) | Complete 5/5 Role `[2]` coverage: 3 Surface Modes (`Persuade/Operate/Read`), Refinement-vs-Redesign, **5-Moment Tactile Opportunity Radar**, interruptible motion & numeric guardrails (`NumberFlow`/`pqina/flip`), 17-project `package.json`-first stack matrix, zero-CLS/i18n/Storybook/`axe-core` QA, and 20 Chrome MV3 API traps |
 | **Security & GitHub CI (`[8]`)** | [`appsec-review-core`](./exp/builtin/appsec-review-core.cmap) · [`gh-pr-ci-sop`](./exp/builtin/gh-pr-ci-sop.cmap) | `@proto appsec`: diff-scoped STRIDE, Self-Refute tri-state verdicts (`confirmed`/`not_actionable`/`needs_review`), and `gh` CLI CI/PR review triage |
 | **Office, Career & Diagrams (`[4]`, `[7]`, `[12]`)** | [`office-doc-qa`](./exp/builtin/office-doc-qa.cmap) · [`career-resume-craft`](./exp/builtin/career-resume-craft.cmap) · [`diagram-clarity-core`](./exp/builtin/diagram-clarity-core.cmap) | Live Excel formulas + tie-out & rendered PDF/PPT visual QA; zero-fabrication JP `履歴書`/`職務経歴書` & Global ATS resumes; orthogonal `.drawio` / `.excalidraw` & Mermaid quoting rules |
-| **Media, Fiction & Games (`[5]`, `[6]`, `[10]`, `[11]`)** | [`media-storyboard-core`](./exp/builtin/media-storyboard-core.cmap) · [`anime-drama-pipeline`](./exp/builtin/anime-drama-pipeline.cmap) · [`novel-story-craft`](./exp/builtin/novel-story-craft.cmap) · [`game-gameplay-feel`](./exp/builtin/game-gameplay-feel.cmap) | Tier-1 root character anchors & visual shot tables; tri-modal `CHAR-xx` asset library (visual+rig+voice), 30s pilot gate, hardware/rights preflight & 4-dim AV QA; `.story-bible/` canon & epistemic isolation; `Three.js WebGPURenderer + TSL` / PCG instancing & deterministic browser playtest QA |
+| **Media, Fiction & Games (`[5]`, `[6]`, `[10]`, `[11]`)** | [`media-storyboard-core`](./exp/builtin/media-storyboard-core.cmap) · [`anime-drama-pipeline`](./exp/builtin/anime-drama-pipeline.cmap) · [`motion-3d-studio-routing`](./exp/builtin/motion-3d-studio-routing.cmap) · [`novel-story-craft`](./exp/builtin/novel-story-craft.cmap) · [`game-gameplay-feel`](./exp/builtin/game-gameplay-feel.cmap) | Tier-1 root character anchors & visual shot tables; tri-modal `CHAR-xx` asset library (visual+rig+voice), 30s pilot gate, 6 anime scenario recipes, hardware/rights preflight & 4-dim AV QA; One-Engine-Per-Shot pre-code routing, single `timing.json` clock, headless Blender/FFmpeg (`-nostdin`/`bt709`) trap guards & blind A/B QA; `.story-bible/` canon & epistemic isolation; `Three.js WebGPURenderer + TSL` / PCG instancing & deterministic browser playtest QA |
 
 - **10 Declarative CLI Tool Cards ([`contracts/tool-registry.json`](./contracts/tool-registry.json), [`scripts/tool-runtime.js`](./scripts/tool-runtime.js))**: `rg` · `sg` (ast-grep) · `gh` · `gitleaks` · `jq` · `sqlfluff` · `playwright` · `semgrep` · `ffmpeg` · `pdftoppm` — argv-only official install recipes, ask-first approval, compact Tool Cards, and explicit fallbacks.
 - **Role-Bound Assignment & Promotion**: `exp-manager.js assign` binds Top 1–3 Lead packs + pruned `@hard`/`@catalyst` subagent packs on Turn 1; recurring lessons from `.cmap/errors.jsonl` promote cleanly into `.cmap/exp/` or `~/.agentlogic/exp/` (and `exp/builtin/` only with explicit approval).
@@ -191,7 +191,7 @@ flowchart TD
     end
 
     subgraph L4 ["L4: Machine-Native Experience Packs, CLI Tool Cards & Frozen V7.x Shims"]
-        UIImpl --> ExpPacks["20 Built-In @hard/@catalyst Packs (exp/builtin/ -> user -> .cmap/exp/)"]
+        UIImpl --> ExpPacks["21 Built-In @hard/@catalyst Packs (exp/builtin/ -> user -> .cmap/exp/)"]
         DomainDispatch --> ExpPacks
         DomainDispatch --> ToolCards["10 Declarative CLI Tool Cards (contracts/tool-registry.json & tool-runtime.js)"]
         ExpPacks --> Ledgers["Append-Only .cmap/causal.jsonl & .cmap/errors.jsonl (error-ledger.js)"]

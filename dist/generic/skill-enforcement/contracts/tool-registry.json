@@ -312,11 +312,14 @@
         "purpose": "Extract keyframes, transcode video/audio, and verify media outputs.",
         "json_flag": "ffprobe -of json",
         "examples": [
-          "ffmpeg -y -i in.mp4 -vf fps=1 frames/f_%02d.png",
+          "ffmpeg -nostdin -y -i in.mp4 -vf fps=1 frames/f_%02d.png",
+          "ffmpeg -nostdin -y -i in.mp4 -colorspace bt709 -color_primaries bt709 -color_trc bt709 out.mp4",
           "ffprobe -v error -show_format -show_streams -of json in.mp4"
         ],
         "win_ps_gotchas": [
-          "Quote filtergraphs containing commas or brackets with single quotes."
+          "Quote filtergraphs containing commas or brackets with single quotes.",
+          "Always pass -nostdin in non-interactive/agent runs so ffmpeg never hangs waiting for a keypress.",
+          "Pass explicit bt709 tags (-colorspace bt709 -color_primaries bt709 -color_trc bt709) when encoding final video to prevent brand/art color shifts across phones and players."
         ],
         "exit_codes": "0=ok, non-zero=codec/IO error"
       }

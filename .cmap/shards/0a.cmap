@@ -5,55 +5,56 @@
 @F 04=CONTRIBUTING.md
 @F 05=README.md
 @F 06=SECURITY.md
-@F 1a=install.ps1
-@F 1b=install.sh
-@F 1k=manifest.json
-@F 1l=manifest.schema.json
+@F 1b=install.ps1
+@F 1c=install.sh
+@F 1l=manifest.json
+@F 1m=manifest.schema.json
 @B 0a:00=02:1+22|AGENTS.md (AgentLogic V7.1.6 — Machine-Native Entry Shell)+1|W>0c:6ap
 @B 0a:01=02:23+15|Machine Entry Chain (Read Before Modifying Repo)+1|A
-@B 0a:02=03:1+8|Changelog+2|->07:00,0d:p2,0c:5vx~>07:00
-@B 0a:03=03:9+16|Added — All-Scenario UI Integration (17 OSS Projects + Impeccable + Emil Kowalski)+1|WA>0c:2e0,0d:6w,0d:2a7,0c:5vt~>0c:2e0
-@B 0a:04=03:25+8|Changed — Anti-Micromanagement & Rule-vs-Freedom Refactor|W>0c:1ux,0c:5vz,0c:68p,0c:2cq
-@B 0a:05=03:33+7|Added+1|A>0c:15x
-@B 0a:06=03:40+24|Added|WNA>0c:1nu,04:44
-@B 0a:07=03:64+9|V7.1.3 — 2026-12-18+1|->0c:6jv,0c:4iw,0c:1k5
-@B 0a:08=03:73+12|Security & Reliability Hardening+1|A>0d:2t
-@B 0a:09=03:85+9|Added|-
-@B 0a:0a=03:94+7|Changed+1|W
-@B 0a:0b=03:101+9|Changed+1|W>04:04
-@B 0a:0c=03:110+8|Added|A
-@B 0a:0d=03:118+7|Changed+1|W>0d:mq,0c:1j0
-@B 0a:0e=03:125+22|Security & Reliability Fixes (Full Logic Audit)|WA>0c:5iq,0d:4d,0c:1k5,0c:4iw
-@B 0a:0f=03:147+2|V6.9.2 — 2026-11-24|-
-@B 0a:0g=03:149+13|Added|A>0c:1ux,0d:4u3
-@B 0a:0h=03:162+11|Changed+1|->0c:1nu
-@B 0a:0i=03:173+6|Added|A
-@B 0a:0j=03:179+7|Changed+1|->01:01
-@B 0a:0k=03:186+24|Added+4|->0d:p2,0d:cp
-@B 0a:0l=03:210+15|Removed+3|-
-@B 0a:0m=04:1+91|Contributing To AgentLogic+4|W
-@B 0a:0n=04:92+53|Mandatory Version Promotion & Historical Pitfall Checklist+2|WNA>0c:623
-@B 0a:0o=04:145+18|Practical Workflow+1|W
-@B 0a:0p=05:1+19|README.md:head|W
-@B 0a:0q=05:20+20|🌌 AgentLogic (V7.1.6)|N>08:00,0a:02~>0a:02
-@B 0a:0r=05:40+24|Why Mockup-Before-Code Changes Everything+1|->0c:3q9
-@B 0a:0s=05:64+45|🚀 30-Second Install|->0a:13,0b:3k,0b:0w,0b:2y~>0b:3k,0b:0w,0b:2y
-@B 0a:0t=05:109+39|🔍 Under the Hood#0|AX>0a:00,08:01,08:00,05:00,0a:10,0b:0w,07:04,07:03,07:02,07:06,07:05,07:09~>0a:00,08:01,08:00,05:00,0a:10,0b:0w,07:04,07:03,07:02,07:06,07:05,07:09#hdr=🌌 AgentLogic (V7.1.6) > 🔍 Under the Hood
-@B 0a:0u=05:148+26|🔍 Under the Hood#1|AX>07:0k,07:0h,07:0j,07:0g,07:08,07:01,07:0c,07:0f,07:07,07:0a,07:0d,07:00,07:0e,07:0b,04:43,0b:6j,05:00,0c:2e0~>07:0k,07:0h,07:0j,07:0g,07:08,07:01,07:0c,07:0f,07:07,07:0a,07:0d,07:00,07:0e,07:0b,04:43,0b:6j,05:00,0c:2e0#hdr=🌌 AgentLogic (V7.1.6) > 🔍 Under the Hood
-@B 0a:0v=05:174+57|🔍 Under the Hood#2|X>0c:6k7,0c:5bu,0c:7w,0c:32s#hdr=🌌 AgentLogic (V7.1.6) > 🔍 Under the Hood
-@B 0a:0w=05:231+56|🔍 Under the Hood#3|NAX#hdr=🌌 AgentLogic (V7.1.6) > 🔍 Under the Hood
-@B 0a:0x=05:287+12|🔍 Under the Hood#4|AX>0c:3ev,0a:00,08:01,08:00,08:0o,04:05,08:05,08:0d,08:09,08:0i,08:0s,04:43,0b:6j,05:00,0c:3es,0c:2dx~>0c:3ev,0a:00,08:01,08:00,08:0o,04:05,08:05,08:0d,08:09,08:0i,08:0s,04:43,0b:6j,05:00,0c:3es,0c:2dx#hdr=🌌 AgentLogic (V7.1.6) > 🔍 Under the Hood
-@B 0a:0y=05:299+40|🔍 Under the Hood#5|WNAX>08:00,0c:5tu~>08:00#hdr=🌌 AgentLogic (V7.1.6) > 🔍 Under the Hood
-@B 0a:0z=05:339+15|🔍 Under the Hood#6|WAX>0a:00,08:01,08:0s,0d:vc~>0a:00,08:01,08:0s#hdr=🌌 AgentLogic (V7.1.6) > 🔍 Under the Hood
-@B 0a:10=06:1+25|Security Policy+3|A>01:01
-@B 0a:11=1a:1+96|install.ps1#0|EX#hdr=# MANDATORY LOGIC GATE
-@B 0a:12=1a:97+61|install.ps1#1|X#hdr=# MANDATORY LOGIC GATE
-@B 0a:13=1b:1+102|install.sh|-
-@B 0a:14=1k:1+8|name+7|-
-@B 0a:15=1k:9+48|profiles#0|X#hdr="profiles"
-@B 0a:16=1k:57+28|profiles#1|X#hdr="profiles"
-@B 0a:17=1k:85+47|optional_modules|-
-@B 0a:18=1k:132+17|host_outputs+2|W
-@B 0a:19=1k:149+33|install|-
-@B 0a:1a=1l:1+132|$schema+18|N
-@B 0a:1b=1l:133+122|install+3|-
+@B 0a:02=03:1+14|Changelog+2|W>07:0f,07:00,04:43,0c:6gz~>07:0f,07:00,04:43
+@B 0a:03=03:15+4|Added — AI Anime / Short-Drama Production Linkage (exp/builtin/, 19 -> 20)|->07:00,0d:p2,0c:5vx~>07:00
+@B 0a:04=03:19+16|Added — All-Scenario UI Integration (17 OSS Projects + Impeccable + Emil Kowalski)+1|WA>0c:2e0,0d:6w,0d:2a7,0c:5vt~>0c:2e0
+@B 0a:05=03:35+8|Changed — Anti-Micromanagement & Rule-vs-Freedom Refactor|W>0c:1ux,0c:5vz,0c:68p,0c:2cq
+@B 0a:06=03:43+7|Added+1|A>0c:15x
+@B 0a:07=03:50+24|Added|WNA>0c:1nu,04:44
+@B 0a:08=03:74+9|V7.1.3 — 2026-12-18+1|->0c:6jv,0c:4iw,0c:1k5
+@B 0a:09=03:83+12|Security & Reliability Hardening+1|A>0d:2t
+@B 0a:0a=03:95+9|Added|-
+@B 0a:0b=03:104+7|Changed+1|W
+@B 0a:0c=03:111+9|Changed+1|W>04:04
+@B 0a:0d=03:120+8|Added|A
+@B 0a:0e=03:128+7|Changed+1|W>0d:mq,0c:1j0
+@B 0a:0f=03:135+22|Security & Reliability Fixes (Full Logic Audit)|WA>0c:5iq,0d:4d,0c:1k5,0c:4iw
+@B 0a:0g=03:157+2|V6.9.2 — 2026-11-24|-
+@B 0a:0h=03:159+13|Added|A>0c:1ux,0d:4u3
+@B 0a:0i=03:172+11|Changed+1|->0c:1nu
+@B 0a:0j=03:183+6|Added|A
+@B 0a:0k=03:189+7|Changed+1|->01:01
+@B 0a:0l=03:196+24|Added+4|->0d:p2,0d:cp
+@B 0a:0m=03:220+15|Removed+3|-
+@B 0a:0n=04:1+91|Contributing To AgentLogic+4|W
+@B 0a:0o=04:92+53|Mandatory Version Promotion & Historical Pitfall Checklist+2|WNA>0c:623
+@B 0a:0p=04:145+18|Practical Workflow+1|W
+@B 0a:0q=05:1+19|README.md:head|W
+@B 0a:0r=05:20+20|🌌 AgentLogic (V7.1.6)|N>08:00,0a:02~>0a:02
+@B 0a:0s=05:40+24|Why Mockup-Before-Code Changes Everything+1|->0c:3q9
+@B 0a:0t=05:64+45|🚀 30-Second Install|->0a:14,0b:3k,0b:0w,0b:2y~>0b:3k,0b:0w,0b:2y
+@B 0a:0u=05:109+39|🔍 Under the Hood#0|AX>0a:00,08:01,08:00,05:00,0a:11,0b:0w,07:05,07:04,07:03,07:07,07:06,07:0a~>0a:00,08:01,08:00,05:00,0a:11,0b:0w,07:05,07:04,07:03,07:07,07:06,07:0a#hdr=🌌 AgentLogic (V7.1.6) > 🔍 Under the Hood
+@B 0a:0v=05:148+22|🔍 Under the Hood#1|AX>07:0n,07:0k,07:0m,07:0j,07:09,07:02,07:0d,07:0i,07:08,07:0b,07:0e,07:00,07:0f,07:0h,07:0c,04:43,0b:6j,05:00,0c:2e0~>07:0n,07:0k,07:0m,07:0j,07:09,07:02,07:0d,07:0i,07:08,07:0b,07:0e,07:00,07:0f,07:0h,07:0c,04:43,0b:6j,05:00,0c:2e0#hdr=🌌 AgentLogic (V7.1.6) > 🔍 Under the Hood
+@B 0a:0w=05:170+58|🔍 Under the Hood#2|X>0c:6k7,0c:5bu,0c:7w,0c:32s#hdr=🌌 AgentLogic (V7.1.6) > 🔍 Under the Hood
+@B 0a:0x=05:228+59|🔍 Under the Hood#3|NAX#hdr=🌌 AgentLogic (V7.1.6) > 🔍 Under the Hood
+@B 0a:0y=05:287+12|🔍 Under the Hood#4|AX>0c:3ev,0a:00,08:01,08:00,08:0o,04:05,08:05,08:0d,08:09,08:0i,08:0s,04:43,0b:6j,05:00,0c:3es,0c:2dx~>0c:3ev,0a:00,08:01,08:00,08:0o,04:05,08:05,08:0d,08:09,08:0i,08:0s,04:43,0b:6j,05:00,0c:3es,0c:2dx#hdr=🌌 AgentLogic (V7.1.6) > 🔍 Under the Hood
+@B 0a:0z=05:299+40|🔍 Under the Hood#5|WNAX>08:00,0c:5tu~>08:00#hdr=🌌 AgentLogic (V7.1.6) > 🔍 Under the Hood
+@B 0a:10=05:339+15|🔍 Under the Hood#6|WAX>0a:00,08:01,08:0s,0d:vc~>0a:00,08:01,08:0s#hdr=🌌 AgentLogic (V7.1.6) > 🔍 Under the Hood
+@B 0a:11=06:1+25|Security Policy+3|A>01:01
+@B 0a:12=1b:1+96|install.ps1#0|EX#hdr=# MANDATORY LOGIC GATE
+@B 0a:13=1b:97+61|install.ps1#1|X#hdr=# MANDATORY LOGIC GATE
+@B 0a:14=1c:1+102|install.sh|-
+@B 0a:15=1l:1+8|name+7|-
+@B 0a:16=1l:9+48|profiles#0|X#hdr="profiles"
+@B 0a:17=1l:57+28|profiles#1|X#hdr="profiles"
+@B 0a:18=1l:85+47|optional_modules|-
+@B 0a:19=1l:132+17|host_outputs+2|W
+@B 0a:1a=1l:149+33|install|-
+@B 0a:1b=1m:1+132|$schema+18|N
+@B 0a:1c=1m:133+122|install+3|-

@@ -29,7 +29,7 @@ try {
   // 1. Check built-in packs
   const chk = exp.checkPacks({ repoRoot, projectRoot: fakeProject, userHome: fakeHome });
   assert.strictEqual(chk.ok, true, `exp check failed: ${JSON.stringify(chk.errors)}`);
-  assert.ok(chk.checkedCount >= 20, `Expected >=20 builtin packs, got ${chk.checkedCount}`);
+  assert.ok(chk.checkedCount >= 21, `Expected >=21 builtin packs, got ${chk.checkedCount}`);
 
   // 2. Route backend intents
   const rDb = exp.routePacks({
@@ -113,6 +113,15 @@ try {
     userHome: fakeHome,
   });
   assert.ok(rAnime.matches.length > 0 && rAnime.matches[0].id === 'anime-drama-pipeline', 'Expected anime-drama-pipeline match');
+
+  const rMotion3d = exp.routePacks({
+    intent: '3d blender headless timing.json hyperframes blind ab studio render',
+    role: 5,
+    repoRoot,
+    projectRoot: fakeProject,
+    userHome: fakeHome,
+  });
+  assert.ok(rMotion3d.matches.length > 0 && rMotion3d.matches[0].id === 'motion-3d-studio-routing', 'Expected motion-3d-studio-routing match');
 
   // 3. Page full L2 pack and single entry within token budget
   const pagedFull = exp.pagePack({

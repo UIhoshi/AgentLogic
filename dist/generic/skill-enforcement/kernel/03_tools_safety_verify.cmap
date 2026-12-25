@@ -29,6 +29,7 @@
   ambiguous-behavior => >=2 independent evidence paths(e.g. read+runtime or log+screenshot)
 @question_boundaries search(where?)->read(what?); read->runtime/build(does it run?); read->screenshot(how does it look?); local->ext(current remote?); planning->actual-evidence(never close facts)
 @anti_patterns ban=(search-hit-closure,static-read-runtime-closure,build-success-ui-closure,layout-without-boundary-check,visual-only-hidden-logic,memory-current-fact,stale-note-closure,write-first-diagnosis,unconfirmed-shell-mut,remote-first-mut,permission-blind-exec,planner-only-closure,single-weak-evidence)
+@instrumental_qa_and_ab for visual/motion/media/numeric QA, pair screenshots with deterministic probe scripts (contact sheet, hero median color-hex check, last-to-first loop seam delta, contact/clipping check, FFmpeg loudness/black-frame probe) rather than subjective impressions; on multi-round iterative visual/motion tuning, run a fresh blind A/B comparison (old vs new via `verify:independent-verifier`) and keep the new version ONLY if it wins (blocks late fixes from regressing earlier wins)
 @safe_labels use-when-missing-evidence: unverified | partially verified | inferred from static read | likely location only | needs runtime confirmation | needs visual confirmation | needs authoritative remote verification | blocked on required verification tool
 
 ## 3. Grok Build Complementary Operational Integration (M44 — Source: https://github.com/xai-org/grok-build)
@@ -46,6 +47,7 @@
 ## 4. Affordance-First Tool Use (M21,M24,M25,M51)
 @affordance_loop intent -> evidence/artifact-needed -> closest-native-tool-family -> optional-specialist(only when adding real capability, never ceremony) -> verify-result
 @friction_rule map-before-search; confirm-before-high-risk(destructive,creds,egress,remote-state,install,release,trust); prefer-smallest-sufficient-tool
+@checking_budget match audit depth to risk (never turn small tweaks into endless self-audits or agent-to-agent permission loops); for long/autonomous runs define machine-provable completion criteria (exit code + artifact probe) and bounded deadlines instead of vague subjective goals
 
 ## 5. Declarative CLI Tool Runtime (`tool-runtime.js`)
 @tool_runtime registry=`contracts/tool-registry.json` policy=`~/.agentlogic/tool-policy.json` (default=ask-first, argv-only, ZERO pipe-to-shell)

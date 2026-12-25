@@ -116,7 +116,8 @@
       ],
       "default_experience_packs": [
         "media-storyboard-core",
-        "anime-drama-pipeline"
+        "anime-drama-pipeline",
+        "motion-3d-studio-routing"
       ]
     },
     {
@@ -215,7 +216,8 @@
         "playtest-qa"
       ],
       "default_experience_packs": [
-        "game-gameplay-feel"
+        "game-gameplay-feel",
+        "motion-3d-studio-routing"
       ]
     },
     {
@@ -236,7 +238,8 @@
       ],
       "default_experience_packs": [
         "media-storyboard-core",
-        "anime-drama-pipeline"
+        "anime-drama-pipeline",
+        "motion-3d-studio-routing"
       ]
     },
     {

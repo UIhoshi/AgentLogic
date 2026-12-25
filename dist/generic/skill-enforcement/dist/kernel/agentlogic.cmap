@@ -76,6 +76,7 @@
 @E game-gameplay-feel=L2|r=10|sr=gameplay-feel|t=game,phaser,canvas,threejs,webgl,physics,audio,playtest|tools=rg,playwright|exp/builtin/game-gameplay-feel.cmap
 @E gh-pr-ci-sop=L2|r=1,8|sr=pr-ci-triage|t=github,ci,pr,actions,triage,git|tools=gh,rg|exp/builtin/gh-pr-ci-sop.cmap
 @E media-storyboard-core=L2|r=5,11|sr=image-art-director|t=image,video,storyboard,manga,webtoon,screenplay,mockup,remotion,music,continuity|tools=ffmpeg|exp/builtin/media-storyboard-core.cmap
+@E motion-3d-studio-routing=L2|r=5,10,11|sr=code-video-remotion|t=motion,3d,blender,threejs,hyperframes,remotion,unreal,cad,timing,ffmpeg,studio,video,animation,qa,blind-ab|tools=ffmpeg,playwright|exp/builtin/motion-3d-studio-routing.cmap
 @E novel-story-craft=L2|r=6|sr=story-craft|t=novel,fiction,story,writing,worldbuilding,continuity,prose|tools=rg|exp/builtin/novel-story-craft.cmap
 @E office-doc-qa=L2|r=4|sr=pdf-render-qa|t=office,docx,xlsx,pptx,pdf,excel,spreadsheet,deck,tieout,formula,web-ppt,slides|tools=pdftoppm|exp/builtin/office-doc-qa.cmap
 @E ui-craft-hardening=L2|r=2|sr=modern-web-a11y|t=a11y,axe-core,cls,layout-shift,i18n,rtl,overflow,hardening,storybook,playwright,audit,polish,critique,responsive,forms,empty-state|tools=rg,playwright|exp/builtin/ui-craft-hardening.cmap

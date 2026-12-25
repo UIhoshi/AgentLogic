@@ -129,7 +129,8 @@
           "exp/builtin/chrome-mv3-pitfalls.cmap",
           "exp/builtin/diagram-clarity-core.cmap",
           "exp/builtin/media-storyboard-core.cmap",
-          "exp/builtin/anime-drama-pipeline.cmap"
+          "exp/builtin/anime-drama-pipeline.cmap",
+          "exp/builtin/motion-3d-studio-routing.cmap"
         ]
       }
     },
@@ -188,7 +189,8 @@
           "exp/builtin/chrome-mv3-pitfalls.cmap",
           "exp/builtin/diagram-clarity-core.cmap",
           "exp/builtin/media-storyboard-core.cmap",
-          "exp/builtin/anime-drama-pipeline.cmap"
+          "exp/builtin/anime-drama-pipeline.cmap",
+          "exp/builtin/motion-3d-studio-routing.cmap"
         ]
       }
     },
@@ -247,7 +249,8 @@
           "exp/builtin/chrome-mv3-pitfalls.cmap",
           "exp/builtin/diagram-clarity-core.cmap",
           "exp/builtin/media-storyboard-core.cmap",
-          "exp/builtin/anime-drama-pipeline.cmap"
+          "exp/builtin/anime-drama-pipeline.cmap",
+          "exp/builtin/motion-3d-studio-routing.cmap"
         ]
       }
     }
@@ -304,7 +307,8 @@
       "exp/builtin/chrome-mv3-pitfalls.cmap",
       "exp/builtin/diagram-clarity-core.cmap",
       "exp/builtin/media-storyboard-core.cmap",
-      "exp/builtin/anime-drama-pipeline.cmap"
+      "exp/builtin/anime-drama-pipeline.cmap",
+      "exp/builtin/motion-3d-studio-routing.cmap"
     ]
   }
 }

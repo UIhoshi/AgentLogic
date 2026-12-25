@@ -9,6 +9,7 @@
 ## 2. Skill and Tool Routing & Autonomous Enforcement (M48,M49,M53)
 @routing_rule `Skill available` != `tool permitted`; `tool succeeded` != `claim verified`; select closest native tool first (M51), narrowest matching skill second
 @proc Mandatory routing procedure: 1=classify problem+claim > 2=select evidence tool family > 3=select narrowest skill > 4=confirm availability+perms+trust > 5=post-result verify > 6=downgrade if evidence unavailable
+@tool_decision_chain before-line-1 decision gate ("when to use what"): 1=classify-output-and-runtime(interactive-browser | offline-raytrace | parametric-cad | code-video-ui-demo | anime-avatar | open-world | upscale-post | backend/cli) > 2=lock-primary-engine-before-coding(never default to a familiar wrong engine) > 3=probe-host-env-and-select-minimal-combo(1-4 tools matched to OS/VRAM/budget/existing package.json; never blind-install an entire catalog) > 4=reuse-ready-blocks-and-tool-cards(search existing component/transition libraries & `tool-runtime.js card` before writing custom glue) > 5=tier-effort-and-split-builder-vs-verifier(deep reasoning for architecture/direction/blind review; lightweight execution for deterministic glue/FFmpeg)
 @matrix Problem-to-path matrix:
   nav-project => freshness > .cmap/ or PROJECT_MAP/CODE_MAP > targeted-search-gaps-only > paged-read (`wayfinder`/`research`)
   bug-fix => reproduce/log > call-chain > narrow-fix > command-validate (record root-cause in .cmap/overlay or ERRORS.md)
@@ -23,6 +24,7 @@
   gh-pr-ci => `gh-pr-ci-triage` (`gh auth status` > inspect Actions logs/threads > plan)
   data-viz => `web-data-visualization` + dual desktop/mobile + URL-state + a11y
   web-game => `web-game-studio` + `modern-web-guidance` + deterministic browser playtest
+  motion-3d-anime-engine => `motion-3d-studio-routing` + `anime-drama-pipeline` (CAD/STEP -> 3D parts; Three.js/WebGPU -> interactive web 3D; Blender headless/MCP -> offline ray-traced hero; HyperFrames/Remotion -> code video/UI demos; AniSora/FramePack/See-through/Inochi2D/CosyVoice -> anime/VTuber; Unreal MCP -> open worlds; Video2X/Anime4K -> upscale/post)
   skill-audit => `skill-evaluator` (`eval-skills.ps1`)
   media/novel/screenplay/career/diagram => `multimodal-media-director` | `novel-story-architect` | `screenplay-manga-director` | `career-job-search` | `diagram-flowchart-architect`
 
