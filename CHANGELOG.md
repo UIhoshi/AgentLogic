@@ -2,6 +2,9 @@
 
 ## V7.1.6 — 2026-12-23
 
+### Changed — License Upgraded to `MITNC-1.1`
+- Upgraded [`LICENSE`](./LICENSE), [`README.md`](./README.md) badge, [`kernel/07_publishing_and_release.cmap`](./kernel/07_publishing_and_release.cmap) (`@default_license`), and [`kernel/00_version_v7_1_6.cmap`](./kernel/00_version_v7_1_6.cmap) from `MITNC-1.0` to **`MITNC-1.1`** (`MIT + No Capture License`, `SPDX-License-Identifier: LicenseRef-MITNC-1.1`).
+
 ### Added — Scenario-to-Tool Decision Chain & 3D/Motion Studio Routing (`exp/builtin/`, `20 -> 21`)
 - **Core Thinking-Chain Upgrades (`kernel/04_skills_and_roles.cmap`, `kernel/03_tools_safety_verify.cmap`, `kernel/06_memory_and_maps.cmap`)**:
   - Added `@tool_decision_chain` (pre-coding "when to use what" gate: classify output & runtime -> lock primary engine before line 1 -> probe host env & pick minimal 1–4 tool combo -> reuse existing blocks & Tool Cards -> tier effort & split builder vs verifier) and `motion-3d-anime-engine` routing in `@matrix`.

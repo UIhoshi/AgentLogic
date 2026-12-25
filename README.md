@@ -24,7 +24,7 @@ or begin implementation before the logic-entry loop above has been completed.
 [![Version](https://img.shields.io/badge/Version-V7.1.6-emerald?style=flat-square)](./kernel/00_version_v7_1_6.cmap)
 [![UI Gate](https://img.shields.io/badge/UI_Gate-Mockup_Before_Code-indigo?style=flat-square)](#why-mockup-before-code-changes-everything)
 [![Hosts](https://img.shields.io/badge/Hosts-Antigravity_%7C_Codex-slate?style=flat-square)](#-30-second-install)
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg?style=flat-square)](./LICENSE)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg?style=flat-square)](./LICENSE)
 [![CI](https://github.com/UIhoshi/AgentLogic/actions/workflows/validate-package.yml/badge.svg)](https://github.com/UIhoshi/AgentLogic/actions/workflows/validate-package.yml)
 
 [Why Mockup-Before-Code](#why-mockup-before-code-changes-everything) · [Watch It Run](#-how-it-works-in-18-seconds) · [30s Install](#-30-second-install) · [Under the Hood](#-under-the-hood) · [Changelog](./CHANGELOG.md)

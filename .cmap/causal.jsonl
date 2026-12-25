@@ -63,3 +63,5 @@
 {"kind":"edge","id":"E0031","from":"C0031","to":"C0032","rel":"PRODUCES","reason":"","ts":"2026-12-24T01:22:40.163Z"}
 {"kind":"node","id":"C0033","role":"outcome","summary":"Integrate scenario-to-tool decision routing (@tool_decision_chain, @instrumental_qa_and_ab, @checking_budget), motion-3d-studio-routing (20->21), anime-drama-pipeline 6-recipe enrichment, and ffmpeg -nostdin/bt709 card hardening","artifacts":[],"status":"active","ts":"2026-12-25T20:45:27.575Z"}
 {"kind":"edge","id":"E0032","from":"C0032","to":"C0033","rel":"PRODUCES","reason":"","ts":"2026-12-25T20:45:27.575Z"}
+{"kind":"node","id":"C0034","role":"outcome","summary":"Upgrade default license standard from MITNC-1.0 to MITNC-1.1 (LicenseRef-MITNC-1.1) across LICENSE, README.md, kernel/07_publishing_and_release.cmap, kernel/00_version_v7_1_6.cmap, and CHANGELOG.md","artifacts":[],"status":"active","ts":"2026-12-25T21:03:15.517Z"}
+{"kind":"edge","id":"E0033","from":"C0033","to":"C0034","rel":"PRODUCES","reason":"","ts":"2026-12-25T21:03:15.517Z"}
