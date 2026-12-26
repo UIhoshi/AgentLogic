@@ -46,6 +46,21 @@ Classify every UI surface before choosing layout, density, or motion. Never appl
 | **Automated A11y Audit** | `axe-core` (`@axe-core/playwright`) | `@axe-core/playwright` / Chrome DevTools `a11y-debugging` | Catch contrast, ARIA, labels & keyboard traps early. |
 | **E2E & Visual QA** | `Playwright` | `Playwright` / `agent-browser` | Desktop + `390x844` mobile + `?t=` & interruption tests. |
 
+### Expressive & Designer Typography Library Routing (`@expressive_type`)
+
+Inspect `package.json` first and choose **at most 1 focal display medium** per cover/hero/poster moment. Always keep semantic DOM text or an `aria-label` behind Canvas/WebGL/ASCII/path-warped lettering, and render a clean static fallback under `prefers-reduced-motion`.
+
+| Library | Best-Fit Scenario | Notes / Guardrails |
+| :--- | :--- | :--- |
+| `fontsource/fontsource` | Baseline self-hosted webfonts (`@fontsource/*`) | Zero-CLS metric-matched fallback; no unpinned remote CDNs. |
+| `danielpetho/fancy` | Kinetic & interactive UI display headlines | Pair with real DOM headings; respect `prefers-reduced-motion`. |
+| `basementstudio/shader-lab` | GLSL/WebGL shader typography & liquid/distortion covers | Pause off-screen via `IntersectionObserver`; keep DOM fallback text. |
+| `rough-stuff/rough` (`rough.js`) | Hand-drawn sketchy underlines, frames & editorial accents | Keep crisp body text readable; limit sketch strokes to focal callouts. |
+| `patorjk/figlet.js` | Retro / CLI / dev-tool ASCII banner display | Wrap in `aria-hidden` with an accessible plain-text heading for SR/SEO. |
+| `opentypejs/opentype.js` | OpenType glyph Bezier contour decomposition & morphing | Ideal for custom SVG title animations and variable-path effects. |
+| `paperjs/paper.js` | Vector path warping, boolean lettering & generative Canvas posters | Render crisp Retina DPR scaling + static reduced-motion snapshot. |
+| `protectwise/troika` (`troika-three-text`) | Resolution-independent 3D/WebGL SDF typography | Pair with `Three.js`/`R3F` stages; expose semantic DOM label/overlay. |
+
 ---
 
 ## Part 3: Micro-Interaction, Frequency & Interruptible UI Standards
@@ -126,6 +141,26 @@ Test real surfaces against ugly inputs rather than idealized short English strin
 - **Product-Shot Stagecraft (Heroes / Bento Cards)**: When showing a miniature product UI preview, crop intentionally onto **one focal story** (avoid dense fake rows, bare wireframes, and boxed equal-margin screenshots), use real copy only on the focal element (quiet lines for context), and overlap a small satellite element (toast/popover/phone) across the frame edge for depth.
 - **Micro-Viz Glyphs & Monochrome Spotlight Bento**: In Bento feature grids or KPI cards, replace generic static icons with stripped-down `1px` live silhouettes (`~120×70px` sparklines, depth curves, heatmaps, network graphs, gauges — zero axes/gridlines/legend clutter, max 1 readout + 1 label). Keep ~90% of tiles quiet monochrome on matte surfaces and spotlight only the hovered/active tile or category in one accent hue; gate loops via `IntersectionObserver`/hover on shared `rAF`/Canvas2D/CSS (never N× `setInterval` React renders), bind `Operate` dashboards strictly to real data (illustrative only on `Persuade` cards), and freeze to a representative frame under `prefers-reduced-motion`.
 - **Executive/User Animated Widget Cards & Web-PPT Data Reveals**: For consumer dashboards, admin consoles, and interactive HTML/Web-PPT slide decks (light-mode counterpart to Monochrome Spotlight Bento), follow `1 card = 1 KPI + 1 bespoke micro-encoding + 1 delta/goal cue` (arc gauge, dashed goal-line bars, pill-tip horizontal bars, dot-matrix grid, color-graded status track, stacked category strip, or smooth SVG `stroke-dashoffset` sparkline) on soft-tint ground + crisp elevated cards. Synchronize `NumberFlow`/`tabular-nums` counter roll with mark fill (`~600–900ms` strong `ease-out`, light stagger) as a **one-shot reveal** on viewport or slide entry (retarget smoothly on live filter/data updates — never loop back to `0` infinitely in production). On Web-PPT decks, keep rapid arrow-key slide navigation 100% interruptible, render **100% final values/marks under `@media print` / PDF export** (never frozen at `0` or `opacity: 0`), and render final state immediately under `prefers-reduced-motion`.
+
+- **Scene-to-Gradient 4-Stop Atmospheric Backdrops (`@scene_to_gradient`)**: For hero covers, photo-backed showcases, and atmospheric UI grounds, sample **4 optical light stops** from the project's own photography first (or choose a starter anchor below) instead of sterile `#000`/`#FFF` or flat 2-stop linear gradients:
+  1. **Tinted Highlight / Ink** (`L ~92–96%`, never raw `#FFF`) — serves both mist glow and primary light text.
+  2. **Off-Center Key Mid-Light** — directional diffused warmth or focal hue.
+  3. **Diagonal Counter-Tone Mid-Shadow** — warm-cool or complementary tension for spatial depth.
+  4. **Hue-Tinted Shadow Floor** (`L ~4–12%`, never sterile `#000`) — anchors bottom copy and controls at `>= 4.5:1` / `>= 7:1` contrast.
+  Blend stops as a multi-anchor radial/mesh dissolve plus subtle 35mm anti-banding grain. Match Surface Mode: **`Persuade`** = full photo-to-gradient dissolve; **`Operate`** = Stop-4 tinted shell + restrained `6–14%` ambient wash; **`Read`** = opening masthead/cover only.
+
+  | Starter Palette | Stop 1 (Highlight/Ink) | Stop 2 (Key Light) | Stop 3 (Counter-Tone) | Stop 4 (Shadow Floor) |
+  | :--- | :--- | :--- | :--- | :--- |
+  | `Tokyo Midnight` | `#F4E6D2` | `#E59654` | `#1F6E6A` | `#0A1114` |
+  | `California Haze` | `#FCE3C4` | `#E08266` | `#6A587B` | `#181722` |
+  | `Hong Kong 1962` | `#F7DFC2` | `#B23532` | `#265952` | `#120A0A` |
+  | `Parisian Dawn` | `#F8F2EC` | `#D6A4A8` | `#5E758E` | `#171C24` |
+  | `Arrakis Gold` | `#FAF0DC` | `#E2AF6F` | `#9E5B34` | `#1A130F` |
+  | `Seoul Afterglow` | `#F2EDF6` | `#D47B9E` | `#3A589C` | `#0C1020` |
+  | `Nordic Winter` | `#EFF4F6` | `#9CB8C6` | `#335B5E` | `#0D171C` |
+  | `Roman Afternoon` | `#FAF1E1` | `#D97B54` | `#5E6B47` | `#1C1612` |
+  | `Ocean Solitude` | `#EAF3F5` | `#78B0BE` | `#244A73` | `#07111F` |
+  | `Silver Gelatin` | `#F4F3EE` | `#BAB8B1` | `#545558` | `#0D0E10` |
 
 ### 5. Spatial Rhythm & Canonical Responsive Layouts
 - **4px Base Rhythm & Proximity**: Snap spacing to `4 / 8 / 12 / 16 / 24 / 32 / 48 / 64px` (`2px` only inside tight icon/chip clusters). Keep inner group padding `<= 0.5×` outer gap, and give headings **more space above than below** so ownership reads instantaneously.

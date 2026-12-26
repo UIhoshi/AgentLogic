@@ -303,13 +303,58 @@ function discoverPacks({ repoRoot, projectRoot, userHome, layerFilter } = {}) {
   return { dirs, effective, all };
 }
 
+const CJK_QUERY_RULES = [
+  { rx: /3d\s*角色|立绘转\s*3d|捏人|捏脸|绑骨|刷权重|瞳孔骨骼|皮套|二次元\s*3d|vrm|3dアバター|きゃらくる/i, terms: ['charakuru', 'vrm', '3d-avatar', 'vtuber', 'rigging', 'pupil-bone', 'blender'] },
+  { rx: /配色|色板|色彩设计|色温|色相环|明度对比|彩度对比|配色の表現図鑑|插画配色|立绘配色|世界观配色/i, terms: ['color', 'palette', 'illustration', 'color-harmony', '60-30-10', 'lighting', 'prompt-dictionary'] },
+  { rx: /参考图|姿势库|深度图|三视图|角色卡|角色设定卡|服装库|发型库|人像库|素体白模|白模/i, terms: ['character-ref', 'pose-gallery', 'depth-map', 'character-sheet', '3-view', 'costume', 'portrait', 'mcp', 'ai-pose-gallery'] },
+  { rx: /表情|微表情|喜怒哀乐|神态|眼神|眉眼|眉毛|嘴角|口型|脸红|照れ|苦笑|困惑|冷笑|轻蔑|泣き笑い|表情表現/i, terms: ['expression', 'facial-expression', 'emotion', 'eyes', 'eyebrows', 'mouth', 'blush', 'illustration'] },
+  { rx: /环境特效|氛围特效|环境氛围|光效|粒子|丁达尔|体积光|耶稣光|焦外|散景|镜头光晕|薄雾|浓雾|烟雾|热浪|水花|花瓣|动态模糊|速度线|残影|冲击波|胶片颗粒|色差|漏光|暗角|焦散|虹彩|消散|エフェクト図鑑/i, terms: ['environment', 'atmosphere', 'effects', 'vfx', 'lighting-fx', 'particles', 'mist', 'fog', 'volumetric', 'bokeh', 'film-grain', 'caustics'] },
+  { rx: /字体设计|封面字|艺术字|表现力字体|字符画|手绘风|立体字|文字特效|组件库|设计令牌|设计系统/i, terms: ['typography', 'fontsource', 'fancy', 'shader-lab', 'rough', 'figlet', 'opentype', 'troika', 'paperjs', 'components'] },
+  { rx: /引擎选型|盲测|时间轴|无头渲染|渲染管线|产品演示视频/i, terms: ['motion', 'blender', 'hyperframes', 'remotion', 'timing', 'blind-ab', 'studio'] },
+  { rx: /漫剧|动画短剧|口型同步|配音克隆|声纹|30秒样片|三模态角色库|二次元短剧/i, terms: ['anime', 'short-drama', 'manga-drama', 'lip-sync', 'voice-clone', 'character-library', 'pilot'] },
+  { rx: /概念图|视觉方向|界面设计|重设计|界面打磨|仪表盘美化|电影感渐变|氛围背景|溶图背景|网格渐变|弥散渐变|光影背景/i, terms: ['ui', 'ux', 'design', 'mockup', 'layout', 'backdrop', 'gradient', 'cinematic', 'mesh-gradient'] },
+  { rx: /动效|微交互|可打断|弹簧动画|数字滚动|过渡动画/i, terms: ['motion', 'animation', 'spring', 'easing', 'interruptible'] },
+  { rx: /无障碍|布局偏移|多语言适配|国际化|极值数据/i, terms: ['a11y', 'cls', 'i18n', 'rtl', 'hardening', 'storybook'] },
+  { rx: /浏览器插件|谷歌插件|chrome扩展|侧边栏扩展/i, terms: ['chrome', 'mv3', 'extension', 'service-worker'] },
+  { rx: /数据库迁移|锁超时|加索引|建表/i, terms: ['postgres', 'sql', 'migrations', 'indexing'] },
+  { rx: /幂等|并发|分布式锁|消息队列|支付重试|事务/i, terms: ['idempotency', 'concurrency', 'transactions', 'queues', 'outbox'] },
+  { rx: /多租户|越权|鉴权|回调验签/i, terms: ['multitenant', 'idor', 'auth', 'jwt', 'webhook'] },
+  { rx: /部署|容器|环境变量|回滚|镜像/i, terms: ['devops', 'docker', 'deploy', 'ci', 'secrets'] },
+  { rx: /安全审计|漏洞排查|威胁建模/i, terms: ['appsec', 'security', 'stride', 'audit'] },
+  { rx: /简历|履历书|职务经历书|求职|面试准备/i, terms: ['resume', 'rirekisho', 'ats', 'career', 'interview'] },
+  { rx: /财报|表格公式|幻灯片|word报告|pdf导出/i, terms: ['office', 'excel', 'pptx', 'docx', 'pdf'] },
+  { rx: /流程图|架构图|时序图|泳道图|脑图/i, terms: ['diagram', 'flowchart', 'drawio', 'excalidraw', 'mermaid'] },
+  { rx: /小说|长篇连载|剧情连续性|世界观设定/i, terms: ['novel', 'fiction', 'continuity', 'worldbuilding'] },
+  { rx: /浏览器游戏|游戏手感|玩法测试/i, terms: ['game', 'gameplay', 'phaser', 'threejs', 'playtest'] },
+];
+
+function escapeRegex(str) {
+  return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function textHasToken(hay, token) {
+  const t = String(token || '').toLowerCase();
+  if (!t) return false;
+  if (t.length <= 4 && /^[a-z0-9_.-]+$/.test(t)) {
+    return new RegExp(`(?:^|[^a-z0-9])${escapeRegex(t)}(?:$|[^a-z0-9])`).test(hay);
+  }
+  return hay.includes(t);
+}
+
 function tokenizeQuery(text) {
-  return [...new Set(
-    String(text || '')
-      .toLowerCase()
+  const raw = String(text || '');
+  const lowered = raw.toLowerCase();
+  const tokens = new Set(
+    lowered
       .split(/[^a-z0-9_.-]+/)
       .filter((t) => t.length >= 2)
-  )];
+  );
+  for (const rule of CJK_QUERY_RULES) {
+    if (rule.rx.test(raw)) {
+      for (const term of rule.terms) tokens.add(term);
+    }
+  }
+  return [...tokens];
 }
 
 function routePacks({ intent, role, subrole, stack, top = 5, repoRoot, projectRoot, userHome } = {}) {
@@ -355,7 +400,7 @@ function routePacks({ intent, role, subrole, stack, top = 5, repoRoot, projectRo
       } else if (idLower.includes(qt)) {
         score += 3;
         reasons.push(`id:${qt}`);
-      } else if (summaryLower.includes(qt)) {
+      } else if (textHasToken(summaryLower, qt)) {
         score += 1;
       }
     }
@@ -364,7 +409,7 @@ function routePacks({ intent, role, subrole, stack, top = 5, repoRoot, projectRo
       const hay = `${hr.id} ${hr.text}`.toLowerCase();
       let hits = 0;
       for (const qt of qTokens) {
-        if (hay.includes(qt)) hits += 1;
+        if (textHasToken(hay, qt)) hits += 1;
       }
       if (hits > 0) {
         score += Math.min(hits * 2, 4);
@@ -376,7 +421,7 @@ function routePacks({ intent, role, subrole, stack, top = 5, repoRoot, projectRo
       const hay = `${ct.id} ${ct.text}`.toLowerCase();
       let hits = 0;
       for (const qt of qTokens) {
-        if (hay.includes(qt)) hits += 1;
+        if (textHasToken(hay, qt)) hits += 1;
       }
       if (hits > 0) {
         score += Math.min(hits, 3);
@@ -388,7 +433,7 @@ function routePacks({ intent, role, subrole, stack, top = 5, repoRoot, projectRo
       const hay = `${r.id} ${r.symptom} ${r.cause} ${r.fix} ${r.guard}`.toLowerCase();
       let hits = 0;
       for (const qt of qTokens) {
-        if (hay.includes(qt)) hits += 1;
+        if (textHasToken(hay, qt)) hits += 1;
       }
       if (hits > 0) {
         score += Math.min(hits * 2, 6);
@@ -400,7 +445,7 @@ function routePacks({ intent, role, subrole, stack, top = 5, repoRoot, projectRo
       const hay = h.text.toLowerCase();
       let hits = 0;
       for (const qt of qTokens) {
-        if (hay.includes(qt)) hits += 1;
+        if (textHasToken(hay, qt)) hits += 1;
       }
       if (hits > 0) {
         score += Math.min(hits, 3);
@@ -412,7 +457,7 @@ function routePacks({ intent, role, subrole, stack, top = 5, repoRoot, projectRo
       const hay = `${s.heading} ${s.keywords.join(' ')}`.toLowerCase();
       let hits = 0;
       for (const qt of qTokens) {
-        if (hay.includes(qt)) hits += 1;
+        if (textHasToken(hay, qt)) hits += 1;
       }
       if (hits > 0) {
         score += Math.min(hits * 2, 5);

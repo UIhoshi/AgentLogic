@@ -117,7 +117,12 @@
       "default_experience_packs": [
         "media-storyboard-core",
         "anime-drama-pipeline",
-        "motion-3d-studio-routing"
+        "motion-3d-studio-routing",
+        "avatar-3d-vrm-charakuru",
+        "illustration-color-design",
+        "character-ref-workbench-mcp",
+        "illustration-expression-prompts",
+        "illustration-environment-effects"
       ]
     },
     {
@@ -217,7 +222,11 @@
       ],
       "default_experience_packs": [
         "game-gameplay-feel",
-        "motion-3d-studio-routing"
+        "motion-3d-studio-routing",
+        "avatar-3d-vrm-charakuru",
+        "character-ref-workbench-mcp",
+        "illustration-expression-prompts",
+        "illustration-environment-effects"
       ]
     },
     {
@@ -239,7 +248,11 @@
       "default_experience_packs": [
         "media-storyboard-core",
         "anime-drama-pipeline",
-        "motion-3d-studio-routing"
+        "motion-3d-studio-routing",
+        "illustration-color-design",
+        "character-ref-workbench-mcp",
+        "illustration-expression-prompts",
+        "illustration-environment-effects"
       ]
     },
     {

@@ -29,7 +29,7 @@ try {
   // 1. Check built-in packs
   const chk = exp.checkPacks({ repoRoot, projectRoot: fakeProject, userHome: fakeHome });
   assert.strictEqual(chk.ok, true, `exp check failed: ${JSON.stringify(chk.errors)}`);
-  assert.ok(chk.checkedCount >= 21, `Expected >=21 builtin packs, got ${chk.checkedCount}`);
+  assert.ok(chk.checkedCount >= 26, `Expected >=26 builtin packs, got ${chk.checkedCount}`);
 
   // 2. Route backend intents
   const rDb = exp.routePacks({
@@ -122,6 +122,83 @@ try {
     userHome: fakeHome,
   });
   assert.ok(rMotion3d.matches.length > 0 && rMotion3d.matches[0].id === 'motion-3d-studio-routing', 'Expected motion-3d-studio-routing match');
+
+  const rVrm = exp.routePacks({
+    intent: 'charakuru vrm 3d avatar vtuber rigging pupil bone tripo blender',
+    role: 5,
+    repoRoot,
+    projectRoot: fakeProject,
+    userHome: fakeHome,
+  });
+  assert.ok(rVrm.matches.length > 0 && rVrm.matches[0].id === 'avatar-3d-vrm-charakuru', `Expected avatar-3d-vrm-charakuru match, got ${JSON.stringify(rVrm.matches.slice(0, 3))}`);
+
+  const rColor = exp.routePacks({
+    intent: 'illustration color palette 60-30-10 harmony temperature prompt dictionary',
+    role: 5,
+    repoRoot,
+    projectRoot: fakeProject,
+    userHome: fakeHome,
+  });
+  assert.ok(rColor.matches.length > 0 && rColor.matches[0].id === 'illustration-color-design', `Expected illustration-color-design match, got ${JSON.stringify(rColor.matches.slice(0, 3))}`);
+
+  const rRefMcp = exp.routePacks({
+    intent: 'ai-pose-gallery mcp character sheet 3-view pose depth costume portrait',
+    role: 11,
+    repoRoot,
+    projectRoot: fakeProject,
+    userHome: fakeHome,
+  });
+  assert.ok(rRefMcp.matches.length > 0 && rRefMcp.matches[0].id === 'character-ref-workbench-mcp', `Expected character-ref-workbench-mcp match, got ${JSON.stringify(rRefMcp.matches.slice(0, 3))}`);
+
+  const rExprType = exp.routePacks({
+    intent: 'expressive typography opentype troika rough figlet paperjs shader-lab fancy fontsource',
+    role: 2,
+    repoRoot,
+    projectRoot: fakeProject,
+    userHome: fakeHome,
+  });
+  assert.ok(rExprType.matches.length > 0 && rExprType.matches[0].id === 'ui-stack-components', `Expected ui-stack-components match for expressive typography, got ${JSON.stringify(rExprType.matches.slice(0, 3))}`);
+
+  const rExprPrompt = exp.routePacks({
+    intent: 'facial expression prompt wry smile furrowed brows blushing downcast eyes',
+    role: 5,
+    repoRoot,
+    projectRoot: fakeProject,
+    userHome: fakeHome,
+  });
+  assert.ok(rExprPrompt.matches.length > 0 && rExprPrompt.matches[0].id === 'illustration-expression-prompts', `Expected illustration-expression-prompts match, got ${JSON.stringify(rExprPrompt.matches.slice(0, 3))}`);
+
+  const rEnvFx = exp.routePacks({
+    intent: 'volumetric lighting god rays soft mist glowing dust particles water caustics film grain',
+    role: 5,
+    repoRoot,
+    projectRoot: fakeProject,
+    userHome: fakeHome,
+  });
+  assert.ok(rEnvFx.matches.length > 0 && rEnvFx.matches[0].id === 'illustration-environment-effects', `Expected illustration-environment-effects match, got ${JSON.stringify(rEnvFx.matches.slice(0, 3))}`);
+
+  const cjkCases = [
+    { role: 5, intent: '帮我把这张二次元立绘做成 3D 角色，自动绑骨加瞳孔骨骼', expect: 'avatar-3d-vrm-charakuru' },
+    { role: 5, intent: '帮我设计一张幻想风插画配色和色板，注意色温对比', expect: 'illustration-color-design' },
+    { role: 11, intent: '找几张国风旗袍角色卡三视图和回眸姿势深度图', expect: 'character-ref-workbench-mcp' },
+    { role: 5, intent: '帮我写角色苦笑和照れ隠し微表情提示词，细调眼神眉眼嘴角', expect: 'illustration-expression-prompts' },
+    { role: 5, intent: '帮我加环境氛围特效，森林体积光、薄雾和微细粒子光效', expect: 'illustration-environment-effects' },
+    { role: 2, intent: '帮我设计一个封面字体特效，带手绘风或者立体字', expect: 'ui-stack-components' },
+    { role: 2, intent: '帮我做个电影感渐变溶图氛围背景，不要生硬黑底', expect: 'ui-visual-concept' },
+  ];
+  for (const tc of cjkCases) {
+    const res = exp.routePacks({
+      intent: tc.intent,
+      role: tc.role,
+      repoRoot,
+      projectRoot: fakeProject,
+      userHome: fakeHome,
+    });
+    assert.ok(
+      res.matches.length > 0 && res.matches[0].id === tc.expect,
+      `Expected CJK match '${tc.expect}' for '${tc.intent}', got ${JSON.stringify(res.matches.slice(0, 3))}`
+    );
+  }
 
   // 3. Page full L2 pack and single entry within token budget
   const pagedFull = exp.pagePack({

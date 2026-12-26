@@ -1155,6 +1155,17 @@ function routeFromKernel(query, kernelDir) {
     shutdown: ['shutdown', 'reliability', 'backend'],
     pr: ['pr', 'github', 'ci', 'gh_ci_or_pr_triage', 'gh-pr-ci-triage'],
     actions: ['actions', 'ci', 'github', 'gh_ci_or_pr_triage', 'gh-pr-ci-triage'],
+    facial: ['expression', 'facial-expression', 'emotion', 'eyes', 'eyebrows', 'mouth'],
+    expressions: ['expression', 'facial-expression', 'emotion', 'eyes', 'eyebrows', 'mouth'],
+    palette: ['color', 'palette', 'illustration', 'color-harmony', '60-30-10'],
+    font: ['typography', 'fontsource', 'opentype', 'troika', 'fancy'],
+    fonts: ['typography', 'fontsource', 'opentype', 'troika', 'fancy'],
+    vfx: ['illustration-environment-effects', 'environment', 'atmosphere', 'effects', 'particles', 'volumetric'],
+    atmosphere: ['illustration-environment-effects', 'environment', 'atmosphere', 'mist', 'fog', 'volumetric'],
+    bokeh: ['illustration-environment-effects', 'bokeh', 'lighting-fx', 'effects'],
+    caustics: ['illustration-environment-effects', 'caustics', 'iridescence', 'effects'],
+    backdrop: ['ui-visual-concept', 'backdrop', 'gradient', 'cinematic', 'mesh-gradient'],
+    gradient: ['ui-visual-concept', 'backdrop', 'gradient', 'cinematic', 'mesh-gradient'],
   };
   const cjkRules = [
     { rx: /简历|求职|面试|履历|找工作|投递/, terms: ['career_job_search', 'career-job-search', 'career', 'resume', 'job'] },
@@ -1175,6 +1186,14 @@ function routeFromKernel(query, kernelDir) {
     { rx: /需求|梳理|盘问|澄清/, terms: ['requirements-grilling', 'product-requirements-grilling', 'major_feature'] },
     { rx: /流水线|构建失败|拉取请求/, terms: ['gh_ci_or_pr_triage', 'gh-pr-ci-triage', 'ci', 'github', 'pr'] },
     { rx: /后端|数据库|迁移|索引|分页|并发|幂等|事务|队列|多租户|越权|鉴权|超时|重试|可观测|集成测试|锁超时|支付/, terms: ['backend', 'sql', 'postgres', 'migrations', 'indexing', 'concurrency', 'idempotency', 'transactions', 'queues', 'multitenant', 'auth', 'testing', 'observability'] },
+    { rx: /3d\s*角色|立绘转\s*3d|捏人|捏脸|绑骨|刷权重|瞳孔骨骼|皮套|二次元\s*3d|3dアバター|きゃらくる/i, terms: ['avatar-3d-vrm-charakuru', 'charakuru', 'vrm', '3d-avatar', 'vtuber', 'rigging', 'pupil-bone'] },
+    { rx: /配色|色板|色彩设计|色温|色相环|明度对比|彩度对比|配色の表現図鑑|插画配色|立绘配色/, terms: ['illustration-color-design', 'color', 'palette', 'illustration', 'color-harmony', '60-30-10'] },
+    { rx: /参考图|姿势库|深度图|三视图|角色卡|角色设定卡|服装库|发型库|人像库|素体白模/, terms: ['character-ref-workbench-mcp', 'character-ref', 'pose-gallery', 'depth-map', 'character-sheet', '3-view', 'mcp', 'ai-pose-gallery'] },
+    { rx: /表情|微表情|喜怒哀乐|神态|眼神|眉眼|眉毛|嘴角|口型|脸红|照れ|苦笑|困惑|冷笑|轻蔑|泣き笑い|表情表現/, terms: ['illustration-expression-prompts', 'expression', 'facial-expression', 'emotion', 'eyes', 'eyebrows', 'mouth', 'blush'] },
+    { rx: /环境特效|氛围特效|环境氛围|光效|粒子|丁达尔|体积光|耶稣光|焦外|散景|镜头光晕|薄雾|浓雾|烟雾|热浪|水花|花瓣|动态模糊|速度线|残影|冲击波|胶片颗粒|色差|漏光|暗角|焦散|虹彩|消散|エフェクト図鑑/i, terms: ['illustration-environment-effects', 'environment', 'atmosphere', 'effects', 'vfx', 'lighting-fx', 'particles', 'mist', 'fog', 'volumetric', 'bokeh', 'film-grain', 'caustics'] },
+    { rx: /电影感渐变|氛围背景|溶图背景|网格渐变|弥散渐变|光影背景/, terms: ['ui-visual-concept', 'backdrop', 'gradient', 'cinematic', 'mesh-gradient'] },
+    { rx: /字体设计|封面字|艺术字|表现力字体|字符画|手绘风|立体字|文字特效/, terms: ['ui-stack-components', 'typography', 'fontsource', 'fancy', 'shader-lab', 'rough', 'figlet', 'opentype', 'troika', 'paperjs'] },
+    { rx: /引擎选型|盲测|时间轴|无头渲染|渲染管线|产品演示视频/, terms: ['motion-3d-studio-routing', 'motion', 'blender', 'hyperframes', 'remotion', 'timing', 'blind-ab'] },
   ];
   const expanded = new Set(terms);
   for (const t of terms) {

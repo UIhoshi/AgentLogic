@@ -1,307 +1,309 @@
 @cmap/1 id=b36 span=dec(line+len) f=E:exp,W:write,N:net,A:auth,T:test,H:hot,X:big,U:untested op=>calls,~>contract,!>overlay,!inv
 @shard 0b=scripts
-@F 1o=scripts/audit-skill-duplicates.ps1
-@F 1p=scripts/build-codex-plugin.ps1
-@F 1q=scripts/build-profile.ps1
-@F 1r=scripts/causal-ledger.js
-@F 1s=scripts/check-logic-entry.js
-@F 1t=scripts/cmap.js
-@F 1u=scripts/deploy-first-party-skill.ps1
-@F 1v=scripts/deploy-skill-enforcement.ps1
-@F 1w=scripts/doctor.ps1
-@F 1x=scripts/error-ledger.js
-@F 1y=scripts/eval-skills.ps1
-@F 1z=scripts/exp-manager.js
-@F 20=scripts/history-hygiene.js
-@F 21=scripts/install-hook.ps1
-@F 22=scripts/install.js
-@F 23=scripts/maintainer-check.ps1
-@F 24=scripts/release-version.ps1
-@F 25=scripts/skill-catalog.ps1
-@F 26=scripts/skill-enforcement.ps1
-@F 27=scripts/skill-radar.js
-@F 28=scripts/skills-governance.ps1
-@F 29=scripts/test-causal-ledger.js
-@F 2a=scripts/test-cmap.js
-@F 2b=scripts/test-error-ledger.js
-@F 2c=scripts/test-exp-manager.js
-@F 2d=scripts/test-history-hygiene.js
-@F 2e=scripts/test-skill-enforcement.ps1
-@F 2f=scripts/test-skill-radar.js
-@F 2g=scripts/test-skill-registry.ps1
-@F 2h=scripts/test-skill-workflow-graph.ps1
-@F 2i=scripts/test-tool-runtime.js
-@F 2j=scripts/tool-runtime.js
-@F 2k=scripts/validate-package.ps1
-@F 2l=scripts/validate-requirements-brief.ps1
-@F 2m=scripts/validate-role-personas.ps1
-@F 2n=scripts/validate-skill-registry.ps1
-@F 2o=scripts/validate-skill-routing.ps1
-@F 2p=scripts/validate-skill-workflow-graph.ps1
-@B 0b:00=1o:1+55|Get+1|EU>0b:42
-@B 0b:01=1p:1+105|build-codex-plugin.ps1:head|ENAU>01:01
-@B 0b:02=1p:106+66|Format|EWU>0b:42
-@B 0b:03=1q:1+51|Get+3|EU
-@B 0b:04=1q:52+46|Build#0|EXU>0c:623,0c:1gj,0c:3pk#hdr=function Build-Bundle {
-@B 0b:05=1q:98+12|Build#1|WAX>0c:1cf,0c:62v,0c:4iw#hdr=function Build-Bundle {
-@B 0b:06=1q:110+39|Build#2|NAX>0c:1ma,0c:12x,0b:42#hdr=function Build-Bundle {
-@B 0b:07=1q:149+40|Build#3|WX>0b:42#hdr=function Build-Bundle {
-@B 0b:08=1r:1+110|normalizeLf+8|->0c:1k5,0c:63l,0c:1hy,03:07
-@B 0b:09=1r:111+59|resolveCurrentAgentLogicVersion+4|->03:07,0c:1hy,0b:08
-@B 0b:0a=1r:170+37|detectCycles|-
-@B 0b:0b=1r:207+164|loadLedger|->0c:1hy,0b:08,0c:63l,0c:12x
-@B 0b:0c=1r:371+19|wouldCreateCycle|-
-@B 0b:0d=1r:390+98|initLedger|->0c:1hy,0b:08,0c:11x,0b:09
-@B 0b:0e=1r:488+61|recordNode|->0c:1hy,0c:11x,0b:0b,0b:08
-@B 0b:0f=1r:549+36|linkNodes|->0c:1hy,0c:11x,0b:0b,0b:0c
-@B 0b:0g=1r:585+70|pruneEffect|->0c:1hy,0c:11x,0b:0b,0b:08
-@B 0b:0h=1r:655+92|supersedeEffect+1|->0c:1hy,0c:11x,0b:0b,0b:08
-@B 0b:0i=1r:747+80|traceCausal|->0c:1hy,0b:0b,0b:08,0b:0h
-@B 0b:0j=1r:827+104|renderTree|->0c:1hy,0b:0b,0c:1ps,0c:168
-@B 0b:0k=1r:931+121|detectProjectLogic|->0c:1hy,0b:09,03:07,0b:08
-@B 0b:0l=1r:1052+100|getGitChangedFiles+2|->0b:08,0c:63l,0c:1hy,0b:0b
-@B 0b:0m=1r:1152+146|runCli|E>0b:0l,0c:1hy,0b:0k,0b:0d
-@B 0b:0n=1s:1+38|getMainLogicFile+1|->0c:1hy,0b:0o,0c:12x
-@B 0b:0o=1s:39+80|getOperationalEntryFiles+5|->0c:168,0c:623,0b:0n
-@B 0b:0p=1s:119+79|checkActiveVersionAndPathHygiene|->0b:0o,0c:12x,0b:0n,0c:1ps
-@B 0b:0q=1s:198+46|checkEntryFileGate+1|N>0b:0o,0c:63l,0c:1ps,0b:0n
-@B 0b:0r=1s:244+39|checkActiveRelativeLinks|N>0b:0o,0c:12x,0c:623,0c:y0
-@B 0b:0s=1s:283+78|checkExternalReferences|N>0b:0o,0c:12x,0c:y0
-@B 0b:0t=1s:361+33|checkProjectKnowledgeSyncContract|->0b:0o,0c:12x,0c:1ps
-@B 0b:0u=1s:394+53|checkCodeMapReadability+1|->0b:0n,0b:0o,0c:1xm,0c:1ps
-@B 0b:0v=1s:447+67|checkOperationalPowerShellAsciiSafety+1|->0b:0u,0b:0o,0c:63l,0c:1ps
-@B 0b:0w=1t:1+92|normalizeLf+8|EWA>0b:08,0b:1v,0b:27
-@B 0b:0x=1t:93+66|readUtf8+4|->0b:08,0c:168,0c:1ps
-@B 0b:0y=1t:159+32|detectCodeAnchors|E>0c:1ps
-@B 0b:0z=1t:191+43|detectMarkdownAnchors+1|->0c:1ps
-@B 0b:10=1t:234+52|splitLargeSegment+2|WNA>0b:0w,0c:63l,0c:1ps
-@B 0b:11=1t:286+111|chunkFile|A>0c:63l,0b:0y,0b:0z,0b:0w
-@B 0b:12=1t:397+43|collectGitHotspots+2|->0c:63l,0b:08,0c:623,0b:0x
-@B 0b:13=1t:440+80|extractEdgesForBlocks|EN>0c:63l,0c:y0,0b:08,0c:1q0
-@B 0b:14=1t:520+57|attachOverlayAndCaps|->0b:12,0c:63l
-@B 0b:15=1t:577+41|assignDeterministicBlockIds+1|->0c:623,0c:63l,0b:0w,0b:0x
-@B 0b:16=1t:618+98|buildRepoIndex#0|AX>0c:1hy,0c:12x,0b:0x,0b:12#hdr=function buildRepoIndex({ rootDir, outDir, scope = 'all', noGit = false }) {
-@B 0b:17=1t:716+70|buildRepoIndex#1|AX>0b:0w,0c:623,0b:15,0c:63l#hdr=function buildRepoIndex({ rootDir, outDir, scope = 'all', noGit = false }) {
-@B 0b:18=1t:786+62|parseSectionHeadingsForKernel|A>0c:63l,0b:0z,0b:0w,0b:0x
-@B 0b:19=1t:848+88|compileAgentLogicKernel#0|X>0c:1hy,0b:0w,0c:12x,0b:0x#hdr=function compileAgentLogicKernel({ repoDir, outDir }) {
-@B 0b:1a=1t:936+97|compileAgentLogicKernel#1|X>0b:0w,0c:63l,0b:18,0b:0x#hdr=function compileAgentLogicKernel({ repoDir, outDir }) {
-@B 0b:1b=1t:1033+7|compileAgentLogicKernel#2|X#hdr=function compileAgentLogicKernel({ repoDir, outDir }) {
-@B 0b:1c=1t:1040+43|parseKernelPages+1|A>0b:0x,0c:63l
-@B 0b:1d=1t:1083+66|routeFromKernel#0|AX>0c:1hy,0c:11x,0b:0x,0c:63l#hdr=function routeFromKernel(query, kernelDir) {
-@B 0b:1e=1t:1149+60|routeFromKernel#1|AX>0c:1ps,0c:623,0c:63l,0b:1c#hdr=function routeFromKernel(query, kernelDir) {
-@B 0b:1f=1t:1209+89|routeFromKernel#2|AX>0c:63l,0b:1c,0c:1ps#hdr=function routeFromKernel(query, kernelDir) {
-@B 0b:1g=1t:1298+25|routeFromKernel#3|X>0c:63l#hdr=function routeFromKernel(query, kernelDir) {
-@B 0b:1h=1t:1323+60|locateBlocks+1|->0c:63l,0c:12x,0b:0x,0b:1c
-@B 0b:1i=1t:1383+54|pageBlocks|A>0c:1hy,0c:12x,0b:0x,0b:1c
-@B 0b:1j=1t:1437+18|impactAnalysis|->0c:12x,0b:0x
-@B 0b:1k=1t:1455+46|upsertOverlayPin+1|W>0c:12x,0b:0x,0c:63l,0b:12
-@B 0b:1l=1t:1501+82|renderMarkdownDocs#0|X>0c:1hy,0c:12x,0b:0x,0b:16#hdr=function renderMarkdownDocs({ cmapDir, outDir, includeKernel = false, repoRoot = '' }) {
-@B 0b:1m=1t:1583+66|renderMarkdownDocs#1|X>0b:0b,0b:0j,0b:0x,0b:0w#hdr=function renderMarkdownDocs({ cmapDir, outDir, includeKernel = false, repoRoot = '' }) {
-@B 0b:1n=1t:1649+21|parseCliArgs|->0b:0l
-@B 0b:1o=1t:1670+98|main|EA>0b:0v,0b:0l,0c:1hy,0b:16
-@B 0b:1p=1u:1+26|deploy-first-party-skill.ps1:head|EU
-@B 0b:1q=1u:27+32|Normalize|EWU>0b:42
-@B 0b:1r=1v:1+47|deploy-skill-enforcement.ps1|EWU
-@B 0b:1s=1w:1+30|Write+1|E
-@B 0b:1t=1w:31+94|Test#0|EWX>0c:68p#hdr=function Test-RelativePath {
-@B 0b:1u=1w:125+42|Test#1|X>04:44#hdr=function Test-RelativePath {
-@B 0b:1v=1x:1+49|normalizeLf+4|->0b:27,0b:08,0b:0w,0c:63l
-@B 0b:1w=1x:50+62|sanitizeForPromotion+3|A>0c:1ps,0b:08,0c:63l,0c:12x
-@B 0b:1x=1x:112+99|loadLedger|->0b:0b,0b:1w,0b:1v
-@B 0b:1y=1x:211+97|nextErrorId+3|WA>0c:11x,0b:0b,0b:1v,0b:1w
-@B 0b:1z=1x:308+76|matchErrors+1|A>0b:0b,0b:1y,0b:1v
-@B 0b:20=1x:384+55|promoteError|->0c:11x,0b:0b,0b:1w,0b:2j
-@B 0b:21=1x:439+28|checkLedger|->0b:0l,0b:0b,0b:1w
-@B 0b:22=1x:467+60|renderLedgerMarkdown+2|->0b:0b
-@B 0b:23=1x:527+118|main|E>0b:0v,0b:22,0c:1hy,0b:1y
-@B 0b:24=1y:1+18|eval-skills.ps1:head|EU
-@B 0b:25=1y:19+103|Get#0|EAXU>0b:42#hdr=function Get-FrontmatterInfo {
-@B 0b:26=1y:122+59|Get#1|NAX>0b:42,0c:7x,0c:3u4#hdr=function Get-FrontmatterInfo {
-@B 0b:27=1z:1+89|normalizeLf+10|WNA>0b:08,0b:0w,0b:0x,0b:1v
-@B 0b:28=1z:90+91|loadSecurityPatterns+5|A>0c:1hy,0b:27,0c:12x,0b:0x
-@B 0b:29=1z:181+98|parseExpPackFile|->0b:0x,0c:63l,0b:28,0b:1v
-@B 0b:2a=1z:279+36|discoverPacks+1|A>0b:27,0b:29,0c:63l
-@B 0b:2b=1z:315+136|routePacks|A>0b:2a,0b:1v
-@B 0b:2c=1z:451+88|pagePack|A>0c:11x,0a:1b,0b:2a,0b:0x
-@B 0b:2d=1z:539+33|clipTextToTokens+1|A>0b:08,0b:0w,0c:63l,0b:2a
-@B 0b:2e=1z:572+38|indexMarkdownSections|A>0b:08,0c:63l,0b:0w,0b:2d
-@B 0b:2f=1z:610+52|collectSourceMarkdown|->0c:1hy,0c:11x,0b:0x
-@B 0b:2g=1z:662+27|normalizeRemoteUrl|N>0c:63l,0c:11x,0c:1ps
-@B 0b:2h=1z:689+63|fetchHttpsText|N>0c:11x,0c:1ps,0c:1hy,0b:08
-@B 0b:2i=1z:752+113|writeImportedExperience|WA>0b:27,0c:11x,0b:28,0b:0w
-@B 0b:2j=1z:865+75|importExperience+2|WNA>0b:2f,0b:2i,0b:2g,0b:2h
-@B 0b:2k=1z:940+61|checkPacks|A>0b:27,0b:29,0b:28,0c:5vt
-@B 0b:2l=1z:1001+33|renderCatalogMarkdown+1|A>0b:2a,0c:1hy
-@B 0b:2m=1z:1034+54|loadProjectAssignmentState+2|W>0b:2l,0c:12x,0b:0x,0b:0w
-@B 0b:2n=1z:1088+79|detectProjectStacksSafe+3|->0b:4m,0c:1hy,0b:4v,0b:27
-@B 0b:2o=1z:1167+110|assignExperience#0|X>0c:11x,0c:1hy,0b:27,0b:2m#hdr=function assignExperience({
-@B 0b:2p=1z:1277+107|assignExperience#1|AX>0b:2b,0c:1ps,0b:2n,0b:2m#hdr=function assignExperience({
-@B 0b:2q=1z:1384+57|assignExperience#2|AX#hdr=function assignExperience({
-@B 0b:2r=1z:1441+36|recordAssignmentDecision|->0c:11x,0b:2m,0b:1v
-@B 0b:2s=1z:1477+81|formatComparisonTable|A>0c:1hy,0b:27,0b:2a,0b:1v
-@B 0b:2t=1z:1558+9|scanSecrets|A>0b:08,0c:1ps
-@B 0b:2u=1z:1567+114|promoteExperience|A>0b:27,0c:11x,0c:1hy,0d:qt
-@B 0b:2v=1z:1681+20|parseArgs|->0b:22
-@B 0b:2w=1z:1701+120|main#0|X>0b:0v,0b:22,0b:27,0b:2a#hdr=function main() {
-@B 0b:2x=1z:1821+121|main#1|EAX>0b:2k,0c:1hy,0b:0w,0b:2l#hdr=function main() {
-@B 0b:2y=20:1+25|history-hygiene.js:head|N
-@B 0b:2z=20:26+52|parseCliArgs|->0b:0l,0b:30,0c:11x
-@B 0b:30=20:78+45|printUsage+5|W>0c:17r,0c:12x
-@B 0b:31=20:123+64|getDirSizeAndFiles+1|->0c:168
-@B 0b:32=20:187+81|callConversationService+2|NA>0c:11x,0c:1hy,0c:12x
-@B 0b:33=20:268+54|extractWorkspaceFromTranscript|->0b:32,0c:63l,0c:12x,0c:1hy
-@B 0b:34=20:322+74|inspectConversationArtifacts+1|->0c:1ps,0b:33,0b:31
-@B 0b:35=20:396+102|scanHistory#0|WAX>0c:1hy,0b:32,0c:12x,0b:34#hdr=async function scanHistory(opts) {
-@B 0b:36=20:498+64|scanHistory#1|WX>0b:31,0b:30#hdr=async function scanHistory(opts) {
-@B 0b:37=20:562+29|resolveUniqueDestPath|N>0b:30
-@B 0b:38=20:591+74|rescueArtifacts+1|W>0b:35,0c:63l,0b:30,0b:37
-@B 0b:39=20:665+63|pruneHistory|WA>0b:35,0c:63l,0c:623,0b:38
-@B 0b:3a=20:728+30|applyMarkState+1|->0c:1hy,0b:30,0c:11x
-@B 0b:3b=20:758+104|runInteractiveInstallCheck|WA>0c:1hy,0b:30,0b:35,0b:3a
-@B 0b:3c=20:862+18|formatScanHuman|->0c:1m,04:04
-@B 0b:3d=20:880+35|main|->0b:0v,0b:0l,0b:35,0b:3c
-@B 0b:3e=21:1+23|install-hook.ps1:head|EU
-@B 0b:3f=21:24+38|ConvertTo#0|EXU>0b:42#hdr=function ConvertTo-FileUriPath {
-@B 0b:3g=21:62+20|ConvertTo#1|WX>0c:1gj,0c:3pk,0c:rk,0c:6qk#hdr=function ConvertTo-FileUriPath {
-@B 0b:3h=21:82+48|ConvertTo#2|X>0c:3q9,0b:42#hdr=function ConvertTo-FileUriPath {
-@B 0b:3i=21:130+3|ConvertTo#3|X#hdr=function ConvertTo-FileUriPath {
-@B 0b:3j=21:133+69|Write|EWU>0b:42
-@B 0b:3k=22:1+93|parseArgs+5|W>0c:1hy,0b:22,0c:11x
-@B 0b:3l=22:94+21|copyDirClean+2|->0c:12x
-@B 0b:3m=22:115+32|buildBundleContent#0|X>0c:11x,0b:3l,0c:623,0c:1gj#hdr=function buildBundleContent(manifest, profileName, targetHost) {
-@B 0b:3n=22:147+17|buildBundleContent#1|WNAX>0c:62v,0c:4iw,0c:1ma#hdr=function buildBundleContent(manifest, profileName, targetHost) {
-@B 0b:3o=22:164+21|buildBundleContent#2|X>0c:63l,0c:11x,0c:12x#hdr=function buildBundleContent(manifest, profileName, targetHost) {
-@B 0b:3p=22:185+40|renderHook#0|X>0b:3k,0b:3l,0c:1gj,0c:3pk#hdr=function renderHook({ bundlePath, skillsRoot, enforcementRoot }) {
-@B 0b:3q=22:225+24|renderHook#1|WX>0c:rk,0c:6qk#hdr=function renderHook({ bundlePath, skillsRoot, enforcementRoot }) {
-@B 0b:3r=22:249+8|renderHook#2|X>0c:3q9#hdr=function renderHook({ bundlePath, skillsRoot, enforcementRoot }) {
-@B 0b:3s=22:257+17|writeBoundedHookResult|W>0c:11x
-@B 0b:3t=22:274+66|upsertBoundedHook+1|W>0b:3s,0b:3l,0c:12x,0c:63l
-@B 0b:3u=22:340+18|deployEnforcementPayload|->0c:12x,0c:11x,0c:63l,0b:3k
-@B 0b:3v=22:358+48|buildCodexPlugin|WNA>0b:3t,01:01
-@B 0b:3w=22:406+75|main#0|WX>0b:0v,0b:22,0c:12x,0b:3m#hdr=function main() {
-@B 0b:3x=22:481+77|main#1|WX>0c:11x,0c:1hy,0c:1ps,0b:3k#hdr=function main() {
-@B 0b:3y=22:558+71|main#2|WX>0c:1hy,0b:3k,0c:12x,0b:3l#hdr=function main() {
-@B 0b:3z=22:629+81|main#3|WX>0b:3t,0b:3p,0c:6bc,0b:3l#hdr=function main() {
-@B 0b:40=23:1+137|maintainer-check.ps1|EAU>0c:22h
-@B 0b:41=24:1+37|Read+2|EWU
-@B 0b:42=24:38+97|Replace#0|EWAXU>0c:2cr#hdr=function Replace-InFile {
-@B 0b:43=24:135+53|Replace#1|WAX>0c:2cr#hdr=function Replace-InFile {
-@B 0b:44=25:1+35|skill-catalog.ps1|EWAU
-@B 0b:45=26:1+65|Read+5|EW
-@B 0b:46=26:66+18|Get|-
-@B 0b:47=26:84+40|Assert|-
-@B 0b:48=26:124+29|Get+1|-
-@B 0b:49=26:153+19|Assert|-
-@B 0b:4a=26:172+22|Get+1|-
-@B 0b:4b=26:194+11|Get|-
-@B 0b:4c=26:205+15|Get|-
-@B 0b:4d=26:220+29|Assert+2|->0b:42
-@B 0b:4e=26:249+16|Add|-
-@B 0b:4f=26:265+19|Assert+1|-
-@B 0b:4g=26:284+18|Assert|-
-@B 0b:4h=26:302+50|Get#0|X#hdr=function Get-RequiredClosureEvidence([object]$Route, [object]$Classification) {
-@B 0b:4i=26:352+53|Get#1|X#hdr=function Get-RequiredClosureEvidence([object]$Route, [object]$Classification) {
-@B 0b:4j=26:405+62|Get#2|X#hdr=function Get-RequiredClosureEvidence([object]$Route, [object]$Classification) {
-@B 0b:4k=26:467+61|Get#3|X#hdr=function Get-RequiredClosureEvidence([object]$Route, [object]$Classification) {
-@B 0b:4l=26:528+29|Get#4|X#hdr=function Get-RequiredClosureEvidence([object]$Route, [object]$Classification) {
-@B 0b:4m=27:1+33|skill-radar.js:head|A>0c:1hy
-@B 0b:4n=27:34+71|resolveDefaultSkillsRoot+7|W>0c:1hy,0b:08,03:07,0c:12x
-@B 0b:4o=27:105+69|parseFrontmatter+2|A>0b:08,0c:63l,0c:1ps
-@B 0b:4p=27:174+42|scanDirectorySecurity|A>0b:4o
-@B 0b:4q=27:216+37|listInstalledSkills|->03:07,0b:4o
-@B 0b:4r=27:253+39|listFirstPartySkills|->03:07,0c:63l,0b:4o
-@B 0b:4s=27:292+61|inspectSkillHealth|NA>0b:4n,0b:4o,0b:4r,0b:4q
-@B 0b:4t=27:353+85|collectProjectSignals+3|A>0c:168,03:07,0c:63l,0c:1ps
-@B 0b:4u=27:438+43|isCapabilityCoveredLocally|A>0c:63l,0b:4t
-@B 0b:4v=27:481+98|fingerprintProject+2|N>0b:4n,0b:4t,0b:4q,0c:1ps
-@B 0b:4w=27:579+39|defaultFetchText+1|N>0d:3va,0c:11x,0c:1jd,0b:4v
-@B 0b:4x=27:618+21|isCoveredByAgentLogicMap|-
-@B 0b:4y=27:639+59|scoreCandidatePrecision|A>0c:63l
-@B 0b:4z=27:698+152|discoverGapRecommendations|NA>0b:4o,0b:4w,0c:63l,0b:4x
-@B 0b:50=27:850+8|getTreeShaForSubpath|-
-@B 0b:51=27:858+106|checkSkillFreshness#0|WNX>0b:4n,0b:4q,0b:4w,0c:12x#hdr=async function checkSkillFreshness({
-@B 0b:52=27:964+75|checkSkillFreshness#1|WNX>0b:50,0c:63l,0b:4n#hdr=async function checkSkillFreshness({
-@B 0b:53=27:1039+100|detectSupersededSkills|A>0b:4n,0b:4q,0b:4w,0b:4o
-@B 0b:54=27:1139+101|runPreflight+2|W>0b:4n,0b:4s,0b:4v,0b:4q
-@B 0b:55=27:1240+7|isStrictSubpath|->0c:1hy
-@B 0b:56=27:1247+109|applyPlan|WA>0c:11x,0b:4n,0b:4o,0c:1hy
-@B 0b:57=27:1356+29|parseCliArgs+1|A>0b:0l
-@B 0b:58=27:1385+103|main|EWA>0b:0v,0b:0l,0c:1hy,0b:4n
-@B 0b:59=28:1+151|skills-governance.ps1:head|EAU
-@B 0b:5a=28:152+72|Get+1|EU
-@B 0b:5b=28:224+100|Invoke|EWU
-@B 0b:5c=29:1+36|writeLf+2|WT>0b:08,0b:0w,0c:1hy,0c:12x
-@B 0b:5d=29:37+105|runTests#0|ETX>0b:5c,0b:0d,0b:0e,0b:0g#hdr=function runTests() {
-@B 0b:5e=29:142+83|runTests#1|TX>0b:5c,0b:0k,0c:12x,0b:0d#hdr=function runTests() {
-@B 0b:5f=29:225+67|runTests#2|ETX>0b:0j,0b:0l,0b:0e,0b:5c#hdr=function runTests() {
-@B 0b:5g=29:292+40|runTests#3|ETX>0b:0k,0b:5c,0b:0d,0b:0h#hdr=function runTests() {
-@B 0b:5h=2a:1+28|writeLf+2|WT>0b:0w,0c:1hy,0b:5c
-@B 0b:5i=2a:29+57|runTests#0|ATX>0b:5d,0b:19,0c:1ps,0b:1i#hdr=function runTests() {
-@B 0b:5j=2a:86+68|runTests#1|EATX>0b:1d,0c:63l,0b:1i,0c:5xu#hdr=function runTests() {
-@B 0b:5k=2a:154+66|runTests#2|ATX>0b:16,0c:12x,0b:1h,0c:63l#hdr=function runTests() {
-@B 0b:5l=2a:220+62|runTests#3|WTX>0b:1i,0b:5c,0b:16,0b:1l#hdr=function runTests() {
-@B 0b:5m=2b:1+134|test-error-ledger.js|AT>0b:1v,0b:27,0c:1hy,0b:0l
-@B 0b:5n=2c:1+114|test-exp-manager.js#0|ATX>0b:27,0c:1hy,0b:2k,0b:2b#hdr=#!/usr/bin/env node
-@B 0b:5o=2c:115+121|test-exp-manager.js#1|WATX>0b:2b,0b:2c,0c:24n,0b:2j#hdr=#!/usr/bin/env node
-@B 0b:5p=2c:236+97|test-exp-manager.js#2|WNATX>0b:2j,0b:2l,0b:2g,0b:2b#hdr=#!/usr/bin/env node
-@B 0b:5q=2c:333+88|test-exp-manager.js#3|ATX>0a:15,0b:2o,0b:2r,0b:2s#hdr=#!/usr/bin/env node
-@B 0b:5r=2c:421+62|test-exp-manager.js#4|WATX>0b:2u#hdr=#!/usr/bin/env node
-@B 0b:5s=2d:1+74|setFileMtimeDaysAgo+4|WNT>0c:1hy,0c:11x
-@B 0b:5t=2d:75+80|runTests#0|WNATX>0b:5d,0b:5s,0c:12x#hdr=async function runTests() {
-@B 0b:5u=2d:155+69|runTests#1|WATX>0c:12x,0b:5s,0c:1hy#hdr=async function runTests() {
-@B 0b:5v=2d:224+48|runTests#2|WATX>0b:5s,0c:12x,0c:3o6,0b:5d#hdr=async function runTests() {
-@B 0b:5w=2e:1+23|Expect+2|ET
-@B 0b:5x=2e:24+58|New#0|WATX#hdr=function New-BriefArtifact([string]$Name, [string]$MockupDecision = 'requested') {
-@B 0b:5y=2e:82+24|New#1|WTX#hdr=function New-BriefArtifact([string]$Name, [string]$MockupDecision = 'requested') {
-@B 0b:5z=2e:106+31|New#2|TX#hdr=function New-BriefArtifact([string]$Name, [string]$MockupDecision = 'requested') {
-@B 0b:60=2e:137+28|New#3|ATX#hdr=function New-BriefArtifact([string]$Name, [string]$MockupDecision = 'requested') {
-@B 0b:61=2e:165+33|New#4|ATX>0d:498#hdr=function New-BriefArtifact([string]$Name, [string]$MockupDecision = 'requested') {
-@B 0b:62=2e:198+46|New#5|WTX#hdr=function New-BriefArtifact([string]$Name, [string]$MockupDecision = 'requested') {
-@B 0b:63=2e:244+31|New#6|TX>0b:42#hdr=function New-BriefArtifact([string]$Name, [string]$MockupDecision = 'requested') {
-@B 0b:64=2e:275+43|New#7|WATX#hdr=function New-BriefArtifact([string]$Name, [string]$MockupDecision = 'requested') {
-@B 0b:65=2e:318+27|New#8|ATX#hdr=function New-BriefArtifact([string]$Name, [string]$MockupDecision = 'requested') {
-@B 0b:66=2e:345+34|New#9|WTX#hdr=function New-BriefArtifact([string]$Name, [string]$MockupDecision = 'requested') {
-@B 0b:67=2e:379+30|New#10|TX#hdr=function New-BriefArtifact([string]$Name, [string]$MockupDecision = 'requested') {
-@B 0b:68=2e:409+26|New#11|TX#hdr=function New-BriefArtifact([string]$Name, [string]$MockupDecision = 'requested') {
-@B 0b:69=2f:1+25|writeFile+1|WT>0b:4m,0c:1hy
-@B 0b:6a=2f:26+80|runTests#0|WNATX>0b:5d,0b:4n,0b:69,0b:4v#hdr=async function runTests() {
-@B 0b:6b=2f:106+97|runTests#1|WNATX>0b:4z,0c:12x#hdr=async function runTests() {
-@B 0b:6c=2f:203+88|runTests#2|WNTX>0c:12x,0b:51,0b:69,0b:53#hdr=async function runTests() {
-@B 0b:6d=2f:291+95|runTests#3|WNATX>0b:69,0b:56,0b:4z,0c:11x#hdr=async function runTests() {
-@B 0b:6e=2f:386+67|runTests#4|WTX>0b:69,0b:56,0b:4v,0b:4o#hdr=async function runTests() {
-@B 0b:6f=2g:1+17|test-skill-registry.ps1:head|ET
-@B 0b:6g=2g:18+34|Assert|EWT
-@B 0b:6h=2h:1+33|test-skill-workflow-graph.ps1|EWT
-@B 0b:6i=2i:1+107|test-tool-runtime.js|WNAT>0b:6j,0c:1hy,0b:6p,0b:6m
-@B 0b:6j=2j:1+79|getDefaultRepoRoot+6|W>0b:27,0c:1hy,0c:11x,0c:12x
-@B 0b:6k=2j:80+23|probeBinary|->0c:63l
-@B 0b:6l=2j:103+49|probeManagers+3|A>0b:6k,0b:1v,0c:63l
-@B 0b:6m=2j:152+71|detectTools+1|A>0b:6j,0b:6l,0b:1v,0b:6k
-@B 0b:6n=2j:223+16|formatCardText|-
-@B 0b:6o=2j:239+90|installTools|A>0c:11x,0b:6j,0b:6l,0b:6k
-@B 0b:6p=2j:329+85|validateRegistry+2|->0c:1ps,0c:5vt,0b:6j,0b:22
-@B 0b:6q=2j:414+101|main|E>0b:0v,0b:22,0b:27,0b:6m
-@B 0b:6r=2k:1+19|Fail+1|EU
-@B 0b:6s=2k:20+50|Assert#0|EXU#hdr=function Assert-Exists {
-@B 0b:6t=2k:70+98|Assert#1|NX#hdr=function Assert-Exists {
-@B 0b:6u=2k:168+75|Assert#2|X>0c:2ht#hdr=function Assert-Exists {
-@B 0b:6v=2k:243+64|Assert#3|AX#hdr=function Assert-Exists {
-@B 0b:6w=2k:307+69|Assert#4|AX#hdr=function Assert-Exists {
-@B 0b:6x=2k:376+55|Assert#5|X>0c:22h,0c:rk#hdr=function Assert-Exists {
-@B 0b:6y=2k:431+64|Assert#6|AX>0c:22h#hdr=function Assert-Exists {
-@B 0b:6z=2k:495+48|Assert#7|X>0c:22h,0b:42#hdr=function Assert-Exists {
-@B 0b:70=2k:543+60|Assert#8|AX>0c:1xl#hdr=function Assert-Exists {
-@B 0b:71=2k:603+14|Assert#9|X#hdr=function Assert-Exists {
-@B 0b:72=2l:1+16|validate-requirements-brief.ps1:head|EAU
-@B 0b:73=2l:17+44|Get|-
-@B 0b:74=2m:1+91|validate-role-personas.ps1#0|EXU#hdr=# MANDATORY LOGIC GATE
-@B 0b:75=2m:92+72|validate-role-personas.ps1#1|WX#hdr=# MANDATORY LOGIC GATE
-@B 0b:76=2n:1+49|validate-skill-registry.ps1#0|EXU#hdr=# MANDATORY LOGIC GATE
-@B 0b:77=2n:50+43|validate-skill-registry.ps1#1|X>0b:42#hdr=# MANDATORY LOGIC GATE
-@B 0b:78=2n:93+5|validate-skill-registry.ps1#2|X#hdr=# MANDATORY LOGIC GATE
-@B 0b:79=2o:1+34|validate-skill-routing.ps1#0|EAXU#hdr=# MANDATORY LOGIC GATE
-@B 0b:7a=2o:35+29|validate-skill-routing.ps1#1|X#hdr=# MANDATORY LOGIC GATE
-@B 0b:7b=2o:64+19|validate-skill-routing.ps1#2|X#hdr=# MANDATORY LOGIC GATE
-@B 0b:7c=2p:1+20|Read+1|EU
-@B 0b:7d=2p:21+37|Assert|-
-@B 0b:7e=2p:58+45|Get|A
+@F 1t=scripts/audit-skill-duplicates.ps1
+@F 1u=scripts/build-codex-plugin.ps1
+@F 1v=scripts/build-profile.ps1
+@F 1w=scripts/causal-ledger.js
+@F 1x=scripts/check-logic-entry.js
+@F 1y=scripts/cmap.js
+@F 1z=scripts/deploy-first-party-skill.ps1
+@F 20=scripts/deploy-skill-enforcement.ps1
+@F 21=scripts/doctor.ps1
+@F 22=scripts/error-ledger.js
+@F 23=scripts/eval-skills.ps1
+@F 24=scripts/exp-manager.js
+@F 25=scripts/history-hygiene.js
+@F 26=scripts/install-hook.ps1
+@F 27=scripts/install.js
+@F 28=scripts/maintainer-check.ps1
+@F 29=scripts/release-version.ps1
+@F 2a=scripts/skill-catalog.ps1
+@F 2b=scripts/skill-enforcement.ps1
+@F 2c=scripts/skill-radar.js
+@F 2d=scripts/skills-governance.ps1
+@F 2e=scripts/test-causal-ledger.js
+@F 2f=scripts/test-cmap.js
+@F 2g=scripts/test-error-ledger.js
+@F 2h=scripts/test-exp-manager.js
+@F 2i=scripts/test-history-hygiene.js
+@F 2j=scripts/test-skill-enforcement.ps1
+@F 2k=scripts/test-skill-radar.js
+@F 2l=scripts/test-skill-registry.ps1
+@F 2m=scripts/test-skill-workflow-graph.ps1
+@F 2n=scripts/test-tool-runtime.js
+@F 2o=scripts/tool-runtime.js
+@F 2p=scripts/validate-package.ps1
+@F 2q=scripts/validate-requirements-brief.ps1
+@F 2r=scripts/validate-role-personas.ps1
+@F 2s=scripts/validate-skill-registry.ps1
+@F 2t=scripts/validate-skill-routing.ps1
+@F 2u=scripts/validate-skill-workflow-graph.ps1
+@B 0b:00=1t:1+55|Get+1|EU>0b:43
+@B 0b:01=1u:1+105|build-codex-plugin.ps1:head|ENAU>01:01
+@B 0b:02=1u:106+66|Format|EWU>0b:43
+@B 0b:03=1v:1+51|Get+3|EU
+@B 0b:04=1v:52+46|Build#0|EXU>0c:624,0c:1gj,0c:3pl#hdr=function Build-Bundle {
+@B 0b:05=1v:98+12|Build#1|WAX>0c:1cf,0c:62w,0c:4ix#hdr=function Build-Bundle {
+@B 0b:06=1v:110+39|Build#2|NAX>0c:1ma,0c:12x,0b:43#hdr=function Build-Bundle {
+@B 0b:07=1v:149+40|Build#3|WX>0b:43#hdr=function Build-Bundle {
+@B 0b:08=1w:1+110|normalizeLf+8|->0c:1k5,0c:63m,0c:1hy,03:07
+@B 0b:09=1w:111+59|resolveCurrentAgentLogicVersion+4|->03:07,0c:1hy,0b:08
+@B 0b:0a=1w:170+37|detectCycles|-
+@B 0b:0b=1w:207+164|loadLedger|->0c:1hy,0b:08,0c:63m,0c:12x
+@B 0b:0c=1w:371+19|wouldCreateCycle|-
+@B 0b:0d=1w:390+98|initLedger|->0c:1hy,0b:08,0c:11x,0b:09
+@B 0b:0e=1w:488+61|recordNode|->0c:1hy,0c:11x,0b:0b,0b:08
+@B 0b:0f=1w:549+36|linkNodes|->0c:1hy,0c:11x,0b:0b,0b:0c
+@B 0b:0g=1w:585+70|pruneEffect|->0c:1hy,0c:11x,0b:0b,0b:08
+@B 0b:0h=1w:655+92|supersedeEffect+1|->0c:1hy,0c:11x,0b:0b,0b:08
+@B 0b:0i=1w:747+80|traceCausal|->0c:1hy,0b:0b,0b:08,0b:0h
+@B 0b:0j=1w:827+104|renderTree|->0c:1hy,0b:0b,0c:1ps,0c:168
+@B 0b:0k=1w:931+121|detectProjectLogic|->0c:1hy,0b:09,03:07,0b:08
+@B 0b:0l=1w:1052+100|getGitChangedFiles+2|->0b:08,0c:63m,0c:1hy,0b:0b
+@B 0b:0m=1w:1152+146|runCli|E>0b:0l,0c:1hy,0b:0k,0b:0d
+@B 0b:0n=1x:1+38|getMainLogicFile+1|->0c:1hy,0b:0o,0c:12x
+@B 0b:0o=1x:39+80|getOperationalEntryFiles+5|->0c:168,0c:624,0b:0n
+@B 0b:0p=1x:119+79|checkActiveVersionAndPathHygiene|->0b:0o,0c:12x,0b:0n,0c:1ps
+@B 0b:0q=1x:198+46|checkEntryFileGate+1|N>0b:0o,0c:63m,0c:1ps,0b:0n
+@B 0b:0r=1x:244+39|checkActiveRelativeLinks|N>0b:0o,0c:12x,0c:624,0c:y0
+@B 0b:0s=1x:283+78|checkExternalReferences|N>0b:0o,0c:12x,0c:y0
+@B 0b:0t=1x:361+33|checkProjectKnowledgeSyncContract|->0b:0o,0c:12x,0c:1ps
+@B 0b:0u=1x:394+53|checkCodeMapReadability+1|->0b:0n,0b:0o,0c:1xm,0c:1ps
+@B 0b:0v=1x:447+67|checkOperationalPowerShellAsciiSafety+1|->0b:0u,0b:0o,0c:63m,0c:1ps
+@B 0b:0w=1y:1+92|normalizeLf+8|EWA>0b:08,0b:1v,0b:27
+@B 0b:0x=1y:93+66|readUtf8+4|->0b:08,0c:168,0c:1ps
+@B 0b:0y=1y:159+32|detectCodeAnchors|E>0c:1ps
+@B 0b:0z=1y:191+43|detectMarkdownAnchors+1|->0c:1ps
+@B 0b:10=1y:234+52|splitLargeSegment+2|WNA>0b:0w,0c:63m,0c:1ps
+@B 0b:11=1y:286+111|chunkFile|A>0c:63m,0b:0y,0b:0z,0b:0w
+@B 0b:12=1y:397+43|collectGitHotspots+2|->0c:63m,0b:08,0c:624,0b:0x
+@B 0b:13=1y:440+80|extractEdgesForBlocks|EN>0c:63m,0c:y0,0b:08,0c:1q0
+@B 0b:14=1y:520+57|attachOverlayAndCaps|->0b:12,0c:63m
+@B 0b:15=1y:577+41|assignDeterministicBlockIds+1|->0c:624,0c:63m,0b:0w,0b:0x
+@B 0b:16=1y:618+98|buildRepoIndex#0|AX>0c:1hy,0c:12x,0b:0x,0b:12#hdr=function buildRepoIndex({ rootDir, outDir, scope = 'all', noGit = false }) {
+@B 0b:17=1y:716+70|buildRepoIndex#1|AX>0b:0w,0c:624,0b:15,0c:63m#hdr=function buildRepoIndex({ rootDir, outDir, scope = 'all', noGit = false }) {
+@B 0b:18=1y:786+62|parseSectionHeadingsForKernel|A>0c:63m,0b:0z,0b:0w,0b:0x
+@B 0b:19=1y:848+88|compileAgentLogicKernel#0|X>0c:1hy,0b:0w,0c:12x,0b:0x#hdr=function compileAgentLogicKernel({ repoDir, outDir }) {
+@B 0b:1a=1y:936+97|compileAgentLogicKernel#1|X>0b:0w,0c:63m,0b:18,0b:0x#hdr=function compileAgentLogicKernel({ repoDir, outDir }) {
+@B 0b:1b=1y:1033+7|compileAgentLogicKernel#2|X#hdr=function compileAgentLogicKernel({ repoDir, outDir }) {
+@B 0b:1c=1y:1040+43|parseKernelPages+1|A>0b:0x,0c:63m
+@B 0b:1d=1y:1083+66|routeFromKernel#0|AX>0c:1hy,0c:11x,0b:0x,0c:63m#hdr=function routeFromKernel(query, kernelDir) {
+@B 0b:1e=1y:1149+40|routeFromKernel#1|AX#hdr=function routeFromKernel(query, kernelDir) {
+@B 0b:1f=1y:1189+61|routeFromKernel#2|AX>0c:1ps,0c:624,0c:63m,0b:1c#hdr=function routeFromKernel(query, kernelDir) {
+@B 0b:1g=1y:1250+92|routeFromKernel#3|X>0c:63m,0b:1c,0c:1ps#hdr=function routeFromKernel(query, kernelDir) {
+@B 0b:1h=1y:1342+60|locateBlocks+1|->0c:63m,0c:12x,0b:0x,0b:1c
+@B 0b:1i=1y:1402+54|pageBlocks|A>0c:1hy,0c:12x,0b:0x,0b:1c
+@B 0b:1j=1y:1456+18|impactAnalysis|->0c:12x,0b:0x
+@B 0b:1k=1y:1474+46|upsertOverlayPin+1|W>0c:12x,0b:0x,0c:63m,0b:12
+@B 0b:1l=1y:1520+82|renderMarkdownDocs#0|X>0c:1hy,0c:12x,0b:0x,0b:16#hdr=function renderMarkdownDocs({ cmapDir, outDir, includeKernel = false, repoRoot = '' }) {
+@B 0b:1m=1y:1602+66|renderMarkdownDocs#1|X>0b:0b,0b:0j,0b:0x,0b:0w#hdr=function renderMarkdownDocs({ cmapDir, outDir, includeKernel = false, repoRoot = '' }) {
+@B 0b:1n=1y:1668+21|parseCliArgs|->0b:0l
+@B 0b:1o=1y:1689+98|main|EA>0b:0v,0b:0l,0c:1hy,0b:16
+@B 0b:1p=1z:1+26|deploy-first-party-skill.ps1:head|EU
+@B 0b:1q=1z:27+32|Normalize|EWU>0b:43
+@B 0b:1r=20:1+47|deploy-skill-enforcement.ps1|EWU
+@B 0b:1s=21:1+30|Write+1|E
+@B 0b:1t=21:31+94|Test#0|EWX>0c:68q#hdr=function Test-RelativePath {
+@B 0b:1u=21:125+42|Test#1|X>04:44#hdr=function Test-RelativePath {
+@B 0b:1v=22:1+49|normalizeLf+4|->0b:27,0b:08,0b:0w,0c:63m
+@B 0b:1w=22:50+62|sanitizeForPromotion+3|A>0c:1ps,0b:08,0c:63m,0c:12x
+@B 0b:1x=22:112+99|loadLedger|->0b:0b,0b:1w,0b:1v
+@B 0b:1y=22:211+97|nextErrorId+3|WA>0c:11x,0b:0b,0b:1v,0b:1w
+@B 0b:1z=22:308+76|matchErrors+1|A>0b:0b,0b:1y,0b:1v
+@B 0b:20=22:384+55|promoteError|->0c:11x,0b:0b,0b:1w,0b:2k
+@B 0b:21=22:439+28|checkLedger|->0b:0l,0b:0b,0b:1w
+@B 0b:22=22:467+60|renderLedgerMarkdown+2|->0b:0b
+@B 0b:23=22:527+118|main|E>0b:0v,0b:22,0c:1hy,0b:1y
+@B 0b:24=23:1+18|eval-skills.ps1:head|EU
+@B 0b:25=23:19+103|Get#0|EAXU>0b:43#hdr=function Get-FrontmatterInfo {
+@B 0b:26=23:122+59|Get#1|NAX>0b:43,0c:7x,0c:3u5#hdr=function Get-FrontmatterInfo {
+@B 0b:27=24:1+89|normalizeLf+10|WNA>0b:08,0b:0w,0b:0x,0b:1v
+@B 0b:28=24:90+91|loadSecurityPatterns+5|A>0c:1hy,0b:27,0c:12x,0b:0x
+@B 0b:29=24:181+98|parseExpPackFile|->0b:0x,0c:63m,0b:28,0b:1v
+@B 0b:2a=24:279+52|discoverPacks|A>0b:27,0b:29
+@B 0b:2b=24:331+29|escapeRegex+2|A>0c:1ps,0c:63m
+@B 0b:2c=24:360+136|routePacks|A>0b:2a,0b:2b,0b:1v
+@B 0b:2d=24:496+88|pagePack|A>0c:11x,0a:1d,0b:2a,0b:0x
+@B 0b:2e=24:584+33|clipTextToTokens+1|A>0b:08,0b:0w,0c:63m,0b:2b
+@B 0b:2f=24:617+38|indexMarkdownSections|A>0b:08,0c:63m,0b:0w,0b:2e
+@B 0b:2g=24:655+52|collectSourceMarkdown|->0c:1hy,0c:11x,0b:0x
+@B 0b:2h=24:707+27|normalizeRemoteUrl|N>0c:63m,0c:11x,0c:1ps
+@B 0b:2i=24:734+63|fetchHttpsText|N>0c:11x,0c:1ps,0c:1hy,0b:08
+@B 0b:2j=24:797+113|writeImportedExperience|WA>0b:27,0c:11x,0b:28,0b:0w
+@B 0b:2k=24:910+75|importExperience+2|WNA>0b:2g,0b:2j,0b:2h,0b:2i
+@B 0b:2l=24:985+61|checkPacks|A>0b:27,0b:29,0b:28,0c:5vu
+@B 0b:2m=24:1046+33|renderCatalogMarkdown+1|A>0b:2a,0c:1hy
+@B 0b:2n=24:1079+54|loadProjectAssignmentState+2|W>0b:2m,0c:12x,0b:0x,0b:0w
+@B 0b:2o=24:1133+79|detectProjectStacksSafe+3|->0b:4n,0c:1hy,0b:4w,0b:27
+@B 0b:2p=24:1212+110|assignExperience#0|X>0c:11x,0c:1hy,0b:27,0b:2n#hdr=function assignExperience({
+@B 0b:2q=24:1322+107|assignExperience#1|AX>0b:2c,0c:1ps,0b:2o,0b:2n#hdr=function assignExperience({
+@B 0b:2r=24:1429+57|assignExperience#2|AX#hdr=function assignExperience({
+@B 0b:2s=24:1486+36|recordAssignmentDecision|->0c:11x,0b:2n,0b:1v
+@B 0b:2t=24:1522+81|formatComparisonTable|A>0c:1hy,0b:27,0b:2a,0b:1v
+@B 0b:2u=24:1603+9|scanSecrets|A>0b:08,0c:1ps
+@B 0b:2v=24:1612+114|promoteExperience|A>0b:27,0c:11x,0c:1hy,0d:qt
+@B 0b:2w=24:1726+20|parseArgs|->0b:22
+@B 0b:2x=24:1746+120|main#0|X>0b:0v,0b:22,0b:27,0b:2a#hdr=function main() {
+@B 0b:2y=24:1866+121|main#1|EAX>0b:2l,0c:1hy,0b:0w,0b:2m#hdr=function main() {
+@B 0b:2z=25:1+25|history-hygiene.js:head|N
+@B 0b:30=25:26+52|parseCliArgs|->0b:0l,0b:31,0c:11x
+@B 0b:31=25:78+45|printUsage+5|W>0c:17r,0c:12x
+@B 0b:32=25:123+64|getDirSizeAndFiles+1|->0c:168
+@B 0b:33=25:187+81|callConversationService+2|NA>0c:11x,0c:1hy,0c:12x
+@B 0b:34=25:268+54|extractWorkspaceFromTranscript|->0b:33,0c:63m,0c:12x,0c:1hy
+@B 0b:35=25:322+74|inspectConversationArtifacts+1|->0c:1ps,0b:34,0b:32
+@B 0b:36=25:396+102|scanHistory#0|WAX>0c:1hy,0b:33,0c:12x,0b:35#hdr=async function scanHistory(opts) {
+@B 0b:37=25:498+64|scanHistory#1|WX>0b:32,0b:31#hdr=async function scanHistory(opts) {
+@B 0b:38=25:562+29|resolveUniqueDestPath|N>0b:31
+@B 0b:39=25:591+74|rescueArtifacts+1|W>0b:36,0c:63m,0b:31,0b:38
+@B 0b:3a=25:665+63|pruneHistory|WA>0b:36,0c:63m,0c:624,0b:39
+@B 0b:3b=25:728+30|applyMarkState+1|->0c:1hy,0b:31,0c:11x
+@B 0b:3c=25:758+104|runInteractiveInstallCheck|WA>0c:1hy,0b:31,0b:36,0b:3b
+@B 0b:3d=25:862+18|formatScanHuman|->0c:1m,04:04
+@B 0b:3e=25:880+35|main|->0b:0v,0b:0l,0b:36,0b:3d
+@B 0b:3f=26:1+23|install-hook.ps1:head|EU
+@B 0b:3g=26:24+38|ConvertTo#0|EXU>0b:43#hdr=function ConvertTo-FileUriPath {
+@B 0b:3h=26:62+20|ConvertTo#1|WX>0c:1gj,0c:3pl,0c:rk,0c:6ql#hdr=function ConvertTo-FileUriPath {
+@B 0b:3i=26:82+48|ConvertTo#2|X>0c:3qa,0b:43#hdr=function ConvertTo-FileUriPath {
+@B 0b:3j=26:130+3|ConvertTo#3|X#hdr=function ConvertTo-FileUriPath {
+@B 0b:3k=26:133+69|Write|EWU>0b:43
+@B 0b:3l=27:1+93|parseArgs+5|W>0c:1hy,0b:22,0c:11x
+@B 0b:3m=27:94+21|copyDirClean+2|->0c:12x
+@B 0b:3n=27:115+32|buildBundleContent#0|X>0c:11x,0b:3m,0c:624,0c:1gj#hdr=function buildBundleContent(manifest, profileName, targetHost) {
+@B 0b:3o=27:147+17|buildBundleContent#1|WNAX>0c:62w,0c:4ix,0c:1ma#hdr=function buildBundleContent(manifest, profileName, targetHost) {
+@B 0b:3p=27:164+21|buildBundleContent#2|X>0c:63m,0c:11x,0c:12x#hdr=function buildBundleContent(manifest, profileName, targetHost) {
+@B 0b:3q=27:185+40|renderHook#0|X>0b:3l,0b:3m,0c:1gj,0c:3pl#hdr=function renderHook({ bundlePath, skillsRoot, enforcementRoot }) {
+@B 0b:3r=27:225+24|renderHook#1|WX>0c:rk,0c:6ql#hdr=function renderHook({ bundlePath, skillsRoot, enforcementRoot }) {
+@B 0b:3s=27:249+8|renderHook#2|X>0c:3qa#hdr=function renderHook({ bundlePath, skillsRoot, enforcementRoot }) {
+@B 0b:3t=27:257+17|writeBoundedHookResult|W>0c:11x
+@B 0b:3u=27:274+66|upsertBoundedHook+1|W>0b:3t,0b:3m,0c:12x,0c:63m
+@B 0b:3v=27:340+18|deployEnforcementPayload|->0c:12x,0c:11x,0c:63m,0b:3l
+@B 0b:3w=27:358+48|buildCodexPlugin|WNA>0b:3u,01:01
+@B 0b:3x=27:406+75|main#0|WX>0b:0v,0b:22,0c:12x,0b:3n#hdr=function main() {
+@B 0b:3y=27:481+77|main#1|WX>0c:11x,0c:1hy,0c:1ps,0b:3l#hdr=function main() {
+@B 0b:3z=27:558+71|main#2|WX>0c:1hy,0b:3l,0c:12x,0b:3m#hdr=function main() {
+@B 0b:40=27:629+81|main#3|WX>0b:3u,0b:3q,0c:6bd,0b:3m#hdr=function main() {
+@B 0b:41=28:1+137|maintainer-check.ps1|EAU>0c:22h
+@B 0b:42=29:1+37|Read+2|EWU
+@B 0b:43=29:38+97|Replace#0|EWAXU>0c:2cr#hdr=function Replace-InFile {
+@B 0b:44=29:135+53|Replace#1|WAX>0c:2cr#hdr=function Replace-InFile {
+@B 0b:45=2a:1+35|skill-catalog.ps1|EWAU
+@B 0b:46=2b:1+65|Read+5|EW
+@B 0b:47=2b:66+18|Get|-
+@B 0b:48=2b:84+40|Assert|-
+@B 0b:49=2b:124+29|Get+1|-
+@B 0b:4a=2b:153+19|Assert|-
+@B 0b:4b=2b:172+22|Get+1|-
+@B 0b:4c=2b:194+11|Get|-
+@B 0b:4d=2b:205+15|Get|-
+@B 0b:4e=2b:220+29|Assert+2|->0b:43
+@B 0b:4f=2b:249+16|Add|-
+@B 0b:4g=2b:265+19|Assert+1|-
+@B 0b:4h=2b:284+18|Assert|-
+@B 0b:4i=2b:302+50|Get#0|X#hdr=function Get-RequiredClosureEvidence([object]$Route, [object]$Classification) {
+@B 0b:4j=2b:352+53|Get#1|X#hdr=function Get-RequiredClosureEvidence([object]$Route, [object]$Classification) {
+@B 0b:4k=2b:405+62|Get#2|X#hdr=function Get-RequiredClosureEvidence([object]$Route, [object]$Classification) {
+@B 0b:4l=2b:467+61|Get#3|X#hdr=function Get-RequiredClosureEvidence([object]$Route, [object]$Classification) {
+@B 0b:4m=2b:528+29|Get#4|X#hdr=function Get-RequiredClosureEvidence([object]$Route, [object]$Classification) {
+@B 0b:4n=2c:1+33|skill-radar.js:head|A>0c:1hy
+@B 0b:4o=2c:34+71|resolveDefaultSkillsRoot+7|W>0c:1hy,0b:08,03:07,0c:12x
+@B 0b:4p=2c:105+69|parseFrontmatter+2|A>0b:08,0c:63m,0c:1ps
+@B 0b:4q=2c:174+42|scanDirectorySecurity|A>0b:4p
+@B 0b:4r=2c:216+37|listInstalledSkills|->03:07,0b:4p
+@B 0b:4s=2c:253+39|listFirstPartySkills|->03:07,0c:63m,0b:4p
+@B 0b:4t=2c:292+61|inspectSkillHealth|NA>0b:4o,0b:4p,0b:4s,0b:4r
+@B 0b:4u=2c:353+85|collectProjectSignals+3|A>0c:168,03:07,0c:63m,0c:1ps
+@B 0b:4v=2c:438+43|isCapabilityCoveredLocally|A>0c:63m,0b:4u
+@B 0b:4w=2c:481+98|fingerprintProject+2|N>0b:4o,0b:4u,0b:4r,0c:1ps
+@B 0b:4x=2c:579+39|defaultFetchText+1|N>0d:3va,0c:11x,0c:1jd,0b:4w
+@B 0b:4y=2c:618+21|isCoveredByAgentLogicMap|-
+@B 0b:4z=2c:639+59|scoreCandidatePrecision|A>0c:63m
+@B 0b:50=2c:698+152|discoverGapRecommendations|NA>0b:4p,0b:4x,0c:63m,0b:4y
+@B 0b:51=2c:850+8|getTreeShaForSubpath|-
+@B 0b:52=2c:858+106|checkSkillFreshness#0|WNX>0b:4o,0b:4r,0b:4x,0c:12x#hdr=async function checkSkillFreshness({
+@B 0b:53=2c:964+75|checkSkillFreshness#1|WNX>0b:51,0c:63m,0b:4o#hdr=async function checkSkillFreshness({
+@B 0b:54=2c:1039+100|detectSupersededSkills|A>0b:4o,0b:4r,0b:4x,0b:4p
+@B 0b:55=2c:1139+101|runPreflight+2|W>0b:4o,0b:4t,0b:4w,0b:4r
+@B 0b:56=2c:1240+7|isStrictSubpath|->0c:1hy
+@B 0b:57=2c:1247+109|applyPlan|WA>0c:11x,0b:4o,0b:4p,0c:1hy
+@B 0b:58=2c:1356+29|parseCliArgs+1|A>0b:0l
+@B 0b:59=2c:1385+103|main|EWA>0b:0v,0b:0l,0c:1hy,0b:4o
+@B 0b:5a=2d:1+151|skills-governance.ps1:head|EAU
+@B 0b:5b=2d:152+72|Get+1|EU
+@B 0b:5c=2d:224+100|Invoke|EWU
+@B 0b:5d=2e:1+36|writeLf+2|WT>0b:08,0b:0w,0c:1hy,0c:12x
+@B 0b:5e=2e:37+105|runTests#0|ETX>0b:5d,0b:0d,0b:0e,0b:0g#hdr=function runTests() {
+@B 0b:5f=2e:142+83|runTests#1|TX>0b:5d,0b:0k,0c:12x,0b:0d#hdr=function runTests() {
+@B 0b:5g=2e:225+67|runTests#2|ETX>0b:0j,0b:0l,0b:0e,0b:5d#hdr=function runTests() {
+@B 0b:5h=2e:292+40|runTests#3|ETX>0b:0k,0b:5d,0b:0d,0b:0h#hdr=function runTests() {
+@B 0b:5i=2f:1+28|writeLf+2|WT>0b:0w,0c:1hy,0b:5d
+@B 0b:5j=2f:29+57|runTests#0|ATX>0b:5e,0b:19,0c:1ps,0b:1i#hdr=function runTests() {
+@B 0b:5k=2f:86+68|runTests#1|EATX>0b:1d,0c:63m,0b:1i,0c:5xv#hdr=function runTests() {
+@B 0b:5l=2f:154+66|runTests#2|ATX>0b:16,0c:12x,0b:1h,0c:63m#hdr=function runTests() {
+@B 0b:5m=2f:220+62|runTests#3|WTX>0b:1i,0b:5d,0b:16,0b:1l#hdr=function runTests() {
+@B 0b:5n=2g:1+134|test-error-ledger.js|AT>0b:1v,0b:27,0c:1hy,0b:0l
+@B 0b:5o=2h:1+114|test-exp-manager.js#0|ATX>0b:27,0c:1hy,0b:2l,0b:2c#hdr=#!/usr/bin/env node
+@B 0b:5p=2h:115+76|test-exp-manager.js#1|NTX>0b:2c#hdr=#!/usr/bin/env node
+@B 0b:5q=2h:191+125|test-exp-manager.js#2|WATX>0b:2d,0c:24n,0b:2k,0b:2a#hdr=#!/usr/bin/env node
+@B 0b:5r=2h:316+97|test-exp-manager.js#3|WNATX>0b:2k,0b:2m,0b:2h,0b:2c#hdr=#!/usr/bin/env node
+@B 0b:5s=2h:413+87|test-exp-manager.js#4|WATX>0a:17,0b:2p,0b:2s,0b:2t#hdr=#!/usr/bin/env node
+@B 0b:5t=2h:500+60|test-exp-manager.js#5|WATX>0b:2v#hdr=#!/usr/bin/env node
+@B 0b:5u=2i:1+74|setFileMtimeDaysAgo+4|WNT>0c:1hy,0c:11x
+@B 0b:5v=2i:75+80|runTests#0|WNATX>0b:5e,0b:5u,0c:12x#hdr=async function runTests() {
+@B 0b:5w=2i:155+69|runTests#1|WATX>0c:12x,0b:5u,0c:1hy#hdr=async function runTests() {
+@B 0b:5x=2i:224+48|runTests#2|WATX>0b:5u,0c:12x,0c:3o7,0b:5e#hdr=async function runTests() {
+@B 0b:5y=2j:1+23|Expect+2|ET
+@B 0b:5z=2j:24+58|New#0|WATX#hdr=function New-BriefArtifact([string]$Name, [string]$MockupDecision = 'requested') {
+@B 0b:60=2j:82+24|New#1|WTX#hdr=function New-BriefArtifact([string]$Name, [string]$MockupDecision = 'requested') {
+@B 0b:61=2j:106+31|New#2|TX#hdr=function New-BriefArtifact([string]$Name, [string]$MockupDecision = 'requested') {
+@B 0b:62=2j:137+28|New#3|ATX#hdr=function New-BriefArtifact([string]$Name, [string]$MockupDecision = 'requested') {
+@B 0b:63=2j:165+33|New#4|ATX>0d:498#hdr=function New-BriefArtifact([string]$Name, [string]$MockupDecision = 'requested') {
+@B 0b:64=2j:198+46|New#5|WTX#hdr=function New-BriefArtifact([string]$Name, [string]$MockupDecision = 'requested') {
+@B 0b:65=2j:244+31|New#6|TX>0b:43#hdr=function New-BriefArtifact([string]$Name, [string]$MockupDecision = 'requested') {
+@B 0b:66=2j:275+43|New#7|WATX#hdr=function New-BriefArtifact([string]$Name, [string]$MockupDecision = 'requested') {
+@B 0b:67=2j:318+27|New#8|ATX#hdr=function New-BriefArtifact([string]$Name, [string]$MockupDecision = 'requested') {
+@B 0b:68=2j:345+34|New#9|WTX#hdr=function New-BriefArtifact([string]$Name, [string]$MockupDecision = 'requested') {
+@B 0b:69=2j:379+30|New#10|TX#hdr=function New-BriefArtifact([string]$Name, [string]$MockupDecision = 'requested') {
+@B 0b:6a=2j:409+26|New#11|TX#hdr=function New-BriefArtifact([string]$Name, [string]$MockupDecision = 'requested') {
+@B 0b:6b=2k:1+25|writeFile+1|WT>0b:4n,0c:1hy
+@B 0b:6c=2k:26+80|runTests#0|WNATX>0b:5e,0b:4o,0b:6b,0b:4w#hdr=async function runTests() {
+@B 0b:6d=2k:106+97|runTests#1|WNATX>0b:50,0c:12x#hdr=async function runTests() {
+@B 0b:6e=2k:203+88|runTests#2|WNTX>0c:12x,0b:52,0b:6b,0b:54#hdr=async function runTests() {
+@B 0b:6f=2k:291+95|runTests#3|WNATX>0b:6b,0b:57,0b:50,0c:11x#hdr=async function runTests() {
+@B 0b:6g=2k:386+67|runTests#4|WTX>0b:6b,0b:57,0b:4w,0b:4p#hdr=async function runTests() {
+@B 0b:6h=2l:1+17|test-skill-registry.ps1:head|ET
+@B 0b:6i=2l:18+34|Assert|EWT
+@B 0b:6j=2m:1+33|test-skill-workflow-graph.ps1|EWT
+@B 0b:6k=2n:1+107|test-tool-runtime.js|WNAT>0b:6l,0c:1hy,0b:6r,0b:6o
+@B 0b:6l=2o:1+79|getDefaultRepoRoot+6|W>0b:27,0c:1hy,0c:11x,0c:12x
+@B 0b:6m=2o:80+23|probeBinary|->0c:63m
+@B 0b:6n=2o:103+49|probeManagers+3|A>0b:6m,0b:1v,0c:63m
+@B 0b:6o=2o:152+71|detectTools+1|A>0b:6l,0b:6n,0b:1v,0b:6m
+@B 0b:6p=2o:223+16|formatCardText|-
+@B 0b:6q=2o:239+90|installTools|A>0c:11x,0b:6l,0b:6n,0b:6m
+@B 0b:6r=2o:329+85|validateRegistry+2|->0c:1ps,0c:5vu,0b:6l,0b:22
+@B 0b:6s=2o:414+101|main|E>0b:0v,0b:22,0b:27,0b:6o
+@B 0b:6t=2p:1+19|Fail+1|EU
+@B 0b:6u=2p:20+50|Assert#0|EXU#hdr=function Assert-Exists {
+@B 0b:6v=2p:70+98|Assert#1|NX#hdr=function Assert-Exists {
+@B 0b:6w=2p:168+75|Assert#2|X>0c:2hu#hdr=function Assert-Exists {
+@B 0b:6x=2p:243+64|Assert#3|AX#hdr=function Assert-Exists {
+@B 0b:6y=2p:307+69|Assert#4|AX#hdr=function Assert-Exists {
+@B 0b:6z=2p:376+55|Assert#5|X>0c:22h,0c:rk#hdr=function Assert-Exists {
+@B 0b:70=2p:431+61|Assert#6|AX>0c:22h#hdr=function Assert-Exists {
+@B 0b:71=2p:492+50|Assert#7|X>0c:22h,0b:43#hdr=function Assert-Exists {
+@B 0b:72=2p:542+60|Assert#8|AX>0c:22h,0c:1xl#hdr=function Assert-Exists {
+@B 0b:73=2p:602+15|Assert#9|X#hdr=function Assert-Exists {
+@B 0b:74=2q:1+16|validate-requirements-brief.ps1:head|EAU
+@B 0b:75=2q:17+44|Get|-
+@B 0b:76=2r:1+91|validate-role-personas.ps1#0|EXU#hdr=# MANDATORY LOGIC GATE
+@B 0b:77=2r:92+72|validate-role-personas.ps1#1|WX#hdr=# MANDATORY LOGIC GATE
+@B 0b:78=2s:1+49|validate-skill-registry.ps1#0|EXU#hdr=# MANDATORY LOGIC GATE
+@B 0b:79=2s:50+43|validate-skill-registry.ps1#1|X>0b:43#hdr=# MANDATORY LOGIC GATE
+@B 0b:7a=2s:93+5|validate-skill-registry.ps1#2|X#hdr=# MANDATORY LOGIC GATE
+@B 0b:7b=2t:1+34|validate-skill-routing.ps1#0|EAXU#hdr=# MANDATORY LOGIC GATE
+@B 0b:7c=2t:35+29|validate-skill-routing.ps1#1|X#hdr=# MANDATORY LOGIC GATE
+@B 0b:7d=2t:64+19|validate-skill-routing.ps1#2|X#hdr=# MANDATORY LOGIC GATE
+@B 0b:7e=2u:1+20|Read+1|EU
+@B 0b:7f=2u:21+37|Assert|-
+@B 0b:7g=2u:58+45|Get|A

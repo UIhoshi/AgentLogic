@@ -25,6 +25,7 @@
   data-viz => `web-data-visualization` + dual desktop/mobile + URL-state + a11y
   web-game => `web-game-studio` + `modern-web-guidance` + deterministic browser playtest
   motion-3d-anime-engine => `motion-3d-studio-routing` + `anime-drama-pipeline` (CAD/STEP -> 3D parts; Three.js/WebGPU -> interactive web 3D; Blender headless/MCP -> offline ray-traced hero; HyperFrames/Remotion -> code video/UI demos; AniSora/FramePack/See-through/Inochi2D/CosyVoice -> anime/VTuber; Unreal MCP -> open worlds; Video2X/Anime4K -> upscale/post)
+  character-art-vrm-ref => `avatar-3d-vrm-charakuru` (Charakuru 2D->VRM 1.0 3D avatar) | `illustration-color-design` (60:30:10 & 5-slot illustration color system) | `character-ref-workbench-mcp` (ai-pose-gallery-zh Remote MCP 7,162-asset pose/depth/costume/3-view workbench) | `illustration-expression-prompts` (30-expression 3-tier taxonomy & eyes/brows/mouth/cheeks prompt cues) | `illustration-environment-effects` (36 light/particle/atmosphere/motion/optical/fantasy VFX & intensity+placement syntax)
   skill-audit => `skill-evaluator` (`eval-skills.ps1`)
   media/novel/screenplay/career/diagram => `multimodal-media-director` | `novel-story-architect` | `screenplay-manga-director` | `career-job-search` | `diagram-flowchart-architect`
 

@@ -130,7 +130,12 @@
           "exp/builtin/diagram-clarity-core.cmap",
           "exp/builtin/media-storyboard-core.cmap",
           "exp/builtin/anime-drama-pipeline.cmap",
-          "exp/builtin/motion-3d-studio-routing.cmap"
+          "exp/builtin/motion-3d-studio-routing.cmap",
+          "exp/builtin/avatar-3d-vrm-charakuru.cmap",
+          "exp/builtin/illustration-color-design.cmap",
+          "exp/builtin/character-ref-workbench-mcp.cmap",
+          "exp/builtin/illustration-expression-prompts.cmap",
+          "exp/builtin/illustration-environment-effects.cmap"
         ]
       }
     },
@@ -190,7 +195,12 @@
           "exp/builtin/diagram-clarity-core.cmap",
           "exp/builtin/media-storyboard-core.cmap",
           "exp/builtin/anime-drama-pipeline.cmap",
-          "exp/builtin/motion-3d-studio-routing.cmap"
+          "exp/builtin/motion-3d-studio-routing.cmap",
+          "exp/builtin/avatar-3d-vrm-charakuru.cmap",
+          "exp/builtin/illustration-color-design.cmap",
+          "exp/builtin/character-ref-workbench-mcp.cmap",
+          "exp/builtin/illustration-expression-prompts.cmap",
+          "exp/builtin/illustration-environment-effects.cmap"
         ]
       }
     },
@@ -250,7 +260,12 @@
           "exp/builtin/diagram-clarity-core.cmap",
           "exp/builtin/media-storyboard-core.cmap",
           "exp/builtin/anime-drama-pipeline.cmap",
-          "exp/builtin/motion-3d-studio-routing.cmap"
+          "exp/builtin/motion-3d-studio-routing.cmap",
+          "exp/builtin/avatar-3d-vrm-charakuru.cmap",
+          "exp/builtin/illustration-color-design.cmap",
+          "exp/builtin/character-ref-workbench-mcp.cmap",
+          "exp/builtin/illustration-expression-prompts.cmap",
+          "exp/builtin/illustration-environment-effects.cmap"
         ]
       }
     }
@@ -308,7 +323,12 @@
       "exp/builtin/diagram-clarity-core.cmap",
       "exp/builtin/media-storyboard-core.cmap",
       "exp/builtin/anime-drama-pipeline.cmap",
-      "exp/builtin/motion-3d-studio-routing.cmap"
+      "exp/builtin/motion-3d-studio-routing.cmap",
+      "exp/builtin/avatar-3d-vrm-charakuru.cmap",
+      "exp/builtin/illustration-color-design.cmap",
+      "exp/builtin/character-ref-workbench-mcp.cmap",
+      "exp/builtin/illustration-expression-prompts.cmap",
+      "exp/builtin/illustration-environment-effects.cmap"
     ]
   }
 }

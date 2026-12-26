@@ -2,48 +2,59 @@
 @shard 07=exp
 @F 0q=exp/builtin/anime-drama-pipeline.cmap
 @F 0r=exp/builtin/appsec-review-core.cmap
-@F 0s=exp/builtin/backend-auth-boundaries.cmap
-@F 0t=exp/builtin/backend-concurrency-idempotency.cmap
-@F 0u=exp/builtin/backend-db-migrations.cmap
-@F 0v=exp/builtin/backend-devops-deploy.cmap
-@F 0w=exp/builtin/backend-reliability-testing.cmap
-@F 0x=exp/builtin/career-resume-craft.cmap
-@F 0y=exp/builtin/chrome-mv3-pitfalls.cmap
-@F 0z=exp/builtin/code-refinement-core.cmap
-@F 10=exp/builtin/diagram-clarity-core.cmap
-@F 11=exp/builtin/game-gameplay-feel.cmap
-@F 12=exp/builtin/gh-pr-ci-sop.cmap
-@F 13=exp/builtin/media-storyboard-core.cmap
-@F 14=exp/builtin/motion-3d-studio-routing.cmap
-@F 15=exp/builtin/novel-story-craft.cmap
-@F 16=exp/builtin/office-doc-qa.cmap
-@F 17=exp/builtin/ui-craft-hardening.cmap
-@F 18=exp/builtin/ui-motion-interaction.cmap
-@F 19=exp/builtin/ui-stack-components.cmap
-@F 1a=exp/builtin/ui-visual-concept.cmap
-@B 07:00=0q:1+8|anime-drama-pipeline.cmap#0|WNX>0c:64n,0c:6p1#hdr=@cmap/1 kind=exp-pack tier=L2 id=anime-drama-pipeline role=5,11 subrole=cinema-video tags=anime,shor
+@F 0s=exp/builtin/avatar-3d-vrm-charakuru.cmap
+@F 0t=exp/builtin/backend-auth-boundaries.cmap
+@F 0u=exp/builtin/backend-concurrency-idempotency.cmap
+@F 0v=exp/builtin/backend-db-migrations.cmap
+@F 0w=exp/builtin/backend-devops-deploy.cmap
+@F 0x=exp/builtin/backend-reliability-testing.cmap
+@F 0y=exp/builtin/career-resume-craft.cmap
+@F 0z=exp/builtin/character-ref-workbench-mcp.cmap
+@F 10=exp/builtin/chrome-mv3-pitfalls.cmap
+@F 11=exp/builtin/code-refinement-core.cmap
+@F 12=exp/builtin/diagram-clarity-core.cmap
+@F 13=exp/builtin/game-gameplay-feel.cmap
+@F 14=exp/builtin/gh-pr-ci-sop.cmap
+@F 15=exp/builtin/illustration-color-design.cmap
+@F 16=exp/builtin/illustration-environment-effects.cmap
+@F 17=exp/builtin/illustration-expression-prompts.cmap
+@F 18=exp/builtin/media-storyboard-core.cmap
+@F 19=exp/builtin/motion-3d-studio-routing.cmap
+@F 1a=exp/builtin/novel-story-craft.cmap
+@F 1b=exp/builtin/office-doc-qa.cmap
+@F 1c=exp/builtin/ui-craft-hardening.cmap
+@F 1d=exp/builtin/ui-motion-interaction.cmap
+@F 1e=exp/builtin/ui-stack-components.cmap
+@F 1f=exp/builtin/ui-visual-concept.cmap
+@B 07:00=0q:1+8|anime-drama-pipeline.cmap#0|WNX>0c:64o,0c:6p2#hdr=@cmap/1 kind=exp-pack tier=L2 id=anime-drama-pipeline role=5,11 subrole=cinema-video tags=anime,shor
 @B 07:01=0q:9+7|anime-drama-pipeline.cmap#1|X#hdr=@cmap/1 kind=exp-pack tier=L2 id=anime-drama-pipeline role=5,11 subrole=cinema-video tags=anime,shor
 @B 07:02=0r:1+13|appsec-review-core.cmap|WNA>0c:y0,0c:1yi
-@B 07:03=0s:1+15|backend-auth-boundaries.cmap|WNA>0c:6jg,0c:628,0c:1j0,0c:5w3
-@B 07:04=0t:1+15|backend-concurrency-idempotency.cmap|WN>0c:6bd,0c:6y1
-@B 07:05=0u:1+16|backend-db-migrations.cmap|WN
-@B 07:06=0v:1+10|backend-devops-deploy.cmap|WNA
-@B 07:07=0w:1+15|backend-reliability-testing.cmap|EWNAU>0c:25,0d:8u,0c:5uy
-@B 07:08=0x:1+10|career-resume-craft.cmap|EWU>0c:27
-@B 07:09=0y:1+12|chrome-mv3-pitfalls.cmap|WA>0c:6bd,0c:64m
-@B 07:0a=0z:1+11|code-refinement-core.cmap|W
-@B 07:0b=10:1+9|diagram-clarity-core.cmap|WNA
-@B 07:0c=11:1+11|game-gameplay-feel.cmap|WN>04:09
-@B 07:0d=12:1+11|gh-pr-ci-sop.cmap|WNA>0c:5vw
-@B 07:0e=13:1+10|media-storyboard-core.cmap|W
-@B 07:0f=14:1+9|motion-3d-studio-routing.cmap#0|EWXU>0c:1xm,0c:25#hdr=@cmap/1 kind=exp-pack tier=L2 id=motion-3d-studio-routing role=5,10,11 subrole=code-video-remotion t
-@B 07:0g=14:10+6|motion-3d-studio-routing.cmap#1|X#hdr=@cmap/1 kind=exp-pack tier=L2 id=motion-3d-studio-routing role=5,10,11 subrole=code-video-remotion t
-@B 07:0h=15:1+9|novel-story-craft.cmap|WNA
-@B 07:0i=16:1+11|office-doc-qa.cmap|EWAU>0c:1m
-@B 07:0j=17:1+12|ui-craft-hardening.cmap|WN>0c:6rv,0c:1l3,0c:3z,0c:5vx
-@B 07:0k=18:1+9|ui-motion-interaction.cmap#0|EWAXU>0c:13c,0c:5vy,0c:32s,0c:5nu#hdr=@cmap/1 kind=exp-pack tier=L2 id=ui-motion-interaction role=2 subrole=motion-living-ui tags=motion,a
-@B 07:0l=18:10+6|ui-motion-interaction.cmap#1|X>04:43,0c:5vy,0c:5vt#hdr=@cmap/1 kind=exp-pack tier=L2 id=ui-motion-interaction role=2 subrole=motion-living-ui tags=motion,a
-@B 07:0m=19:1+12|ui-stack-components.cmap|WA>0c:6hq,0c:3p8,0c:32s,0c:22h
-@B 07:0n=1a:1+8|ui-visual-concept.cmap#0|WAX>04:09,0c:628,0c:5vt,0c:622#hdr=@cmap/1 kind=exp-pack tier=L2 id=ui-visual-concept role=2 subrole=visual-concept tags=ui,ux,design,m
-@B 07:0o=1a:9+5|ui-visual-concept.cmap#1|EWAXU>0c:13f,0a:15,0c:5vw,0d:3eo#hdr=@cmap/1 kind=exp-pack tier=L2 id=ui-visual-concept role=2 subrole=visual-concept tags=ui,ux,design,m
-@B 07:0p=1a:14+7|ui-visual-concept.cmap#2|AX>04:43#hdr=@cmap/1 kind=exp-pack tier=L2 id=ui-visual-concept role=2 subrole=visual-concept tags=ui,ux,design,m
+@B 07:03=0s:1+12|avatar-3d-vrm-charakuru.cmap|EWNAU>0c:6vo,0c:2kw,0b:1t,0c:24n
+@B 07:04=0t:1+15|backend-auth-boundaries.cmap|WNA>0c:6jh,0c:629,0c:1j0,0c:5w4
+@B 07:05=0u:1+15|backend-concurrency-idempotency.cmap|WN>0c:6be,0c:6y2
+@B 07:06=0v:1+16|backend-db-migrations.cmap|WN
+@B 07:07=0w:1+10|backend-devops-deploy.cmap|WNA
+@B 07:08=0x:1+15|backend-reliability-testing.cmap|EWNAU>0c:25,0d:8u,0c:5uz
+@B 07:09=0y:1+10|career-resume-craft.cmap|EWU>0c:27
+@B 07:0a=0z:1+13|character-ref-workbench-mcp.cmap|WNA>0c:4ix,04:44
+@B 07:0b=10:1+12|chrome-mv3-pitfalls.cmap|WA>0c:6be,0c:64n
+@B 07:0c=11:1+11|code-refinement-core.cmap|W
+@B 07:0d=12:1+9|diagram-clarity-core.cmap|WNA
+@B 07:0e=13:1+11|game-gameplay-feel.cmap|WN>04:09
+@B 07:0f=14:1+11|gh-pr-ci-sop.cmap|WNA>0c:5vx
+@B 07:0g=15:1+13|illustration-color-design.cmap|W>0c:5nq,0c:5jk,0c:3al
+@B 07:0h=16:1+13|illustration-environment-effects.cmap|WA>0c:62c,0c:32t
+@B 07:0i=17:1+14|illustration-expression-prompts.cmap|WN>0c:1n0,0c:1xm
+@B 07:0j=18:1+10|media-storyboard-core.cmap|W
+@B 07:0k=19:1+9|motion-3d-studio-routing.cmap#0|EWXU>0c:1xm,0c:25#hdr=@cmap/1 kind=exp-pack tier=L2 id=motion-3d-studio-routing role=5,10,11 subrole=code-video-remotion t
+@B 07:0l=19:10+6|motion-3d-studio-routing.cmap#1|X#hdr=@cmap/1 kind=exp-pack tier=L2 id=motion-3d-studio-routing role=5,10,11 subrole=code-video-remotion t
+@B 07:0m=1a:1+9|novel-story-craft.cmap|WNA
+@B 07:0n=1b:1+11|office-doc-qa.cmap|EWAU>0c:1m
+@B 07:0o=1c:1+12|ui-craft-hardening.cmap|WN>0c:6rw,0c:1l3,0c:3z,0c:5vy
+@B 07:0p=1d:1+9|ui-motion-interaction.cmap#0|EWAXU>0c:13c,0c:5vz,0c:32t,0c:5nv#hdr=@cmap/1 kind=exp-pack tier=L2 id=ui-motion-interaction role=2 subrole=motion-living-ui tags=motion,a
+@B 07:0q=1d:10+6|ui-motion-interaction.cmap#1|X>04:43,0c:5vz,0c:5vu#hdr=@cmap/1 kind=exp-pack tier=L2 id=ui-motion-interaction role=2 subrole=motion-living-ui tags=motion,a
+@B 07:0r=1e:1+8|ui-stack-components.cmap#0|WAX>0c:6hr,0c:3p9,0c:32t,0c:22h#hdr=@cmap/1 kind=exp-pack tier=L2 id=ui-stack-components role=2 subrole=design-tokens tags=shadcn,base-u
+@B 07:0s=1e:9+5|ui-stack-components.cmap#1|NAX>0c:5vu#hdr=@cmap/1 kind=exp-pack tier=L2 id=ui-stack-components role=2 subrole=design-tokens tags=shadcn,base-u
+@B 07:0t=1f:1+8|ui-visual-concept.cmap#0|WAX>04:09,0c:629,0c:5vu,0c:623#hdr=@cmap/1 kind=exp-pack tier=L2 id=ui-visual-concept role=2 subrole=visual-concept tags=ui,ux,design,m
+@B 07:0u=1f:9+4|ui-visual-concept.cmap#1|EWXU>0c:13f,0a:17,0c:5vx,0d:3eo#hdr=@cmap/1 kind=exp-pack tier=L2 id=ui-visual-concept role=2 subrole=visual-concept tags=ui,ux,design,m
+@B 07:0v=1f:13+9|ui-visual-concept.cmap#2|AX>04:43#hdr=@cmap/1 kind=exp-pack tier=L2 id=ui-visual-concept role=2 subrole=visual-concept tags=ui,ux,design,m

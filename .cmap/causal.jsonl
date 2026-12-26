@@ -65,3 +65,11 @@
 {"kind":"edge","id":"E0032","from":"C0032","to":"C0033","rel":"PRODUCES","reason":"","ts":"2026-12-25T20:45:27.575Z"}
 {"kind":"node","id":"C0034","role":"outcome","summary":"Upgrade default license standard from MITNC-1.0 to MITNC-1.1 (LicenseRef-MITNC-1.1) across LICENSE, README.md, kernel/07_publishing_and_release.cmap, kernel/00_version_v7_1_6.cmap, and CHANGELOG.md","artifacts":[],"status":"active","ts":"2026-12-25T21:03:15.517Z"}
 {"kind":"edge","id":"E0033","from":"C0033","to":"C0034","rel":"PRODUCES","reason":"","ts":"2026-12-25T21:03:15.517Z"}
+{"kind":"node","id":"C0035","role":"outcome","summary":"Add 3 on-demand built-in experience packs (avatar-3d-vrm-charakuru, illustration-color-design, character-ref-workbench-mcp; 21->24) and @expressive_type 8-library typography routing in kernel/05, ui-stack-components ST06, and all-scenario-ui-playbook","artifacts":[],"status":"active","ts":"2026-12-26T09:23:27.090Z"}
+{"kind":"edge","id":"E0034","from":"C0034","to":"C0035","rel":"PRODUCES","reason":"","ts":"2026-12-26T09:23:27.090Z"}
+{"kind":"node","id":"C0036","role":"outcome","summary":"Add illustration-expression-prompts built-in pack (24->25) from shiu_asahina9 30-expression article and upgrade CJK + short-token word-boundary precision routing in exp-manager.js and cmap.js","artifacts":[],"status":"active","ts":"2026-12-26T09:30:21.190Z"}
+{"kind":"edge","id":"E0035","from":"C0035","to":"C0036","rel":"PRODUCES","reason":"","ts":"2026-12-26T09:30:21.190Z"}
+{"kind":"node","id":"C0037","role":"outcome","summary":"Add illustration-environment-effects built-in pack (25->26) from shiu_asahina9 36-effects guide with CJK/EN routing","artifacts":[],"status":"active","ts":"2026-12-26T09:33:49.968Z"}
+{"kind":"edge","id":"E0036","from":"C0036","to":"C0037","rel":"PRODUCES","reason":"","ts":"2026-12-26T09:33:49.968Z"}
+{"kind":"node","id":"C0038","role":"outcome","summary":"Add @scene_to_gradient 4-stop cinematic backdrop logic in kernel/05, ui-visual-concept CAT08 (10 starter palettes / 40 hexes), all-scenario-ui-playbook, and CJK/EN routing","artifacts":[],"status":"active","ts":"2026-12-26T10:00:49.241Z"}
+{"kind":"edge","id":"E0037","from":"C0037","to":"C0038","rel":"PRODUCES","reason":"","ts":"2026-12-26T10:00:49.241Z"}
