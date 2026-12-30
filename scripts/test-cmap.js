@@ -145,8 +145,12 @@ function runTests() {
     'design a new dashboard UI',
     'redesign our admin dashboard',
     'build a new SaaS dashboard',
+    'new dashboard',
     '\u8bbe\u8ba1\u4e00\u4e2a\u65b0\u7684\u4eea\u8868\u76d8\u754c\u9762',
     '\u8bbe\u8ba1\u4e00\u4e2a\u4eea\u8868\u76d8',
+    '\u505a\u4e00\u4e2a\u4eea\u8868\u76d8 UI',
+    '\u6539\u7248\u4eea\u8868\u76d8',
+    '\u65b0\u5efa\u4eea\u8868\u76d8',
   ]) {
     const rDashUi = cmap.routeFromKernel(dashUiQuery, kernelDir);
     assert(rDashUi.roles[0].startsWith('@L 2='), `'${dashUiQuery}' must rank Role [2] #1, got ${JSON.stringify(rDashUi.roles)}`);

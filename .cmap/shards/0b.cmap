@@ -89,17 +89,17 @@
 @B 0b:1c=1y:1083+64|routeFromKernel#0|WAX>0c:1hy,0c:11x,0b:0w,0c:63n#hdr=function routeFromKernel(query, kernelDir) {
 @B 0b:1d=1y:1147+50|routeFromKernel#1|AX#hdr=function routeFromKernel(query, kernelDir) {
 @B 0b:1e=1y:1197+22|routeFromKernel#2|AX#hdr=function routeFromKernel(query, kernelDir) {
-@B 0b:1f=1y:1219+77|routeFromKernel#3|AX>0c:1ps,0c:625,0c:63n,0b:1b#hdr=function routeFromKernel(query, kernelDir) {
-@B 0b:1g=1y:1296+91|routeFromKernel#4|X>0c:63n,0b:1b,0c:1ps#hdr=function routeFromKernel(query, kernelDir) {
-@B 0b:1h=1y:1387+25|routeFromKernel#5|X>0b:1b#hdr=function routeFromKernel(query, kernelDir) {
-@B 0b:1i=1y:1412+60|locateBlocks+1|->0c:63n,0c:12x,0b:0w,0b:1b
-@B 0b:1j=1y:1472+54|pageBlocks|A>0c:1hy,0c:12x,0b:0w,0b:1b
-@B 0b:1k=1y:1526+18|impactAnalysis|->0c:12x,0b:0w
-@B 0b:1l=1y:1544+46|upsertOverlayPin+1|W>0c:12x,0b:0w,0c:63n,0b:11
-@B 0b:1m=1y:1590+82|renderMarkdownDocs#0|X>0c:1hy,0c:12x,0b:0w,0b:15#hdr=function renderMarkdownDocs({ cmapDir, outDir, includeKernel = false, repoRoot = '' }) {
-@B 0b:1n=1y:1672+66|renderMarkdownDocs#1|X>0b:0a,0b:0i,0b:0w,0b:0v#hdr=function renderMarkdownDocs({ cmapDir, outDir, includeKernel = false, repoRoot = '' }) {
-@B 0b:1o=1y:1738+21|parseCliArgs|->0b:0k
-@B 0b:1p=1y:1759+98|main|EA>0b:0u,0b:0k,0c:1hy,0b:15
+@B 0b:1f=1y:1219+85|routeFromKernel#3|WAX>0c:1ps,0c:625,0c:63n,0b:1b#hdr=function routeFromKernel(query, kernelDir) {
+@B 0b:1g=1y:1304+90|routeFromKernel#4|X>0c:63n,0b:1b,0c:1ps#hdr=function routeFromKernel(query, kernelDir) {
+@B 0b:1h=1y:1394+30|routeFromKernel#5|X>0c:63n,0b:1b#hdr=function routeFromKernel(query, kernelDir) {
+@B 0b:1i=1y:1424+60|locateBlocks+1|->0c:63n,0c:12x,0b:0w,0b:1b
+@B 0b:1j=1y:1484+54|pageBlocks|A>0c:1hy,0c:12x,0b:0w,0b:1b
+@B 0b:1k=1y:1538+18|impactAnalysis|->0c:12x,0b:0w
+@B 0b:1l=1y:1556+46|upsertOverlayPin+1|W>0c:12x,0b:0w,0c:63n,0b:11
+@B 0b:1m=1y:1602+82|renderMarkdownDocs#0|X>0c:1hy,0c:12x,0b:0w,0b:15#hdr=function renderMarkdownDocs({ cmapDir, outDir, includeKernel = false, repoRoot = '' }) {
+@B 0b:1n=1y:1684+66|renderMarkdownDocs#1|X>0b:0a,0b:0i,0b:0w,0b:0v#hdr=function renderMarkdownDocs({ cmapDir, outDir, includeKernel = false, repoRoot = '' }) {
+@B 0b:1o=1y:1750+21|parseCliArgs|->0b:0k
+@B 0b:1p=1y:1771+98|main|EA>0b:0u,0b:0k,0c:1hy,0b:15
 @B 0b:1q=1z:1+26|deploy-first-party-skill.ps1:head|EU
 @B 0b:1r=1z:27+32|Normalize|EWU>0b:43
 @B 0b:1s=20:1+47|deploy-skill-enforcement.ps1|EWU
@@ -242,9 +242,9 @@
 @B 0b:5l=2f:29+54|runTests#0|TX>0b:5g,0b:18,0c:1ps,0b:1j#hdr=function runTests() {
 @B 0b:5m=2f:83+48|runTests#1|ATX>0b:1c#hdr=function runTests() {
 @B 0b:5n=2f:131+58|runTests#2|EATX>0b:1c,0c:63n,0b:1j,0c:5xw#hdr=function runTests() {
-@B 0b:5o=2f:189+64|runTests#3|EATX>0b:15,0c:12x,0b:1i,0c:63n#hdr=function runTests() {
-@B 0b:5p=2f:253+69|runTests#4|WTX>0b:1l,0b:15,0b:1j,0b:5f#hdr=function runTests() {
-@B 0b:5q=2f:322+10|runTests#5|TX>0c:5nw,0b:5g#hdr=function runTests() {
+@B 0b:5o=2f:189+67|runTests#3|EATX>0b:15,0c:12x,0b:1i,0c:63n#hdr=function runTests() {
+@B 0b:5p=2f:256+69|runTests#4|WTX>0b:1k,0b:1l,0b:15,0b:1j#hdr=function runTests() {
+@B 0b:5q=2f:325+11|runTests#5|TX>0c:5nw,0b:5g#hdr=function runTests() {
 @B 0b:5r=2g:1+134|test-error-ledger.js|AT>0b:1y,0b:2a,0c:1hy,0b:0k
 @B 0b:5s=2h:1+114|test-exp-manager.js#0|ATX>0b:2a,0c:1hy,0b:2o,0b:2f#hdr=#!/usr/bin/env node
 @B 0b:5t=2h:115+79|test-exp-manager.js#1|NTX>0b:2f#hdr=#!/usr/bin/env node

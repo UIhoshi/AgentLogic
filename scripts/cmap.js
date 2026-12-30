@@ -1230,12 +1230,24 @@ function routeFromKernel(query, kernelDir) {
   const hasPureVizSignal =
     /\b(chart|charts|analytics|visualization|viz|d3|vega|plotly|echarts|map|maps|heatmap|scatter|gantt|telemetry|plot)\b/.test(rawQuery) ||
     /数据分析|可视化|图表|统计图|地图|热力图|散点图|甘特图/.test(rawQuery);
+  const hasUiSurfaceWord =
+    /\b(ui|ux|interface|mockup|wireframe|screen|layout|frontend)\b/.test(rawQuery) ||
+    /界面|页面|网页|前端|样式|原型/.test(rawQuery);
+  const hasUiActionWord =
+    /\b(design|new|redesign|revamp|build|create|make)\b/.test(rawQuery) ||
+    /设计|重设计|改版|新建|做|搭/.test(rawQuery);
+  const hasDashboardWord =
+    /\bdashboard\b/.test(rawQuery) ||
+    /仪表盘|看板|后台|工作台/.test(rawQuery);
   const hasUiDesignIntent =
-    (/\b(ui|ux|interface|mockup|wireframe|screen|layout|frontend)\b/.test(rawQuery) && /\b(design|new|redesign|revamp|build|create|make|page|screen|dashboard|app|landing)\b/.test(rawQuery)) ||
-    (/\b(design|redesign|revamp|build|create|make)\b/.test(rawQuery) && /\bdashboard\b/.test(rawQuery) && !hasPureVizSignal) ||
-    (/界面|页面|网页|前端|样式|原型|改版|重设计/.test(rawQuery) && /设计|新建|做|仪表盘|后台|工作台|面板/.test(rawQuery)) ||
-    (/设计/.test(rawQuery) && /仪表盘/.test(rawQuery) && !hasPureVizSignal);
+    (hasUiSurfaceWord && (hasUiActionWord || hasDashboardWord || /\b(page|screen|app|landing)\b/.test(rawQuery))) ||
+    (hasUiActionWord && hasDashboardWord && !hasPureVizSignal);
   if (hasUiDesignIntent) {
+    if (!hasPureVizSignal) {
+      expanded.delete('data_visualization');
+      expanded.delete('web-data-visualization');
+      expanded.delete('chart');
+    }
     for (const syn of ['design-direction', 'ui-design', 'net_new_ui', 'ui-ux-pro-max', 'ui-ux-creative-director']) {
       expanded.add(syn);
     }

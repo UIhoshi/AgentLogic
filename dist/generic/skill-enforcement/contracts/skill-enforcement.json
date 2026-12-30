@@ -610,7 +610,9 @@
                                                             ],
                                        "exempt_task_classes":  [
                                                                    "read_only",
-                                                                   "trivial_fix"
+                                                                   "trivial_fix",
+                                                                   "small_feature",
+                                                                   "small_refactor"
                                                                ],
                                        "pre_dev_routes_allowed_before_close":  [
                                                                                    "role-selection",
