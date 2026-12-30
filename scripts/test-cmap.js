@@ -179,6 +179,18 @@ function runTests() {
   assert(rServerDashUi.roles[0] && rServerDashUi.roles[0].startsWith('@L 2='), `server dashboard UI query must rank Role [2] #1, got ${JSON.stringify(rServerDashUi.roles)}`);
   assert(!rServerDashUi.experience_packs.some((e) => e.id.startsWith('backend-')), `server dashboard UI query must not bleed backend-* packs, got ${JSON.stringify(rServerDashUi.experience_packs)}`);
 
+  const rBackendUi = cmap.routeFromKernel('\u8bbe\u8ba1\u4e00\u4e2a\u540e\u7aef\u754c\u9762', kernelDir);
+  assert(rBackendUi.roles[0] && rBackendUi.roles[0].startsWith('@L 2='), `backend UI query must rank Role [2] #1, got ${JSON.stringify(rBackendUi.roles)}`);
+  assert(!rBackendUi.experience_packs.some((e) => e.id.startsWith('backend-')), `backend UI query must not bleed backend-* packs, got ${JSON.stringify(rBackendUi.experience_packs)}`);
+
+  const rDbAdminUi = cmap.routeFromKernel('\u8bbe\u8ba1\u4e00\u4e2a\u6570\u636e\u5e93\u7ba1\u7406\u754c\u9762', kernelDir);
+  assert(rDbAdminUi.roles[0] && rDbAdminUi.roles[0].startsWith('@L 2='), `database admin UI query must rank Role [2] #1, got ${JSON.stringify(rDbAdminUi.roles)}`);
+  assert(!rDbAdminUi.experience_packs.some((e) => e.id.startsWith('backend-')), `database admin UI query must not bleed backend-* packs, got ${JSON.stringify(rDbAdminUi.experience_packs)}`);
+
+  const rBackendSvc = cmap.routeFromKernel('\u505a\u4e00\u4e2a\u540e\u7aef\u670d\u52a1', kernelDir);
+  assert(rBackendSvc.roles[0] && rBackendSvc.roles[0].startsWith('@L 1='), `backend service query must rank Role [1] #1, got ${JSON.stringify(rBackendSvc.roles)}`);
+  assert(rBackendSvc.experience_packs.some((e) => e.id.startsWith('backend-')), `backend service query must keep backend-* packs, got ${JSON.stringify(rBackendSvc.experience_packs)}`);
+
   // Measure section page vs full skill file token savings
   const excelPageId = rXlsx.skillPages[0].split('=')[0];
   const pagedSkill = cmap.pageBlocks({ bids: [excelPageId], kernelDir, rootDir: REPO_ROOT, prefetch: 0 });
