@@ -162,6 +162,10 @@ function runTests() {
   const rD3Viz = cmap.routeFromKernel('build an analytics chart dashboard with D3', kernelDir);
   assert(rD3Viz.roles[0].startsWith('@L 9='), `analytics chart dashboard with D3 must rank Role [9] #1, got ${JSON.stringify(rD3Viz.roles)}`);
 
+  const rBackendApi = cmap.routeFromKernel('\u505a\u4e00\u4e2a\u540e\u53f0 API', kernelDir);
+  assert(!rBackendApi.routes.some((l) => l.startsWith('@R design-direction=') || l.startsWith('@R ui-design=')), `backend API query must not route to UI design, got ${JSON.stringify(rBackendApi.routes)}`);
+  assert(!(rBackendApi.roles[0] && rBackendApi.roles[0].startsWith('@L 2=')), `backend API query must not rank Role [2] #1, got ${JSON.stringify(rBackendApi.roles)}`);
+
   // Measure section page vs full skill file token savings
   const excelPageId = rXlsx.skillPages[0].split('=')[0];
   const pagedSkill = cmap.pageBlocks({ bids: [excelPageId], kernelDir, rootDir: REPO_ROOT, prefetch: 0 });

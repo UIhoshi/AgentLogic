@@ -1238,7 +1238,7 @@ function routeFromKernel(query, kernelDir) {
     /设计|重设计|改版|新建|做|搭/.test(rawQuery);
   const hasDashboardWord =
     /\bdashboard\b/.test(rawQuery) ||
-    /仪表盘|看板|后台|工作台/.test(rawQuery);
+    /仪表盘|看板/.test(rawQuery);
   const hasUiDesignIntent =
     (hasUiSurfaceWord && (hasUiActionWord || hasDashboardWord || /\b(page|screen|app|landing)\b/.test(rawQuery))) ||
     (hasUiActionWord && hasDashboardWord && !hasPureVizSignal);

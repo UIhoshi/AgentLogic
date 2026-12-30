@@ -241,10 +241,10 @@
 @B 0b:5k=2f:1+28|writeLf+2|WT>0b:0v,0c:1hy,0b:5f
 @B 0b:5l=2f:29+54|runTests#0|TX>0b:5g,0b:18,0c:1ps,0b:1j#hdr=function runTests() {
 @B 0b:5m=2f:83+48|runTests#1|ATX>0b:1c#hdr=function runTests() {
-@B 0b:5n=2f:131+58|runTests#2|EATX>0b:1c,0c:63n,0b:1j,0c:5xw#hdr=function runTests() {
-@B 0b:5o=2f:189+67|runTests#3|EATX>0b:15,0c:12x,0b:1i,0c:63n#hdr=function runTests() {
-@B 0b:5p=2f:256+69|runTests#4|WTX>0b:1k,0b:1l,0b:15,0b:1j#hdr=function runTests() {
-@B 0b:5q=2f:325+11|runTests#5|TX>0c:5nw,0b:5g#hdr=function runTests() {
+@B 0b:5n=2f:131+52|runTests#2|ATX>0b:1c,0c:63n,0b:1j,0c:5xw#hdr=function runTests() {
+@B 0b:5o=2f:183+66|runTests#3|ETX>0b:15,0c:12x,0b:1i,0c:63n#hdr=function runTests() {
+@B 0b:5p=2f:249+76|runTests#4|WATX>0b:1j,0b:1k,0b:1l,0b:15#hdr=function runTests() {
+@B 0b:5q=2f:325+15|runTests#5|TX>0c:5nw,0b:5g#hdr=function runTests() {
 @B 0b:5r=2g:1+134|test-error-ledger.js|AT>0b:1y,0b:2a,0c:1hy,0b:0k
 @B 0b:5s=2h:1+114|test-exp-manager.js#0|ATX>0b:2a,0c:1hy,0b:2o,0b:2f#hdr=#!/usr/bin/env node
 @B 0b:5t=2h:115+79|test-exp-manager.js#1|NTX>0b:2f#hdr=#!/usr/bin/env node
