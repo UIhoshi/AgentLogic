@@ -1166,6 +1166,13 @@ function routeFromKernel(query, kernelDir) {
     caustics: ['illustration-environment-effects', 'caustics', 'iridescence', 'effects'],
     backdrop: ['ui-visual-concept', 'backdrop', 'gradient', 'cinematic', 'mesh-gradient'],
     gradient: ['ui-visual-concept', 'backdrop', 'gradient', 'cinematic', 'mesh-gradient'],
+    kinetic: ['ui-motion-interaction', 'ui-visual-concept', 'kinetic-stage', 'motion-graphics', 'clip-path', 'match-cut', 'speed-ramp'],
+    halftone: ['ui-motion-interaction', 'ui-visual-concept', 'halftone', 'silhouette', 'kinetic-stage'],
+    silhouette: ['ui-motion-interaction', 'ui-visual-concept', 'silhouette', 'halftone', 'kinetic-stage'],
+    matchcut: ['ui-motion-interaction', 'match-cut', 'z-space', 'kinetic-stage'],
+    sunburst: ['ui-motion-interaction', 'radial-burst', 'art-deco', 'kinetic-stage'],
+    aperture: ['ui-motion-interaction', 'aperture-wipe', 'clip-path', 'kinetic-stage'],
+    storyboard: ['ui-visual-concept', 'motion-storyboard', 'kinetic-stage'],
   };
   const cjkRules = [
     { rx: /简历|求职|面试|履历|找工作|投递/, terms: ['career_job_search', 'career-job-search', 'career', 'resume', 'job'] },
@@ -1194,6 +1201,7 @@ function routeFromKernel(query, kernelDir) {
     { rx: /电影感渐变|氛围背景|溶图背景|网格渐变|弥散渐变|光影背景/, terms: ['ui-visual-concept', 'backdrop', 'gradient', 'cinematic', 'mesh-gradient'] },
     { rx: /字体设计|封面字|艺术字|表现力字体|字符画|手绘风|立体字|文字特效/, terms: ['ui-stack-components', 'typography', 'fontsource', 'fancy', 'shader-lab', 'rough', 'figlet', 'opentype', 'troika', 'paperjs'] },
     { rx: /引擎选型|盲测|时间轴|无头渲染|渲染管线|产品演示视频/, terms: ['motion-3d-studio-routing', 'motion', 'blender', 'hyperframes', 'remotion', 'timing', 'blind-ab'] },
+    { rx: /动态ui|视频级动效|电影级动效|平面动效|遮罩转场|放射线|网点|错位剪影|匹配转场|浮空画框|急停定格|动态分镜|主体抽色/i, terms: ['ui-motion-interaction', 'ui-visual-concept', 'kinetic-stage', 'motion-graphics', 'clip-path', 'match-cut', 'halftone', 'silhouette', 'speed-ramp', 'subject-palette'] },
   ];
   const expanded = new Set(terms);
   for (const t of terms) {

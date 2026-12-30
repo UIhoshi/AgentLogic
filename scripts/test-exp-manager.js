@@ -177,6 +177,15 @@ try {
   });
   assert.ok(rEnvFx.matches.length > 0 && rEnvFx.matches[0].id === 'illustration-environment-effects', `Expected illustration-environment-effects match, got ${JSON.stringify(rEnvFx.matches.slice(0, 3))}`);
 
+  const rKinetic = exp.routePacks({
+    intent: 'kinetic stage clip-path aperture wipe halftone offset silhouette match-cut radial burst',
+    role: 2,
+    repoRoot,
+    projectRoot: fakeProject,
+    userHome: fakeHome,
+  });
+  assert.ok(rKinetic.matches.length > 0 && rKinetic.matches[0].id === 'ui-motion-interaction', `Expected ui-motion-interaction match for kinetic stage, got ${JSON.stringify(rKinetic.matches.slice(0, 3))}`);
+
   const cjkCases = [
     { role: 5, intent: '帮我把这张二次元立绘做成 3D 角色，自动绑骨加瞳孔骨骼', expect: 'avatar-3d-vrm-charakuru' },
     { role: 5, intent: '帮我设计一张幻想风插画配色和色板，注意色温对比', expect: 'illustration-color-design' },
@@ -185,6 +194,8 @@ try {
     { role: 5, intent: '帮我加环境氛围特效，森林体积光、薄雾和微细粒子光效', expect: 'illustration-environment-effects' },
     { role: 2, intent: '帮我设计一个封面字体特效，带手绘风或者立体字', expect: 'ui-stack-components' },
     { role: 2, intent: '帮我做个电影感渐变溶图氛围背景，不要生硬黑底', expect: 'ui-visual-concept' },
+    { role: 2, intent: '视频级动效 遮罩转场 放射线 错位剪影 匹配转场', expect: 'ui-motion-interaction' },
+    { role: 2, intent: '主体抽色 动态分镜 海报风 概念图', expect: 'ui-visual-concept' },
   ];
   for (const tc of cjkCases) {
     const res = exp.routePacks({

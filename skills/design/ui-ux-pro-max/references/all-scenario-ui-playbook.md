@@ -12,7 +12,7 @@ Classify every UI surface before choosing layout, density, or motion. Never appl
 
 | Surface Mode | Typical Scenarios | Core Design Contract | Motion Posture |
 | :--- | :--- | :--- | :--- |
-| **`Persuade / Experience`** | Brand websites, landing pages, product launches, storefronts, portfolios, event showcases | Visual world owns the page. Opening viewport makes the offer intelligible and exposes a working primary action (search, booking, add-to-cart, demo). | Full craft commitment (`Magic UI`, `Motion`, `living-ui` showcase moments). Track A static-editorial sites keep restrained motion & real photography. |
+| **`Persuade / Experience`** | Brand websites, landing pages, product launches, storefronts, portfolios, event/MV/character showcases | Visual world owns the page. Opening viewport makes the offer intelligible and exposes a working primary action (search, booking, add-to-cart, demo). | Two explicit postures: **`Editorial Restrained`** (calm photography, restrained motion) vs **`Kinetic Stage / Expressive Showcase`** (unlocks `@kinetic_stage` 2.5D motion graphics, optical matte wipes, procedural bursts, print shaders, Z-space match-cuts & `living-ui --preset kinetic`). |
 | **`Operate`** | SaaS apps, admin dashboards, KPI consoles, weather/media/finance tools, AI workspaces, Electron desktop apps, Chrome extensions | Product shell & familiar platform controls come FIRST. Visual world lends **type, palette, density, and 1 signature move** — never costumes or obscures controls. | Default-ON `living-ui` spatial continuity (View Transitions, Auto-FLIP, RK4 springs). **Zero animation on `100+/day` keyboard shortcuts & `Cmd+K`.** |
 | **`Read`** | Documentation sites, blogs, technical guides, changelogs, knowledge bases, articles | Expressive frame (masthead, rail, ground, callouts, code blocks) surrounding a calm, high-contrast reading column (`65–75ch`). | Reading column stays calm — zero distracting motion behind body text. Subtle hover/state feedback only. |
 
@@ -65,14 +65,15 @@ Inspect `package.json` first and choose **at most 1 focal display medium** per c
 
 ## Part 3: Micro-Interaction, Frequency & Interruptible UI Standards
 
-### 0. 5-Medium Motion Decision Ladder
+### 0. 6-Medium Motion Decision Ladder
 | Level | Need / Surface | Preferred Medium | Notes |
 | :--- | :--- | :--- | :--- |
 | **1. UI State & Tactile Feedback** | Buttons, tabs, modals, drawers, Auto-FLIP reflow, drag springs | CSS/WAAPI · `Motion` (`14.2+`) · `living-ui` | Interruptible, `<300ms` (exceptions below), `0ms` on `100+/day` keyboard/`Cmd+K`. |
-| **2. Scroll Storytelling & Timelines** | Multi-stage pinned scroll scenes, choreographed intros | `GSAP` (`ScrollTrigger`) · `Anime.js` | Use when timeline sync exceeds simple state-to-state springs. |
-| **3. Pre-Baked Vector & 2D Canvas** | Designer onboarding/empty-state art, interactive node/board editors | `Lottie` · `Konva` / `Two.js` | Never hand-code complex SVG keyframes when a Lottie asset fits. |
-| **4. 3D & Shader Stage** | Immersive product stages, WebGL/WebGPU hero skies, particles | `Three.js` (`WebGPURenderer`+TSL) · `react-postprocessing` · `three.quarks` | Attach a **dev-only `Tweakpane` / `Leva` panel** to dial springs/bloom/grain live (strip/hide in prod). |
-| **5. Code-Video & GIF Export** | Launch promos, math/architecture explainers, shareable demos | `Remotion` / `HyperFrames` · `Motion Canvas` / `Manim` · `gifenc` / `FFmpeg` | Author deterministically from code rather than manual screen recording. |
+| **2. 2.5D Kinetic Graphic Stage & Optical Mattes** | Showcase intros, matte wipes, sunburst bursts, halftone/risograph freezes, Z-space panel fly-throughs & match-cuts | CSS `clip-path` · SVG/GLSL print filters · CSS 3D `perspective` · GSAP/WAAPI speed-ramp · `living-ui --preset kinetic` | Real-time 60fps browser motion graphics; interruptible, zero `>3Hz` strobing, static poster hold on reduced motion. |
+| **3. Scroll Storytelling & Timelines** | Multi-stage pinned scroll scenes, choreographed intros | `GSAP` (`ScrollTrigger`) · `Anime.js` | Use when timeline sync exceeds simple state-to-state springs. |
+| **4. Pre-Baked Vector & 2D Canvas** | Designer onboarding/empty-state art, interactive node/board editors | `Lottie` · `Konva` / `Two.js` | Never hand-code complex SVG keyframes when a Lottie asset fits. |
+| **5. 3D & Shader Stage** | Immersive product stages, WebGL/WebGPU hero skies, particles | `Three.js` (`WebGPURenderer`+TSL) · `react-postprocessing` · `three.quarks` | Attach a **dev-only `Tweakpane` / `Leva` panel** to dial springs/bloom/grain live (strip/hide in prod). |
+| **6. Code-Video & GIF Export** | Launch promos, math/architecture explainers, shareable demos | `Remotion` / `HyperFrames` · `Motion Canvas` / `Manim` · `gifenc` / `FFmpeg` | Author deterministically from code rather than manual screen recording. |
 
 ### 1. Frequency Gate ("Should it animate?")
 | Daily Frequency | Decision | Examples |
@@ -86,7 +87,7 @@ Inspect `package.json` first and choose **at most 1 focal display medium** per c
 - **Enter / Exit**: Strong `ease-out` — `cubic-bezier(0.23, 1, 0.32, 1)`. **Never `ease-in` on UI.**
 - **On-screen move / morph**: `ease-in-out` — `cubic-bezier(0.77, 0, 0.175, 1)`.
 - **Drawers / bottom sheets**: `cubic-bezier(0.32, 0.72, 0, 1)`.
-- **Durations**: Press feedback `100–160ms`; tooltips/small popovers `125–200ms`; dropdowns/selects `150–250ms` (**stay `<300ms`**). Documented exceptions: modals/drawers `200–500ms`; Sonner toasts `400ms`.
+- **Durations**: Press feedback `100–160ms`; tooltips/small popovers `125–200ms`; dropdowns/selects `150–250ms` (**stay `<300ms`**). Documented exceptions: modals/drawers `200–500ms`; Sonner toasts `400ms`. *Note*: The `<300ms` cap governs **`Operate` & UI control micro-interactions**, whereas `Kinetic Stage` opening/scroll/match-cut choreography uses contrasting Speed-Ramp + Hold pacing while remaining 100% interruptible.
 - **Scale & Origin**: Never animate from `scale(0)` — start from `scale(0.9–0.97)` + `opacity: 0`. Anchor popovers' `transform-origin` at their trigger (keep modals centered). Tactile buttons apply `:active { transform: scale(0.97) }`. Skip tooltip delay & animation after the first open tooltip in a toolbar.
 
 ### 3. Interruptible UI (`@hard`) & Performance
@@ -108,6 +109,26 @@ Inspect `package.json` first and choose **at most 1 focal display medium** per c
 - **Shared-Element & Directional Views**: Assign `view-transition-name` dynamically **only** to the active clicked item and clear it on finish (never duplicate across list items); match transition direction to navigation order (forward/back/tab index).
 - **Mobile Gestures & Viewport Stability**: Support velocity + threshold dismissal with edge damping and `overscroll-behavior: contain` on bottom sheets/swipes; use `100dvh` + `env(safe-area-inset-bottom)` (never raw `100vh`) for pinned mobile inputs/bars; set `scrollbar-gutter: stable` so desktop scroll-locked modals never shift the page horizontally.
 - **Frame Budget & Off-Screen Sleep**: Limit stacked `backdrop-filter: blur()` surface area; pause off-screen Canvas/WebGL/video loops via `IntersectionObserver` + `document.visibilitychange` and clamp `Math.min(dt, 0.05)` on resume to prevent time-jump bursts.
+
+### 6. Kinetic Stage & Code-Native Motion Graphics (`@kinetic_stage`)
+For `Kinetic Stage / Expressive Showcase` surfaces (launches, portfolios, character/product stages, interactive storyboards, MV/event/ACG showcases), move beyond subtle micro-interactions by composing 6 real-time 60fps browser primitives (`living-ui --preset kinetic`):
+
+| Primitive | Browser Code Implementation | When to Use | Safety / Fallback |
+| :--- | :--- | :--- | :--- |
+| **1. Optical Mattes & Wipes** | Diagonal slit `clip-path: polygon(...)`, SVG `<mask>`, foreground wipe | Stage openings, dramatic card/section reveals | Update state immediately; cancel in-flight wipe on re-trigger |
+| **2. Procedural Graphic Stage** | `repeating-conic-gradient` / SVG Art-Deco sunbursts, diagonal two-tone split backgrounds, color shutters, corner frames | Hero reveals, interactive accent peaks, theme switches | Pure CSS/SVG GPU layers; static crisp poster on reduced motion |
+| **3. Graphic Freeze & Print Shaders** | CSS/SVG/GLSL halftone dot-screen, dual-color risograph offset silhouette echoes, subtle 35mm film grain | Impact holds, editorial/noir accent frames | Enforce `>=400ms` anti-strobe cooldown (`<2.5Hz`, strictly `<3Hz`) |
+| **4. 3D Z-Space Camera & Match-Cut** | CSS `perspective` + `translate3d(x,y,z)` floating panel stacks + click/scroll zoom bridges | Multi-card galleries, drill-in detail transitions | Sleep via `IntersectionObserver` + `visibilitychange`; clear active markers |
+| **5. Kinetic Pacing** | Explosive acceleration (`Speed-Ramp`) $\rightarrow$ sharp `Impact` $\rightarrow$ calm `Poster Hold` (optional beat/scroll sync) | Opening sequences, chapter transitions, interactive climaxes | Never block clicks with `isAnimating`; skip straight to Poster Hold on reduced motion |
+| **6. Subject-Driven Graphic Palette** | Extract active subject's primary/secondary/accent hexes into `--lu-ks-*` vars | Multi-character/product showcases (bold hard-edged counterpart to soft `@scene_to_gradient`) | Maintain `>=4.5:1` ink contrast on text overlays |
+
+- **Real-Time Code vs. Art-Asset Boundary**: ~85–90% of video-like energy (camera motion, matte wipes, radial bursts, print shaders, Z-space floating panels, color shutters, speed-ramp timing) belongs in real-time browser code. Only ~10–15% organic multi-angle subject deformation requires art assets (layered cutouts, 2.5D depth-map displacement shaders, Live2D/Spine, or keyframe pose swaps).
+- **4-Beat Gate 2 Motion Beat Sheet** (pair alongside the Resting-State Visual Anchor mockup on `Kinetic Stage` projects):
+  1. *Opening Aperture* — how the stage opens (`slit / matte / shutter`).
+  2. *Match-Cut Transition* — visual anchor & Z-space camera bridge between views/items.
+  3. *Burst / Impact Frame* — signature interactive or scroll climax (`sunburst / offset silhouette / graphic freeze`, `<=2.5Hz`).
+  4. *Static Poster Hold* — composed resting frame and `prefers-reduced-motion` poster fallback.
+- **`@hard` Safety Floor**: Interruptible live state, zero rapid full-screen strobing (`>3Hz` photosensitivity safety), `IntersectionObserver` off-screen sleep, and a crisp intentional poster frame under `prefers-reduced-motion`.
 
 ---
 

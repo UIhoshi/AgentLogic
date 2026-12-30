@@ -2,6 +2,18 @@
 
 ## V7.1.6 — 2026-12-23
 
+### Added — Kinetic Stage & Code-Native Motion Graphics (`@kinetic_stage`, Companion `living-ui` v1.2.0)
+- **Kernel & Surface Mode Upgrade ([`kernel/05_frontend_visual_3d.cmap`](./kernel/05_frontend_visual_3d.cmap), [`kernel/00_version_v7_1_6.cmap`](./kernel/00_version_v7_1_6.cmap))**:
+  - Split `Persuade / Experience` into two explicit postures: **`Editorial Restrained`** vs **`Kinetic Stage / Expressive Showcase`**, unlocking real-time 60fps browser motion graphics without weakening `Operate` / `Read` restraint.
+  - Upgraded the Motion Decision Ladder (`5 -> 6` mediums) by inserting **`[2] 2.5D Kinetic Graphic Stage & Optical Mattes`** between UI state/springs and scroll storytelling timelines.
+  - Added `@kinetic_stage` documenting the 6 code-native primitives (`Optical Mattes & Wipes`, `Procedural Graphic Stage`, `Graphic Freeze & Print Shaders`, `3D Z-Space Camera & Match-Cut`, `Kinetic Pacing: Speed-Ramp -> Impact -> Hold`, `Subject-Driven Graphic Palette`), the real-time code vs. art-asset boundary, and the `@hard` safety floor (interruptible live state, zero rapid full-screen strobing `>3Hz`, `IntersectionObserver` sleep, static poster hold under `prefers-reduced-motion`).
+  - Clarified `<300ms` duration caps apply to UI controls & `Operate` micro-interactions (not choreographed `Kinetic Stage` timelines) and paired Gate 2 mockups on `Kinetic Stage` surfaces with a lightweight **4-beat Motion Beat Sheet** (`Opening Aperture | Match-Cut Transition | Burst/Impact Frame | Static Poster Hold`).
+- **Role `[2]` Experience Packs, Skill Playbook & Routing**:
+  - Enriched [`exp/builtin/ui-motion-interaction.cmap`](./exp/builtin/ui-motion-interaction.cmap) (`CAT02`, `CAT03`, `MO08`, `HARD01`, kinetic tags) and [`exp/builtin/ui-visual-concept.cmap`](./exp/builtin/ui-visual-concept.cmap) (`CAT04`, `CAT09`, poster/storyboard tags).
+  - Updated [`skills/design/ui-ux-pro-max/SKILL.md`](./skills/design/ui-ux-pro-max/SKILL.md) and [`skills/design/ui-ux-pro-max/references/all-scenario-ui-playbook.md`](./skills/design/ui-ux-pro-max/references/all-scenario-ui-playbook.md) (Part 3.6) with the 6-primitive table, code-vs-asset boundary, and 4-beat Motion Beat Sheet.
+  - Wired CJK/EN precision routing in [`scripts/exp-manager.js`](./scripts/exp-manager.js) and [`scripts/cmap.js`](./scripts/cmap.js), plus 3 new assertions in [`scripts/test-exp-manager.js`](./scripts/test-exp-manager.js).
+- **Companion `living-ui` v1.2.0 (`kinetic` preset)**: Added `core/kinetic-stage.css`, 5 ESM/global JS controllers (`applySubjectPalette`, `triggerApertureWipe`, `triggerGraphicFreeze` with `>=400ms` anti-strobe cooldown, `attachZSpaceCamera`, `triggerMatchCutZoom`), `react/kinetic-stage.tsx`, `catalog.json` `kinetic` preset, and `scripts/test-living-ui.js` (`5/5 PASS`).
+
 ### Added — On-Demand Creative Experience Packs (`21 -> 26`), `@expressive_type` Thinking Chain & CJK/Word-Boundary Precision Routing
 - **5 New Built-In On-Demand Experience Packs (`exp/builtin/`, `21 -> 26`)**:
   - [`exp/builtin/avatar-3d-vrm-charakuru.cmap`](./exp/builtin/avatar-3d-vrm-charakuru.cmap) (`role=5,10`, `subrole=3d-threejs-r3f`): `nanocle/Charakuru` 2D-to-VRM 1.0 anime/VTuber avatar pipeline — Release ZIP & short unsynced path guard, Node 22+/Blender 5.2+/VRM Add-on/Tripo MCP prerequisite & license disclosure, and 7-step human-checked workflow with pupil bones, swaying physics, expressions, and partial redos.
