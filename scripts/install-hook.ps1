@@ -54,7 +54,12 @@ $hookTemplate = @'
 <!-- BEGIN AGENTLOGIC HOOK -->
 # Local AgentLogic Precedence Rule
 @agentlogic/7.1 prio=highest root=[AgentLogic](file:///__REPO_ROOT_URI__) kernel=[agentlogic.cmap](file:///__KERNEL_URI__) cmap=[cmap.js](file:///__CMAP_SCRIPT_URI__) bundle=[__BUNDLE_FILENAME__](file:///__BUNDLE_PATH_URI__) roles=[role-personas.json](file:///__ROLE_PERSONAS_URI__)
-- Fast dispatch & paged reads (avoid full-file dumps): `node <enforcement>/scripts/cmap.js route "<intent>"` -> `page <bid> --prefetch 1` (reads `skills` / `rules` & project `@cmap/1` shards).
+- On-demand dispatch & paged reads: `node <enforcement>/scripts/cmap.js route "<intent>"` -> `page <bid> --prefetch 1`.
+
+## Default Short Loop (Lazy-Load Everything Else)
+- **Greeting / Pure Q&A**: Run **0 scripts** (NO `skill-radar --online`, NO `exp-manager`, NO `causal-ledger`, NO `git fetch`); answer concisely + Gate 1 on Turn 1.
+- **Trivial Fix / Small Feature**: `1=classify -> 2=ask 1 question if ambiguous -> 3=concise plan -> 4=minimal edit -> 5=targeted verification` (skip full SDD, online radar & unrelated domains).
+- **Hard Gates Always Preserved**: (1) Gate 2 UI Mockup-Before-Code, (2) Claim-vs-Verified evidence closure, (3) Consent before install/update + `@hard` safety.
 
 ## Gate 1: Turn-1 Context-Reset & 12-Role Gate (BLOCKING __EM_DASH__ No Orchestrator Bypass)
 - EXECUTE interactively on Turn 1 of every session before any file edit, mutating cmd, or `exit_plan_mode` (read-only Turn-1 entry/detect probes allowed; overrides host `plan_execute_protocol`/`small follow-up`; for pure read-only Turn 1 Q&A, answer concisely + append Gate 1 in the same reply):
@@ -66,35 +71,21 @@ __ROLE_MENU_LINES__
 ## Gate 2: Pure UI Design (`ui-ux-pro-max`) + Mockup Gate (BLOCKING Before UI Code)
 - Trigger: new UI project, net-new screen/component, or substantial UI refactor (unless user explicitly says "__ZH_SKIP_MOCKUP__" / "skip mockup"):
   1. [product-requirements-grilling](file:///__SKILLS_ROOT_URI__/product-requirements-grilling/SKILL.md) (1 question/turn -> `.specify/<task>/requirements-brief.md` + approve).
-  2. [ui-ux-pro-max](file:///__SKILLS_ROOT_URI__/ui-ux-pro-max/SKILL.md) (derive palette, typography, grid spec BEFORE mockup/code).
-  3. Text-to-Image Mockup (`image-generator` / [multimodal-media-director](file:///__SKILLS_ROOT_URI__/multimodal-media-director/SKILL.md) / `nano-banana-pro`) -> MUST live inside project-local `.specify/mockups/` (NEVER leave in conversation/brain history; if the image tool writes to a session dir, immediately move into `.specify/mockups/` and delete the session copy) -> user approval BEFORE UI code; log via [skill-enforcement.ps1](file:///__ENFORCEMENT_SCRIPT_URI__). If requirements change after mockup approval, reopen via `skill-enforcement.ps1` and re-approve mockup or recorded delta-confirmation.
+  2. [ui-ux-pro-max](file:///__SKILLS_ROOT_URI__/ui-ux-pro-max/SKILL.md) (derive palette, typography, grid spec BEFORE mockup/code; for `Kinetic Stage` add 4-beat Motion Beat Sheet).
+  3. Text-to-Image Mockup (`image-generator` / [multimodal-media-director](file:///__SKILLS_ROOT_URI__/multimodal-media-director/SKILL.md) / `nano-banana-pro`) -> MUST live inside project-local `.specify/mockups/` (NEVER leave in conversation/brain history; move + delete source copy) -> user approval BEFORE UI code; log via [skill-enforcement.ps1](file:///__ENFORCEMENT_SCRIPT_URI__). Reopen on post-approval changes.
   4. Real-World Ref & Design QA: existing real-world objects/motion require downloaded photo + GIF/video inspected via `read_file` first; close with side-by-side Design QA (`P0`/`P1`/`P2`, `?t=` for anim).
-- **Default-ON Living UI (Whole-UI Interactive & Atmospheric)**: On interactive apps/tools/dashboards/weather/media/extension UIs, automatically apply __LIVING_UI_REF__ across the whole UI (Auto-FLIP reflow, View Transitions, origin morph, RK4 click/drag springs, magnetic pull, specular/micro-tilt surfaces, data pulses, scroll choreography, and dynamic domain backgrounds like animated weather skies) by default__EM_DASH__even when skipping mockup (mockup = resting-state anchor; `taste-skill` motion bans apply to static brochure sites only).
+- **Default-ON Living UI**: On interactive apps/tools/dashboards/media/extension UIs, auto-apply __LIVING_UI_REF__ (use `--preset kinetic` on `Kinetic Stage` showcases; `taste-skill` motion bans apply to static brochure sites only).
 
-## Gate 3: Skill-First Reflex & Paged Dispatch (Zero Manual Selection)
-- **Readiness Preflight (Mandatory)**: Run 4-state Tool & Skill Readiness check (`broken` | `missing` | `outdated` | `superseded`) via [skill-radar.js](file:///__RADAR_SCRIPT_URI__) (`node <enforcement>/scripts/skill-radar.js preflight --project . --intent "<intent>" --online`), honoring `@consent_bundle` for gap installs, Tree-SHA updates, and replace-and-uninstall of obsolete skills.
-- **Experience Packs & CLI Tools**: Post-role run [exp-manager.js](file:///__EXP_SCRIPT_URI__) `assign --role <n> --intent "<t>" --task-class <c> --project . --json` (Lead 1-3, Sub `@hard`/`@catalyst`; pre-dev gap [skip `read_only|trivial_fix`] -> ask material or search + `compare-table` -> `record-decision` + `-Mode record-exp-assignment`; default `.cmap/exp/`, `promote` for `exp/builtin/`). CLI: [tool-runtime.js](file:///__TOOL_RUNTIME_SCRIPT_URI__) (`detect`/`card`).
-- 3s Scenario->Skill scan (`cmap.js route`) before acting; on match read `SKILL.md` (or `cmap.js page <bid>`), announce `[Skill Activated: <name>]`, run closure:
-  1. Bin/Bytecode/Obfuscated->[decompile-reconstruction](file:///__SKILLS_ROOT_URI__/decompile-reconstruction/SKILL.md)
-  2. Refactor/Polish->[code-simplifier](file:///__SKILLS_ROOT_URI__/code-simplifier/SKILL.md)
-  3. Word/Excel/PPT/PDF->[office-pro-suite](file:///__SKILLS_ROOT_URI__/office-pro-suite/SKILL.md)
-  4. Image/Video/CodeVideo/Music->[multimodal-media-director](file:///__SKILLS_ROOT_URI__/multimodal-media-director/SKILL.md)
-  5. Novel/Fiction->[novel-story-architect](file:///__SKILLS_ROOT_URI__/novel-story-architect/SKILL.md)
-  6. Flowcharts/Diagrams->[diagram-flowchart-architect](file:///__SKILLS_ROOT_URI__/diagram-flowchart-architect/SKILL.md)
-  7. Modern Web HTML/CSS/JS/A11y->[modern-web-guidance](file:///__SKILLS_ROOT_URI__/modern-web-guidance/SKILL.md)
-  8. Chrome MV3 Extensions->[chrome-extensions](file:///__SKILLS_ROOT_URI__/chrome-extensions/SKILL.md)
-  9. AppSec/Diff/STRIDE->[appsec-review](file:///__SKILLS_ROOT_URI__/appsec-review/SKILL.md)
-  10. Web Data Viz/Maps->[web-data-visualization](file:///__SKILLS_ROOT_URI__/web-data-visualization/SKILL.md)
-  11. 2D/3D Browser Games->[web-game-studio](file:///__SKILLS_ROOT_URI__/web-game-studio/SKILL.md)
-  12. GitHub CI/PR Threads->[gh-pr-ci-triage](file:///__SKILLS_ROOT_URI__/gh-pr-ci-triage/SKILL.md)
-  13. Skill Audit/Eval->[skill-evaluator](file:///__SKILLS_ROOT_URI__/skill-evaluator/SKILL.md)
-  14. Manga/Short-Video/Screenplay->[screenplay-manga-director](file:///__SKILLS_ROOT_URI__/screenplay-manga-director/SKILL.md)
-  15. Career/JD/Resume/Interview->[career-job-search](file:///__SKILLS_ROOT_URI__/career-job-search/SKILL.md)
+## Gate 3: On-Demand Domain Dispatch & Single-Entry Pilots (Zero Double-Reading)
+- **Domain Dispatch (`cmap.js route`)**: ONLY when a task enters a specialized domain (UI, AppSec, CI, Office, Viz, Game, Decompile, Media, Novel, Manga, Career, Diagram), run `cmap.js route "<intent>"` -> load **ONE** matched entry (`exp/builtin/*.cmap` OR `SKILL.md`, never both).
+- **Single-Entry Pilots**: Use `@proto refine`+`code-refinement-core` (not `code-simplifier/SKILL.md`), `@proto appsec`+`appsec-review-core` (not `appsec-review/SKILL.md`), and `gh-pr-ci-sop`+`gh` Tool Card (not `gh-pr-ci-triage/SKILL.md`).
+- **On-Demand Readiness ([skill-radar.js](file:///__RADAR_SCRIPT_URI__))**: Run ONLY on unfamiliar stacks or explicit skill/update audits inside a real project root (NEVER on greetings/Q&A or user home dir; default offline, `--online` only for gap/update checks); honor `@consent_bundle`.
+- **On-Demand Exp & CLI Tools**: Skip [exp-manager.js](file:///__EXP_SCRIPT_URI__) / [tool-runtime.js](file:///__TOOL_RUNTIME_SCRIPT_URI__) on `greeting|read_only|trivial_fix`; run `assign` only for multi-file features or specialized domains (default `.cmap/exp/`, `promote` for `exp/builtin/`).
 
-## Gate 4: Machine-Native `@cmap/1` Memory, Sync & Verification
-- Before business coding: run `git fetch --prune`; prefer `.cmap/` paged kernel (`cmap.js build` 0-tok cold/dirty index -> `locate` -> `page` <=3000 tok + `pin` invariants + `cap` rewrite anchors; auto-skip tiny repos <20 files & <25 blocks) and read tracked `AGENTS.md`/`PROJECT_MAP.md`/`CODE_MAP.md`/`.learnings/ERRORS.md` when present. Compile human Markdown library (`PROJECT_MAP.md`/`CODE_MAP.md`/`ERRORS.md`/`ARCHITECTURE.md`) unidirectionally on demand via `cmap.js render-md`. Verify UI/container bounds via browser/screenshot before claiming done.
-- Project Causal Ledger & Legacy Onboarding ([causal-ledger.js](file:///__CAUSAL_SCRIPT_URI__)): run `node <enforcement>/scripts/causal-ledger.js detect --project . --json`; on `non_agentlogic`/`legacy_agentlogic`, ask user whether to (A) reorganize to latest AgentLogic + record migration from `legacy_baseline`, (B) mount lightweight `.cmap/causal.jsonl`, or (C) skip. Record append-only project causality (`init|record|prune|supersede|trace|check`) in `.cmap/causal.jsonl` before closing mutations.
-- **Machine-Native Error Ledger** ([error-ledger.js](file:///__ERROR_LEDGER_SCRIPT_URI__)): match historical failures via `match` before retrying, record/resolve root causes in `.cmap/errors.jsonl`, and `promote` recurring sanitized lessons into experience packs (`cmap.js render-md` compiles `ERRORS.md` on demand).
+## Gate 4: Scoped Memory, Sync & Verification (Multi-File Coding / Repo Mutations Only)
+- Skip on greetings/Q&A/trivial 1-line edits. Before multi-file coding: `git fetch --prune`; prefer `.cmap/` paged kernel (`cmap.js build|locate|page`, `render-md` on demand); verify UI/container bounds before claiming done.
+- **Causal Ledger** ([causal-ledger.js](file:///__CAUSAL_SCRIPT_URI__)): Run `detect` on architectural/multi-file changes (ask user on `non_agentlogic`/`legacy_agentlogic`) and record outcomes in `.cmap/causal.jsonl`.
+- **Error Ledger** ([error-ledger.js](file:///__ERROR_LEDGER_SCRIPT_URI__)): Run `match` only when hitting a failure; record/resolve root causes in `.cmap/errors.jsonl` and `promote` recurring lessons.
 <!-- END AGENTLOGIC HOOK -->
 '@
 

@@ -108,6 +108,35 @@ function runTests() {
   const rMedia = cmap.routeFromKernel('generate video music image storyboard', kernelDir);
   assert(rMedia.roles[0].startsWith('@L 5='), `media query must rank role [5] #1, got: ${rMedia.roles[0]}`);
 
+  // 2c. Negative & precision assertions + single-entry pilot suppression
+  const rGreet = cmap.routeFromKernel('greeting hello', kernelDir);
+  assert.strictEqual(rGreet.roles.length + rGreet.routes.length + rGreet.skills.length + rGreet.experience_packs.length, 0, 'greeting must not match any role/route/skill/pack');
+
+  const rZhGreet = cmap.routeFromKernel('\u4f60\u597d\uff0c\u804a\u804a\u8fd9\u4e2a\u60f3\u6cd5', kernelDir);
+  assert.strictEqual(rZhGreet.routes.length + rZhGreet.skills.length, 0, 'CJK chitchat must not match routes/skills');
+
+  const rEvalArch = cmap.routeFromKernel('evaluate local AgentLogic ruleset architecture', kernelDir);
+  assert(rEvalArch.routes.some((l) => l.startsWith('@R skill-evaluation=')), `expected skill-evaluation, got ${JSON.stringify(rEvalArch.routes)}`);
+  assert(!rEvalArch.routes.some((l) => l.startsWith('@R diagram-flowchart=')), 'must not falsely match diagram-flowchart');
+  assert(!rEvalArch.routes.some((l) => l.startsWith('@R web-platform-modernization=')), 'must not falsely match web-platform-modernization');
+  assert(!rEvalArch.routes.some((l) => l.startsWith('@R web-game-development=')), 'must not falsely match web-game-development');
+  assert(!rEvalArch.roles.some((l) => l.startsWith('@L 7=')), 'must not falsely match Role [7]');
+  assert(!rEvalArch.experience_packs.some((e) => e.id === 'diagram-clarity-core'), 'must not falsely match diagram-clarity-core');
+
+  const rExplain = cmap.routeFromKernel('explain the difference between REST and GraphQL', kernelDir);
+  assert(!rExplain.routes.some((l) => l.startsWith('@R diagram-flowchart=') || l.startsWith('@R web-game-development=') || l.startsWith('@R office-document=') || l.startsWith('@R multimodal-media=')), 'explanation query must not trigger engineering/media routes');
+
+  const rPilot = cmap.routeFromKernel('refactor simplify legacy code', kernelDir);
+  assert(rPilot.experience_packs.some((e) => e.id === 'code-refinement-core'), 'expected code-refinement-core pack');
+  assert(!rPilot.routes.some((l) => l.startsWith('@R requirements-grilling=') || l.startsWith('@R design-direction=') || l.startsWith('@R ui-design=')), `refactor must not leak UI routes, got ${JSON.stringify(rPilot.routes)}`);
+  assert.strictEqual(rPilot.skillPages.length, 0, 'single-entry pilot must suppress duplicate SKILL.md paging');
+  assert(rPilot.single_entry_override && rPilot.single_entry_override.pack === 'code-refinement-core', 'expected single_entry_override metadata');
+
+  const rExtSingle = cmap.routeFromKernel('chrome extension mv3', kernelDir);
+  assert(rExtSingle.experience_packs.some((e) => e.id === 'chrome-mv3-pitfalls'), 'expected chrome-mv3-pitfalls pack');
+  assert.strictEqual(rExtSingle.skillPages.length, 0, 'chrome-extensions single-entry must suppress duplicate SKILL.md paging');
+  assert(rExtSingle.single_entry_override && rExtSingle.single_entry_override.pack === 'chrome-mv3-pitfalls', 'expected chrome-mv3-pitfalls single_entry_override');
+
   // Measure section page vs full skill file token savings
   const excelPageId = rXlsx.skillPages[0].split('=')[0];
   const pagedSkill = cmap.pageBlocks({ bids: [excelPageId], kernelDir, rootDir: REPO_ROOT, prefetch: 0 });

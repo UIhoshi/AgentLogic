@@ -1,11 +1,11 @@
 @cmap/1 kind=rules-pages id=b36 span=dec(line+len) op=#hdr=section-breadcrumb
 @F 00=kernel/00_version_v7_1_6.cmap
-@B rk:000=00:1+25|00_version_v7_1_6.cmap|R|tok=1368
+@B rk:000=00:1+25|00_version_v7_1_6.cmap|R|tok=1416
 @F 01=kernel/01_entry_and_gates.cmap
 @B rk:001=01:1+11|preamble|R|tok=168
-@B rk:002=01:12+17|1. Master Architecture & Precedence (M01,M02,M12,M28)+2|R|tok=764#hdr=1. Master Architecture & Precedence (M01,M02,M12,M28)
-@B rk:003=01:29+8|4. Task Applicability Gate (M01,M38)|R|tok=217#hdr=4. Task Applicability Gate (M01,M38)
-@B rk:004=01:37+7|5. Context Assembly, Consolidation & Packaging Boundary (M10,M32,M33)|R|tok=520#hdr=5. Context Assembly, Consolidation & Packaging Boundary (M10,M32,M33)
+@B rk:002=01:12+12|1. Master Architecture & Precedence (M01,M02,M12,M28)+1|R|tok=677#hdr=1. Master Architecture & Precedence (M01,M02,M12,M28)
+@B rk:003=01:24+15|3. Continuous Execution Override (M12,M15)+1|R|tok=745#hdr=3. Continuous Execution Override (M12,M15)
+@B rk:004=01:39+7|5. Context Assembly, Consolidation & Packaging Boundary (M10,M32,M33)|R|tok=520#hdr=5. Context Assembly, Consolidation & Packaging Boundary (M10,M32,M33)
 @F 02=kernel/02_loop_sdd_sra.cmap
 @B rk:005=02:1+3|preamble|R|tok=25
 @B rk:006=02:4+13|1. Agentic Loop, Runtime Modes & Hook Lifecycle (M03,M20,M22)+1|R|tok=546#hdr=1. Agentic Loop, Runtime Modes & Hook Lifecycle (M03,M20,M22)
@@ -22,9 +22,9 @@
 @B rk:00f=04:1+3|preamble|R|tok=29
 @B rk:00g=04:4+5|1. Skill Governance, Zone Separation & Deduplication (M35,M36)|R|tok=183#hdr=1. Skill Governance, Zone Separation & Deduplication (M35,M36)
 @B rk:00h=04:9+29|2. Skill and Tool Routing & Autonomous Enforcement (M48,M49,M53)|R|tok=1494#hdr=2. Skill and Tool Routing & Autonomous Enforcement (M48,M49,M53)
-@B rk:00i=04:38+11|2.5 Tool & Skill Readiness Preflight Policy (Mandatory Execution Strategy)|R|tok=541#hdr=2.5 Tool & Skill Readiness Preflight Policy (Mandatory Execution Strategy)
+@B rk:00i=04:38+11|2.5 Tool & Skill Readiness Preflight Policy (On-Demand)|R|tok=554#hdr=2.5 Tool & Skill Readiness Preflight Policy (On-Demand)
 @B rk:00j=04:49+4|3. Cybersecurity Router & External Source Policy (M37,M50)|R|tok=245#hdr=3. Cybersecurity Router & External Source Policy (M37,M50)
-@B rk:00k=04:53+21|4. Turn-1 12-Role Gate, Dual-Axis Subagents & Skill-First Reflex (M54)|R|tok=1167#hdr=4. Turn-1 12-Role Gate, Dual-Axis Subagents & Skill-First Reflex (M54)
+@B rk:00k=04:53+21|4. Turn-1 12-Role Gate, Dual-Axis Subagents & Skill-First Reflex (M54)|R|tok=1139#hdr=4. Turn-1 12-Role Gate, Dual-Axis Subagents & Skill-First Reflex (M54)
 @F 05=kernel/05_frontend_visual_3d.cmap
 @B rk:00l=05:1+3|preamble|R|tok=23
 @B rk:00m=05:4+21|1. Taste Frontend Design & Anti-Slop Craft (M39)|R|tok=2855#hdr=1. Taste Frontend Design & Anti-Slop Craft (M39)

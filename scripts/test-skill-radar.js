@@ -439,7 +439,83 @@ async function runTests() {
     });
     assert(depCheck.deferred.some((d) => d.id === 'dep-skill' && d.reason === 'deprecated_upstream'));
 
-    console.log('test-skill-radar.js: all 6 suites passed.');
+    // 7. Scope guards: user home dir, non-project dir (even with stray Dockerfile/requirements.txt), and greeting intent
+    const mustNotCall = {
+      githubApi: async () => { throw new Error('must not call githubApi when skipped'); },
+      skillsShSearch: async () => { throw new Error('must not call skillsShSearch when skipped'); },
+      fetchRawSkill: async () => { throw new Error('must not call fetchRawSkill when skipped'); },
+    };
+    const fakeHome = path.join(tempRoot, 'fake-home');
+    writeFile(path.join(fakeHome, 'requirements.txt'), 'fastapi\n');
+    writeFile(path.join(fakeHome, 'Dockerfile'), 'FROM node:22\n');
+    const homePre = await radar.runPreflight({
+      projectDir: fakeHome,
+      userHome: fakeHome,
+      intent: 'greeting hello',
+      repoRoot: REPO_ROOT,
+      skillsRoot: fakeHostLocalRoot,
+      online: true,
+      clients: mustNotCall,
+    });
+    assert.strictEqual(homePre.skipped, true, 'user home dir must skip preflight');
+    assert.strictEqual(homePre.skip_reason, 'user_home_directory');
+    assert.strictEqual(homePre.gaps.length, 0);
+    assert.strictEqual(homePre.outdated.length, 0);
+
+    const strayDir = path.join(tempRoot, 'stray-no-root');
+    writeFile(path.join(strayDir, 'requirements.txt'), 'fastapi\n');
+    writeFile(path.join(strayDir, 'Dockerfile'), 'FROM python:3.12\n');
+    const strayPre = await radar.runPreflight({
+      projectDir: strayDir,
+      userHome: fakeHome,
+      intent: 'check this folder',
+      repoRoot: REPO_ROOT,
+      skillsRoot: fakeHostLocalRoot,
+      online: true,
+      clients: mustNotCall,
+    });
+    assert.strictEqual(strayPre.skipped, true, 'dir without git/project manifest must skip preflight');
+    assert.strictEqual(strayPre.skip_reason, 'no_project_root');
+    assert.strictEqual(strayPre.gaps.length, 0);
+
+    const greetPre = await radar.runPreflight({
+      projectDir: reactProj,
+      userHome: fakeHome,
+      intent: 'greeting hello',
+      repoRoot: REPO_ROOT,
+      skillsRoot: fakeHostLocalRoot,
+      online: true,
+      clients: mustNotCall,
+    });
+    assert.strictEqual(greetPre.skipped, true, 'greeting intent must skip preflight even inside a real project');
+    assert.strictEqual(greetPre.skip_reason, 'greeting_or_chitchat_intent');
+
+    for (const zhGreet of ['\u4f60\u597d\u554a', '\u5728\u5417', '\u55e8\u5440']) {
+      const zhPre = await radar.runPreflight({
+        projectDir: reactProj,
+        userHome: fakeHome,
+        intent: zhGreet,
+        repoRoot: REPO_ROOT,
+        skillsRoot: fakeHostLocalRoot,
+        online: true,
+        clients: mustNotCall,
+      });
+      assert.strictEqual(zhPre.skipped, true, `CJK greeting '${zhGreet}' must skip preflight`);
+      assert.strictEqual(zhPre.skip_reason, 'greeting_or_chitchat_intent');
+    }
+
+    const forcePre = await radar.runPreflight({
+      projectDir: reactProj,
+      userHome: fakeHome,
+      intent: 'greeting hello',
+      repoRoot: REPO_ROOT,
+      skillsRoot: fakeHostLocalRoot,
+      online: false,
+      force: true,
+    });
+    assert.ok(!forcePre.skipped, 'force:true must override skip guards');
+
+    console.log('test-skill-radar.js: all 7 suites passed.');
   } finally {
     fs.rmSync(tempRoot, { recursive: true, force: true });
   }

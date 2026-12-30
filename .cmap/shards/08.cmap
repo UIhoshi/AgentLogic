@@ -11,8 +11,8 @@
 @B 08:00=1i:1+25|00_version_v7_1_6.cmap|N>0c:5vv,01:01,04:02,04:01
 @B 08:01=1j:1+17|MANDATORY LOGIC GATE+6|->0c:6ar,0d:73,0d:q0
 @B 08:02=1j:18+11|2. Startup Gate & Logic Entry Checklist (M12,M13,M15)+1|WA>0d:vc
-@B 08:03=1j:29+8|4. Task Applicability Gate (M01,M38)|-
-@B 08:04=1j:37+7|5. Context Assembly, Consolidation & Packaging Boundary (M10,M32,M33)|A>0c:15x
+@B 08:03=1j:29+10|4. Task Applicability Gate (M01,M38)|->0c:6h6,0c:25,0c:5xn,0c:2m
+@B 08:04=1j:39+7|5. Context Assembly, Consolidation & Packaging Boundary (M10,M32,M33)|A>0c:15x
 @B 08:05=1k:1+16|1. Agentic Loop, Runtime Modes & Hook Lifecycle (M03,M20,M22)+2|A>0c:1k,0c:1g6,0c:1ps,0c:6iz
 @B 08:06=1k:17+14|3. Ponytail 7-Rung Lazy Senior Dev Ladder (M42)|WA>0c:3e2
 @B 08:07=1k:31+9|4. AI Shipping & Reviewability Audit (SRA) + Self-Refute First (M41)|A
@@ -23,12 +23,12 @@
 @B 08:0c=1l:52+14|5. Declarative CLI Tool Runtime (tool-runtime.js)+1|A>0c:1nu
 @B 08:0d=1m:1+8|1. Skill Governance, Zone Separation & Deduplication (M35,M36)+1|W
 @B 08:0e=1m:9+29|2. Skill and Tool Routing & Autonomous Enforcement (M48,M49,M53)|NA>0d:2t,0c:10c,0d:3eo,0c:5t0
-@B 08:0f=1m:38+11|2.5 Tool & Skill Readiness Preflight Policy (Mandatory Execution Strategy)|A>0d:46,0c:rk,01:01,0c:5qe
+@B 08:0f=1m:38+11|2.5 Tool & Skill Readiness Preflight Policy (On-Demand)|WA>0d:46,01:01,0c:5qe
 @B 08:0g=1m:49+4|3. Cybersecurity Router & External Source Policy (M37,M50)|NA>0d:46,0c:6bf
-@B 08:0h=1m:53+21|4. Turn-1 12-Role Gate, Dual-Axis Subagents & Skill-First Reflex (M54)|A>0c:7x,0c:6qm
+@B 08:0h=1m:53+21|4. Turn-1 12-Role Gate, Dual-Axis Subagents & Skill-First Reflex (M54)|A>0c:7x,0a:18
 @B 08:0i=1n:1+3|05_frontend_visual_3d.cmap:head|-
 @B 08:0j=1n:4+13|1. Taste Frontend Design & Anti-Slop Craft (M39)#0|EAXU>04:43,0c:62c,0d:r9#hdr=1. Taste Frontend Design & Anti-Slop Craft (M39)
-@B 08:0k=1n:17+4|1. Taste Frontend Design & Anti-Slop Craft (M39)#1|WAX>0a:1d,0c:5w0,0c:1m,0c:5vv#hdr=1. Taste Frontend Design & Anti-Slop Craft (M39)
+@B 08:0k=1n:17+4|1. Taste Frontend Design & Anti-Slop Craft (M39)#1|WAX>0a:1e,0c:5w0,0c:1m,0c:5vv#hdr=1. Taste Frontend Design & Anti-Slop Craft (M39)
 @B 08:0l=1n:21+4|1. Taste Frontend Design & Anti-Slop Craft (M39)#2|X>0d:10b#hdr=1. Taste Frontend Design & Anti-Slop Craft (M39)
 @B 08:0m=1n:25+7|2. Gate 2: Requirements -> Pure UI Spec -> Mandatory Text-to-Image Mockup (M39)|W>0d:3eo,0c:2ws,04:09
 @B 08:0n=1n:32+6|3. Real-World Visual & Motion Reference Grounding + Design QA (M39)|->0c:5ty,0c:1ps
@@ -38,4 +38,4 @@
 @B 08:0r=1o:29+10|3. Project-Native Knowledge Sync & Graphify Preview Gate (M14,M34,M45,M46)+1|WNA>0d:qp,0d:qt,0c:22h
 @B 08:0s=1o:39+4|5. Machine-Native Error Ledger & Hybrid Experience Packs|WA
 @B 08:0t=1p:1+9|1. GitHub Storefront & Human Doc Compilation (M16,M17,M18,M19)+1|WNA
-@B 08:0u=1p:10+15|2. V7.1+ Lockstep Release & Pitfall Checklist (Self-Update Gate)|WA>0d:vc,0c:67i,0b:44
+@B 08:0u=1p:10+15|2. V7.1+ Lockstep Release & Pitfall Checklist (Self-Update Gate)|WA>0d:vc,0c:67i,0b:42

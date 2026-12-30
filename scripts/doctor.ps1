@@ -7,7 +7,8 @@
 # This is a blocking gate; do not begin implementation before it is complete.
 
 param(
-    [string]$RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+    [string]$RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path,
+    [switch]$CleanDeprecatedHosts
 )
 
 $ErrorActionPreference = "Stop"
@@ -100,6 +101,122 @@ else {
     Write-Host "No host-specific directory or environment variable was detected."
 }
 
+$expectedVer = [string]$manifest.current_version
+$userHomeDir = if ($env:USERPROFILE) { $env:USERPROFILE } else { $HOME }
+$utf8NoBom = [System.Text.UTF8Encoding]::new($false)
+$activeEntries = @(
+    @{ Label = "antigravity:GEMINI.md"; Path = [IO.Path]::Combine($userHomeDir, '.gemini', 'GEMINI.md'); Kind = 'hook' },
+    @{ Label = "antigravity:AGENTS_BUNDLE.md"; Path = [IO.Path]::Combine($userHomeDir, '.gemini', 'antigravity-cli', 'AgentLogic', 'AGENTS_BUNDLE.md'); Kind = 'bundle' },
+    @{ Label = "codex:model_instructions.md"; Path = [IO.Path]::Combine($userHomeDir, '.codex', 'agentlogic', 'model_instructions.md'); Kind = 'bundle' },
+    @{ Label = "codex:AGENTLOGIC_BUNDLE.md"; Path = [IO.Path]::Combine($userHomeDir, '.codex', 'agentlogic', 'AGENTLOGIC_BUNDLE.md'); Kind = 'bundle' }
+)
+
+Write-Host ""
+Write-Host "Installed Host Entries & Version Parity"
+Write-Host "---------------------------------------"
+foreach ($entry in $activeEntries) {
+    if (-not (Test-Path -LiteralPath $entry.Path)) {
+        Write-Host ("- {0}: NOT INSTALLED" -f $entry.Label)
+        continue
+    }
+    $text = [System.IO.File]::ReadAllText($entry.Path, $utf8NoBom)
+    $verMatch = [regex]::Match($text, 'V\d+\.\d+\.\d+')
+    if ($verMatch.Success) {
+        $foundVer = $verMatch.Value
+        $status = if ($foundVer -eq $expectedVer) { "OK" } else { "VERSION MISMATCH (expected $expectedVer)" }
+        Write-Host ("- {0}: {1} ({2}, {3} bytes)" -f $entry.Label, $status, $foundVer, $utf8NoBom.GetByteCount($text))
+    } elseif ($text -match '@agentlogic/7\.1') {
+        $hasShortLoop = $text -match 'Default Short Loop'
+        $hookStatus = if ($hasShortLoop) { "OK (hook @agentlogic/7.1 + short-loop, {0} bytes)" } else { "STALE HOOK (missing Default Short Loop, {0} bytes)" }
+        Write-Host ("- {0}: " + ($hookStatus -f $utf8NoBom.GetByteCount($text)) -f $entry.Label)
+    } else {
+        Write-Host ("- {0}: PRESENT (no AgentLogic marker)" -f $entry.Label)
+    }
+}
+
+$claudeRoot = [IO.Path]::Combine($userHomeDir, '.claude')
+$claudeMd = [IO.Path]::Combine($claudeRoot, 'CLAUDE.md')
+$claudeAlDir = [IO.Path]::Combine($claudeRoot, 'AgentLogic')
+$claudeSkillsDir = [IO.Path]::Combine($claudeRoot, 'skills')
+$deprecatedFound = @()
+if (Test-Path -LiteralPath $claudeMd) {
+    $cText = [System.IO.File]::ReadAllText($claudeMd, $utf8NoBom)
+    if ($cText -match 'BEGIN AGENTLOGIC HOOK') {
+        $deprecatedFound += $claudeMd
+    }
+}
+if (Test-Path -LiteralPath $claudeAlDir) {
+    $deprecatedFound += $claudeAlDir
+}
+if (Test-Path -LiteralPath $claudeSkillsDir) {
+    $capPath = [IO.Path]::Combine($RepoRoot, 'contracts', 'host-skill-capabilities.json')
+    if (Test-Path -LiteralPath $capPath) {
+        $capData = Get-Content -Raw -Encoding UTF8 -LiteralPath $capPath | ConvertFrom-Json
+        $fpIds = @([string]$capData.first_party_skill) + @($capData.additional_first_party_skills | ForEach-Object { [string]$_.id })
+        foreach ($fpId in $fpIds) {
+            $fpDir = [IO.Path]::Combine($claudeSkillsDir, $fpId)
+            if (Test-Path -LiteralPath $fpDir) {
+                $deprecatedFound += $fpDir
+            }
+        }
+    }
+}
+if ($deprecatedFound.Count -gt 0) {
+    if ($CleanDeprecatedHosts) {
+        Write-Host ""
+        Write-Host "Cleaning deprecated host residuals (~/.claude)..."
+        if (Test-Path -LiteralPath $claudeMd) {
+            $rawC = [System.IO.File]::ReadAllText($claudeMd, $utf8NoBom)
+            $bMark = '<!-- BEGIN AGENTLOGIC HOOK -->'
+            $eMark = '<!-- END AGENTLOGIC HOOK -->'
+            $bIdx = $rawC.IndexOf($bMark, [System.StringComparison]::Ordinal)
+            $eIdx = $rawC.IndexOf($eMark, [System.StringComparison]::Ordinal)
+            if ($bIdx -ge 0 -and $eIdx -gt $bIdx) {
+                $stripped = ($rawC.Substring(0, $bIdx) + $rawC.Substring($eIdx + $eMark.Length)).Trim()
+                if ($stripped) {
+                    [System.IO.File]::WriteAllText($claudeMd, ($stripped + "`n"), $utf8NoBom)
+                    Write-Host "  Stripped AgentLogic hook block from $claudeMd (user content preserved)."
+                } else {
+                    Remove-Item -LiteralPath $claudeMd -Force
+                    Write-Host "  Removed empty AgentLogic-only hook file: $claudeMd"
+                }
+            }
+        }
+        if (Test-Path -LiteralPath $claudeAlDir) {
+            Remove-Item -LiteralPath $claudeAlDir -Recurse -Force
+            Write-Host "  Removed deprecated directory: $claudeAlDir"
+        }
+        $capPath = [IO.Path]::Combine($RepoRoot, 'contracts', 'host-skill-capabilities.json')
+        if ((Test-Path -LiteralPath $claudeSkillsDir) -and (Test-Path -LiteralPath $capPath)) {
+            $capData = Get-Content -Raw -Encoding UTF8 -LiteralPath $capPath | ConvertFrom-Json
+            $fpIds = @([string]$capData.first_party_skill) + @($capData.additional_first_party_skills | ForEach-Object { [string]$_.id })
+            foreach ($fpId in $fpIds) {
+                $fpDir = [IO.Path]::Combine($claudeSkillsDir, $fpId)
+                if (Test-Path -LiteralPath $fpDir) {
+                    Remove-Item -LiteralPath $fpDir -Recurse -Force
+                    Write-Host "  Removed deprecated skill: $fpDir"
+                }
+            }
+            if (@(Get-ChildItem -LiteralPath $claudeSkillsDir -Force).Count -eq 0) {
+                Remove-Item -LiteralPath $claudeSkillsDir -Force
+                Write-Host "  Removed empty directory: $claudeSkillsDir"
+            }
+        }
+        Write-Host "Deprecated host cleanup complete."
+    } else {
+        Write-Host ("[WARN] Deprecated host residual(s) detected ({0}):" -f $deprecatedFound.Count)
+        foreach ($dItem in $deprecatedFound | Select-Object -First 8) {
+            Write-Host ("  - {0}" -f $dItem)
+        }
+        if ($deprecatedFound.Count -gt 8) {
+            Write-Host ("  - ... and {0} more" -f ($deprecatedFound.Count - 8))
+        }
+        Write-Host "  Run: powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\doctor.ps1 -CleanDeprecatedHosts"
+    }
+} else {
+    Write-Host "- Deprecated host residuals (~/.claude): NONE"
+}
+
 $recommendedHost = if ($detected.Count -gt 0) { $detected[0] } else { "generic" }
 Write-Host ""
 Write-Host "Recommended next command"
@@ -118,7 +235,7 @@ Write-Host "This pass governs the host-local skill zone only; it does not define
 Write-Host ""
 Write-Host "Tool & skill readiness preflight"
 Write-Host "--------------------------------"
-Write-Host "node .\scripts\skill-radar.js preflight --project ."
+Write-Host "node .\scripts\skill-radar.js preflight --project <real-project-dir>  (on-demand for real project roots only; auto-skips home dir & greetings)"
 
 $hygieneScript = Join-Path $RepoRoot "scripts\history-hygiene.js"
 if ((Test-Path -LiteralPath $hygieneScript) -and (Get-Command node -ErrorAction SilentlyContinue)) {

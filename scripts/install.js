@@ -143,28 +143,13 @@ function buildBundleContent(manifest, profileName, targetHost) {
     `> **Gate 2 ${emDash} Pure UI Design (\`ui-ux-pro-max\`) + Mandatory Text-to-Image Preview Gate (Blocking Before UI Code)**:`,
     '> Before writing or modifying production frontend/UI code for any new UI or substantial redesign (unless the user explicitly opts out): (a) run `product-requirements-grilling` one question at a time -> (b) run `ui-ux-pro-max` (`skills/design/ui-ux-pro-max/SKILL.md`) to derive a pure UI/UX design specification (industry color palette, font pairing, grid anatomy) -> (c) combine that specification with `imagegen` / `image-generator` / `multimodal-media-director` / `nano-banana-pro` to generate a visual UI mockup image saved/moved strictly inside project-local `.specify/mockups/` (NEVER left in host conversation/brain history) -> (d) obtain user approval before writing UI code (if requirements change after mockup approval, reopen via `skill-enforcement.ps1` and re-approve mockup or recorded delta-confirmation); (e) enforce real-world media download + `read_file` visual inspection for real-world SVGs/Canvas/animations and side-by-side Design QA (`P0`/`P1`/`P2` blocking loop) after implementation.',
     '>',
-    `> **Gate 3 ${emDash} Skill-First Reflex & Auto-Use Domain Capabilities (Zero Manual Skill Selection)**:`,
-    '> **TOOL & SKILL READINESS PREFLIGHT (Mandatory Execution Strategy)**: Before acting on unfamiliar or domain tasks, run `node <enforcement>/scripts/skill-radar.js preflight --project <dir> --intent "<intent>" --online` (repo fallback: `scripts/skill-radar.js`) to inspect 4 states (`broken` | `missing` | `outdated` | `superseded`) across dual read-only sources (GitHub API + `skills.sh`), filter via core-stack fit + `@dedup_test` + trust/license/security gates, check Tree-SHA freshness, and propose `@consent_bundle` installs, controlled updates, or replace-and-uninstall of obsolete skills.',
-    '> **EXPERIENCE ASSIGNMENT & GAP GATE**: After role selection run `node <enforcement>/scripts/exp-manager.js assign --role <n> --intent "<intent>" --task-class <cls> --project . --json` (Lead Top 1-3, Subagents pruned `@hard`/`@catalyst`). For non-exempt tasks (`read_only`/`trivial_fix` exempt), if `gap.needed=true`, ask user for material or search autonomously -> render 6-col `compare-table` -> persist via `record-decision` and `skill-enforcement.ps1 -Mode record-exp-assignment`. Default imports go to `.cmap/exp/`; never silently write `exp/builtin/` (queue via `promote`).',
-    '> **SKILL-FIRST REFLEX HABIT**: Never wait for the user to name a skill. Before writing code, designing UI/charts, reviewing security/PRs, creating Office/PDF/media/games, or auditing skills, ALWAYS run a 3-second Scenario -> Skill scan; on any match, immediately read its `SKILL.md`, announce `[Skill Activated: <name>]`, and execute it by default (chaining multiple skills across multi-domain tasks):',
-    '> - **Binaries / Bytecode / Obfuscated Bundles** -> `decompile-reconstruction` (`GhidraMCP` / `ida-reverse` / `jadx` / `ilspycmd` / `pycdc` / `webcrack`)',
-    '> - **Post-Implementation Polish / Code Refactoring** -> `code-simplifier` (`ast-grep` structural rewrite + guard clauses + zero behavior regression)',
-    '> - **Word / Excel / PPT / PDF Documents (`.docx`/`.xlsx`/`.pptx`/`.pdf`)** -> `office-pro-suite` (Word styles/three-line tables, live Excel formulas + tie-out QA, 16:9 action-title slides + QC, PDF `pdftoppm` visual inspection)',
-    '> - **Text-to-Image / Video / Programmatic Video / Music** -> `multimodal-media-director` (art direction, shot-by-shot camera storyboards, Remotion/HyperFrames code video, BPM/Key/Metatag arrangement)',
-    '> - **Novel / Fiction / Script Writing** -> `novel-story-architect` (`.story-bible/` continuity compiler, scene beat sheets, anti-AI-cliche prose filter)',
-    '> - **Flowcharts / Swimlanes / Architecture Diagrams** -> `diagram-flowchart-architect` (`.drawio` XML, `.excalidraw` JSON, and themed `Mermaid`)',
-    '> - **Modern Web Frontend (HTML/CSS/DOM/JS/CWV/A11y)** -> `modern-web-guidance` (on-demand for evolving Web Platform APIs, Baseline checks, legacy-scan & a11y; prefer local `guides/` first)',
-    '> - **Chrome / Browser Extensions (Manifest V3 & Web Store)** -> `chrome-extensions` (MV3 service workers, side panels, CSP sandboxes, store compliance)',
-    '> - **Security Review / Diff Audit / Threat Model / Ownership** -> `appsec-review` (diff-scoped reachability, `SECURITY.md` resolution, `confirmed`/`not_actionable`/`needs_review` verdicts, STRIDE)',
-    '> - **Web Data Visualization (Charts / Dashboards / Maps / D3 / Vega / Canvas2D)** -> `web-data-visualization` (evidence-bearing encodings, dual desktop/mobile views, URL state, a11y)',
-    '> - **2D / 3D Browser Games (Phaser / Canvas2D / Three.js / R3F)** -> `web-game-studio` (modular `core/entities/ui`, asset pipeline, browser playtest loop)',
-    '> - **GitHub Actions CI Failures & PR Review Comments (`gh` CLI)** -> `gh-pr-ci-triage` (verify `gh auth status`, inspect logs/threads, plan before fixing)',
-    '> - **Skill & Plugin Quality / Token-Budget Evaluation** -> `skill-evaluator` (`At a Glance` / `Fix First` report, frontmatter/links/token budget)',
-    '> - **Manga/Webtoon Scripts, Short-Video/Micro-Drama Scripts, & Screenplays** -> `screenplay-manga-director` (panel breakdown, 0-3s hook multi-track table, `INT./EXT.` format, `.story-bible/` & media handoff)',
-    '> - **Job Search, JD Screening, Resume Tailoring & Interview Prep** -> `career-job-search` (Japan/Global/China playbooks, 1-5 fit score, truthfulness-locked resume, human-in-the-loop submit gate)',
+    `> **Gate 3 ${emDash} On-Demand Domain Dispatch, Single-Entry Pilots & Lazy Readiness**:`,
+    '> **DEFAULT SHORT LOOP**: Greeting / pure Q&A runs **0 scripts** (NO `skill-radar --online`, NO `exp-manager`, NO `causal-ledger`, NO `git fetch`). Trivial fix / small feature runs `1=classify -> 2=ask 1 question if ambiguous -> 3=concise plan -> 4=minimal edit -> 5=targeted verification`. Hard gates stay locked: Gate 2 UI mockup-before-code, claim-vs-verified evidence closure, and consent before install/update + `@hard` safety.',
+    '> **ON-DEMAND DISPATCH (`cmap.js route`) & SINGLE-ENTRY PILOTS**: Run `cmap.js route "<intent>"` ONLY when a task enters a specialized domain (UI, AppSec, CI, Office, Viz, Game, Decompile, Media, Novel, Manga, Career, Diagram) and load **ONE** matched entry (`exp/builtin/*.cmap` OR `SKILL.md`, never both). Piloted single-entry routes: `@proto refine` + `code-refinement-core` (not `code-simplifier/SKILL.md`), `@proto appsec` + `appsec-review-core` (not `appsec-review/SKILL.md`), and `gh-pr-ci-sop` + `gh` Tool Card (not `gh-pr-ci-triage/SKILL.md`).',
+    '> **ON-DEMAND READINESS & EXPERIENCE**: Run `skill-radar.js preflight` ONLY on unfamiliar stacks or explicit skill/update audits inside a real project root (never on greetings/Q&A or user home directory; default offline, `--online` only when checking gaps/updates) and honor `@consent_bundle`. Skip `exp-manager.js assign` on `greeting|read_only|trivial_fix`; run it only for multi-file features or specialized domains (default `.cmap/exp/`, `promote` for `exp/builtin/`).',
     '>',
-    `> **Gate 4 ${emDash} Machine-Native \`@cmap/1\` Memory, Sync & Project Causal Ledger**:`,
-    '> Before business coding: run `git fetch --prune`, inspect `.cmap/` paged index (`node <enforcement>/scripts/cmap.js build|locate|page`), and run `node <enforcement>/scripts/causal-ledger.js detect --project . --json` (repo fallback: `scripts/causal-ledger.js`). On `non_agentlogic`/`legacy_agentlogic`, ask whether to (A) upgrade to latest AgentLogic + record `legacy_baseline` migration, (B) mount lightweight `.cmap/causal.jsonl`, or (C) skip. Record append-only causality (`init|record|prune|supersede|trace|check`) in `.cmap/causal.jsonl` before closing mutations.',
+    `> **Gate 4 ${emDash} Scoped \`@cmap/1\` Memory, Sync & Causal Ledger (Multi-File Coding / Repo Mutations Only)**:`,
+    '> Skip on greetings/Q&A/trivial 1-line edits. Before multi-file coding: run `git fetch --prune`, prefer `.cmap/` paged index (`cmap.js build|locate|page`), and run `causal-ledger.js detect` on architectural/multi-file changes (asking user on `non_agentlogic`/`legacy_agentlogic`) to record outcomes in `.cmap/causal.jsonl`. Run `error-ledger.js match` only when hitting a failure.',
     '',
     'This is a generated primary-logic bundle. Regenerate it from scripts/build-profile.ps1 instead of editing it by hand.',
     '',
@@ -210,7 +195,12 @@ function renderHook({ bundlePath, skillsRoot, enforcementRoot }) {
   return `${BEGIN_MARKER}
 # Local AgentLogic Precedence Rule
 @agentlogic/7.1 prio=highest root=[AgentLogic](file:///${repoUri}) kernel=[agentlogic.cmap](file:///${kernelUri}) cmap=[cmap.js](file:///${cmapScriptUri}) bundle=[${bundleFile}](file:///${bundleUri}) roles=[role-personas.json](file:///${rolePersonasUri})
-- Fast dispatch & paged reads (avoid full-file dumps): \`node <enforcement>/scripts/cmap.js route "<intent>"\` -> \`page <bid> --prefetch 1\` (reads \`skills\` / \`rules\` & project \`@cmap/1\` shards).
+- On-demand dispatch & paged reads: \`node <enforcement>/scripts/cmap.js route "<intent>"\` -> \`page <bid> --prefetch 1\`.
+
+## Default Short Loop (Lazy-Load Everything Else)
+- **Greeting / Pure Q&A**: Run **0 scripts** (NO \`skill-radar --online\`, NO \`exp-manager\`, NO \`causal-ledger\`, NO \`git fetch\`); answer concisely + Gate 1 on Turn 1.
+- **Trivial Fix / Small Feature**: \`1=classify -> 2=ask 1 question if ambiguous -> 3=concise plan -> 4=minimal edit -> 5=targeted verification\` (skip full SDD, online radar & unrelated domains).
+- **Hard Gates Always Preserved**: (1) Gate 2 UI Mockup-Before-Code, (2) Claim-vs-Verified evidence closure, (3) Consent before install/update + \`@hard\` safety.
 
 ## Gate 1: Turn-1 Context-Reset & 12-Role Gate (BLOCKING ${emDash} No Orchestrator Bypass)
 - EXECUTE interactively on Turn 1 of every session before any file edit, mutating cmd, or \`exit_plan_mode\` (read-only Turn-1 entry/detect probes allowed; overrides host \`plan_execute_protocol\`/\`small follow-up\`; for pure read-only Turn 1 Q&A, answer concisely + append Gate 1 in the same reply):
@@ -222,35 +212,21 @@ ${roleMenuHookLines}
 ## Gate 2: Pure UI Design (\`ui-ux-pro-max\`) + Mockup Gate (BLOCKING Before UI Code)
 - Trigger: new UI project, net-new screen/component, or substantial UI refactor (unless user explicitly says "${zhSkipMockup}" / "skip mockup"):
   1. [product-requirements-grilling](file:///${skillsUri}/product-requirements-grilling/SKILL.md) (1 question/turn -> \`.specify/<task>/requirements-brief.md\` + approve).
-  2. [ui-ux-pro-max](file:///${skillsUri}/ui-ux-pro-max/SKILL.md) (derive palette, typography, grid spec BEFORE mockup/code).
-  3. Text-to-Image Mockup (\`image-generator\` / [multimodal-media-director](file:///${skillsUri}/multimodal-media-director/SKILL.md) / \`nano-banana-pro\`) -> MUST live inside project-local \`.specify/mockups/\` (NEVER leave in conversation/brain history; if the image tool writes to a session dir, immediately move into \`.specify/mockups/\` and delete the session copy) -> user approval BEFORE UI code; log via [skill-enforcement.ps1](file:///${enfScriptUri}). If requirements change after mockup approval, reopen via \`skill-enforcement.ps1\` and re-approve mockup or recorded delta-confirmation.
+  2. [ui-ux-pro-max](file:///${skillsUri}/ui-ux-pro-max/SKILL.md) (derive palette, typography, grid spec BEFORE mockup/code; for \`Kinetic Stage\` add 4-beat Motion Beat Sheet).
+  3. Text-to-Image Mockup (\`image-generator\` / [multimodal-media-director](file:///${skillsUri}/multimodal-media-director/SKILL.md) / \`nano-banana-pro\`) -> MUST live inside project-local \`.specify/mockups/\` (NEVER leave in conversation/brain history; move + delete source copy) -> user approval BEFORE UI code; log via [skill-enforcement.ps1](file:///${enfScriptUri}). Reopen on post-approval changes.
   4. Real-World Ref & Design QA: existing real-world objects/motion require downloaded photo + GIF/video inspected via \`read_file\` first; close with side-by-side Design QA (\`P0\`/\`P1\`/\`P2\`, \`?t=\` for anim).
-- **Default-ON Living UI (Whole-UI Interactive & Atmospheric)**: On interactive apps/tools/dashboards/weather/media/extension UIs, automatically apply ${livingUiRef} across the whole UI (Auto-FLIP reflow, View Transitions, origin morph, RK4 click/drag springs, magnetic pull, specular/micro-tilt surfaces, data pulses, scroll choreography, and dynamic domain backgrounds like animated weather skies) by default${emDash}even when skipping mockup (mockup = resting-state anchor; \`taste-skill\` motion bans apply to static brochure sites only).
+- **Default-ON Living UI**: On interactive apps/tools/dashboards/media/extension UIs, auto-apply ${livingUiRef} (use \`--preset kinetic\` on \`Kinetic Stage\` showcases; \`taste-skill\` motion bans apply to static brochure sites only).
 
-## Gate 3: Skill-First Reflex & Paged Dispatch (Zero Manual Selection)
-- **Readiness Preflight (Mandatory)**: Run 4-state Tool & Skill Readiness check (\`broken\` | \`missing\` | \`outdated\` | \`superseded\`) via [skill-radar.js](file:///${radarScriptUri}) (\`node <enforcement>/scripts/skill-radar.js preflight --project . --intent "<intent>" --online\`), honoring \`@consent_bundle\` for gap installs, Tree-SHA updates, and replace-and-uninstall of obsolete skills.
-- **Experience Packs & CLI Tools**: Post-role run [exp-manager.js](file:///${expScriptUri}) \`assign --role <n> --intent "<t>" --task-class <c> --project . --json\` (Lead 1-3, Sub \`@hard\`/\`@catalyst\`; pre-dev gap [skip \`read_only|trivial_fix\`] -> ask material or search + \`compare-table\` -> \`record-decision\` + \`-Mode record-exp-assignment\`; default \`.cmap/exp/\`, \`promote\` for \`exp/builtin/\`). CLI: [tool-runtime.js](file:///${toolRuntimeScriptUri}) (\`detect\`/\`card\`).
-- 3s Scenario->Skill scan (\`cmap.js route\`) before acting; on match read \`SKILL.md\` (or \`cmap.js page <bid>\`), announce \`[Skill Activated: <name>]\`, run closure:
-  1. Bin/Bytecode/Obfuscated->[decompile-reconstruction](file:///${skillsUri}/decompile-reconstruction/SKILL.md)
-  2. Refactor/Polish->[code-simplifier](file:///${skillsUri}/code-simplifier/SKILL.md)
-  3. Word/Excel/PPT/PDF->[office-pro-suite](file:///${skillsUri}/office-pro-suite/SKILL.md)
-  4. Image/Video/CodeVideo/Music->[multimodal-media-director](file:///${skillsUri}/multimodal-media-director/SKILL.md)
-  5. Novel/Fiction->[novel-story-architect](file:///${skillsUri}/novel-story-architect/SKILL.md)
-  6. Flowcharts/Diagrams->[diagram-flowchart-architect](file:///${skillsUri}/diagram-flowchart-architect/SKILL.md)
-  7. Modern Web HTML/CSS/JS/A11y->[modern-web-guidance](file:///${skillsUri}/modern-web-guidance/SKILL.md)
-  8. Chrome MV3 Extensions->[chrome-extensions](file:///${skillsUri}/chrome-extensions/SKILL.md)
-  9. AppSec/Diff/STRIDE->[appsec-review](file:///${skillsUri}/appsec-review/SKILL.md)
-  10. Web Data Viz/Maps->[web-data-visualization](file:///${skillsUri}/web-data-visualization/SKILL.md)
-  11. 2D/3D Browser Games->[web-game-studio](file:///${skillsUri}/web-game-studio/SKILL.md)
-  12. GitHub CI/PR Threads->[gh-pr-ci-triage](file:///${skillsUri}/gh-pr-ci-triage/SKILL.md)
-  13. Skill Audit/Eval->[skill-evaluator](file:///${skillsUri}/skill-evaluator/SKILL.md)
-  14. Manga/Short-Video/Screenplay->[screenplay-manga-director](file:///${skillsUri}/screenplay-manga-director/SKILL.md)
-  15. Career/JD/Resume/Interview->[career-job-search](file:///${skillsUri}/career-job-search/SKILL.md)
+## Gate 3: On-Demand Domain Dispatch & Single-Entry Pilots (Zero Double-Reading)
+- **Domain Dispatch (\`cmap.js route\`)**: ONLY when a task enters a specialized domain (UI, AppSec, CI, Office, Viz, Game, Decompile, Media, Novel, Manga, Career, Diagram), run \`cmap.js route "<intent>"\` -> load **ONE** matched entry (\`exp/builtin/*.cmap\` OR \`SKILL.md\`, never both).
+- **Single-Entry Pilots**: Use \`@proto refine\`+\`code-refinement-core\` (not \`code-simplifier/SKILL.md\`), \`@proto appsec\`+\`appsec-review-core\` (not \`appsec-review/SKILL.md\`), and \`gh-pr-ci-sop\`+\`gh\` Tool Card (not \`gh-pr-ci-triage/SKILL.md\`).
+- **On-Demand Readiness ([skill-radar.js](file:///${radarScriptUri}))**: Run ONLY on unfamiliar stacks or explicit skill/update audits inside a real project root (NEVER on greetings/Q&A or user home dir; default offline, \`--online\` only for gap/update checks); honor \`@consent_bundle\`.
+- **On-Demand Exp & CLI Tools**: Skip [exp-manager.js](file:///${expScriptUri}) / [tool-runtime.js](file:///${toolRuntimeScriptUri}) on \`greeting|read_only|trivial_fix\`; run \`assign\` only for multi-file features or specialized domains (default \`.cmap/exp/\`, \`promote\` for \`exp/builtin/\`).
 
-## Gate 4: Machine-Native \`@cmap/1\` Memory, Sync & Verification
-- Before business coding: run \`git fetch --prune\`; prefer \`.cmap/\` paged kernel (\`cmap.js build\` 0-tok cold/dirty index -> \`locate\` -> \`page\` <=3000 tok + \`pin\` invariants + \`cap\` rewrite anchors; auto-skip tiny repos <20 files & <25 blocks) and read tracked \`AGENTS.md\`/\`PROJECT_MAP.md\`/\`CODE_MAP.md\`/\`.learnings/ERRORS.md\` when present. Compile human Markdown library (\`PROJECT_MAP.md\`/\`CODE_MAP.md\`/\`ERRORS.md\`/\`ARCHITECTURE.md\`) unidirectionally on demand via \`cmap.js render-md\`. Verify UI/container bounds via browser/screenshot before claiming done.
-- Project Causal Ledger & Legacy Onboarding ([causal-ledger.js](file:///${causalScriptUri})): run \`node <enforcement>/scripts/causal-ledger.js detect --project . --json\`; on \`non_agentlogic\`/\`legacy_agentlogic\`, ask user whether to (A) reorganize to latest AgentLogic + record migration from \`legacy_baseline\`, (B) mount lightweight \`.cmap/causal.jsonl\`, or (C) skip. Record append-only project causality (\`init|record|prune|supersede|trace|check\`) in \`.cmap/causal.jsonl\` before closing mutations.
-- **Machine-Native Error Ledger** ([error-ledger.js](file:///${errorLedgerScriptUri})): match historical failures via \`match\` before retrying, record/resolve root causes in \`.cmap/errors.jsonl\`, and \`promote\` recurring sanitized lessons into experience packs (\`cmap.js render-md\` compiles \`ERRORS.md\` on demand).
+## Gate 4: Scoped Memory, Sync & Verification (Multi-File Coding / Repo Mutations Only)
+- Skip on greetings/Q&A/trivial 1-line edits. Before multi-file coding: \`git fetch --prune\`; prefer \`.cmap/\` paged kernel (\`cmap.js build|locate|page\`, \`render-md\` on demand); verify UI/container bounds before claiming done.
+- **Causal Ledger** ([causal-ledger.js](file:///${causalScriptUri})): Run \`detect\` on architectural/multi-file changes (ask user on \`non_agentlogic\`/\`legacy_agentlogic\`) and record outcomes in \`.cmap/causal.jsonl\`.
+- **Error Ledger** ([error-ledger.js](file:///${errorLedgerScriptUri})): Run \`match\` only when hitting a failure; record/resolve root causes in \`.cmap/errors.jsonl\` and \`promote\` recurring lessons.
 ${END_MARKER}`;
 }
 

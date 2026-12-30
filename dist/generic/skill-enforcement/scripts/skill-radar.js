@@ -478,7 +478,70 @@ function isCapabilityCoveredLocally(stackFp, hostLocalSkills, provenance) {
   return { covered: false, by: [], reason: 'uncovered_project_core_stack' };
 }
 
-function fingerprintProject({ projectDir, intent = '', repoRoot = DEFAULT_REPO_ROOT, skillsRoot = '', provenance = null, stateData = null } = {}) {
+const PROJECT_ROOT_MARKERS = new Set([
+  '.git', 'package.json', 'Cargo.toml', 'pyproject.toml', 'go.mod', 'pom.xml',
+  'build.gradle', 'build.gradle.kts', 'composer.json', 'Gemfile', 'foundry.toml',
+  'pubspec.yaml', 'CMakeLists.txt', 'Makefile', 'manifest.json', '.cmap', '.specify',
+  'src-tauri',
+]);
+
+function isGreetingOrChitchatIntent(intent) {
+  const cleaned = String(intent || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[\p{P}\p{S}\s]+/gu, ' ')
+    .trim();
+  if (!cleaned) return false;
+  return /^(?:(?:hi|hello|hey|yo|sup|hola|greeting|greetings|good\s+(?:morning|afternoon|evening)|how\s+are\s+you|thanks|thank\s+you|ok|okay|ping|test)(?:\s+(?:hi|hello|hey|greeting|greetings|there|friend|buddy|bot|ai|bro|man))*|(?:你好|您好|嗨|哈喽|早|早安|早上好|下午好|晚上好|在吗|在不在|打个招呼|谢谢|多谢|感谢|好的|收到|测试|聊聊)[啊呀哦哈嘛呢啦吧咯喂]*)$/u.test(cleaned);
+}
+
+function normalizeCmpPath(p) {
+  const resolved = path.resolve(p || '');
+  return process.platform === 'win32' ? resolved.toLowerCase() : resolved;
+}
+
+function assessProjectScope(projectDir, intent = '', { userHome = os.homedir(), force = false } = {}) {
+  const absDir = path.resolve(projectDir || process.cwd());
+  if (force) {
+    return { skip: false, reason: null, project: absDir };
+  }
+  if (normalizeCmpPath(absDir) === normalizeCmpPath(userHome)) {
+    return { skip: true, reason: 'user_home_directory', project: absDir };
+  }
+  if (absDir === path.parse(absDir).root) {
+    return { skip: true, reason: 'filesystem_root', project: absDir };
+  }
+  if (isGreetingOrChitchatIntent(intent)) {
+    return { skip: true, reason: 'greeting_or_chitchat_intent', project: absDir };
+  }
+  let entries = [];
+  try {
+    if (!fs.existsSync(absDir) || !fs.statSync(absDir).isDirectory()) {
+      return { skip: true, reason: 'no_project_root', project: absDir };
+    }
+    entries = fs.readdirSync(absDir);
+  } catch {
+    return { skip: true, reason: 'no_project_root', project: absDir };
+  }
+  const hasMarker = entries.some((name) => PROJECT_ROOT_MARKERS.has(name));
+  if (!hasMarker) {
+    return { skip: true, reason: 'no_project_root', project: absDir };
+  }
+  return { skip: false, reason: null, project: absDir };
+}
+
+function fingerprintProject({ projectDir, intent = '', repoRoot = DEFAULT_REPO_ROOT, skillsRoot = '', provenance = null, stateData = null, userHome = os.homedir(), force = false } = {}) {
+  const scope = assessProjectScope(projectDir, intent, { userHome, force });
+  if (scope.skip && (scope.reason === 'user_home_directory' || scope.reason === 'filesystem_root' || scope.reason === 'no_project_root')) {
+    return {
+      project: scope.project,
+      intent,
+      skipped: true,
+      skip_reason: scope.reason,
+      detected_stacks: [],
+      gaps: [],
+    };
+  }
   const prov = provenance || loadProvenance(repoRoot);
   const signals = collectProjectSignals(projectDir);
   const hostLocal = skillsRoot ? listInstalledSkills(skillsRoot) : [];
@@ -1142,14 +1205,41 @@ async function runPreflight({
   repoRoot = DEFAULT_REPO_ROOT,
   skillsRoot = '',
   statePath = '',
+  userHome = os.homedir(),
   online = false,
   force = false,
   nowMs = Date.now(),
   clients = null,
 } = {}) {
   const prov = loadProvenance(repoRoot);
-  const state = loadState(statePath);
+  const scope = assessProjectScope(projectDir, intent, { userHome, force });
   const health = inspectSkillHealth({ repoRoot, skillsRoot, provenance: prov });
+  if (scope.skip) {
+    return {
+      schema_version: 1,
+      mode: 'skipped',
+      skipped: true,
+      skip_reason: scope.reason,
+      project: scope.project,
+      intent,
+      action_required: health.broken.length > 0,
+      summary: {
+        broken: health.broken.length,
+        uncovered_gaps: 0,
+        missing_recommendations: 0,
+        outdated: 0,
+        superseded: 0,
+      },
+      broken: health.broken,
+      detected_stacks: [],
+      gaps: [],
+      missing: [],
+      filtered_out: [],
+      outdated: [],
+      superseded: [],
+    };
+  }
+  const state = loadState(statePath);
   const fp = fingerprintProject({
     projectDir,
     intent,
@@ -1157,6 +1247,8 @@ async function runPreflight({
     skillsRoot,
     provenance: prov,
     stateData: state.data,
+    userHome,
+    force,
   });
   const hostLocal = skillsRoot ? listInstalledSkills(skillsRoot) : [];
   const gapSearch = await discoverGapRecommendations({
@@ -1480,6 +1572,7 @@ module.exports = {
   discoverGapRecommendations,
   checkSkillFreshness,
   detectSupersededSkills,
+  assessProjectScope,
   runPreflight,
   dismissKey,
   applyPlan,

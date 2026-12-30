@@ -1088,7 +1088,21 @@ function routeFromKernel(query, kernelDir) {
   }
   const lines = readUtf8(alPath).split('\n');
   const rawQuery = String(query || '').toLowerCase();
-  const terms = rawQuery.split(/[^a-z0-9_.-]+/).filter(Boolean);
+  const GENERIC_STOPWORDS = new Set([
+    'local', 'agentlogic', 'ruleset', 'rules', 'rule', 'hello', 'hi', 'hey', 'yo',
+    'greeting', 'greetings', 'thanks', 'thank', 'ok', 'okay', 'please', 'help',
+    'what', 'how', 'why', 'when', 'where', 'who', 'which', 'explain', 'compare',
+    'comparison', 'difference', 'between', 'about', 'this', 'that', 'these', 'those',
+    'with', 'from', 'into', 'project', 'repo', 'repository', 'workspace', 'current',
+    'check', 'look', 'file', 'files', 'code', 'text', 'make', 'build', 'create',
+    'update', 'fix', 'change', 'using', 'use', 'does', 'can', 'should', 'could',
+    'the', 'and', 'for', 'are', 'is', 'to', 'of', 'in', 'on', 'at', 'by', 'or',
+    'my', 'our', 'your', 'its', 'me', 'us', 'you', 'it', 'an', 'as', 'be', 'do',
+    'rest', 'graphql', 'good', 'morning', 'afternoon', 'evening',
+  ]);
+  const rawTerms = rawQuery.split(/[^a-z0-9_.-]+/).filter(Boolean);
+  const hasSkillEvalContext = /\b(skill|skills|plugin|plugins|prompt|prompts|budget|token|tokens|ruleset|agentlogic|audit|frontmatter)\b/.test(rawQuery);
+  const terms = rawTerms.filter((t) => !GENERIC_STOPWORDS.has(t));
   const synonymMap = {
     xlsx: ['office', 'office_document', 'office-pro-suite'],
     docx: ['office', 'office_document', 'office-pro-suite'],
@@ -1122,13 +1136,14 @@ function routeFromKernel(query, kernelDir) {
     drawio: ['diagram_flowchart', 'diagram-flowchart-architect'],
     excalidraw: ['diagram_flowchart', 'diagram-flowchart-architect'],
     refactor: ['code_refinement', 'code-simplifier'],
+    simplify: ['code_refinement', 'code-simplifier', 'refactor'],
     ci: ['gh_ci_or_pr_triage', 'gh-pr-ci-triage'],
     video: ['multimodal_media', 'multimodal-media-director'],
     music: ['multimodal_media', 'multimodal-media-director'],
     image: ['multimodal_media', 'multimodal-media-director'],
     storyboard: ['multimodal_media', 'multimodal-media-director'],
-    evaluate: ['skill_evaluation', 'skill-evaluator'],
-    eval: ['skill_evaluation', 'skill-evaluator'],
+    evaluate: hasSkillEvalContext ? ['skill_evaluation', 'skill-evaluator'] : [],
+    eval: hasSkillEvalContext ? ['skill_evaluation', 'skill-evaluator'] : [],
     budget: ['skill_evaluation', 'skill-evaluator'],
     token: ['skill_evaluation', 'skill-evaluator'],
     role: ['role_selection', 'role-persona-router'],
@@ -1213,6 +1228,9 @@ function routeFromKernel(query, kernelDir) {
     }
   }
   const searchTerms = Array.from(expanded);
+  if (searchTerms.length === 0) {
+    return { roles: [], routes: [], skills: [], experience_packs: [], skillPages: [] };
+  }
 
   const roles = [];
   const routes = [];
@@ -1228,11 +1246,14 @@ function routeFromKernel(query, kernelDir) {
   const scoredRoutes = routes
     .map((line) => {
       const routeId = line.slice(3).split('=')[0].toLowerCase();
-      let s = scoreMatch(line, searchTerms);
+      const tMatch = line.match(/\|t=([^|]+)/);
+      const priMatch = line.match(/\|pri=([^|]+)/);
+      const targetHay = `${routeId} ${routeId.replace(/-/g, ' ')} ${tMatch ? tMatch[1].replace(/,/g, ' ') : ''} ${priMatch ? `${priMatch[1]} ${priMatch[1].replace(/[,_]/g, ' ')}` : ''}`;
+      let s = scoreMatch(targetHay, searchTerms);
       if (searchTerms.some((t) => t === routeId || t.replace(/_/g, '-') === routeId)) s += 10;
       return { line, score: s };
     })
-    .filter((x) => x.score > 0)
+    .filter((x) => x.score >= 5)
     .sort((a, b) => b.score - a.score)
     .slice(0, 4);
 
@@ -1253,7 +1274,7 @@ function routeFromKernel(query, kernelDir) {
     '4': ['office', 'docx', 'xlsx', 'pptx', 'pdf', 'financial', 'report'],
     '5': ['multimodal', 'video', 'music', 'image', 'storyboard', 'remotion'],
     '6': ['novel', 'fiction', 'story', 'worldbuilding'],
-    '7': ['diagram', 'flowchart', 'architecture', 'drawio', 'excalidraw', 'mermaid'],
+    '7': ['diagram', 'flowchart', 'drawio', 'excalidraw', 'mermaid', 'swimlane', 'erd', 'c4', 'cartographer'],
     '8': ['appsec', 'security', 'stride', 'audit', 'ci'],
     '9': ['data', 'visualization', 'chart', 'dashboard', 'map', 'd3'],
     '10': ['game', 'phaser', 'threejs', 'webgl', 'playtest'],
@@ -1274,7 +1295,7 @@ function routeFromKernel(query, kernelDir) {
       }
       return { line, score: s };
     })
-    .filter((x) => x.score > 0)
+    .filter((x) => x.score >= 5)
     .sort((a, b) => b.score - a.score)
     .slice(0, 2);
 
@@ -1290,61 +1311,89 @@ function routeFromKernel(query, kernelDir) {
       }
       return { line, score: s };
     })
-    .filter((x) => x.score > 0)
+    .filter((x) => x.score >= 6)
     .sort((a, b) => b.score - a.score)
     .slice(0, 5);
 
-  const skillsPagesPath = path.join(absKernel, 'skills.cmap');
-  let skillPages = [];
-  if (fs.existsSync(skillsPagesPath) && (scoredSkills.length > 0 || topRoutePriSkills.length > 0)) {
-    const firstSkillName = topRoutePriSkills.length > 0
-      ? topRoutePriSkills[0]
-      : scoredSkills[0].line.slice(3).split('=')[1].split('|')[0];
-    const allPages = parseKernelPages(skillsPagesPath).filter((b) => b.relPath.includes(firstSkillName));
-    skillPages = allPages
-      .map((b) => ({ b, score: scoreMatch(`${b.sym} ${b.hdr} ${b.relPath}`, searchTerms) }))
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 4)
-      .map((x) => `${x.b.bid}=${x.b.relPath}:${x.b.startLine}+${x.b.len}|${x.b.sym}`);
-  }
+  const SINGLE_ENTRY_PILOTS = {
+    'code-simplifier': 'code-refinement-core',
+    'appsec-review': 'appsec-review-core',
+    'gh-pr-ci-triage': 'gh-pr-ci-sop',
+    'chrome-extensions': 'chrome-mv3-pitfalls',
+    'diagram-flowchart-architect': 'diagram-clarity-core',
+    'career-job-search': 'career-resume-craft',
+    'novel-story-architect': 'novel-story-craft',
+    'web-game-studio': 'game-gameplay-feel',
+  };
+  const topPilotPack = topRoutePriSkills.length > 0 ? SINGLE_ENTRY_PILOTS[topRoutePriSkills[0]] : null;
 
   const scoredExp = expEntries
     .map((line) => {
       const mNew = line.match(/^@E\s+([^=]+)=([^|]+)\|r=([^|]*)\|sr=([^|]*)\|t=([^|]*)\|tools=([^|]*)\|(.+)$/);
       const mOld = !mNew ? line.match(/^@E\s+([^=]+)=([^|]+)\|r=([^|]*)\|t=([^|]*)\|tools=([^|]*)\|(.+)$/) : null;
       if (!mNew && !mOld) return null;
-      const id = (mNew || mOld)[1];
+      const id = (mNew || mOld)[1].trim();
       const tier = (mNew || mOld)[2];
       const rolesStr = (mNew || mOld)[3];
       const subroleStr = mNew ? mNew[4] : '';
       const tagsStr = mNew ? mNew[5] : mOld[4];
       const toolsStr = mNew ? mNew[6] : mOld[5];
       const relPath = mNew ? mNew[7] : mOld[6];
-      const s = scoreMatch(`${id} ${subroleStr.replace(/[-_]/g, ' ')} ${tagsStr.replace(/,/g, ' ')} ${toolsStr.replace(/,/g, ' ')}`, searchTerms);
-      if (s <= 0) return null;
+      const tagList = tagsStr ? tagsStr.split(',').filter(Boolean) : [];
+      const hay = `${id} ${subroleStr.replace(/[-_]/g, ' ')} ${tagList.join(' ')} ${toolsStr.replace(/,/g, ' ')}`;
+      const s = scoreMatch(hay, searchTerms);
+      const exactId = searchTerms.some((t) => t === id.toLowerCase());
+      const isPilot = Boolean(topPilotPack && id === topPilotPack);
+      const tagHits = tagList.filter((tag) => searchTerms.includes(tag.toLowerCase())).length;
+      if (!isPilot && (s < 6 || (!exactId && tagHits < 2 && s < 10))) return null;
       return {
-        id: id.trim(),
+        id,
         tier: tier.trim(),
         roles: rolesStr ? rolesStr.split(',').filter(Boolean) : [],
         subrole: subroleStr.trim() || null,
-        tags: tagsStr ? tagsStr.split(',').filter(Boolean) : [],
+        tags: tagList,
         tools: toolsStr ? toolsStr.split(',').filter(Boolean) : [],
         path: relPath.trim(),
-        next: `node scripts/exp-manager.js page ${id.trim()}`,
-        score: s,
+        next: `node scripts/exp-manager.js page ${id}`,
+        score: isPilot ? Math.max(s, 10) : s,
       };
     })
     .filter(Boolean)
     .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id))
     .slice(0, 4);
 
-  return {
+  const matchedExpIds = new Set(scoredExp.map((e) => e.id));
+  const skillsPagesPath = path.join(absKernel, 'skills.cmap');
+  let skillPages = [];
+  let singleEntryOverride = null;
+  if (fs.existsSync(skillsPagesPath) && (scoredSkills.length > 0 || topRoutePriSkills.length > 0)) {
+    const firstSkillName = topRoutePriSkills.length > 0
+      ? topRoutePriSkills[0]
+      : scoredSkills[0].line.slice(3).split('=')[1].split('|')[0];
+    const pilotPack = SINGLE_ENTRY_PILOTS[firstSkillName];
+    if (pilotPack && matchedExpIds.has(pilotPack)) {
+      singleEntryOverride = { legacy_skill: firstSkillName, pack: pilotPack };
+    } else {
+      const allPages = parseKernelPages(skillsPagesPath).filter((b) => b.relPath.includes(firstSkillName));
+      skillPages = allPages
+        .map((b) => ({ b, score: scoreMatch(`${b.sym} ${b.hdr} ${b.relPath}`, searchTerms) }))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 4)
+        .map((x) => `${x.b.bid}=${x.b.relPath}:${x.b.startLine}+${x.b.len}|${x.b.sym}`);
+    }
+  }
+
+  const out = {
     roles: scoredRoles.map((x) => x.line),
     routes: scoredRoutes.map((x) => x.line),
     skills: scoredSkills.map((x) => x.line),
     experience_packs: scoredExp,
     skillPages,
   };
+  if (singleEntryOverride) {
+    out.single_entry_override = singleEntryOverride;
+  }
+  return out;
 }
 
 function locateBlocks({ query, cmapDir, kernelDir, limit = 8 }) {
