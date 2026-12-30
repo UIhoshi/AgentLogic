@@ -127,8 +127,8 @@ foreach ($entry in $activeEntries) {
         Write-Host ("- {0}: {1} ({2}, {3} bytes)" -f $entry.Label, $status, $foundVer, $utf8NoBom.GetByteCount($text))
     } elseif ($text -match '@agentlogic/7\.1') {
         $hasShortLoop = $text -match 'Default Short Loop'
-        $hookStatus = if ($hasShortLoop) { "OK (hook @agentlogic/7.1 + short-loop, {0} bytes)" } else { "STALE HOOK (missing Default Short Loop, {0} bytes)" }
-        Write-Host ("- {0}: " + ($hookStatus -f $utf8NoBom.GetByteCount($text)) -f $entry.Label)
+        $hookStatus = if ($hasShortLoop) { "OK (hook @agentlogic/7.1 + short-loop, {1} bytes)" } else { "STALE HOOK (missing Default Short Loop, {1} bytes)" }
+        Write-Host (("- {0}: " + $hookStatus) -f $entry.Label, $utf8NoBom.GetByteCount($text))
     } else {
         Write-Host ("- {0}: PRESENT (no AgentLogic marker)" -f $entry.Label)
     }
