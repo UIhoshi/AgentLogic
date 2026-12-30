@@ -163,8 +163,12 @@ function runTests() {
   assert(rD3Viz.roles[0].startsWith('@L 9='), `analytics chart dashboard with D3 must rank Role [9] #1, got ${JSON.stringify(rD3Viz.roles)}`);
 
   const rBackendApi = cmap.routeFromKernel('\u505a\u4e00\u4e2a\u540e\u53f0 API', kernelDir);
+  assert(rBackendApi.roles[0] && rBackendApi.roles[0].startsWith('@L 1='), `backend API query must rank Role [1] #1, got ${JSON.stringify(rBackendApi.roles)}`);
   assert(!rBackendApi.routes.some((l) => l.startsWith('@R design-direction=') || l.startsWith('@R ui-design=')), `backend API query must not route to UI design, got ${JSON.stringify(rBackendApi.routes)}`);
-  assert(!(rBackendApi.roles[0] && rBackendApi.roles[0].startsWith('@L 2=')), `backend API query must not rank Role [2] #1, got ${JSON.stringify(rBackendApi.roles)}`);
+
+  const rDashUiCjk = cmap.routeFromKernel('\u505a\u4e00\u4e2a\u4eea\u8868\u76d8 UI', kernelDir);
+  assert(rDashUiCjk.roles[0] && rDashUiCjk.roles[0].startsWith('@L 2='), `dashboard UI query must rank Role [2] #1, got ${JSON.stringify(rDashUiCjk.roles)}`);
+  assert(!rDashUiCjk.roles.some((l) => l.startsWith('@L 5=')), `dashboard UI query must not bleed Role [5], got ${JSON.stringify(rDashUiCjk.roles)}`);
 
   // Measure section page vs full skill file token savings
   const excelPageId = rXlsx.skillPages[0].split('=')[0];

@@ -1150,6 +1150,7 @@ function routeFromKernel(query, kernelDir) {
     persona: ['role_selection', 'role-persona-router'],
     audit: ['code_audit', 'security_review', 'skill_evaluation'],
     backend: ['backend', 'api', 'database', 'sql', 'migrations', 'concurrency', 'auth'],
+    api: ['backend', 'api', 'system'],
     postgres: ['postgres', 'sql', 'migrations', 'indexing', 'backend'],
     mysql: ['mysql', 'sql', 'migrations', 'indexing', 'backend'],
     sql: ['sql', 'postgres', 'migrations', 'indexing', 'backend'],
@@ -1207,7 +1208,7 @@ function routeFromKernel(query, kernelDir) {
     { rx: /角色|人设|子代理|分工/, terms: ['role_selection', 'role-persona-router', 'role', 'persona'] },
     { rx: /需求|梳理|盘问|澄清/, terms: ['requirements-grilling', 'product-requirements-grilling', 'major_feature'] },
     { rx: /流水线|构建失败|拉取请求/, terms: ['gh_ci_or_pr_triage', 'gh-pr-ci-triage', 'ci', 'github', 'pr'] },
-    { rx: /后端|数据库|迁移|索引|分页|并发|幂等|事务|队列|多租户|越权|鉴权|超时|重试|可观测|集成测试|锁超时|支付/, terms: ['backend', 'sql', 'postgres', 'migrations', 'indexing', 'concurrency', 'idempotency', 'transactions', 'queues', 'multitenant', 'auth', 'testing', 'observability'] },
+    { rx: /后端|后台|接口|服务端|数据库|迁移|索引|分页|并发|幂等|事务|队列|多租户|越权|鉴权|超时|重试|可观测|集成测试|锁超时|支付/, terms: ['backend', 'sql', 'postgres', 'migrations', 'indexing', 'concurrency', 'idempotency', 'transactions', 'queues', 'multitenant', 'auth', 'testing', 'observability'] },
     { rx: /3d\s*角色|立绘转\s*3d|捏人|捏脸|绑骨|刷权重|瞳孔骨骼|皮套|二次元\s*3d|3dアバター|きゃらくる/i, terms: ['avatar-3d-vrm-charakuru', 'charakuru', 'vrm', '3d-avatar', 'vtuber', 'rigging', 'pupil-bone'] },
     { rx: /配色|色板|色彩设计|色温|色相环|明度对比|彩度对比|配色の表現図鑑|插画配色|立绘配色/, terms: ['illustration-color-design', 'color', 'palette', 'illustration', 'color-harmony', '60-30-10'] },
     { rx: /参考图|姿势库|深度图|三视图|角色卡|角色设定卡|服装库|发型库|人像库|素体白模/, terms: ['character-ref-workbench-mcp', 'character-ref', 'pose-gallery', 'depth-map', 'character-sheet', '3-view', 'mcp', 'ai-pose-gallery'] },
@@ -1311,12 +1312,14 @@ function routeFromKernel(query, kernelDir) {
     .map((line) => {
       const numMatch = line.match(/^@L\s+(\d+)=([^|]+)\|(.*)$/);
       const num = numMatch ? numMatch[1] : '';
+      const roleId = numMatch ? numMatch[2].trim().toLowerCase() : '';
       const defSkills = numMatch ? numMatch[3].split(',').map((s) => s.trim().toLowerCase()) : [];
       const kwList = roleKeywords[num] || [];
-      let s = scoreMatch(`${line} ${kwList.join(' ')}`, searchTerms);
+      let s = scoreMatch(`${num} ${roleId} ${kwList.join(' ')}`, searchTerms);
       if (topRoutePriSkills.length > 0 && defSkills.length > 0) {
-        if (topRoutePriSkills.includes(defSkills[0])) s += 12;
-        else if (defSkills.some((ds) => topRoutePriSkills.includes(ds))) s += 5;
+        if (defSkills[0] && topRoutePriSkills.includes(defSkills[0])) s += 12;
+        else if (roleId === 'ui-ux-creative-director' && topRoutePriSkills.includes('ui-ux-pro-max')) s += 10;
+        else if (defSkills.some((ds) => topRoutePriSkills.includes(ds))) s += 3;
       }
       return { line, score: s };
     })
