@@ -1245,7 +1245,7 @@ function routeFromKernel(query, kernelDir) {
     (hasUiActionWord && hasDashboardWord && !hasPureVizSignal);
   const hasExplicitBackendSignal =
     /\b(api|sql|postgres|mysql|database|db|migration|migrations|idempotency|concurrency|queue|queues|outbox|auth|jwt|webhook|rbac|grpc|microservice)\b/.test(rawQuery) ||
-    /后端|数据库|迁移|索引|分页|并发|幂等|事务|队列|多租户|越权|鉴权|超时|重试|可观测|集成测试|锁超时|支付|服务端/.test(rawQuery);
+    /后端|数据库|迁移|索引|分页|并发|幂等|事务|队列|多租户|越权|鉴权|超时|重试|可观测|集成测试|锁超时|支付/.test(rawQuery);
   if (hasUiDesignIntent) {
     if (!hasPureVizSignal) {
       expanded.delete('data_visualization');

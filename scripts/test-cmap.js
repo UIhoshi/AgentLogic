@@ -175,6 +175,10 @@ function runTests() {
   assert(rAdminUi.routes.some((l) => l.startsWith('@R design-direction=') || l.startsWith('@R ui-design=')), `admin UI query must match UI design routes, got ${JSON.stringify(rAdminUi.routes)}`);
   assert(!rAdminUi.experience_packs.some((e) => e.id.startsWith('backend-')), `admin UI query must not bleed backend-* packs, got ${JSON.stringify(rAdminUi.experience_packs)}`);
 
+  const rServerDashUi = cmap.routeFromKernel('\u8bbe\u8ba1\u4e00\u4e2a\u670d\u52a1\u7aef\u76d1\u63a7\u4eea\u8868\u76d8\u754c\u9762', kernelDir);
+  assert(rServerDashUi.roles[0] && rServerDashUi.roles[0].startsWith('@L 2='), `server dashboard UI query must rank Role [2] #1, got ${JSON.stringify(rServerDashUi.roles)}`);
+  assert(!rServerDashUi.experience_packs.some((e) => e.id.startsWith('backend-')), `server dashboard UI query must not bleed backend-* packs, got ${JSON.stringify(rServerDashUi.experience_packs)}`);
+
   // Measure section page vs full skill file token savings
   const excelPageId = rXlsx.skillPages[0].split('=')[0];
   const pagedSkill = cmap.pageBlocks({ bids: [excelPageId], kernelDir, rootDir: REPO_ROOT, prefetch: 0 });
