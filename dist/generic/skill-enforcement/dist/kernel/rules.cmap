@@ -4,7 +4,7 @@
 @F 01=kernel/01_entry_and_gates.cmap
 @B rk:001=01:1+11|preamble|R|tok=168
 @B rk:002=01:12+12|1. Master Architecture & Precedence (M01,M02,M12,M28)+1|R|tok=677#hdr=1. Master Architecture & Precedence (M01,M02,M12,M28)
-@B rk:003=01:24+15|3. Continuous Execution Override (M12,M15)+1|R|tok=745#hdr=3. Continuous Execution Override (M12,M15)
+@B rk:003=01:24+15|3. Continuous Execution Override (M12,M15)+1|R|tok=756#hdr=3. Continuous Execution Override (M12,M15)
 @B rk:004=01:39+7|5. Context Assembly, Consolidation & Packaging Boundary (M10,M32,M33)|R|tok=520#hdr=5. Context Assembly, Consolidation & Packaging Boundary (M10,M32,M33)
 @F 02=kernel/02_loop_sdd_sra.cmap
 @B rk:005=02:1+3|preamble|R|tok=25

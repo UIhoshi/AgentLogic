@@ -38,6 +38,10 @@ function runTests() {
   assert.strictEqual(compiled.counts.skills, 165, 'Expected 165 registered skills');
   assert(compiled.compressionPct > 80, `Expected >80% compression, got ${compiled.compressionPct}%`);
   assert(compiled.kernelBytes < 60000, `Expected agentlogic.cmap < 60KB, got ${compiled.kernelBytes}`);
+  const compiledAlText = fs.readFileSync(path.join(kernelDir, 'agentlogic.cmap'), 'utf8');
+  assert(compiledAlText.includes('@G 0=default-short-loop'), 'agentlogic.cmap @G must include 0=default-short-loop');
+  assert(compiledAlText.includes('3=on-demand-cmap-route'), 'agentlogic.cmap @G must include 3=on-demand-cmap-route');
+  assert(!compiledAlText.includes('3=readiness-preflight+3s-scan'), 'agentlogic.cmap @G must not retain legacy mandatory readiness-preflight');
 
   // 1b. Zero logic loss: M01..M55 present in kernel/*.cmap + rules.cmap rk: paging
   const kernelSrcDir = path.join(REPO_ROOT, 'kernel');
@@ -136,6 +140,12 @@ function runTests() {
   assert(rExtSingle.experience_packs.some((e) => e.id === 'chrome-mv3-pitfalls'), 'expected chrome-mv3-pitfalls pack');
   assert.strictEqual(rExtSingle.skillPages.length, 0, 'chrome-extensions single-entry must suppress duplicate SKILL.md paging');
   assert(rExtSingle.single_entry_override && rExtSingle.single_entry_override.pack === 'chrome-mv3-pitfalls', 'expected chrome-mv3-pitfalls single_entry_override');
+
+  const rDashUi = cmap.routeFromKernel('design a new dashboard UI', kernelDir);
+  assert(rDashUi.roles[0].startsWith('@L 2='), `design a new dashboard UI must rank Role [2] #1, got ${JSON.stringify(rDashUi.roles)}`);
+  const idxDesign = rDashUi.routes.findIndex((l) => l.startsWith('@R design-direction=') || l.startsWith('@R ui-design='));
+  const idxViz = rDashUi.routes.findIndex((l) => l.startsWith('@R data-visualization='));
+  assert(idxDesign >= 0 && (idxViz === -1 || idxDesign < idxViz), `UI design routes must rank ahead of data-visualization, got ${JSON.stringify(rDashUi.routes)}`);
 
   // Measure section page vs full skill file token savings
   const excelPageId = rXlsx.skillPages[0].split('=')[0];

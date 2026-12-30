@@ -886,7 +886,7 @@ function compileAgentLogicKernel({ repoDir, outDir }) {
   const alLines = [
     '@cmap/1 kind=agentlogic-kernel id=b36 life=M:mandatory,C:conditional,U:manual,A:archived,D:deprecated op=>dag',
     `@V ${manifest.current_version}|entry=${manifest.entry}|main=${manifest.main_logic_file}|profile=${manifest.default_profile}`,
-    '@G 1=context-reset+12-role-gate 2=grill>ui-spec>mockup-approve>mockup-revision>ref-media>qa 3=readiness-preflight+3s-scan>read-skill>announce>closure 4=cmap-kernel+causal-ledger+render-md-on-demand',
+    '@G 0=default-short-loop(greeting:0-scripts,<=3-files:5-step) 1=context-reset+12-role-gate 2=grill>ui-spec>mockup-approve>mockup-revision>ref-media>qa 3=on-demand-cmap-route+single-entry-pilots+on-demand-skill-radar 4=scoped-cmap-memory+causal-ledger(multi-file-only)',
     `@FP ${hostCaps.first_party_skill},${(hostCaps.additional_first_party_skills || []).map((s) => s.id).join(',')}`,
   ];
 
@@ -1225,6 +1225,12 @@ function routeFromKernel(query, kernelDir) {
   for (const rule of cjkRules) {
     if (rule.rx.test(rawQuery)) {
       for (const syn of rule.terms) expanded.add(syn);
+    }
+  }
+  const hasUiDesignIntent = /\b(ui|ux|interface|mockup|wireframe|screen|layout|frontend)\b/.test(rawQuery) && /\b(design|new|redesign|build|create|page|screen|dashboard|app|landing)\b/.test(rawQuery);
+  if (hasUiDesignIntent) {
+    for (const syn of ['design-direction', 'ui-design', 'net_new_ui', 'ui-ux-pro-max', 'ui-ux-creative-director']) {
+      expanded.add(syn);
     }
   }
   const searchTerms = Array.from(expanded);
