@@ -1243,11 +1243,19 @@ function routeFromKernel(query, kernelDir) {
   const hasUiDesignIntent =
     (hasUiSurfaceWord && (hasUiActionWord || hasDashboardWord || /\b(page|screen|app|landing)\b/.test(rawQuery))) ||
     (hasUiActionWord && hasDashboardWord && !hasPureVizSignal);
+  const hasExplicitBackendSignal =
+    /\b(api|sql|postgres|mysql|database|db|migration|migrations|idempotency|concurrency|queue|queues|outbox|auth|jwt|webhook|rbac|grpc|microservice)\b/.test(rawQuery) ||
+    /后端|数据库|迁移|索引|分页|并发|幂等|事务|队列|多租户|越权|鉴权|超时|重试|可观测|集成测试|锁超时|支付|服务端/.test(rawQuery);
   if (hasUiDesignIntent) {
     if (!hasPureVizSignal) {
       expanded.delete('data_visualization');
       expanded.delete('web-data-visualization');
       expanded.delete('chart');
+    }
+    if (!hasExplicitBackendSignal) {
+      for (const bt of ['backend', 'sql', 'postgres', 'migrations', 'indexing', 'concurrency', 'idempotency', 'transactions', 'queues', 'multitenant', 'auth', 'testing', 'observability']) {
+        expanded.delete(bt);
+      }
     }
     for (const syn of ['design-direction', 'ui-design', 'net_new_ui', 'ui-ux-pro-max', 'ui-ux-creative-director']) {
       expanded.add(syn);
