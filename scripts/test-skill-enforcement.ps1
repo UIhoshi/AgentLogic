@@ -426,6 +426,13 @@ try {
     $expExemptState = Get-Content -Raw -Encoding UTF8 -LiteralPath $expExemptPath | ConvertFrom-Json
     if ($expExemptState.exp_assignment.status -ne 'exempt') { throw "trivial_fix with -RequireExpGate must initialize exp_assignment.status to 'exempt', got '$($expExemptState.exp_assignment.status)'." }
 
+    # small_refactor also auto-exempts exp_assignment and skips requirements-grilling SDD
+    $smallRefPath = Join-Path $root 'small-refactor-exempt.json'
+    & $gate -Mode initialize -RepoRoot $RepoRoot -TaskStatePath $smallRefPath -TaskId small-refactor-exempt -TaskClass small_refactor -ChangeScope isolated -UiScope none -ExternalEffect none -ClaimType none -RequireExpGate
+    $smallRefState = Get-Content -Raw -Encoding UTF8 -LiteralPath $smallRefPath | ConvertFrom-Json
+    if ($smallRefState.exp_assignment.status -ne 'exempt') { throw "small_refactor with -RequireExpGate must initialize exp_assignment.status to 'exempt', got '$($smallRefState.exp_assignment.status)'." }
+    if (@($smallRefState.matched_route_ids) -contains 'requirements-grilling') { throw "small_refactor must not pull in requirements-grilling SDD." }
+
     Write-Host 'Skill enforcement tests passed.'
 }
 finally {

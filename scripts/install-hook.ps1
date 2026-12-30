@@ -58,7 +58,7 @@ $hookTemplate = @'
 
 ## Default Short Loop (Lazy-Load Everything Else)
 - **Greeting / Pure Q&A**: Run **0 scripts** (NO `skill-radar --online`, NO `exp-manager`, NO `causal-ledger`, NO `git fetch`); answer concisely + Gate 1 on Turn 1.
-- **Trivial Fix / Small Feature**: `1=classify -> 2=ask 1 question if ambiguous -> 3=concise plan -> 4=minimal edit -> 5=targeted verification` (skip full SDD, online radar & unrelated domains).
+- **Trivial Fix / Small Feature / Small Refactor (`<=3 files`, no schema/public-API/arch change)**: `1=classify -> 2=ask 1 question if ambiguous -> 3=concise plan -> 4=minimal edit -> 5=targeted verification` (skip full SDD, online radar & unrelated domains).
 - **Hard Gates Always Preserved**: (1) Gate 2 UI Mockup-Before-Code, (2) Claim-vs-Verified evidence closure, (3) Consent before install/update + `@hard` safety.
 
 ## Gate 1: Turn-1 Context-Reset & 12-Role Gate (BLOCKING __EM_DASH__ No Orchestrator Bypass)
@@ -78,9 +78,9 @@ __ROLE_MENU_LINES__
 
 ## Gate 3: On-Demand Domain Dispatch & Single-Entry Pilots (Zero Double-Reading)
 - **Domain Dispatch (`cmap.js route`)**: ONLY when a task enters a specialized domain (UI, AppSec, CI, Office, Viz, Game, Decompile, Media, Novel, Manga, Career, Diagram), run `cmap.js route "<intent>"` -> load **ONE** matched entry (`exp/builtin/*.cmap` OR `SKILL.md`, never both).
-- **Single-Entry Pilots**: Use `@proto refine`+`code-refinement-core` (not `code-simplifier/SKILL.md`), `@proto appsec`+`appsec-review-core` (not `appsec-review/SKILL.md`), and `gh-pr-ci-sop`+`gh` Tool Card (not `gh-pr-ci-triage/SKILL.md`).
+- **Single-Entry Domains (8 __EM_DASH__ Zero Double-Reading)**: Load ONLY kernel protocol + `exp/builtin/*.cmap` (not legacy `SKILL.md`): `code-simplifier`->`code-refinement-core`, `appsec-review`->`appsec-review-core`, `gh-pr-ci-triage`->`gh-pr-ci-sop`, `chrome-extensions`->`chrome-mv3-pitfalls`, `diagram-flowchart-architect`->`diagram-clarity-core`, `career-job-search`->`career-resume-craft`, `novel-story-architect`->`novel-story-craft`, `web-game-studio`->`game-gameplay-feel`.
 - **On-Demand Readiness ([skill-radar.js](file:///__RADAR_SCRIPT_URI__))**: Run ONLY on unfamiliar stacks or explicit skill/update audits inside a real project root (NEVER on greetings/Q&A or user home dir; default offline, `--online` only for gap/update checks); honor `@consent_bundle`.
-- **On-Demand Exp & CLI Tools**: Skip [exp-manager.js](file:///__EXP_SCRIPT_URI__) / [tool-runtime.js](file:///__TOOL_RUNTIME_SCRIPT_URI__) on `greeting|read_only|trivial_fix`; run `assign` only for multi-file features or specialized domains (default `.cmap/exp/`, `promote` for `exp/builtin/`).
+- **On-Demand Exp & CLI Tools**: Skip [exp-manager.js](file:///__EXP_SCRIPT_URI__) / [tool-runtime.js](file:///__TOOL_RUNTIME_SCRIPT_URI__) on `greeting|read_only|trivial_fix|small_feature|small_refactor`; run `assign` only for multi-file features or specialized domains (default `.cmap/exp/`, `promote` for `exp/builtin/`).
 
 ## Gate 4: Scoped Memory, Sync & Verification (Multi-File Coding / Repo Mutations Only)
 - Skip on greetings/Q&A/trivial 1-line edits. Before multi-file coding: `git fetch --prune`; prefer `.cmap/` paged kernel (`cmap.js build|locate|page`, `render-md` on demand); verify UI/container bounds before claiming done.

@@ -377,7 +377,7 @@ if ($Mode -eq 'initialize') {
         $selectedSkill = if ($availablePrimary.Count -gt 0) { $availablePrimary[0] } else { @($route.primary_host_skill_aliases)[0] }
         [ordered]@{ route_id=$id; state='pending'; selected_skill=$selectedSkill; workflow_requires=@(Get-WorkflowRequires -RouteId $id -Classification $classificationObject -Graph $graph -Contract $contract); available_skills=@(); invocation_evidence=@(); closure_evidence=@(); remote_target=$null; blocked_reason=$null }
     }
-    $expStatusInit = if ($TaskClass -in @('read_only','trivial_fix')) { 'exempt' } else { 'pending' }
+    $expStatusInit = if ($TaskClass -in @('read_only','trivial_fix','small_feature','small_refactor')) { 'exempt' } else { 'pending' }
     $expAssignment = [ordered]@{
         required = [bool]$RequireExpGate
         status = $expStatusInit

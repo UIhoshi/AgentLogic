@@ -177,7 +177,7 @@ flowchart TD
         Router -->|"Small Fix / Modernization"| WebMod["web-platform-modernization (modern-web-guidance / legacy-scan)"]
         Router -->|"Chrome Extension"| ExtRoute["chrome-extension-development (chrome-extensions MV3)"]
         Router -->|"Data Viz / Browser Game"| VizGame["web-data-visualization & web-game-studio"]
-        Router -->|"Feature / Refactor"| SDD["kernel/02_loop_sdd_sra.cmap (Spec -> Red-Team -> Plan -> Tasks)"]
+        Router -->|"Major Feature / Arch Refactor (>3 files or arch)"| SDD["kernel/02_loop_sdd_sra.cmap (Spec -> Red-Team -> Plan -> Tasks)"]
         Router -->|"AppSec / PR CI / Skill Eval / Creative"| DomainDispatch["Zero-Manual-Selection Domain Dispatch"]
     end
 
@@ -235,7 +235,9 @@ flowchart TD
     Classify -->|"Chrome Extension (MV3)"| ExtDev["chrome-extension-development (chrome-extensions MV3, CSP Sandbox, Store Checklist)"]
     ExtDev --> VisualVerify
 
-    Classify -->|"Feature / Refactor / Multi-File"| SDDGate["SDD Lifecycle (Spec -> Red-Team Gate -> Plan -> Tasks -> Implement)"]
+    Classify -->|"Small Fix / Small Feature / Small Refactor (<=3 files)"| ShortLoop["5-Step Short Loop (Classify -> 1 Question -> Plan -> Minimal Edit -> Verify)"]
+    ShortLoop --> FinalVerify
+    Classify -->|"Major Feature / Arch Refactor (>3 files or arch)"| SDDGate["SDD Lifecycle (Spec -> Red-Team Gate -> Plan -> Tasks -> Implement)"]
     SDDGate --> Simplifier["code-simplifier (Lock Green -> Guard Clauses / ast-grep -> Re-Verify)"]
     Simplifier --> FinalVerify["Verification Matrix & Fresh Command Output"]
 
@@ -339,7 +341,7 @@ AgentLogic lists **only** open-source repositories with vendored files, guides, 
 > **Repository Gating Warning**: This repository is core logic infrastructure, not a generic business workspace. Before modifying rules or running host installations, AI agents **MUST** anchor to [`AGENTS.md`](./AGENTS.md) and [`kernel/01_entry_and_gates.cmap`](./kernel/01_entry_and_gates.cmap) and complete the mandatory startup logic-entry check.
 
 1. **Keep it Pure**: No business logic or project-specific implementations should be written into `AgentLogic` rule kernels.
-2. **Specify Before Writing**: For non-trivial features or refactors, compile technical blueprints under `.specify/` (`spec.md` / `plan.md`) before touching code.
+2. **Specify Before Writing**: For major features or architectural refactors (`>3 files` or schema/public-API/cross-module change), compile technical blueprints under `.specify/` (`spec.md` / `plan.md`) before touching code; `<=3 file` `trivial_fix` / `small_feature` / `small_refactor` tasks run the 5-step short loop (`@default_short_loop`).
 3. **Compile via Kernel & Bundle**: Never edit `dist/` or `dist/kernel/` by hand. Edit `kernel/*.cmap`, then run `node scripts/cmap.js compile-agentlogic` and `build-profile.ps1`; generate human Markdown docs on demand via `node scripts/cmap.js render-md --kernel`.
 
 #### Mandatory Version Update & Pitfall Checklist ([`kernel/07_publishing_and_release.cmap`](./kernel/07_publishing_and_release.cmap))

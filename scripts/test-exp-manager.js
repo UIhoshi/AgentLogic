@@ -460,6 +460,16 @@ try {
   assert.strictEqual(assignExempt.gap.needed, false);
   assert.strictEqual(assignExempt.enforcement_status, 'exempt');
 
+  const assignSmallRef = exp.assignExperience({
+    role: 1,
+    intent: 'small helper refactor',
+    taskClass: 'small_refactor',
+    repoRoot,
+    projectRoot: cleanProject,
+    userHome: cleanHome,
+  });
+  assert.strictEqual(assignSmallRef.enforcement_status, 'exempt');
+
   // 14. recordAssignmentDecision remembers skipped gaps so next assign does not re-flag them
   exp.recordAssignmentDecision({
     projectRoot: cleanProject,

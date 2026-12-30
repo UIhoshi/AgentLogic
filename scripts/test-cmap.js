@@ -141,11 +141,22 @@ function runTests() {
   assert.strictEqual(rExtSingle.skillPages.length, 0, 'chrome-extensions single-entry must suppress duplicate SKILL.md paging');
   assert(rExtSingle.single_entry_override && rExtSingle.single_entry_override.pack === 'chrome-mv3-pitfalls', 'expected chrome-mv3-pitfalls single_entry_override');
 
-  const rDashUi = cmap.routeFromKernel('design a new dashboard UI', kernelDir);
-  assert(rDashUi.roles[0].startsWith('@L 2='), `design a new dashboard UI must rank Role [2] #1, got ${JSON.stringify(rDashUi.roles)}`);
-  const idxDesign = rDashUi.routes.findIndex((l) => l.startsWith('@R design-direction=') || l.startsWith('@R ui-design='));
-  const idxViz = rDashUi.routes.findIndex((l) => l.startsWith('@R data-visualization='));
-  assert(idxDesign >= 0 && (idxViz === -1 || idxDesign < idxViz), `UI design routes must rank ahead of data-visualization, got ${JSON.stringify(rDashUi.routes)}`);
+  for (const dashUiQuery of [
+    'design a new dashboard UI',
+    'redesign our admin dashboard',
+    'build a new SaaS dashboard',
+    '\u8bbe\u8ba1\u4e00\u4e2a\u65b0\u7684\u4eea\u8868\u76d8\u754c\u9762',
+    '\u8bbe\u8ba1\u4e00\u4e2a\u4eea\u8868\u76d8',
+  ]) {
+    const rDashUi = cmap.routeFromKernel(dashUiQuery, kernelDir);
+    assert(rDashUi.roles[0].startsWith('@L 2='), `'${dashUiQuery}' must rank Role [2] #1, got ${JSON.stringify(rDashUi.roles)}`);
+    const idxDesign = rDashUi.routes.findIndex((l) => l.startsWith('@R design-direction=') || l.startsWith('@R ui-design='));
+    const idxViz = rDashUi.routes.findIndex((l) => l.startsWith('@R data-visualization='));
+    assert(idxDesign >= 0 && (idxViz === -1 || idxDesign < idxViz), `UI design routes must rank ahead of data-visualization for '${dashUiQuery}', got ${JSON.stringify(rDashUi.routes)}`);
+  }
+
+  const rD3Viz = cmap.routeFromKernel('build an analytics chart dashboard with D3', kernelDir);
+  assert(rD3Viz.roles[0].startsWith('@L 9='), `analytics chart dashboard with D3 must rank Role [9] #1, got ${JSON.stringify(rD3Viz.roles)}`);
 
   // Measure section page vs full skill file token savings
   const excelPageId = rXlsx.skillPages[0].split('=')[0];

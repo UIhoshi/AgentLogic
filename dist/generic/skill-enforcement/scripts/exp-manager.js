@@ -1063,7 +1063,7 @@ function renderCatalogMarkdown({ repoRoot, projectRoot, userHome } = {}) {
 }
 
 const VALID_ASSIGNMENT_STATUSES = ['covered', 'user_supplied', 'searched_approved', 'explicitly_skipped', 'exempt'];
-const EXEMPT_TASK_CLASSES = new Set(['read_only', 'trivial_fix']);
+const EXEMPT_TASK_CLASSES = new Set(['read_only', 'trivial_fix', 'small_feature', 'small_refactor']);
 const GENERIC_STACK_STOPWORDS = new Set(['app', 'web', 'core', 'backend', 'frontend', 'general', 'service']);
 const SECRET_PATTERNS = [
   { name: 'openai_key', regex: /\bsk-[A-Za-z0-9_-]{16,}\b/ },
